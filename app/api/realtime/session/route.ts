@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { defaultPersonas } from "@/lib/personas"
+import type { Persona } from "@/lib/personas";
 
 export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY
@@ -13,7 +14,7 @@ export async function POST(request: Request) {
     personaId = body?.personaId
   } catch {}
 
-  const persona = defaultPersonas.find((p) => p.id === personaId) ?? defaultPersonas[0]
+  const persona = (defaultPersonas as Persona[]).find((p: Persona) => p.id === personaId) ?? defaultPersonas[0]
 
   try {
     const res = await fetch("https://api.openai.com/v1/realtime/sessions", {
@@ -21,6 +22,7 @@ export async function POST(request: Request) {
       headers: {
         "Authorization": `Bearer ${apiKey}`,
         "Content-Type": "application/json",
+        "OpenAI-Beta": "realtime=v1",
       },
       body: JSON.stringify({
         model: "gpt-4o-realtime-preview-2024-12-17",
@@ -42,7 +44,8 @@ export async function POST(request: Request) {
     const data = await res.json()
     // Expecting { client_secret: { value: string, ... }, ... }
     return NextResponse.json({ session: data })
-  } catch (e: any) {
-    return NextResponse.json({ error: e?.message ?? "Unknown error" }, { status: 500 })
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "Unknown error"
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 } 

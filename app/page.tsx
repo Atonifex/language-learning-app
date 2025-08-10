@@ -28,8 +28,7 @@ export default function Home() {
   }, [])
 
   useEffect(() => {
-    if (!profile) return
-    setProfile(storage.update({ selectedPersonaId: selectedId }))
+    storage.update({ selectedPersonaId: selectedId })
   }, [selectedId])
 
   useEffect(() => {

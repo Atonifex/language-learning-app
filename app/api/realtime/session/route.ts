@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server"
-import { defaultPersonas } from "@/lib/personas"
-import type { Persona } from "@/lib/personas";
+import { defaultPersonas, type Persona } from "@/lib/personas"
 
 export async function POST(request: Request) {
   const apiKey = process.env.OPENAI_API_KEY
@@ -11,10 +10,10 @@ export async function POST(request: Request) {
   let personaId: string | undefined
   try {
     const body = await request.json().catch(() => ({}))
-    personaId = body?.personaId
+    personaId = (body as { personaId?: string })?.personaId
   } catch {}
 
-  const persona = (defaultPersonas as Persona[]).find((p: Persona) => p.id === personaId) ?? defaultPersonas[0]
+  const persona: Persona = (defaultPersonas as Persona[]).find((p: Persona) => p.id === personaId) ?? defaultPersonas[0]
 
   try {
     const res = await fetch("https://api.openai.com/v1/realtime/sessions", {
@@ -37,8 +36,8 @@ export async function POST(request: Request) {
     })
 
     if (!res.ok) {
-      const err = await res.text()
-      return NextResponse.json({ error: "Failed to create session", details: err }, { status: 500 })
+      const errText = await res.text()
+      return NextResponse.json({ error: "Failed to create session", details: errText }, { status: 500 })
     }
 
     const data = await res.json()

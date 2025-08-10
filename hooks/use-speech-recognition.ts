@@ -1,0 +1,73 @@
+"use client"
+//Make line 42 dynamic based on the user's language preference
+
+import { useEffect, useRef, useState } from "react"
+
+// Minimal types for Web Speech API (browser-provided)
+// Decision: Inline types for MVP to avoid external type packages.
+interface WebSpeechRecognition extends EventTarget {
+  lang: string
+  continuous: boolean
+  interimResults: boolean
+  start: () => void
+  stop: () => void
+  onresult: ((ev: WebSpeechRecognitionEvent) => void) | null
+  onerror: ((e: { error?: string }) => void) | null
+  onend: (() => void) | null
+}
+interface WebSpeechRecognitionEvent extends Event {
+  resultIndex: number
+  results: { [index: number]: { 0: { transcript: string } } }
+}
+
+type SRConstructor = new () => WebSpeechRecognition
+
+export type SpeechState = {
+  listening: boolean
+  transcript: string
+  error?: string
+}
+
+export function useSpeechRecognition() {
+  const [state, setState] = useState<SpeechState>({ listening: false, transcript: "" })
+  const recRef = useRef<WebSpeechRecognition | null>(null)
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    if (!SR) {
+      setState((s) => ({ ...s, error: "SpeechRecognition not supported" }))
+      return
+    }
+    const rec: WebSpeechRecognition = new (SR as SRConstructor)()
+    rec.lang = "es-ES" //**Need to make this dynamic based on the user's language preference**
+    rec.interimResults = true
+    rec.continuous = true
+
+    rec.onresult = (ev: WebSpeechRecognitionEvent) => {
+      let text = ""
+      for (let i = ev.resultIndex; i < (ev.results as any).length; i++) {
+        text += (ev.results as any)[i][0].transcript
+      }
+      setState((s) => ({ ...s, transcript: text }))
+    }
+    rec.onerror = (e: { error?: string }) => setState((s) => ({ ...s, error: e?.error ?? "speech error" }))
+    rec.onend = () => setState((s) => ({ ...s, listening: false }))
+
+    recRef.current = rec
+  }, [])
+
+  const start = () => {
+    try {
+      recRef.current?.start()
+      setState((s) => ({ ...s, listening: true }))
+    } catch {}
+  }
+  const stop = () => {
+    try {
+      recRef.current?.stop()
+    } catch {}
+  }
+
+  return { state, start, stop }
+} 

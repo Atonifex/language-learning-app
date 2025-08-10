@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react"
 import { defaultPersonas, type Persona } from "@/lib/personas"
 import { storage, type UserProfile } from "@/lib/storage"
 import { useRealtime } from "@/hooks/use-realtime"
+import { Chat } from "@/components/Chat"
 
 const rose = {
   bg: "bg-gradient-to-br from-[#F7E7CE] via-[#FFF8F4] to-[#FFE6EE]",
@@ -106,11 +107,11 @@ export default function Home() {
               ) : (
                 <button onClick={disconnect} className={`${rose.button} ${rose.secondary}`}>End</button>
               )}
-            </div>
+          </div>
           </div>
         </section>
 
-        <section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm">
+        <section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm flex flex-col">
           <div className="flex items-center gap-3 pb-4 border-b border-[#EED9DF]">
             <div className="text-2xl">{selectedPersona.avatarEmoji}</div>
             <div>
@@ -118,10 +119,14 @@ export default function Home() {
               <div className="text-sm text-[#6E5555]">{selectedPersona.description}</div>
             </div>
           </div>
-          <div className="py-6 text-[#5A3E3E]">
-            <p className="text-sm">Habla cuando estés listo. Sofía te escuchará y responderá al instante. Mantén la conversación libre y natural.</p>
+
+          <div className="py-4 text-[#5A3E3E] text-sm">Speak naturally; responses will stream in. Mic capture uses your browser’s speech recognition for the transcript.</div>
+
+          <div className="min-h-[320px] flex-1">
+            <Chat personaName={selectedPersona.name} />
           </div>
-          <audio ref={audioRef} autoPlay className="w-full" />
+
+          <audio ref={audioRef} autoPlay className="w-full hidden" />
           <div className="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(1200px_400px_at_80%_-100px,rgba(232,180,184,0.18),transparent),radial-gradient(800px_300px_at_10%_120%,rgba(255,230,238,0.5),transparent)]" />
         </section>
       </main>

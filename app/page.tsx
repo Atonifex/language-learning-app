@@ -1,103 +1,135 @@
-import Image from "next/image";
+"use client"
+
+import { useEffect, useMemo, useRef, useState } from "react"
+import { defaultPersonas, type Persona } from "@/lib/personas"
+import { storage, type UserProfile } from "@/lib/storage"
+import { useRealtime } from "@/hooks/use-realtime"
+
+const rose = {
+  bg: "bg-gradient-to-br from-[#F7E7CE] via-[#FFF8F4] to-[#FFE6EE]",
+  button:
+    "transition-transform duration-150 ease-out hover:scale-[1.03] active:scale-[0.99] shadow-sm hover:shadow md:px-6 px-5 py-3 rounded-xl",
+  primary: "bg-[#E8B4B8] text-white",
+  secondary: "bg-white text-[#5A3E3E] border border-[#EED9DF]",
+}
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  const [personas, setPersonas] = useState<Persona[]>(defaultPersonas)
+  const [selectedId, setSelectedId] = useState<string>(defaultPersonas[0].id)
+  const [profile, setProfile] = useState<UserProfile | null>(null)
+  const audioRef = useRef<HTMLAudioElement | null>(null)
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  const { state, connect, disconnect, setAudioElement } = useRealtime(selectedId)
+
+  useEffect(() => {
+    const p = storage.load()
+    setProfile(p)
+    if (p.selectedPersonaId) setSelectedId(p.selectedPersonaId)
+  }, [])
+
+  useEffect(() => {
+    if (!profile) return
+    setProfile(storage.update({ selectedPersonaId: selectedId }))
+  }, [selectedId])
+
+  useEffect(() => {
+    setAudioElement(audioRef.current)
+  }, [setAudioElement])
+
+  const selectedPersona = useMemo(
+    () => personas.find((p) => p.id === selectedId) ?? personas[0],
+    [personas, selectedId],
+  )
+
+  const replaceWithCustomPersona = async () => {
+    const idea = prompt("Describe your ideal partner's personality (in English).")
+    if (!idea) return
+    // Decision: For MVP, create a simple local persona from the idea instead of calling OpenAI.
+    const newPersona: Persona = {
+      id: `custom-${Date.now()}`,
+      name: "Tu Socia",
+      locale: "es-ES",
+      description: idea,
+      systemPrompt:
+        `You are a Spanish-speaking AI partner with the following traits: ${idea}. Be warm, flirty, and supportive. Teach naturally in conversation. Prefer Spanish but code-switch to English only when needed for clarity.`,
+      avatarEmoji: "💗",
+    }
+    // Replace the last persona
+    const next = [...personas]
+    next[next.length - 1] = newPersona
+    setPersonas(next)
+    setSelectedId(newPersona.id)
+  }
+
+  return (
+    <div className={`min-h-screen ${rose.bg} text-[#3B2A2A]`}> 
+      <header className="sticky top-0 z-10 bg-white/60 backdrop-blur border-b border-[#EED9DF]">
+        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#E8B4B8] to-[#F4C2C2] shadow flex items-center justify-center">💬</div>
+            <div className="font-semibold tracking-tight">FluentAI</div>
+          </div>
+          <div className="hidden md:flex items-center gap-3 text-sm text-[#6E5555]">
+            <span>Spanish • Beta</span>
+          </div>
         </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-[360px_1fr] gap-8">
+        <section className="space-y-6">
+          <div>
+            <h1 className="text-3xl font-semibold">Elige tu compañera</h1>
+            <p className="text-[#6E5555]">Personas with distinct vibes. Swap one with your own idea anytime.</p>
+          </div>
+          <div className="grid gap-3">
+            {personas.map((p) => (
+              <button
+                key={p.id}
+                onClick={() => setSelectedId(p.id)}
+                className={`${rose.button} ${selectedId === p.id ? rose.primary : rose.secondary} flex items-center gap-3 text-left`}
+              >
+                <span className="text-xl">{p.avatarEmoji}</span>
+                <span className="font-medium">{p.name}</span>
+                <span className="ml-auto text-xs opacity-80">{p.locale}</span>
+              </button>
+            ))}
+            <button onClick={replaceWithCustomPersona} className={`${rose.button} ${rose.secondary} w-full`}>
+              + Describe your own partner
+            </button>
+          </div>
+
+          <div className="pt-4 border-t border-[#EED9DF]">
+            <div className="text-sm text-[#6E5555]">Status: {state.connected ? "Connected" : "Disconnected"}</div>
+            {state.error && <div className="text-sm text-red-500">{state.error}</div>}
+            <div className="flex gap-3 pt-3">
+              {!state.connected ? (
+                <button onClick={connect} className={`${rose.button} ${rose.primary}`}>Start conversation</button>
+              ) : (
+                <button onClick={disconnect} className={`${rose.button} ${rose.secondary}`}>End</button>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm">
+          <div className="flex items-center gap-3 pb-4 border-b border-[#EED9DF]">
+            <div className="text-2xl">{selectedPersona.avatarEmoji}</div>
+            <div>
+              <div className="font-semibold">{selectedPersona.name}</div>
+              <div className="text-sm text-[#6E5555]">{selectedPersona.description}</div>
+            </div>
+          </div>
+          <div className="py-6 text-[#5A3E3E]">
+            <p className="text-sm">Habla cuando estés listo. Sofía te escuchará y responderá al instante. Mantén la conversación libre y natural.</p>
+          </div>
+          <audio ref={audioRef} autoPlay className="w-full" />
+          <div className="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(1200px_400px_at_80%_-100px,rgba(232,180,184,0.18),transparent),radial-gradient(800px_300px_at_10%_120%,rgba(255,230,238,0.5),transparent)]" />
+        </section>
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      <footer className="border-t border-[#EED9DF] py-8">
+        <div className="mx-auto max-w-6xl px-4 text-sm text-[#6E5555]">© {new Date().getFullYear()} FluentAI</div>
       </footer>
     </div>
-  );
+  )
 }

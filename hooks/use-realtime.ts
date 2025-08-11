@@ -7,17 +7,43 @@ export type RealtimeState = {
   error?: string
 }
 
+export type TextDeltaCallback = (delta: string) => void
+export type CompletedCallback = () => void
+
 export function useRealtime(personaId: string) {
   const pcRef = useRef<RTCPeerConnection | null>(null)
   const [state, setState] = useState<RealtimeState>({ connected: false })
   const audioElRef = useRef<HTMLAudioElement | null>(null)
   const micStreamRef = useRef<MediaStream | null>(null)
+  const dcRef = useRef<RTCDataChannel | null>(null)
+
+  const textDeltaListeners = useRef<Set<TextDeltaCallback>>(new Set())
+  const completedListeners = useRef<Set<CompletedCallback>>(new Set())
 
   const setAudioElement = useCallback((el: HTMLAudioElement | null) => {
     audioElRef.current = el
   }, [])
 
+  const emitTextDelta = useCallback((delta: string) => {
+    for (const cb of textDeltaListeners.current) cb(delta)
+  }, [])
+  const emitCompleted = useCallback(() => {
+    for (const cb of completedListeners.current) cb()
+  }, [])
+
+  const onTextDelta = useCallback((cb: TextDeltaCallback) => {
+    textDeltaListeners.current.add(cb)
+    return () => textDeltaListeners.current.delete(cb)
+  }, [])
+
+  const onCompleted = useCallback((cb: CompletedCallback) => {
+    completedListeners.current.add(cb)
+    return () => completedListeners.current.delete(cb)
+  }, [])
+
   const disconnect = useCallback(() => {
+    dcRef.current?.close()
+    dcRef.current = null
     pcRef.current?.getSenders().forEach((s) => s.track?.stop())
     pcRef.current?.close()
     pcRef.current = null
@@ -25,6 +51,23 @@ export function useRealtime(personaId: string) {
     micStreamRef.current = null
     setState({ connected: false })
   }, [])
+
+  const handleDataMessage = useCallback((event: MessageEvent) => {
+    try {
+      const msg = JSON.parse(typeof event.data === "string" ? event.data : new TextDecoder().decode(event.data))
+      // Example events:
+      // { type: "response.delta", delta: { type: "output_text.delta", text: "..." } }
+      // { type: "response.completed" }
+      if (msg?.type === "response.delta") {
+        const text = msg?.delta?.text ?? msg?.delta?.content ?? ""
+        if (typeof text === "string" && text) emitTextDelta(text)
+      } else if (msg?.type === "response.completed") {
+        emitCompleted()
+      }
+    } catch {
+      // ignore non-JSON messages
+    }
+  }, [emitCompleted, emitTextDelta])
 
   const connect = useCallback(async () => {
     try {
@@ -52,7 +95,12 @@ export function useRealtime(personaId: string) {
         }
       }
 
-      // 4) capture mic
+      // Data channel for Realtime events
+      const dc = pc.createDataChannel("oai-events")
+      dcRef.current = dc
+      dc.onmessage = handleDataMessage
+
+      // Mic capture
       const mic = await navigator.mediaDevices.getUserMedia({ audio: true })
       micStreamRef.current = mic
       mic.getTracks().forEach((track) => pc.addTrack(track, mic))
@@ -75,13 +123,28 @@ export function useRealtime(personaId: string) {
       await pc.setRemoteDescription(answer)
 
       setState({ connected: true })
-    } catch (e: any) {
-      setState({ connected: false, error: e?.message ?? "Failed to connect" })
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : "Failed to connect"
+      setState({ connected: false, error: message })
       disconnect()
     }
-  }, [personaId, disconnect])
+  }, [personaId, disconnect, handleDataMessage])
+
+  // Send input text and trigger a response from Realtime
+  const sendTextAndStartResponse = useCallback((text: string) => {
+    const dc = dcRef.current
+    if (!dc || dc.readyState !== "open") return
+    const send = (obj: unknown) => dc.send(JSON.stringify(obj))
+    send({ type: "input_text", text })
+    send({
+      type: "response.create",
+      response: {
+        modalities: ["text", "audio"],
+      },
+    })
+  }, [])
 
   useEffect(() => () => disconnect(), [disconnect])
 
-  return { state, connect, disconnect, setAudioElement }
+  return { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse }
 } 

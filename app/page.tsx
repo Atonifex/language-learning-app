@@ -5,6 +5,9 @@ import { defaultPersonas, type Persona } from "@/lib/personas"
 import { storage, type UserProfile } from "@/lib/storage"
 import { useRealtime } from "@/hooks/use-realtime"
 import { Chat } from "@/components/Chat"
+import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
+
+type Message = { id: string; role: "user" | "assistant"; content: string }
 
 const rose = {
   bg: "bg-gradient-to-br from-[#F7E7CE] via-[#FFF8F4] to-[#FFE6EE]",
@@ -20,7 +23,7 @@ export default function Home() {
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const { state, connect, disconnect, setAudioElement } = useRealtime(selectedId)
+  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse } = useRealtime(selectedId)
 
   useEffect(() => {
     const p = storage.load()
@@ -123,7 +126,13 @@ export default function Home() {
           <div className="py-4 text-[#5A3E3E] text-sm">Speak naturally; responses will stream in. Mic capture uses your browser’s speech recognition for the transcript.</div>
 
           <div className="min-h-[320px] flex-1">
-            <Chat personaName={selectedPersona.name} />
+            <Chat
+              personaName={selectedPersona.name}
+              connected={state.connected}
+              sendText={sendTextAndStartResponse}
+              onTextDelta={onTextDelta}
+              onCompleted={onCompleted}
+            />
           </div>
 
           <audio ref={audioRef} autoPlay className="w-full hidden" />

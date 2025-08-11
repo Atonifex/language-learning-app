@@ -5,58 +5,98 @@ import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
 
 type Message = { id: string; role: "user" | "assistant"; content: string }
 
-export function Chat({ personaName }: { personaName: string }) {
+type ChatProps = {
+  personaName: string
+  connected: boolean
+  sendText: (text: string) => void
+  onTextDelta: (cb: (delta: string) => void) => () => void
+  onCompleted: (cb: () => void) => () => void
+}
+
+export function Chat({ personaName, connected, sendText, onTextDelta, onCompleted }: ChatProps) {
   const { state: speech, start, stop } = useSpeechRecognition()
   const [messages, setMessages] = useState<Message[]>([])
   const [streaming, setStreaming] = useState(false)
   const [streamText, setStreamText] = useState("")
+  const [autoSend, setAutoSend] = useState(true)
 
-  const containerRef = useRef<HTMLDivElement | null>(null)
   const endRef = useRef<HTMLDivElement | null>(null)
+  const prevListening = useRef(false)
 
-  // Smooth auto-scroll when content grows
+  // Smooth auto-scroll
   useEffect(() => {
-    const el = endRef.current
-    if (!el) return
-    el.scrollIntoView({ behavior: "smooth", block: "end" })
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
   }, [messages, streamText])
+
+  // Subscribe to realtime text deltas and completion
+  useEffect(() => {
+    const offDelta = onTextDelta((delta) => {
+      setStreaming(true)
+      setStreamText((prev) => prev + delta)
+    })
+    const offCompleted = onCompleted(() => {
+      if (streamText.trim()) {
+        const finalText = streamText
+        setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
+        setStreamText("")
+      }
+      setStreaming(false)
+    })
+    return () => {
+      offDelta()
+      offCompleted()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onTextDelta, onCompleted])
 
   const lastUserText = useMemo(() => speech.transcript.trim(), [speech.transcript])
 
+  // Auto-send when mic stops
+  useEffect(() => {
+    if (prevListening.current && !speech.listening && autoSend && lastUserText && !streaming && connected) {
+      void send()
+    }
+    prevListening.current = speech.listening
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [speech.listening, autoSend, lastUserText, streaming, connected])
+
   const send = async () => {
-    if (!lastUserText) return
+    if (!lastUserText || !connected) return
     const userMsg: Message = { id: crypto.randomUUID(), role: "user", content: lastUserText }
     setMessages((m) => [...m, userMsg])
-
     setStreaming(true)
     setStreamText("")
-
-    const res = await fetch("/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: `${personaName}: ${lastUserText}` }),
-    })
-
-    const reader = res.body?.getReader()
-    const decoder = new TextDecoder()
-    if (!reader) {
-      setStreaming(false)
-      return
-    }
-    let full = ""
-    while (true) {
-      const { value, done } = await reader.read()
-      if (done) break
-      full += decoder.decode(value, { stream: true })
-      setStreamText(full)
-    }
-    setStreaming(false)
-    setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: full }])
+    sendText(lastUserText)
   }
 
   return (
     <div className="flex h-full flex-col">
-      <div ref={containerRef} className="flex-1 overflow-y-auto rounded-xl border border-[#EED9DF] bg-white/70 backdrop-blur p-4">
+      <div className="flex items-center gap-3 pb-3">
+        <button
+          onClick={() => setAutoSend((v) => !v)}
+          className={`rounded-xl px-3 py-2 border ${autoSend ? "bg-[#E8B4B8] text-white border-transparent" : "bg-white text-[#5A3E3E] border-[#EED9DF]"}`}
+        >
+          Auto-Send: {autoSend ? "On" : "Off"}
+        </button>
+        <button
+          onClick={speech.listening ? stop : start}
+          className="rounded-xl bg-[#E8B4B8] text-white px-4 py-2 shadow-sm transition-transform hover:scale-[1.03] disabled:opacity-50"
+          disabled={!connected}
+        >
+          {speech.listening ? "Stop mic" : "Start mic"}
+        </button>
+        {!autoSend && (
+          <button
+            onClick={send}
+            disabled={!lastUserText || !connected}
+            className="rounded-xl bg-white text-[#5A3E3E] px-4 py-2 border border-[#EED9DF] disabled:opacity-50"
+          >
+            Send
+          </button>
+        )}
+      </div>
+
+      <div className="flex-1 overflow-y-auto rounded-xl border border-[#EED9DF] bg-white/70 backdrop-blur p-4">
         {messages.map((m) => (
           <div key={m.id} className="mb-3">
             <div className="text-xs text-[#6E5555] mb-1">{m.role === "user" ? "You" : personaName}</div>
@@ -68,27 +108,14 @@ export function Chat({ personaName }: { personaName: string }) {
         {streaming && (
           <div className="mb-3">
             <div className="text-xs text-[#6E5555] mb-1">{personaName}</div>
-            <div className="rounded-lg px-3 py-2 bg-[#FDF6F8]">{streamText}</div>
+            <div className="rounded-lg px-3 py-2 bg-[#FDF6F8] whitespace-pre-wrap">{streamText}</div>
           </div>
         )}
         <div ref={endRef} />
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
-        <button
-          onClick={speech.listening ? stop : start}
-          className="rounded-xl bg-[#E8B4B8] text-white px-4 py-2 shadow-sm transition-transform hover:scale-[1.03]"
-        >
-          {speech.listening ? "Stop mic" : "Start mic"}
-        </button>
-        <button
-          onClick={send}
-          disabled={!lastUserText}
-          className="rounded-xl bg-white text-[#5A3E3E] px-4 py-2 border border-[#EED9DF] disabled:opacity-50"
-        >
-          Send
-        </button>
-        <div className="text-sm text-[#6E5555] truncate">{lastUserText || "(Your speech transcript will appear here)"}</div>
+      <div className="mt-3 text-sm text-[#6E5555] truncate">
+        {connected ? (lastUserText || "(Your speech transcript will appear here)") : "Connect to start"}
       </div>
     </div>
   )

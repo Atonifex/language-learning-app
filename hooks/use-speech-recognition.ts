@@ -14,6 +14,9 @@ interface WebSpeechRecognition extends EventTarget {
   onresult: ((ev: WebSpeechRecognitionEvent) => void) | null
   onerror: ((e: { error?: string }) => void) | null
   onend: (() => void) | null
+  onaudiostart?: (() => void) | null
+  onsoundstart?: (() => void) | null
+  onspeechstart?: (() => void) | null
 }
 interface WebSpeechRecognitionEvent extends Event {
   resultIndex: number
@@ -26,17 +29,19 @@ export type SpeechState = {
   listening: boolean
   transcript: string
   error?: string
+  supported: boolean
 }
 
 export function useSpeechRecognition() {
-  const [state, setState] = useState<SpeechState>({ listening: false, transcript: "" })
+  const [state, setState] = useState<SpeechState>({ listening: false, transcript: "", supported: true })
   const recRef = useRef<WebSpeechRecognition | null>(null)
 
   useEffect(() => {
     if (typeof window === "undefined") return
     const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
     if (!SR) {
-      setState((s) => ({ ...s, error: "SpeechRecognition not supported" }))
+      console.warn("[speech] Web Speech API not supported")
+      setState((s) => ({ ...s, supported: false, error: "SpeechRecognition not supported" }))
       return
     }
     const rec: WebSpeechRecognition = new (SR as SRConstructor)()
@@ -49,24 +54,43 @@ export function useSpeechRecognition() {
       for (let i = ev.resultIndex; i < (ev.results as any).length; i++) {
         text += (ev.results as any)[i][0].transcript
       }
+      // console log shortened snippet to avoid spam
+      console.log("[speech] onresult", text.slice(0, 80))
       setState((s) => ({ ...s, transcript: text }))
     }
-    rec.onerror = (e: { error?: string }) => setState((s) => ({ ...s, error: e?.error ?? "speech error" }))
-    rec.onend = () => setState((s) => ({ ...s, listening: false }))
+    rec.onerror = (e: { error?: string }) => {
+      console.warn("[speech] onerror", e)
+      setState((s) => ({ ...s, error: e?.error ?? "speech error" }))
+    }
+    rec.onend = () => {
+      console.log("[speech] onend")
+      setState((s) => ({ ...s, listening: false }))
+    }
+    rec.onaudiostart = () => console.log("[speech] audiostart")
+    rec.onsoundstart = () => console.log("[speech] soundstart")
+    rec.onspeechstart = () => console.log("[speech] speechstart")
 
     recRef.current = rec
   }, [])
 
   const start = () => {
     try {
-      recRef.current?.start()
+      if (!recRef.current) return
+      console.log("[speech] start")
+      recRef.current.start()
       setState((s) => ({ ...s, listening: true }))
-    } catch {}
+    } catch (e) {
+      console.warn("[speech] start error", e)
+    }
   }
   const stop = () => {
     try {
-      recRef.current?.stop()
-    } catch {}
+      if (!recRef.current) return
+      console.log("[speech] stop")
+      recRef.current.stop()
+    } catch (e) {
+      console.warn("[speech] stop error", e)
+    }
   }
 
   return { state, start, stop }

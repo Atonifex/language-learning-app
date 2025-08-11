@@ -66,7 +66,10 @@ export function useRealtime(personaId: string) {
         if (typeof msg.delta === "string") return msg.delta
         if (msg.delta && typeof msg.delta.text === "string") return msg.delta.text
       }
-      // 3) Some variants nest under content or have array deltas
+      // Handle audio transcript deltas as the assistant's text captions
+      if (msg.type === "response.audio_transcript.delta" && typeof msg.delta === "string") {
+        return msg.delta
+      }
       if (Array.isArray(msg?.delta)) {
         return msg.delta.map((d: any) => d?.text ?? "").join("")
       }
@@ -82,12 +85,15 @@ export function useRealtime(personaId: string) {
       const raw = typeof event.data === "string" ? event.data : new TextDecoder().decode(event.data)
       console.log("[realtime] dc message", raw)
       const msg = JSON.parse(raw)
+
       const delta = extractTextDelta(msg)
       if (delta) {
         emitTextDelta(delta)
         return
       }
-      if (msg?.type === "response.completed") {
+
+      // Treat audio transcript completion as a completion for the text stream
+      if (msg?.type === "response.audio_transcript.done" || msg?.type === "response.completed") {
         emitCompleted()
         return
       }

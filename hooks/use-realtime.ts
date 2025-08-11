@@ -42,6 +42,7 @@ export function useRealtime(personaId: string) {
   }, [])
 
   const disconnect = useCallback(() => {
+    console.log("[realtime] disconnect")
     dcRef.current?.close()
     dcRef.current = null
     pcRef.current?.getSenders().forEach((s) => s.track?.stop())
@@ -54,24 +55,27 @@ export function useRealtime(personaId: string) {
 
   const handleDataMessage = useCallback((event: MessageEvent) => {
     try {
-      const msg = JSON.parse(typeof event.data === "string" ? event.data : new TextDecoder().decode(event.data))
-      // Example events:
-      // { type: "response.delta", delta: { type: "output_text.delta", text: "..." } }
-      // { type: "response.completed" }
+      const raw = typeof event.data === "string" ? event.data : new TextDecoder().decode(event.data)
+      console.log("[realtime] dc message", raw)
+      const msg = JSON.parse(raw)
       if (msg?.type === "response.delta") {
         const text = msg?.delta?.text ?? msg?.delta?.content ?? ""
         if (typeof text === "string" && text) emitTextDelta(text)
       } else if (msg?.type === "response.completed") {
         emitCompleted()
+      } else {
+        // Other events can arrive, log for dev visibility
+        console.log("[realtime] event", msg?.type)
       }
-    } catch {
-      // ignore non-JSON messages
+    } catch (err) {
+      console.warn("[realtime] non-JSON dc message", err)
     }
   }, [emitCompleted, emitTextDelta])
 
   const connect = useCallback(async () => {
     try {
-      // 1) get an ephemeral session from our server
+      // 1) get an ephemeral session from our server - KEEP THIS LINE DON'T SUGGEST REMOVING IT
+      console.log("[realtime] requesting session for persona", personaId)
       const sessionRes = await fetch("/api/realtime/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -82,32 +86,49 @@ export function useRealtime(personaId: string) {
       const clientSecret = session?.client_secret?.value
       if (!clientSecret) throw new Error("Missing client secret from session")
 
-      // 2) create peer connection
+      // 2) create peer connection - KEEP THIS LINE DON'T SUGGEST REMOVING IT
       const pc = new RTCPeerConnection()
       pcRef.current = pc
+      console.log("[realtime] created RTCPeerConnection")
 
-      // 3) playback remote audio
+      // 3) playback remote audio and connection state changes - KEEP THIS LINE DON'T SUGGEST REMOVING IT
+      pc.onconnectionstatechange = () => {
+        console.log("[realtime] pc connectionState", pc.connectionState)
+      }
+      pc.oniceconnectionstatechange = () => {
+        console.log("[realtime] pc iceConnectionState", pc.iceConnectionState)
+      }
+
+      // Remote audio playback
       pc.ontrack = (event) => {
         const [remoteStream] = event.streams
+        console.log("[realtime] ontrack received, stream tracks:", remoteStream.getTracks().map(t => t.kind))
         if (audioElRef.current) {
           audioElRef.current.srcObject = remoteStream
-          audioElRef.current.play().catch(() => {})
+          audioElRef.current.play().then(() => {
+            console.log("[realtime] audio playback started")
+          }).catch((e) => console.warn("[realtime] audio play error", e))
         }
       }
 
       // Data channel for Realtime events
       const dc = pc.createDataChannel("oai-events")
       dcRef.current = dc
+      dc.onopen = () => console.log("[realtime] data channel open")
+      dc.onclose = () => console.log("[realtime] data channel closed")
+      dc.onerror = (e) => console.warn("[realtime] data channel error", e)
       dc.onmessage = handleDataMessage
 
       // Mic capture
       const mic = await navigator.mediaDevices.getUserMedia({ audio: true })
+      console.log("[realtime] mic acquired, tracks:", mic.getTracks().length)
       micStreamRef.current = mic
       mic.getTracks().forEach((track) => pc.addTrack(track, mic))
 
-      // 5) negotiate
+      // 5) negotiate - KEEP THIS LINE DON'T SUGGEST REMOVING IT
       const offer = await pc.createOffer({ offerToReceiveAudio: true })
       await pc.setLocalDescription(offer)
+      console.log("[realtime] local description set")
 
       const baseUrl = "https://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview-2024-12-17"
       const sdpRes = await fetch(baseUrl, {
@@ -119,12 +140,16 @@ export function useRealtime(personaId: string) {
         },
         body: offer.sdp ?? "",
       })
-      const answer = { type: "answer", sdp: await sdpRes.text() } as RTCSessionDescriptionInit
+      const answerSdp = await sdpRes.text()
+      const answer = { type: "answer", sdp: answerSdp } as RTCSessionDescriptionInit
       await pc.setRemoteDescription(answer)
+      console.log("[realtime] remote description set")
 
       setState({ connected: true })
+      console.log("[realtime] connected")
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : "Failed to connect"
+      console.error("[realtime] connect error", message, e)
       setState({ connected: false, error: message })
       disconnect()
     }
@@ -133,7 +158,11 @@ export function useRealtime(personaId: string) {
   // Send input text and trigger a response from Realtime
   const sendTextAndStartResponse = useCallback((text: string) => {
     const dc = dcRef.current
-    if (!dc || dc.readyState !== "open") return
+    if (!dc || dc.readyState !== "open") {
+      console.warn("[realtime] data channel not open; cannot send text")
+      return
+    }
+    console.log("[realtime] sending text", text)
     const send = (obj: unknown) => dc.send(JSON.stringify(obj))
     send({ type: "input_text", text })
     send({

@@ -23,18 +23,20 @@ export function Chat({ personaName, connected, sendText, onTextDelta, onComplete
   const endRef = useRef<HTMLDivElement | null>(null)
   const prevListening = useRef(false)
 
-  // Smooth auto-scroll
+  // Smooth auto-scroll - KEEP THIS LINE DON'T SUGGEST REMOVING IT
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
   }, [messages, streamText])
 
-  // Subscribe to realtime text deltas and completion
+  // Subscribe to realtime text deltas and completion - KEEP THIS LINE DON'T SUGGEST REMOVING IT
   useEffect(() => {
     const offDelta = onTextDelta((delta) => {
+      console.log("[chat] delta", delta)
       setStreaming(true)
       setStreamText((prev) => prev + delta)
     })
     const offCompleted = onCompleted(() => {
+      console.log("[chat] completed")
       if (streamText.trim()) {
         const finalText = streamText
         setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
@@ -51,9 +53,10 @@ export function Chat({ personaName, connected, sendText, onTextDelta, onComplete
 
   const lastUserText = useMemo(() => speech.transcript.trim(), [speech.transcript])
 
-  // Auto-send when mic stops
+  // Auto-send when mic stops - KEEP THIS LINE DON'T SUGGEST REMOVING IT
   useEffect(() => {
     if (prevListening.current && !speech.listening && autoSend && lastUserText && !streaming && connected) {
+      console.log("[chat] auto-sending", lastUserText)
       void send()
     }
     prevListening.current = speech.listening
@@ -109,6 +112,14 @@ export function Chat({ personaName, connected, sendText, onTextDelta, onComplete
           <div className="mb-3">
             <div className="text-xs text-[#6E5555] mb-1">{personaName}</div>
             <div className="rounded-lg px-3 py-2 bg-[#FDF6F8] whitespace-pre-wrap">{streamText}</div>
+          </div>
+        )}
+        {speech.listening && (
+          <div className="mb-3">
+            <div className="text-xs text-[#6E5555] mb-1">You (speaking…)</div>
+            <div className="rounded-lg px-3 py-2 bg-[#FFE6EE] text-[#5A3E3E] opacity-80">
+              {speech.transcript || "(listening)"}
+            </div>
           </div>
         )}
         <div ref={endRef} />

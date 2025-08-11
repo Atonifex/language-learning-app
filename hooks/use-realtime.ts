@@ -53,20 +53,46 @@ export function useRealtime(personaId: string) {
     setState({ connected: false })
   }, [])
 
+  const extractTextDelta = (msg: any): string | null => {
+    try {
+      if (!msg || typeof msg !== "object") return null
+      // Common shapes observed in Realtime:
+      // 1) { type: "response.delta", delta: { type: "output_text.delta", text: "..." } }
+      if (msg.type === "response.delta" && msg.delta && typeof msg.delta.text === "string") {
+        return msg.delta.text
+      }
+      // 2) { type: "response.output_text.delta", delta: "..." }
+      if (typeof msg.type === "string" && msg.type.includes("output_text.delta")) {
+        if (typeof msg.delta === "string") return msg.delta
+        if (msg.delta && typeof msg.delta.text === "string") return msg.delta.text
+      }
+      // 3) Some variants nest under content or have array deltas
+      if (Array.isArray(msg?.delta)) {
+        return msg.delta.map((d: any) => d?.text ?? "").join("")
+      }
+      if (typeof msg?.text === "string") return msg.text
+      return null
+    } catch {
+      return null
+    }
+  }
+
   const handleDataMessage = useCallback((event: MessageEvent) => {
     try {
       const raw = typeof event.data === "string" ? event.data : new TextDecoder().decode(event.data)
       console.log("[realtime] dc message", raw)
       const msg = JSON.parse(raw)
-      if (msg?.type === "response.delta") {
-        const text = msg?.delta?.text ?? msg?.delta?.content ?? ""
-        if (typeof text === "string" && text) emitTextDelta(text)
-      } else if (msg?.type === "response.completed") {
-        emitCompleted()
-      } else {
-        // Other events can arrive, log for dev visibility
-        console.log("[realtime] event", msg?.type)
+      const delta = extractTextDelta(msg)
+      if (delta) {
+        emitTextDelta(delta)
+        return
       }
+      if (msg?.type === "response.completed") {
+        emitCompleted()
+        return
+      }
+      // Log other event types for visibility
+      console.log("[realtime] event", msg?.type)
     } catch (err) {
       console.warn("[realtime] non-JSON dc message", err)
     }
@@ -114,7 +140,18 @@ export function useRealtime(personaId: string) {
       // Data channel for Realtime events
       const dc = pc.createDataChannel("oai-events")
       dcRef.current = dc
-      dc.onopen = () => console.log("[realtime] data channel open")
+      dc.onopen = () => {
+        console.log("[realtime] data channel open")
+        // Proactive greeting to validate the pipeline
+        try {
+          dc.send(JSON.stringify({
+            type: "response.create",
+            response: { modalities: ["text", "audio"] },
+          }))
+        } catch (e) {
+          console.warn("[realtime] greeting send failed", e)
+        }
+      }
       dc.onclose = () => console.log("[realtime] data channel closed")
       dc.onerror = (e) => console.warn("[realtime] data channel error", e)
       dc.onmessage = handleDataMessage

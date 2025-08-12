@@ -8,9 +8,11 @@ export async function POST(request: Request) {
   }
 
   let personaId: string | undefined
+  let voice: string | undefined
   try {
     const body = await request.json().catch(() => ({}))
     personaId = (body as { personaId?: string })?.personaId
+    voice = (body as { voice?: string })?.voice
   } catch {}
 
   const persona: Persona = (defaultPersonas as Persona[]).find((p: Persona) => p.id === personaId) ?? defaultPersonas[0]
@@ -25,9 +27,8 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         model: "gpt-4o-realtime-preview-2024-12-17",
-        voice: "verse",
+        voice: voice || "verse",
         modalities: ["text", "audio"],
-        // Pass persona guidance as instructions for the session
         instructions: persona.systemPrompt,
         // Spanish primary, allow code-switch
         input_audio_format: "pcm16",

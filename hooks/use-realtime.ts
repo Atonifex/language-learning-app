@@ -13,6 +13,7 @@ export type CompletedCallback = () => void
 export function useRealtime(personaId: string) {
   const pcRef = useRef<RTCPeerConnection | null>(null)
   const [state, setState] = useState<RealtimeState>({ connected: false })
+  const [voice, setVoice] = useState<string>("verse")
   const audioElRef = useRef<HTMLAudioElement | null>(null)
   const micStreamRef = useRef<MediaStream | null>(null)
   const dcRef = useRef<RTCDataChannel | null>(null)
@@ -129,7 +130,7 @@ export function useRealtime(personaId: string) {
       const sessionRes = await fetch("/api/realtime/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ personaId }),
+        body: JSON.stringify({ personaId, voice }),
       })
       const { session, error } = await sessionRes.json()
       if (error) throw new Error(error)
@@ -203,7 +204,7 @@ export function useRealtime(personaId: string) {
       setState({ connected: false, error: message })
       disconnect()
     }
-  }, [personaId, disconnect])
+  }, [personaId, voice, disconnect])
 
   const sendTextAndStartResponse = useCallback((text: string) => {
     const dc = dcRef.current
@@ -240,5 +241,6 @@ export function useRealtime(personaId: string) {
     onUserCompleted,
     sendTextAndStartResponse,
     createResponseNow,
+    setVoice,
   }
 } 

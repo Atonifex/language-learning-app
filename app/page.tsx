@@ -5,9 +5,9 @@ import { defaultPersonas, type Persona } from "@/lib/personas"
 import { storage, type UserProfile } from "@/lib/storage"
 import { useRealtime } from "@/hooks/use-realtime"
 import { Chat } from "@/components/Chat"
-import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
+//import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
 
-type Message = { id: string; role: "user" | "assistant"; content: string }
+//type Message = { id: string; role: "user" | "assistant"; content: string }
 
 const rose = {
   bg: "bg-gradient-to-br from-[#F7E7CE] via-[#FFF8F4] to-[#FFE6EE]",
@@ -17,13 +17,15 @@ const rose = {
   secondary: "bg-white text-[#5A3E3E] border border-[#EED9DF]",
 }
 
+const voices = ["verse", "aria", "alloy", "ballad", "breeze", "serene"]
+
 export default function Home() {
   const [personas, setPersonas] = useState<Persona[]>(defaultPersonas)
   const [selectedId, setSelectedId] = useState<string>(defaultPersonas[0].id)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse, createResponseNow } = useRealtime(selectedId)
+  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice } = useRealtime(selectedId)
 
   useEffect(() => {
     const p = storage.load()
@@ -101,10 +103,16 @@ export default function Home() {
             </button>
           </div>
 
-          <div className="pt-4 border-t border-[#EED9DF]">
+          <div className="pt-4 border-t border-[#EED9DF] space-y-3">
             <div className="text-sm text-[#6E5555]">Status: {state.connected ? "Connected" : "Disconnected"}</div>
+            <div className="flex flex-wrap gap-2 items-center">
+              <span className="text-sm text-[#6E5555]">Voice:</span>
+              {voices.map((v) => (
+                <button key={v} onClick={() => setVoice(v)} className={`px-3 py-1 rounded-full border ${rose.secondary} hover:shadow-sm hover:scale-[1.02] transition ${""}`}>{v}</button>
+              ))}
+            </div>
             {state.error && <div className="text-sm text-red-500">{state.error}</div>}
-            <div className="flex gap-3 pt-3">
+            <div className="flex gap-3 pt-1">
               {!state.connected ? (
                 <button onClick={connect} className={`${rose.button} ${rose.primary}`}>Start conversation</button>
               ) : (
@@ -123,7 +131,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="py-4 text-[#5A3E3E] text-sm">Speak naturally; responses will stream in. Mic capture uses your browser’s speech recognition for the transcript.</div>
+          <div className="py-4 text-[#5A3E3E] text-sm">Speak naturally; responses will stream in. Mic capture uses server VAD; a response is triggered when you stop.</div>
 
           <div className="min-h-[320px] flex-1">
             <Chat
@@ -132,6 +140,8 @@ export default function Home() {
               sendText={sendTextAndStartResponse}
               onTextDelta={onTextDelta}
               onCompleted={onCompleted}
+              onUserTextDelta={onUserTextDelta}
+              onUserCompleted={onUserCompleted}
               createResponseNow={createResponseNow}
             />
           </div>

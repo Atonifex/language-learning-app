@@ -19,26 +19,33 @@ export function useRealtime(personaId: string) {
 
   const textDeltaListeners = useRef<Set<TextDeltaCallback>>(new Set())
   const completedListeners = useRef<Set<CompletedCallback>>(new Set())
+  const userDeltaListeners = useRef<Set<TextDeltaCallback>>(new Set())
+  const userCompletedListeners = useRef<Set<CompletedCallback>>(new Set())
 
   const setAudioElement = useCallback((el: HTMLAudioElement | null) => {
     audioElRef.current = el
   }, [])
 
-  const emitTextDelta = useCallback((delta: string) => {
-    for (const cb of textDeltaListeners.current) cb(delta)
-  }, [])
-  const emitCompleted = useCallback(() => {
-    for (const cb of completedListeners.current) cb()
-  }, [])
+  const emit = (set: Set<Function>, ...args: any[]) => {
+    for (const cb of set) (cb as any)(...args)
+  }
 
   const onTextDelta = useCallback((cb: TextDeltaCallback) => {
     textDeltaListeners.current.add(cb)
     return () => textDeltaListeners.current.delete(cb)
   }, [])
-
   const onCompleted = useCallback((cb: CompletedCallback) => {
     completedListeners.current.add(cb)
     return () => completedListeners.current.delete(cb)
+  }, [])
+
+  const onUserTextDelta = useCallback((cb: TextDeltaCallback) => {
+    userDeltaListeners.current.add(cb)
+    return () => userDeltaListeners.current.delete(cb)
+  }, [])
+  const onUserCompleted = useCallback((cb: CompletedCallback) => {
+    userCompletedListeners.current.add(cb)
+    return () => userCompletedListeners.current.delete(cb)
   }, [])
 
   const disconnect = useCallback(() => {
@@ -53,27 +60,29 @@ export function useRealtime(personaId: string) {
     setState({ connected: false })
   }, [])
 
-  const extractTextDelta = (msg: any): string | null => {
+  const extractAssistantDelta = (msg: any): string | null => {
     try {
       if (!msg || typeof msg !== "object") return null
-      // Common shapes observed in Realtime:
-      // 1) { type: "response.delta", delta: { type: "output_text.delta", text: "..." } }
-      if (msg.type === "response.delta" && msg.delta && typeof msg.delta.text === "string") {
-        return msg.delta.text
-      }
-      // 2) { type: "response.output_text.delta", delta: "..." }
+      if (msg.type === "response.delta" && msg.delta && typeof msg.delta.text === "string") return msg.delta.text
       if (typeof msg.type === "string" && msg.type.includes("output_text.delta")) {
         if (typeof msg.delta === "string") return msg.delta
         if (msg.delta && typeof msg.delta.text === "string") return msg.delta.text
       }
-      // Handle audio transcript deltas as the assistant's text captions
-      if (msg.type === "response.audio_transcript.delta" && typeof msg.delta === "string") {
-        return msg.delta
-      }
-      if (Array.isArray(msg?.delta)) {
-        return msg.delta.map((d: any) => d?.text ?? "").join("")
-      }
+      if (msg.type === "response.audio_transcript.delta" && typeof msg.delta === "string") return msg.delta
+      if (Array.isArray(msg?.delta)) return msg.delta.map((d: any) => d?.text ?? "").join("")
       if (typeof msg?.text === "string") return msg.text
+      return null
+    } catch {
+      return null
+    }
+  }
+
+  const extractUserDelta = (msg: any): string | null => {
+    try {
+      // Expect: input_audio_transcription.delta { delta: string }
+      if (msg?.type === "input_audio_transcription.delta" && typeof msg?.delta === "string") return msg.delta
+      // Some variants may use msg.text
+      if (msg?.type === "input_audio_transcription.delta" && typeof msg?.text === "string") return msg.text
       return null
     } catch {
       return null
@@ -86,15 +95,24 @@ export function useRealtime(personaId: string) {
       console.log("[realtime] dc message", raw)
       const msg = JSON.parse(raw)
 
-      const delta = extractTextDelta(msg)
-      if (delta) {
-        emitTextDelta(delta)
+      const userDelta = extractUserDelta(msg)
+      if (userDelta) {
+        emit(userDeltaListeners.current, userDelta)
         return
       }
 
-      // Treat audio transcript completion as a completion for the text stream
+      const assistantDelta = extractAssistantDelta(msg)
+      if (assistantDelta) {
+        emit(textDeltaListeners.current, assistantDelta)
+        return
+      }
+
+      if (msg?.type === "input_audio_transcription.done") {
+        emit(userCompletedListeners.current)
+        return
+      }
       if (msg?.type === "response.audio_transcript.done" || msg?.type === "response.completed") {
-        emitCompleted()
+        emit(completedListeners.current)
         return
       }
       // Log other event types for visibility
@@ -102,7 +120,7 @@ export function useRealtime(personaId: string) {
     } catch (err) {
       console.warn("[realtime] non-JSON dc message", err)
     }
-  }, [emitCompleted, emitTextDelta])
+  }, [])
 
   const connect = useCallback(async () => {
     try {
@@ -123,23 +141,15 @@ export function useRealtime(personaId: string) {
       pcRef.current = pc
       console.log("[realtime] created RTCPeerConnection")
 
-      // 3) playback remote audio and connection state changes - KEEP THIS LINE DON'T SUGGEST REMOVING IT
-      pc.onconnectionstatechange = () => {
-        console.log("[realtime] pc connectionState", pc.connectionState)
-      }
-      pc.oniceconnectionstatechange = () => {
-        console.log("[realtime] pc iceConnectionState", pc.iceConnectionState)
-      }
+      pc.onconnectionstatechange = () => console.log("[realtime] pc connectionState", pc.connectionState)
+      pc.oniceconnectionstatechange = () => console.log("[realtime] pc iceConnectionState", pc.iceConnectionState)
 
-      // Remote audio playback
       pc.ontrack = (event) => {
         const [remoteStream] = event.streams
         console.log("[realtime] ontrack received, stream tracks:", remoteStream.getTracks().map(t => t.kind))
         if (audioElRef.current) {
           audioElRef.current.srcObject = remoteStream
-          audioElRef.current.play().then(() => {
-            console.log("[realtime] audio playback started")
-          }).catch((e) => console.warn("[realtime] audio play error", e))
+          audioElRef.current.play().then(() => console.log("[realtime] audio playback started")).catch((e) => console.warn("[realtime] audio play error", e))
         }
       }
 
@@ -150,10 +160,7 @@ export function useRealtime(personaId: string) {
         console.log("[realtime] data channel open")
         // Proactive greeting to validate the pipeline
         try {
-          dc.send(JSON.stringify({
-            type: "response.create",
-            response: { modalities: ["text", "audio"] },
-          }))
+          dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"] } }))
         } catch (e) {
           console.warn("[realtime] greeting send failed", e)
         }
@@ -196,9 +203,8 @@ export function useRealtime(personaId: string) {
       setState({ connected: false, error: message })
       disconnect()
     }
-  }, [personaId, disconnect, handleDataMessage])
+  }, [personaId, disconnect])
 
-  // Send input text and trigger a response from Realtime
   const sendTextAndStartResponse = useCallback((text: string) => {
     const dc = dcRef.current
     if (!dc || dc.readyState !== "open") {
@@ -208,12 +214,7 @@ export function useRealtime(personaId: string) {
     console.log("[realtime] sending text", text)
     const send = (obj: unknown) => dc.send(JSON.stringify(obj))
     send({ type: "input_text", text })
-    send({
-      type: "response.create",
-      response: {
-        modalities: ["text", "audio"],
-      },
-    })
+    send({ type: "response.create", response: { modalities: ["text", "audio"] } })
   }, [])
 
   const createResponseNow = useCallback(() => {
@@ -223,13 +224,21 @@ export function useRealtime(personaId: string) {
       return
     }
     console.log("[realtime] forcing response.create after mic stop")
-    dc.send(JSON.stringify({
-      type: "response.create",
-      response: { modalities: ["text", "audio"] },
-    }))
+    dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"] } }))
   }, [])
 
   useEffect(() => () => disconnect(), [disconnect])
 
-  return { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse, createResponseNow }
+  return {
+    state,
+    connect,
+    disconnect,
+    setAudioElement,
+    onTextDelta,
+    onCompleted,
+    onUserTextDelta,
+    onUserCompleted,
+    sendTextAndStartResponse,
+    createResponseNow,
+  }
 } 

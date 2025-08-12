@@ -216,7 +216,20 @@ export function useRealtime(personaId: string) {
     })
   }, [])
 
+  const createResponseNow = useCallback(() => {
+    const dc = dcRef.current
+    if (!dc || dc.readyState !== "open") {
+      console.warn("[realtime] data channel not open; cannot create response")
+      return
+    }
+    console.log("[realtime] forcing response.create after mic stop")
+    dc.send(JSON.stringify({
+      type: "response.create",
+      response: { modalities: ["text", "audio"] },
+    }))
+  }, [])
+
   useEffect(() => () => disconnect(), [disconnect])
 
-  return { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse }
+  return { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse, createResponseNow }
 } 

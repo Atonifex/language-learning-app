@@ -23,7 +23,7 @@ export default function Home() {
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse } = useRealtime(selectedId)
+  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, sendTextAndStartResponse, createResponseNow } = useRealtime(selectedId)
 
   useEffect(() => {
     const p = storage.load()
@@ -132,6 +132,7 @@ export default function Home() {
               sendText={sendTextAndStartResponse}
               onTextDelta={onTextDelta}
               onCompleted={onCompleted}
+              createResponseNow={createResponseNow}
             />
           </div>
 

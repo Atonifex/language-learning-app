@@ -11,9 +11,10 @@ type ChatProps = {
   sendText: (text: string) => void
   onTextDelta: (cb: (delta: string) => void) => () => void
   onCompleted: (cb: () => void) => () => void
+  createResponseNow?: () => void
 }
 
-export function Chat({ personaName, connected, sendText, onTextDelta, onCompleted }: ChatProps) {
+export function Chat({ personaName, connected, sendText, onTextDelta, onCompleted, createResponseNow }: ChatProps) {
   const { state: speech, start, stop } = useSpeechRecognition()
   const [messages, setMessages] = useState<Message[]>([])
   const [streaming, setStreaming] = useState(false)
@@ -55,13 +56,21 @@ export function Chat({ personaName, connected, sendText, onTextDelta, onComplete
 
   // Auto-send when mic stops - KEEP THIS LINE DON'T SUGGEST REMOVING IT
   useEffect(() => {
-    if (prevListening.current && !speech.listening && autoSend && lastUserText && !streaming && connected) {
-      console.log("[chat] auto-sending", lastUserText)
-      void send()
+    if (prevListening.current && !speech.listening && connected) {
+      // Prefer server-side VAD: trigger a response.create when local mic stops
+      if (createResponseNow) {
+        console.log("[chat] mic stopped → forcing response.create")
+        createResponseNow()
+      }
+      // Optionally also send the local transcript if using text lane
+      if (autoSend && lastUserText && !streaming) {
+        console.log("[chat] auto-sending", lastUserText)
+        void send()
+      }
     }
     prevListening.current = speech.listening
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speech.listening, autoSend, lastUserText, streaming, connected])
+  }, [speech.listening, autoSend, lastUserText, streaming, connected, createResponseNow])
 
   const send = async () => {
     if (!lastUserText || !connected) return
@@ -88,15 +97,6 @@ export function Chat({ personaName, connected, sendText, onTextDelta, onComplete
         >
           {speech.listening ? "Stop mic" : "Start mic"}
         </button>
-        {!autoSend && (
-          <button
-            onClick={send}
-            disabled={!lastUserText || !connected}
-            className="rounded-xl bg-white text-[#5A3E3E] px-4 py-2 border border-[#EED9DF] disabled:opacity-50"
-          >
-            Send
-          </button>
-        )}
       </div>
 
       <div className="flex-1 overflow-y-auto rounded-xl border border-[#EED9DF] bg-white/70 backdrop-blur p-4">

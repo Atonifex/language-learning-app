@@ -15,7 +15,7 @@ const rose = {
   secondary: "bg-white text-[#5A3E3E] border border-[#EED9DF]",
 }
 
-const voices = ["verse", "aria", "alloy", "ballad", "breeze", "serene"]
+const voices = ["shimmer", "alloy", "coral", "sage", "ballad", "verse" ]
 
 export default function Home() {
   const [personas, setPersonas] = useState<Persona[]>(defaultPersonas)

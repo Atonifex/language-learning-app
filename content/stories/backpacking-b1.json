@@ -21,6 +21,7 @@
       "narrative": "En la terminal, los carteles anuncian horarios. Te ofreces a preguntar por la mejor ruta.",
       "language_focus": ["questions", "numbers"],
       "image_prompt_seed": "bus terminal signs spanish, backpacks, ticket booth",
+      "assessment": { "type": "speak", "prompt": "Pregunta por el precio y la duración del viaje a tu destino.", "tags": ["questions"], "level": "B1" },
       "choices": [
         { "id": "ask-counter", "label": "Preguntar en ventanilla.", "tags": ["polite-requests"], "next": "hostel-1" },
         { "id": "compare-routes", "label": "Comparar dos rutas por precio y tiempo.", "tags": ["comparisons"], "next": "hostel-1" }

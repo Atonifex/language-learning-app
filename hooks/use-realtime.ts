@@ -15,7 +15,7 @@ export type CompletedCallback = () => void
 export function useRealtime(personaId: string) {
   const pcRef = useRef<RTCPeerConnection | null>(null)
   const [state, setState] = useState<RealtimeState>({ connected: false, isServerListening: false, isProcessing: false })
-  const [voice, setVoice] = useState<string>("verse")
+  const [voice, setVoice] = useState<string>("shimmer")
   const audioElRef = useRef<HTMLAudioElement | null>(null)
   const micStreamRef = useRef<MediaStream | null>(null)
   const dcRef = useRef<RTCDataChannel | null>(null)

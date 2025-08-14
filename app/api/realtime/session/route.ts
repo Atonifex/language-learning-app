@@ -27,7 +27,7 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         model: "gpt-4o-realtime-preview-2024-12-17",
-        voice: voice || "verse",
+        voice: voice || "shimmer",
         modalities: ["text", "audio"],
         instructions: persona.systemPrompt,
         // Spanish primary, allow code-switch

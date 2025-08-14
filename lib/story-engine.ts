@@ -5,11 +5,19 @@ export type StoryChoice = {
   next?: string
 }
 
+export type Assessment = {
+  type: "speak" | "write" | "puzzle" | "vocabulary" | "grammar" | "comprehension"
+  prompt: string
+  tags?: string[]
+  level?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2"
+}
+
 export type StoryScene = {
   id: string
   narrative: string
   language_focus?: string[]
   image_prompt_seed?: string
+  assessment?: Assessment
   choices: StoryChoice[]
 }
 

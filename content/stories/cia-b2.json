@@ -21,6 +21,7 @@
       "narrative": "Un desconocido te observa. La señal acordada: un mapa doblado. Decides cómo acercarte.",
       "language_focus": ["polite-requests", "indirect-speech"],
       "image_prompt_seed": "alameda central park, bench, folded map signal",
+      "assessment": { "type": "speak", "prompt": "Formula una pregunta indirecta educada para confirmar la identidad del contacto.", "tags": ["indirect-speech"], "level": "B2" },
       "choices": [
         { "id": "direct-approach", "label": "Perdona, ¿puedo sentarme?", "tags": ["polite-requests"], "next": "stakeout-1" },
         { "id": "observe-first", "label": "Observar desde lejos antes de acercarse.", "tags": ["strategy"], "next": "stakeout-1" }

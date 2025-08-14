@@ -21,6 +21,7 @@
       "narrative": "Sofía asiente. ‘Buenísima elección.’ Te propone sentaros junto a la ventana. Habla de una exposición cercana.",
       "language_focus": ["preferences", "present"],
       "image_prompt_seed": "window table with coffee cups, street art poster outside",
+      "assessment": { "type": "speak", "prompt": "Pide la cuenta con cortesía y pregunta cuánto cuesta.", "tags": ["polite-requests"], "level": "B1" },
       "choices": [
         { "id": "go-exhibit", "label": "¡Vamos a esa exposición!", "tags": ["plans"], "next": "cafe-4" },
         { "id": "stay-chat", "label": "Mejor nos quedamos y charlamos un rato.", "tags": ["smalltalk"], "next": "cafe-4" }

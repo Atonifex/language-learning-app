@@ -5,6 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react"
 export type RealtimeState = {
   connected: boolean
   error?: string
+  isServerListening?: boolean
+  isProcessing?: boolean
 }
 
 export type TextDeltaCallback = (delta: string) => void
@@ -12,7 +14,7 @@ export type CompletedCallback = () => void
 
 export function useRealtime(personaId: string) {
   const pcRef = useRef<RTCPeerConnection | null>(null)
-  const [state, setState] = useState<RealtimeState>({ connected: false })
+  const [state, setState] = useState<RealtimeState>({ connected: false, isServerListening: false, isProcessing: false })
   const [voice, setVoice] = useState<string>("verse")
   const audioElRef = useRef<HTMLAudioElement | null>(null)
   const micStreamRef = useRef<MediaStream | null>(null)
@@ -58,7 +60,7 @@ export function useRealtime(personaId: string) {
     pcRef.current = null
     micStreamRef.current?.getTracks().forEach((t) => t.stop())
     micStreamRef.current = null
-    setState({ connected: false })
+    setState({ connected: false, isServerListening: false, isProcessing: false })
   }, [])
 
   const extractAssistantDelta = (msg: any): string | null => {
@@ -80,14 +82,21 @@ export function useRealtime(personaId: string) {
 
   const extractUserDelta = (msg: any): string | null => {
     try {
-      // Expect: input_audio_transcription.delta { delta: string }
-      if (msg?.type === "input_audio_transcription.delta" && typeof msg?.delta === "string") return msg.delta
-      // Some variants may use msg.text
-      if (msg?.type === "input_audio_transcription.delta" && typeof msg?.text === "string") return msg.text
+      const t = typeof msg?.type === "string" ? msg.type : ""
+      if (t.includes("input_audio_transcription") && (t.includes("delta") || t.includes("chunk"))) {
+        if (typeof msg?.delta === "string") return msg.delta
+        if (typeof msg?.text === "string") return msg.text
+        if (Array.isArray(msg?.delta)) return msg.delta.map((d: any) => d?.text ?? "").join("")
+      }
       return null
     } catch {
       return null
     }
+  }
+
+  const isUserTranscriptionDone = (msg: any): boolean => {
+    const t = typeof msg?.type === "string" ? msg.type : ""
+    return t.includes("input_audio_transcription") && (t.includes("done") || t.includes("complete"))
   }
 
   const handleDataMessage = useCallback((event: MessageEvent) => {
@@ -95,6 +104,22 @@ export function useRealtime(personaId: string) {
       const raw = typeof event.data === "string" ? event.data : new TextDecoder().decode(event.data)
       console.log("[realtime] dc message", raw)
       const msg = JSON.parse(raw)
+
+      // Track listening/processing
+      if (typeof msg?.type === "string") {
+        if (msg.type.includes("input_audio_transcription") && (msg.type.includes("delta") || msg.type.includes("chunk"))) {
+          setState((s) => ({ ...s, isServerListening: true }))
+        }
+        if (isUserTranscriptionDone(msg)) {
+          setState((s) => ({ ...s, isServerListening: false, isProcessing: true }))
+        }
+        if (msg.type === "response.created" || msg.type === "output_audio_buffer.started") {
+          setState((s) => ({ ...s, isProcessing: true }))
+        }
+        if (msg.type === "response.done" || msg.type === "response.audio_transcript.done" || msg.type === "output_audio_buffer.stopped") {
+          setState((s) => ({ ...s, isProcessing: false }))
+        }
+      }
 
       const userDelta = extractUserDelta(msg)
       if (userDelta) {
@@ -108,7 +133,7 @@ export function useRealtime(personaId: string) {
         return
       }
 
-      if (msg?.type === "input_audio_transcription.done") {
+      if (isUserTranscriptionDone(msg)) {
         emit(userCompletedListeners.current)
         return
       }
@@ -116,7 +141,7 @@ export function useRealtime(personaId: string) {
         emit(completedListeners.current)
         return
       }
-      // Log other event types for visibility
+
       console.log("[realtime] event", msg?.type)
     } catch (err) {
       console.warn("[realtime] non-JSON dc message", err)
@@ -125,7 +150,6 @@ export function useRealtime(personaId: string) {
 
   const connect = useCallback(async () => {
     try {
-      // 1) get an ephemeral session from our server - KEEP THIS LINE DON'T SUGGEST REMOVING IT
       console.log("[realtime] requesting session for persona", personaId)
       const sessionRes = await fetch("/api/realtime/session", {
         method: "POST",
@@ -137,7 +161,6 @@ export function useRealtime(personaId: string) {
       const clientSecret = session?.client_secret?.value
       if (!clientSecret) throw new Error("Missing client secret from session")
 
-      // 2) create peer connection - KEEP THIS LINE DON'T SUGGEST REMOVING IT
       const pc = new RTCPeerConnection()
       pcRef.current = pc
       console.log("[realtime] created RTCPeerConnection")
@@ -154,12 +177,10 @@ export function useRealtime(personaId: string) {
         }
       }
 
-      // Data channel for Realtime events
       const dc = pc.createDataChannel("oai-events")
       dcRef.current = dc
       dc.onopen = () => {
         console.log("[realtime] data channel open")
-        // Proactive greeting to validate the pipeline
         try {
           dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"], voice } }))
         } catch (e) {
@@ -170,13 +191,11 @@ export function useRealtime(personaId: string) {
       dc.onerror = (e) => console.warn("[realtime] data channel error", e)
       dc.onmessage = handleDataMessage
 
-      // Mic capture
       const mic = await navigator.mediaDevices.getUserMedia({ audio: true })
       console.log("[realtime] mic acquired, tracks:", mic.getTracks().length)
       micStreamRef.current = mic
       mic.getTracks().forEach((track) => pc.addTrack(track, mic))
 
-      // 5) negotiate - KEEP THIS LINE DON'T SUGGEST REMOVING IT
       const offer = await pc.createOffer({ offerToReceiveAudio: true })
       await pc.setLocalDescription(offer)
       console.log("[realtime] local description set")
@@ -196,12 +215,12 @@ export function useRealtime(personaId: string) {
       await pc.setRemoteDescription(answer)
       console.log("[realtime] remote description set")
 
-      setState({ connected: true })
+      setState((s) => ({ ...s, connected: true }))
       console.log("[realtime] connected")
     } catch (e: unknown) {
       const message = e instanceof Error ? e.message : "Failed to connect"
       console.error("[realtime] connect error", message, e)
-      setState({ connected: false, error: message })
+      setState({ connected: false, error: message, isServerListening: false, isProcessing: false })
       disconnect()
     }
   }, [personaId, voice, disconnect])
@@ -216,6 +235,7 @@ export function useRealtime(personaId: string) {
     const send = (obj: unknown) => dc.send(JSON.stringify(obj))
     send({ type: "input_text", text })
     send({ type: "response.create", response: { modalities: ["text", "audio"], voice } })
+    setState((s) => ({ ...s, isProcessing: true }))
   }, [voice])
 
   const createResponseNow = useCallback(() => {
@@ -226,6 +246,7 @@ export function useRealtime(personaId: string) {
     }
     console.log("[realtime] forcing response.create after mic stop")
     dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"], voice } }))
+    setState((s) => ({ ...s, isProcessing: true }))
   }, [voice])
 
   useEffect(() => () => disconnect(), [disconnect])

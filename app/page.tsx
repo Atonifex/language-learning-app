@@ -23,6 +23,7 @@ export default function Home() {
   const [personas, setPersonas] = useState<Persona[]>(defaultPersonas)
   const [selectedId, setSelectedId] = useState<string>(defaultPersonas[0].id)
   const [profile, setProfile] = useState<UserProfile | null>(null)
+  const [toast, setToast] = useState<string>("")
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice } = useRealtime(selectedId)
@@ -66,8 +67,20 @@ export default function Home() {
     setSelectedId(newPersona.id)
   }
 
+  const handleSetVoice = (v: string) => {
+    setVoice(v)
+    setToast(`Voice set to ${v} (applies next reply)`) 
+    setTimeout(() => setToast(""), 1800)
+  }
+
   return (
     <div className={`min-h-screen ${rose.bg} text-[#3B2A2A]`}> 
+      {toast && (
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-black/80 text-white px-3 py-2 rounded-lg text-sm shadow">
+          {toast}
+        </div>
+      )}
+
       <header className="sticky top-0 z-10 bg-white/60 backdrop-blur border-b border-[#EED9DF]">
         <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -104,11 +117,19 @@ export default function Home() {
           </div>
 
           <div className="pt-4 border-t border-[#EED9DF] space-y-3">
-            <div className="text-sm text-[#6E5555]">Status: {state.connected ? "Connected" : "Disconnected"}</div>
+            <div className="text-sm text-[#6E5555] flex items-center gap-2">
+              <span>Status: {state.connected ? "Connected" : "Disconnected"}</span>
+              <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${state.isServerListening ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-500"}`}>
+                {state.isServerListening ? "Listening" : "Idle"}
+              </span>
+              <span className={`inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full ${state.isProcessing ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-500"}`}>
+                {state.isProcessing ? "Processing" : "Ready"}
+              </span>
+            </div>
             <div className="flex flex-wrap gap-2 items-center">
               <span className="text-sm text-[#6E5555]">Voice:</span>
               {voices.map((v) => (
-                <button key={v} onClick={() => setVoice(v)} className={`px-3 py-1 rounded-full border ${rose.secondary} hover:shadow-sm hover:scale-[1.02] transition ${""}`}>{v}</button>
+                <button key={v} onClick={() => handleSetVoice(v)} className={`px-3 py-1 rounded-full border ${rose.secondary} hover:shadow-sm hover:scale-[1.02] transition ${""}`}>{v}</button>
               ))}
             </div>
             {state.error && <div className="text-sm text-red-500">{state.error}</div>}

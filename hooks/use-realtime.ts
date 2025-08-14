@@ -161,7 +161,7 @@ export function useRealtime(personaId: string) {
         console.log("[realtime] data channel open")
         // Proactive greeting to validate the pipeline
         try {
-          dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"] } }))
+          dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"], voice } }))
         } catch (e) {
           console.warn("[realtime] greeting send failed", e)
         }
@@ -215,8 +215,8 @@ export function useRealtime(personaId: string) {
     console.log("[realtime] sending text", text)
     const send = (obj: unknown) => dc.send(JSON.stringify(obj))
     send({ type: "input_text", text })
-    send({ type: "response.create", response: { modalities: ["text", "audio"] } })
-  }, [])
+    send({ type: "response.create", response: { modalities: ["text", "audio"], voice } })
+  }, [voice])
 
   const createResponseNow = useCallback(() => {
     const dc = dcRef.current
@@ -225,8 +225,8 @@ export function useRealtime(personaId: string) {
       return
     }
     console.log("[realtime] forcing response.create after mic stop")
-    dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"] } }))
-  }, [])
+    dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"], voice } }))
+  }, [voice])
 
   useEffect(() => () => disconnect(), [disconnect])
 

@@ -1,0 +1,37 @@
+{
+  "id": "cia-b2",
+  "title": "Operativo en CDMX",
+  "difficulty": "B2",
+  "setting": "Ciudad de México",
+  "personas": ["camila"],
+  "sceneIds": ["briefing-1", "meet-contact-1", "stakeout-1"],
+  "scenes": [
+    {
+      "id": "briefing-1",
+      "narrative": "En una azotea discreta, Camila te entrega un sobre. ‘Contacto a las 18:00 en la Alameda.’",
+      "language_focus": ["future", "instructions"],
+      "image_prompt_seed": "mexico city rooftop dusk, dossier, discreet meeting",
+      "choices": [
+        { "id": "accept-brief", "label": "Entendido. Llegaré temprano.", "tags": ["commitment"], "next": "meet-contact-1" },
+        { "id": "ask-risks", "label": "¿Riesgos conocidos?", "tags": ["questions", "modal"], "next": "meet-contact-1" }
+      ]
+    },
+    {
+      "id": "meet-contact-1",
+      "narrative": "Un desconocido te observa. La señal acordada: un mapa doblado. Decides cómo acercarte.",
+      "language_focus": ["polite-requests", "indirect-speech"],
+      "image_prompt_seed": "alameda central park, bench, folded map signal",
+      "choices": [
+        { "id": "direct-approach", "label": "Perdona, ¿puedo sentarme?", "tags": ["polite-requests"], "next": "stakeout-1" },
+        { "id": "observe-first", "label": "Observar desde lejos antes de acercarse.", "tags": ["strategy"], "next": "stakeout-1" }
+      ]
+    },
+    {
+      "id": "stakeout-1",
+      "narrative": "Desde un café cercano, monitorean la zona. Camila te pide un resumen de la situación.",
+      "language_focus": ["summarizing", "opinions"],
+      "image_prompt_seed": "street-side cafe view, subtle surveillance",
+      "choices": []
+    }
+  ]
+} 

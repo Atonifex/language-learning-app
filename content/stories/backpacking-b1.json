@@ -1,0 +1,40 @@
+{
+  "id": "backpacking-b1",
+  "title": "Mochila por Latinoamérica",
+  "difficulty": "B1",
+  "setting": "Latinoamérica",
+  "personas": ["valentina"],
+  "sceneIds": ["hostel-1", "terminal-1", "mercado-1"],
+  "scenes": [
+    {
+      "id": "hostel-1",
+      "narrative": "Llegas a un hostel animado. Valentina te saluda desde la recepción improvisada. ‘¿Plan para hoy?’",
+      "language_focus": ["plans", "preferences"],
+      "image_prompt_seed": "colorful latin hostel common area, backpacks, plants",
+      "choices": [
+        { "id": "bus-terminal", "label": "Ir a la terminal de buses a por boletos.", "tags": ["directions"], "next": "terminal-1" },
+        { "id": "local-market", "label": "Visitar el mercado y probar comida.", "tags": ["food", "shopping"], "next": "mercado-1" }
+      ]
+    },
+    {
+      "id": "terminal-1",
+      "narrative": "En la terminal, los carteles anuncian horarios. Te ofreces a preguntar por la mejor ruta.",
+      "language_focus": ["questions", "numbers"],
+      "image_prompt_seed": "bus terminal signs spanish, backpacks, ticket booth",
+      "choices": [
+        { "id": "ask-counter", "label": "Preguntar en ventanilla.", "tags": ["polite-requests"], "next": "hostel-1" },
+        { "id": "compare-routes", "label": "Comparar dos rutas por precio y tiempo.", "tags": ["comparisons"], "next": "hostel-1" }
+      ]
+    },
+    {
+      "id": "mercado-1",
+      "narrative": "Entre puestos de frutas y jugos, Valentina te anima a pedir algo típico.",
+      "language_focus": ["ordering", "culture"],
+      "image_prompt_seed": "latin market fruit stands, fresh juices, lively",
+      "choices": [
+        { "id": "order-jugo", "label": "Un jugo de maracuyá, por favor.", "tags": ["ordering"], "next": "hostel-1" },
+        { "id": "ask-food-tip", "label": "¿Qué platillo recomiendas aquí?", "tags": ["questions"], "next": "hostel-1" }
+      ]
+    }
+  ]
+} 

@@ -5,9 +5,7 @@ import { defaultPersonas, type Persona } from "@/lib/personas"
 import { storage, type UserProfile } from "@/lib/storage"
 import { useRealtime } from "@/hooks/use-realtime"
 import { Chat } from "@/components/Chat"
-//import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
-
-//type Message = { id: string; role: "user" | "assistant"; content: string }
+import CYOA from "@/components/CYOA"
 
 const rose = {
   bg: "bg-gradient-to-br from-[#F7E7CE] via-[#FFF8F4] to-[#FFE6EE]",
@@ -24,6 +22,7 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState<string>(defaultPersonas[0].id)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [toast, setToast] = useState<string>("")
+  const [showCYOA, setShowCYOA] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice } = useRealtime(selectedId)
@@ -46,26 +45,6 @@ export default function Home() {
     () => personas.find((p) => p.id === selectedId) ?? personas[0],
     [personas, selectedId],
   )
-
-  const replaceWithCustomPersona = async () => {
-    const idea = prompt("Describe your ideal partner's personality (in English).")
-    if (!idea) return
-    // Decision: For MVP, create a simple local persona from the idea instead of calling OpenAI.
-    const newPersona: Persona = {
-      id: `custom-${Date.now()}`,
-      name: "Tu Socia",
-      locale: "es-ES",
-      description: idea,
-      systemPrompt:
-        `You are a Spanish-speaking AI partner with the following traits: ${idea}. Be warm, flirty, and supportive. Teach naturally in conversation. Prefer Spanish but code-switch to English only when needed for clarity.`,
-      avatarEmoji: "💗",
-    }
-    // Replace the last persona
-    const next = [...personas]
-    next[next.length - 1] = newPersona
-    setPersonas(next)
-    setSelectedId(newPersona.id)
-  }
 
   const handleSetVoice = (v: string) => {
     setVoice(v)
@@ -111,9 +90,13 @@ export default function Home() {
                 <span className="ml-auto text-xs opacity-80">{p.locale}</span>
               </button>
             ))}
-            <button onClick={replaceWithCustomPersona} className={`${rose.button} ${rose.secondary} w-full`}>
-              + Describe your own partner
+            <button onClick={() => setShowCYOA((v) => !v)} className={`${rose.button} ${rose.secondary} w-full`}>
+              {showCYOA ? "Hide adventures" : "Play an adventure"}
             </button>
+          </div>
+
+          <div className={`overflow-hidden transition-all duration-300 ${showCYOA ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
+            <CYOA />
           </div>
 
           <div className="pt-4 border-t border-[#EED9DF] space-y-3">

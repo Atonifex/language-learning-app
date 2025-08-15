@@ -1,3 +1,4 @@
+export const runtime = 'nodejs'
 import { NextResponse } from "next/server"
 import crypto from "crypto"
 
@@ -34,7 +35,8 @@ export async function POST(request: Request) {
     const b64 = data?.data?.[0]?.b64_json ?? null
     if (!b64) return NextResponse.json({ error: "no image returned" }, { status: 500 })
     return NextResponse.json({ key: hash, b64 })
-  } catch (e: any) {
-    return NextResponse.json({ error: e?.message ?? "unknown" }, { status: 500 })
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "Unknown error"
+    return NextResponse.json({ error: message }, { status: 500 })
   }
 } 

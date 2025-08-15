@@ -10,6 +10,9 @@ export type Assessment = {
   prompt: string
   tags?: string[]
   level?: "A1" | "A2" | "B1" | "B2" | "C1" | "C2"
+  maxAttempts?: number      // default 3
+  successThreshold?: number // default 70
+  instructions?: string     // rubric hints to evaluator
 }
 
 export type StoryScene = {

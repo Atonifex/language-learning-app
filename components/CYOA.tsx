@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react"
 import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
 import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
+import type { AssessResponse } from "@/lib/types"
 
 // TODO: move to a database / shouldn't this just load dynamically?
 const storyMeta = [
@@ -13,14 +14,20 @@ const storyMeta = [
 
 const imgCache: Record<string, string> = {}
 
-export default function CYOA() {
+type Props = {
+  speakNarrator?: (line: string) => void
+}
+
+export default function CYOA({ speakNarrator }: Props) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"B1" | "B2">("B1")
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
   const [story, setStory] = useState<Story | null>(null)
   const [run, setRun] = useState<StoryRun | null>(null)
   const [imgB64, setImgB64] = useState<string | null>(null)
-  const [assessResult, setAssessResult] = useState<any>(null)
+  const [assessResult, setAssessResult] = useState<AssessResponse | null>(null)
   const [assessLoading, setAssessLoading] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const [answer, setAnswer] = useState("")
 
   const available = useMemo(() => storyMeta.filter((s) => s.difficulty === selectedDifficulty), [selectedDifficulty])
   const currentScene: StoryScene | null = useMemo(() => {
@@ -34,8 +41,18 @@ export default function CYOA() {
       const s = await loadStory(activeStoryId)
       setStory(s)
       setRun(startRun(s))
+      setAttempt(0)
+      setAssessResult(null)
+      setAnswer("")
     })()
   }, [activeStoryId])
+
+  // Reset per-scene UI state
+  useEffect(() => {
+    setAssessResult(null)
+    setAttempt(0)
+    setAnswer("")
+  }, [currentScene?.id])
 
   // Load scene image with client cache
   useEffect(() => {
@@ -65,20 +82,46 @@ export default function CYOA() {
   }, [story, currentScene])
 
   const doAssess = async (text: string) => {
+    if (!story || !currentScene) return
     setAssessLoading(true)
     setAssessResult(null)
+    const maxAttempts = currentScene.assessment?.maxAttempts ?? 3
+    const successThreshold = currentScene.assessment?.successThreshold ?? 70
     try {
       const res = await fetch("/api/assess", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text, tags: currentScene?.language_focus || [], level: story?.difficulty || "B1", locale: "es-ES" })
+        body: JSON.stringify({
+          type: currentScene.assessment?.type ?? "grammar",
+          text,
+          tags: currentScene.language_focus || [],
+          level: story.difficulty || "B1",
+          locale: "es-ES",
+          attempt: attempt + 1,
+          maxAttempts,
+          successThreshold,
+          instructions: currentScene.assessment?.instructions ?? "",
+          context: { storyId: story.id, sceneId: currentScene.id },
+        })
       })
-      const data = await res.json()
+      const data = (await res.json()) as AssessResponse
       setAssessResult(data)
+      setAttempt((a) => a + 1)
+      // Speak narrator encouragement nudges via Realtime with voice override
+      if (speakNarrator) {
+        const line = data.ok
+          ? `Excelente. ${data.feedback}`
+          : `Casi. ${data.next_hint || data.retry_prompt || data.feedback}`
+        speakNarrator(line)
+      }
     } finally {
       setAssessLoading(false)
     }
   }
+
+  const isGated = !!currentScene?.assessment
+  const maxAttempts = currentScene?.assessment?.maxAttempts ?? 3
+  const canContinue = !isGated || assessResult?.ok || attempt >= maxAttempts
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
@@ -121,17 +164,42 @@ export default function CYOA() {
               {currentScene.assessment && (
                 <div className="mb-3 p-3 rounded-lg border bg-white">
                   <div className="text-sm text-gray-600 mb-2">Checkpoint: {currentScene.assessment.prompt}</div>
-                  <button onClick={() => doAssess(currentScene.assessment!.prompt)} className="text-xs px-2 py-1 rounded border">Check example</button>
-                  {assessLoading && <div className="text-xs text-gray-500 mt-2">Evaluating…</div>}
+
+                  <div className="mt-2 flex items-center gap-2">
+                    <input
+                      value={answer}
+                      onChange={(e) => setAnswer(e.target.value)}
+                      placeholder="Say or type your answer…"
+                      className="flex-1 rounded border px-2 py-1 text-sm"
+                    />
+                    <button
+                      disabled={assessLoading || (!answer.trim())}
+                      onClick={() => doAssess(answer.trim())}
+                      className="text-xs px-2 py-1 rounded border"
+                    >
+                      {assessLoading ? "Checking…" : "Check my answer"}
+                    </button>
+                    <button
+                      onClick={() => doAssess(currentScene.assessment!.prompt)}
+                      className="text-xs px-2 py-1 rounded border"
+                    >
+                      Check example
+                    </button>
+                  </div>
+
                   {assessResult && (
                     <div className="mt-2 text-sm">
-                      {assessResult.ok ? (
-                        <div className="text-green-700">¡Bien!</div>
-                      ) : (
-                        <div className="text-amber-700">Casi…</div>
+                      <div className={`${assessResult.ok ? "text-green-700" : "text-amber-700"}`}>
+                        {assessResult.ok ? "✓ Passed" : "Try again"} · Score: {assessResult.score} · Attempts left: {assessResult.attemptsRemaining}
+                      </div>
+                      {assessResult.feedback && <div className="mt-1">{assessResult.feedback}</div>}
+                      {!assessResult.ok && (assessResult.next_hint || assessResult.retry_prompt) && (
+                        <div className="mt-1 text-gray-700">Hint: {assessResult.next_hint || assessResult.retry_prompt}</div>
                       )}
-                      <div>
-                        Say <em>{assessResult.correct}</em>, not <em>{assessResult.incorrect}</em> because {assessResult.rule}. Try saying it one more time!
+                      <div className="mt-1 text-gray-700">
+                        Say <em>{assessResult.correct}</em>
+                        {assessResult.incorrect ? <>, not <em>{assessResult.incorrect}</em></> : null}
+                        {assessResult.rule ? <> — {assessResult.rule}</> : null}
                       </div>
                     </div>
                   )}
@@ -142,8 +210,8 @@ export default function CYOA() {
                 {currentScene.choices.map((c) => (
                   <button
                     key={c.id}
-                    onClick={() => setRun((r) => (r && story ? applyChoice(story, r, c.id) : r))}
-                    className="px-3 py-2 rounded-full border bg-white hover:shadow-sm hover:scale-[1.02] transition text-sm"
+                    onClick={() => canContinue && setRun((r) => (r && story ? applyChoice(story, r, c.id) : r))}
+                    className={`px-3 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-sm hover:scale-[1.02]"}`}
                   >
                     {c.label}
                   </button>
@@ -153,7 +221,7 @@ export default function CYOA() {
           </div>
 
           <div>
-            <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null) }} className="text-sm text-gray-500 hover:underline">Back to stories</button>
+            <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer("") }} className="text-sm text-gray-500 hover:underline">Back to stories</button>
           </div>
         </div>
       )}

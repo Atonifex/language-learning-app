@@ -25,7 +25,7 @@ export default function Home() {
   const [showCYOA, setShowCYOA] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice } = useRealtime(selectedId)
+  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice, speakNarratorLine } = useRealtime(selectedId)
 
   useEffect(() => {
     const p = storage.load()
@@ -95,8 +95,8 @@ export default function Home() {
             </button>
           </div>
 
-          <div className={`overflow-hidden transition-all duration-300 ${showCYOA ? "max-h-[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
-            <CYOA />
+          <div className={`overflow-hidden transition-all duration-300 ${showCYOA ? "max-h:[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
+            <CYOA speakNarrator={(line) => speakNarratorLine(line, "coral")} />
           </div>
 
           <div className="pt-4 border-t border-[#EED9DF] space-y-3">

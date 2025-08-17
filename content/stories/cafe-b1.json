@@ -11,6 +11,9 @@
       "narrative": "Sofía te sonríe desde la barra. El olor a café recién molido te envuelve. ‘¿Qué te apetece?’",
       "language_focus": ["greetings", "polite-requests"],
       "image_prompt_seed": "cozy Barcelona café, warm morning light, art student smiling",
+      "media_assets": {
+        "character_image": "/stories_and_characters/barcelona_barista_square.png"
+      },
       "choices": [
         { "id": "order-simple", "label": "Un café con leche, por favor.", "tags": ["ordering"], "next": "cafe-2" },
         { "id": "ask-recommend", "label": "¿Qué me recomiendas?", "tags": ["questions"], "next": "cafe-3" }

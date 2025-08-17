@@ -25,9 +25,13 @@ export default function LessonsPage() {
   useEffect(() => {
     if (!activeStoryId) return
     ;(async () => {
-      const s = await loadStory(activeStoryId)
-      setStory(s)
-      setRun(startRun(s))
+      try {
+        const s = await loadStory(activeStoryId)
+        setStory(s)
+        setRun(startRun(s))
+      } catch (error) {
+        console.error("Failed to load story:", error)
+      }
     })()
   }, [activeStoryId])
 

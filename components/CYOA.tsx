@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
-import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
+import { loadStory, startRun, getScene, applyChoice, addDynamicScene, generateNextScene } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
 
 // TODO: move to a database / shouldn't this just load dynamically?
@@ -29,6 +29,7 @@ export default function CYOA({ speakNarrator }: Props) {
   const [attempt, setAttempt] = useState(0)
   const [answer, setAnswer] = useState("")
   const [loadingError, setLoadingError] = useState<string | null>(null)
+  const [isGenerating, setIsGenerating] = useState(false)
 
   const available = useMemo(() => storyMeta.filter((s) => s.difficulty === selectedDifficulty), [selectedDifficulty])
   const currentScene: StoryScene | null = useMemo(() => {
@@ -163,6 +164,36 @@ export default function CYOA({ speakNarrator }: Props) {
   const maxAttempts = currentScene?.assessment?.maxAttempts ?? 3
   const canContinue = !isGated || assessResult?.ok || attempt >= maxAttempts
 
+  const beginNextScene = async () => {
+    if (!story || !currentScene) return
+    
+    setIsGenerating(true)
+    try {
+      const newScene = await generateNextScene(
+        story,
+        run || startRun(story),
+        "Continue the adventure", // Or track last choice
+        [] // TODO: Add user memory
+      )
+      
+      // Add scene to story
+      const updatedStory = addDynamicScene(story, newScene)
+      setStory(updatedStory)
+      
+      // Navigate to new scene
+      setRun(prev => prev ? {
+        ...prev,
+        currentSceneId: newScene.id,
+        history: [...prev.history, { sceneId: newScene.id }]
+      } : prev)
+      
+    } catch (error) {
+      console.error("Failed to generate scene:", error)
+    } finally {
+      setIsGenerating(false)
+    }
+  }
+
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
       <h2 className="text-xl font-semibold mb-3">Choose Your Adventure</h2>
@@ -296,6 +327,25 @@ export default function CYOA({ speakNarrator }: Props) {
                     {c.label}
                   </button>
                 ))}
+              </div>
+              {currentScene.choices.length === 0 && (
+                <button
+                  onClick={beginNextScene}
+                  disabled={isGenerating}
+                  className="px-4 py-2 bg-blue-500 text-white rounded-lg disabled:opacity-50"
+                >
+                  {isGenerating ? "Generating next scene..." : "Continue adventure →"}
+                </button>
+              )}
+
+              <div className="mt-4 text-sm text-gray-500">
+                <button
+                  onClick={beginNextScene}
+                  disabled={isGenerating}
+                  className="px-4 py-2 bg-blue-500 text-white rounded-lg disabled:opacity-50"
+                >
+                  {isGenerating ? "Generating next scene..." : "Continue adventure →"}
+                </button>
               </div>
             </div>
           </div>

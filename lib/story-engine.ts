@@ -148,3 +148,41 @@ export function applyChoice(story: Story, run: StoryRun, choiceId: string): Stor
   }
   return updated
 } 
+
+export async function generateNextScene(
+  story: Story, 
+  run: StoryRun, 
+  userChoice: string,
+  userMemory: string[] = []
+): Promise<StoryScene> {
+  const currentScene = getScene(story, run.currentSceneId)
+  const storyContext = `Story: ${story.title}. Setting: ${story.setting}. Current scene: ${currentScene?.narrative}`
+  
+  const response = await fetch("/api/generate-scene", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      storyContext,
+      userChoice,
+      characterId: story.characters[0]?.characterId, // Primary character
+      userMemory,
+      difficulty: story.difficulty
+    })
+  })
+
+  if (!response.ok) {
+    throw new Error("Failed to generate scene")
+  }
+
+  const { scene } = await response.json()
+  return scene as StoryScene
+}
+
+// Add dynamic scene to story
+export function addDynamicScene(story: Story, scene: StoryScene): Story {
+  return {
+    ...story,
+    scenes: [...story.scenes, scene],
+    sceneIds: [...story.sceneIds, scene.id]
+  }
+} 

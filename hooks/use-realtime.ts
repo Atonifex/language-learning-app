@@ -12,7 +12,7 @@ export type RealtimeState = {
 export type TextDeltaCallback = (delta: string) => void
 export type CompletedCallback = () => void
 
-export function useRealtime(personaId: string) {
+export function useRealtime(personaId: string, storySystemPrompt?: string) {
 	const pcRef = useRef<RTCPeerConnection | null>(null)
 	const [state, setState] = useState<RealtimeState>({ connected: false, isServerListening: false, isProcessing: false })
 	const [voice, setVoice] = useState<string>("shimmer")
@@ -150,11 +150,15 @@ export function useRealtime(personaId: string) {
 
 	const connect = useCallback(async () => {
 		try {
-			console.log("[realtime] requesting session for persona", personaId)
+			console.log("[realtime] requesting session for persona", personaId, "with voice", voice, "and storySystemPrompt", storySystemPrompt)
 			const sessionRes = await fetch("/api/realtime/session", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify({ personaId, voice }),
+				body: JSON.stringify({ 
+					personaId, 
+					voice,
+					storySystemPrompt 
+				}),
 			})
 			const { session, error } = await sessionRes.json()
 			if (error) throw new Error(error)
@@ -223,7 +227,7 @@ export function useRealtime(personaId: string) {
 			setState({ connected: false, error: message, isServerListening: false, isProcessing: false })
 			disconnect()
 		}
-	}, [personaId, voice, disconnect])
+	}, [personaId, voice, storySystemPrompt, disconnect])
 
 	const sendTextAndStartResponse = useCallback((text: string) => {
 		const dc = dcRef.current

@@ -21,35 +21,14 @@ type Message = { id: string; role: "user" | "assistant"; content: string }
 
 type Props = {
   speakNarrator?: (line: string) => void
-  voiceState: RealtimeState
-  voiceConnect: () => Promise<void>
-  voiceDisconnect: () => void
-  setAudioElement: (el: HTMLAudioElement | null) => void
-  onTextDelta: (cb: (delta: string) => void) => () => void
-  onCompleted: (cb: () => void) => () => void
-  onUserTextDelta?: (cb: (delta: string) => void) => () => void
-  onUserCompleted?: (cb: () => void) => () => void
-  sendText: (text: string) => void
-  createResponseNow?: () => void
-  setVoice: (voice: string) => void
   voices: string[]
   audioRef: React.RefObject<HTMLAudioElement | null>
 }
 
-export default function CYOA({
-  speakNarrator,
-  voiceState,
-  voiceConnect,
-  voiceDisconnect,
-  setAudioElement,
-  onTextDelta,
-  onCompleted,
-  onUserTextDelta,
-  onUserCompleted,
-  sendText,
-  createResponseNow,
-  setVoice,
-  voices,
+export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisconnect, setAudioElement,
+  onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendText,
+  createResponseNow, 
+  setVoice, voices,
   audioRef
 }: Props) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"B1" | "B2">("B1")

@@ -3,49 +3,40 @@
   "title": "Café en Barcelona",
   "difficulty": "B1",
   "setting": "Barcelona",
-  "personas": ["sofia"],
-  "sceneIds": ["cafe-1", "cafe-2", "cafe-3", "cafe-4"],
+  "character": {
+    "id": "sofia",
+    "name": "Sofía",
+    "image": "/stories_and_characters/barcelona_barista_square.png",
+    "personality": "Art student, flirty, coffee enthusiast, warm and welcoming"
+  },
   "scenes": [
     {
-      "id": "cafe-1",
-      "narrative": "Sofía te sonríe desde la barra. El olor a café recién molido te envuelve. ‘¿Qué te apetece?’",
-      "language_focus": ["greetings", "polite-requests"],
-      "image_prompt_seed": "cozy Barcelona café, warm morning light, art student smiling",
-      "media_assets": {
-        "character_image": "/stories_and_characters/barcelona_barista_square.png"
+      "id": "scene-intro-001",
+      "narrative": "Sofía te sonríe desde la barra del pequeño café barcelonés. El olor a café recién molido llena el aire mientras ella limpia una taza con gracia. 'Hola, bienvenido. ¿Qué te apetece hoy?'",
+      "language_focus": ["greetings", "polite-requests", "ordering"],
+      "image_prompt_seed": "cozy Barcelona café interior, warm morning light streaming through windows, espresso machine in background",
+      "assessment": {
+        "type": "speak",
+        "prompt": "Saluda a Sofía y pide tu bebida favorita con cortesía",
+        "level": "B1"
       },
       "choices": [
-        { "id": "order-simple", "label": "Un café con leche, por favor.", "tags": ["ordering"], "next": "cafe-2" },
-        { "id": "ask-recommend", "label": "¿Qué me recomiendas?", "tags": ["questions"], "next": "cafe-3" }
+        {
+          "id": "choice-order-simple",
+          "label": "Un café con leche, por favor.",
+          "tags": ["ordering", "polite", "basic-drinks"]
+        },
+        {
+          "id": "choice-ask-recommend",
+          "label": "¿Qué me recomiendas?",
+          "tags": ["questions", "recommendations", "conversation"]
+        },
+        {
+          "id": "choice-compliment-cafe",
+          "label": "¡Qué café más acogedor! ¿Trabajas aquí hace mucho?",
+          "tags": ["compliments", "smalltalk", "questions"]
+        }
       ]
-    },
-    {
-      "id": "cafe-2",
-      "narrative": "Sofía asiente. ‘Buenísima elección.’ Te propone sentaros junto a la ventana. Habla de una exposición cercana.",
-      "language_focus": ["preferences", "present"],
-      "image_prompt_seed": "window table with coffee cups, street art poster outside",
-      "assessment": { "type": "speak", "prompt": "Pide la cuenta con cortesía y pregunta cuánto cuesta.", "tags": ["polite-requests"], "level": "B1" },
-      "choices": [
-        { "id": "go-exhibit", "label": "¡Vamos a esa exposición!", "tags": ["plans"], "next": "cafe-4" },
-        { "id": "stay-chat", "label": "Mejor nos quedamos y charlamos un rato.", "tags": ["smalltalk"], "next": "cafe-4" }
-      ]
-    },
-    {
-      "id": "cafe-3",
-      "narrative": "Sofía piensa un momento. ‘Un cortado o quizá un carajillo si te apetece algo diferente.’",
-      "language_focus": ["suggestions", "preferences"],
-      "image_prompt_seed": "barista suggesting drinks, cozy counter",
-      "choices": [
-        { "id": "pick-cortado", "label": "Voy con un cortado.", "tags": ["ordering"], "next": "cafe-2" },
-        { "id": "ask-what-carajillo", "label": "¿Qué es un carajillo?", "tags": ["questions"], "next": "cafe-2" }
-      ]
-    },
-    {
-      "id": "cafe-4",
-      "narrative": "Entre risas, Sofía te pregunta por tus gustos: cine, música y arte callejero. La conversación fluye.",
-      "language_focus": ["smalltalk", "preferences"],
-      "image_prompt_seed": "sunlit table, two coffees, sketchbook on table",
-      "choices": []
     }
   ]
 } 

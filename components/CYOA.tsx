@@ -2,10 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react"
 import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
-import { loadStory, startRun, getScene, applyChoice, addDynamicScene, generateNextScene } from "@/lib/story-engine"
+import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
-import { updateCharacterMemory, getCharacterMemory, getMemorySummary, type CharacterMemory } from "@/lib/character-memory"
-import { storage } from "@/lib/storage"
 
 // TODO: move to a database / shouldn't this just load dynamically?
 const storyMeta = [
@@ -31,8 +29,6 @@ export default function CYOA({ speakNarrator }: Props) {
   const [attempt, setAttempt] = useState(0)
   const [answer, setAnswer] = useState("")
   const [loadingError, setLoadingError] = useState<string | null>(null)
-  const [isGenerating, setIsGenerating] = useState(false)
-  const [characterMemory, setCharacterMemory] = useState<CharacterMemory | null>(null)
 
   const available = useMemo(() => storyMeta.filter((s) => s.difficulty === selectedDifficulty), [selectedDifficulty])
   const currentScene: StoryScene | null = useMemo(() => {
@@ -40,29 +36,15 @@ export default function CYOA({ speakNarrator }: Props) {
     return getScene(story, run.currentSceneId) ?? null
   }, [story, run])
 
-  // Get character image from current scene's media_assets or fallback to default
+  // Get character image - simplified to always use the character image from story
   const characterImage = useMemo(() => {
-    // First check if scene has character image in media_assets
-    if (currentScene?.media_assets?.character_image) {
-      return currentScene.media_assets.character_image
+    if (story?.character?.image) {
+      return story.character.image
     }
-    
-    // Fallback to default character images based on story personas
-    if (story && story.characters && story.characters.length > 0) {
-      const primaryCharacter = story.characters[0].characterName
-      // Default character image mapping for Phase 1
-      const defaultCharacterImages: Record<string, string> = {
-        "sofia": "/stories_and_characters/barcelona_barista_square.png",
-        "valentina": "/stories_and_characters/barcelona_barista_square.png", // Fallback until we have more images
-        "camila": "/stories_and_characters/barcelona_barista_square.png", // Fallback until we have more images
-      }
-      return defaultCharacterImages[primaryCharacter] || null
-    }
-    
     return null
-  }, [story, currentScene])
+  }, [story])
 
-  // PHASE 1: Static story loading with comprehensive error handling
+  // Load story when selected
   useEffect(() => {
     if (!activeStoryId) return
     
@@ -92,7 +74,7 @@ export default function CYOA({ speakNarrator }: Props) {
     setAnswer("")
   }, [currentScene?.id])
 
-  // Load scene image with client cache
+  // Load scene image with client cache (for future AI-generated images)
   useEffect(() => {
     if (!story || !currentScene) return
     const key = `sceneimg:${story.id}:${currentScene.id}`
@@ -102,6 +84,8 @@ export default function CYOA({ speakNarrator }: Props) {
       return
     }
     setImgB64(null)
+    /*
+    TODO NEXT: This currently uses /api/scene-image, but I now want to use gemini-2.5-flash-image-preview which will require a different backend endpoint., but the code here may end up being somewhat similar so you can reeference this if helpful then delete afterwards;.
     const prompt = `Create a realistic image of the following scene:${story.setting}, ${currentScene.image_prompt_seed || "scene illustration"}`
     ;(async () => {
       try {
@@ -120,20 +104,8 @@ export default function CYOA({ speakNarrator }: Props) {
       } catch (error) {
         console.error("Failed to load scene image:", error)
       }
-    })()
+    })()*/
   }, [story, currentScene])
-
-  // Load character memory when story starts
-  useEffect(() => {
-    if (story && story.characters.length > 0) {
-      const userId = storage.load().id
-      const characterId = story.characters[0].characterId
-      
-      getCharacterMemory(userId, characterId).then(memory => {
-        setCharacterMemory(memory)
-      })
-    }
-  }, [story])
 
   const doAssess = async (text: string) => {
     if (!story || !currentScene) return
@@ -146,7 +118,7 @@ export default function CYOA({ speakNarrator }: Props) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: currentScene.assessment?.type ?? "vocabulary_flashcards",
+          type: currentScene.assessment?.type ?? "speak",
           text,
           tags: currentScene.language_focus || [],
           level: story.difficulty || "B1",
@@ -175,69 +147,24 @@ export default function CYOA({ speakNarrator }: Props) {
     }
   }
 
-  const isGated = !!currentScene?.assessment
-  const maxAttempts = currentScene?.assessment?.maxAttempts ?? 3
-  const canContinue = !isGated || assessResult?.ok || attempt >= maxAttempts
-
-  const beginNextScene = async () => {
-    if (!story || !currentScene) return
-    
-    setIsGenerating(true)
-    try {
-      const newScene = await generateNextScene(
-        story,
-        run || startRun(story),
-        "Continue the adventure", // Or track last choice
-        [] // TODO: Add user memory
-      )
-      
-      // Add scene to story
-      const updatedStory = addDynamicScene(story, newScene)
-      setStory(updatedStory)
-      
-      // Navigate to new scene
-      setRun(prev => prev ? {
-        ...prev,
-        currentSceneId: newScene.id,
-        history: [...prev.history, { sceneId: newScene.id }]
-      } : prev)
-      
-    } catch (error) {
-      console.error("Failed to generate scene:", error)
-    } finally {
-      setIsGenerating(false)
-    }
-  }
-
+  // Handle choice selection - simplified for now
   const handleChoice = async (choiceId: string) => {
     if (!story || !run || !currentScene) return
     
     const choice = currentScene.choices.find(c => c.id === choiceId)
     if (!choice) return
     
-    // Apply choice to story
+    // For now, just apply the choice (later we'll generate next scene with AI)
     const newRun = applyChoice(story, run, choiceId)
     setRun(newRun)
     
-    // Update character memory
-    if (characterMemory) {
-      try {
-        const userId = storage.load().id
-        const updatedMemory = await updateCharacterMemory(
-          userId,
-          story.characters[0].characterId,
-          {
-            narrative: currentScene.narrative,
-            userChoice: choice.label,
-            assessmentResult: assessResult
-          }
-        )
-        setCharacterMemory(updatedMemory)
-      } catch (error) {
-        console.error('Failed to update character memory:', error)
-      }
-    }
+    // TODO: Generate next scene with AI based on user choice
+    console.log(`User chose: ${choice.label}`)
   }
+
+  const isGated = !!currentScene?.assessment
+  const maxAttempts = currentScene?.assessment?.maxAttempts ?? 3
+  const canContinue = !isGated || assessResult?.ok || attempt >= maxAttempts
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-6">
@@ -265,8 +192,8 @@ export default function CYOA({ speakNarrator }: Props) {
       {!story && !loadingError && (
         <div className="grid sm:grid-cols-2 gap-4">
           {available.map((s) => (
-            <button key={s.id} onClick={() => setActiveStoryId(s.id)} className="text-left p-4 rounded-xl border hover:shadow transition">
-              <div className="text-sm text-gray-500">{s.difficulty}</div>
+            <button key={s.id} onClick={() => setActiveStoryId(s.id)} className="text-left p-4 rounded-xl bg-orange-500 text-white border hover:shadow transition hover:bg-orange-600 hover:scale-105">
+              <div className="text-sm text-orange-100">{s.difficulty}</div>
               <div className="font-medium">{s.title}</div>
             </button>
           ))}
@@ -278,43 +205,41 @@ export default function CYOA({ speakNarrator }: Props) {
           <div className="text-sm text-gray-500">{story.title} • {story.difficulty}</div>
 
           <div className="rounded-xl border bg-white/80 overflow-hidden">
-            {/* Image section with character and scene */}
-            <div className="h-48 bg-gray-100 flex">
-              {/* Character portrait section */}
-              {characterImage && (
-                <div className="w-1/3 h-48 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center border-r border-gray-200">
-                  <img 
-                    src={characterImage} 
-                    alt="Character" 
-                    className="h-40 w-40 object-cover rounded-lg shadow-sm"
-                    onError={(e) => {
-                      // Hide character section if image fails to load
-                      const target = e.target as HTMLImageElement
-                      const parent = target.parentElement
-                      if (parent) {
-                        parent.style.display = 'none'
-                      }
-                    }}
-                  />
+            {/* Character image section */}
+            <div className="h-48 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center">
+              {characterImage ? (
+                <img 
+                  src={characterImage} 
+                  alt={story.character.name}
+                  className="h-44 w-44 object-cover rounded-lg shadow-lg"
+                  onError={(e) => {
+                    console.error("Failed to load character image:", characterImage)
+                    const target = e.target as HTMLImageElement
+                    target.style.display = 'none'
+                  }}
+                />
+              ) : (
+                <div className="h-44 w-44 bg-gray-200 rounded-lg flex items-center justify-center">
+                  <span className="text-gray-400">No Image</span>
                 </div>
               )}
-              
-              {/* Scene image section */}
-              <div className={`${characterImage ? 'w-2/3' : 'w-full'} h-48 bg-gray-100 flex items-center justify-center`}>
-                {imgB64 ? (
-                  <img src={imgB64} alt="Scene" className="h-48 w-full object-cover" />
-                ) : (
-                  <div className="h-6 w-2/3 animate-pulse rounded bg-gray-200" />
-                )}
-              </div>
             </div>
             
             <div className="p-4">
-              <div className="mb-3 text-gray-800 whitespace-pre-wrap">{currentScene.narrative}</div>
+              <div className="mb-3">
+                <div className="text-sm text-gray-600 mb-1">
+                  {story.character.name} • {story.setting}
+                </div>
+                <div className="text-gray-800 whitespace-pre-wrap font-medium">
+                  {currentScene.narrative}
+                </div>
+              </div>
 
               {currentScene.assessment && (
-                <div className="mb-3 p-3 rounded-lg border bg-white">
-                  <div className="text-sm text-gray-600 mb-2">Checkpoint: {currentScene.assessment.prompt}</div>
+                <div className="mb-3 p-3 rounded-lg border bg-gray-50">
+                  <div className="text-sm text-gray-600 mb-2">
+                    <span className="font-semibold">Práctica:</span> {currentScene.assessment.prompt}
+                  </div>
 
                   <div className="mt-2 flex items-center gap-2">
                     <input
@@ -331,30 +256,24 @@ export default function CYOA({ speakNarrator }: Props) {
                     <button
                       disabled={assessLoading || (!answer.trim())}
                       onClick={() => doAssess(answer.trim())}
-                      className="text-xs px-2 py-1 rounded border disabled:opacity-50"
+                      className="text-xs px-3 py-1 rounded border disabled:opacity-50 bg-blue-500 text-white hover:bg-blue-600"
                     >
-                      {assessLoading ? "Checking…" : "Check my answer"}
-                    </button>
-                    <button
-                      onClick={() => doAssess(currentScene.assessment!.prompt)}
-                      className="text-xs px-2 py-1 rounded border"
-                    >
-                      Check example
+                      {assessLoading ? "Evaluando..." : "Evaluar"}
                     </button>
                   </div>
 
                   {assessResult && (
                     <div className="mt-2 text-sm">
                       <div className={`${assessResult.ok ? "text-green-700" : "text-amber-700"}`}>
-                        {assessResult.ok ? "✓ Passed" : "Try again"} • Score: {assessResult.score} • Attempts left: {assessResult.attemptsRemaining}
+                        {assessResult.ok ? "✓ ¡Bien hecho!" : "Inténtalo de nuevo"} • Puntuación: {assessResult.score} • Intentos restantes: {assessResult.attemptsRemaining}
                       </div>
                       {assessResult.feedback && <div className="mt-1">{assessResult.feedback}</div>}
                       {!assessResult.ok && (assessResult.next_hint || assessResult.retry_prompt) && (
-                        <div className="mt-1 text-gray-700">Hint: {assessResult.next_hint || assessResult.retry_prompt}</div>
+                        <div className="mt-1 text-gray-700">Pista: {assessResult.next_hint || assessResult.retry_prompt}</div>
                       )}
                       <div className="mt-1 text-gray-700">
-                        Say <em>{assessResult.correct}</em>
-                        {assessResult.incorrect ? <>, not <em>{assessResult.incorrect}</em></> : null}
+                        Respuesta correcta: <em>{assessResult.correct}</em>
+                        {assessResult.incorrect ? <>, no <em>{assessResult.incorrect}</em></> : null}
                         {assessResult.rule ? <> — {assessResult.rule}</> : null}
                       </div>
                     </div>
@@ -367,45 +286,30 @@ export default function CYOA({ speakNarrator }: Props) {
                   <button
                     key={c.id}
                     onClick={() => canContinue && handleChoice(c.id)}
-                    className={`px-3 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-sm hover:scale-[1.02]"}`}
+                    className={`px-4 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 border-blue-200"}`}
                   >
                     {c.label}
                   </button>
                 ))}
               </div>
-              {currentScene.choices.length === 0 && (
-                <button
-                  onClick={beginNextScene}
-                  disabled={isGenerating}
-                  className="px-4 py-2 bg-blue-500 text-white rounded-lg disabled:opacity-50"
-                >
-                  {isGenerating ? "Generating next scene..." : "Continue adventure →"}
-                </button>
-              )}
 
-              <div className="mt-4 text-sm text-gray-500">
-                <button
-                  onClick={beginNextScene}
-                  disabled={isGenerating}
-                  className="px-4 py-2 bg-blue-500 text-white rounded-lg disabled:opacity-50"
-                >
-                  {isGenerating ? "Generating next scene..." : "Continue adventure →"}
-                </button>
-              </div>
+              {currentScene.choices.length === 0 && (
+                <div className="text-center py-4 text-gray-500">
+                  <p className="mb-2">¡Historia completada!</p>
+                  <button 
+                    onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer(""); setLoadingError(null) }}
+                    className="text-sm text-blue-600 hover:underline"
+                  >
+                    Volver a las historias
+                  </button>
+                </div>
+              )}
             </div>
           </div>
 
           <div>
-            <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer(""); setLoadingError(null) }} className="text-sm text-gray-500 hover:underline">Back to stories</button>
+            <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer(""); setLoadingError(null) }} className="text-sm text-gray-500 hover:underline">← Volver a las historias</button>
           </div>
-        </div>
-      )}
-
-      {characterMemory && (
-        <div className="mt-4 p-3 bg-gray-50 rounded-lg text-xs">
-          <div className="font-semibold">Character Memory:</div>
-          <div>Relationship: {characterMemory.relationship.level}/100</div>
-          <div>Facts: {characterMemory.facts.map((f: { fact: string }) => f.fact).join(', ')}</div>
         </div>
       )}
     </div>

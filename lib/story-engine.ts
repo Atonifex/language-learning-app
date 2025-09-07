@@ -2,7 +2,6 @@ export type StoryChoice = {
   id: string
   label: string
   tags?: string[]
-  next?: string
 }
 
 export type Assessment = {
@@ -13,17 +12,6 @@ export type Assessment = {
   maxAttempts?: number      // default 3
   successThreshold?: number // default 70
   instructions?: string     // rubric hints to evaluator
-
-  // Show progress: "Creating your scene... 45% complete"
-  progress?: string
-  // Estimated time: "About 30 more seconds"
-  estimated_time?: string
-
-  media_assets?: {
-    character_image?: string // Pre-generated or user-specific
-    scene_image?: string    // Generated on-demand
-    scene_video?: string    // Pre-generated loops only
-  }
 }
 
 export type StoryScene = {
@@ -31,29 +19,25 @@ export type StoryScene = {
   narrative: string
   language_focus?: string[]
   image_prompt_seed?: string
-  media_assets?: {
-    character_image?: string
-    scene_image?: string
-    scene_video?: string
-  }
   assessment?: Assessment
   choices: StoryChoice[]
 }
 
+export type Character = {
+  id: string
+  name: string
+  image: string
+  personality: string
+}
+
+// Simplified story structure matching our JSON
 export type Story = {
   id: string
   title: string
   difficulty: string
   setting: string
-  characters: CharacterMemory[] // Full character data with memory
-  sceneIds: string[]
-  scenes: (StoryScene)[] //Add |DynamicScene later on.
-  character_memory_context: string[] // References to relevant memories
-  media_assets: {
-    character_image?: string // Pre-generated or user-specific
-    scene_image?: string    // Generated on-demand
-    scene_video?: string    // Pre-generated loops only
-  }
+  character: Character
+  scenes: StoryScene[]
 }
 
 export type StoryRun = {
@@ -62,7 +46,8 @@ export type StoryRun = {
   history: Array<{ sceneId: string; choiceId?: string }>
 }
 
-// PHASE 2: Enhanced data structure for character memory (future)
+/* PHASE 2: Enhanced data structure for character memory (future)
+As of 9/7/2025, this is not being used, but don't delete this yet because this has some helpful aspects that could be used in the future.
 type CharacterMemory = {
   characterId: string
   userId: string
@@ -98,7 +83,7 @@ export type DynamicScene = {
     scene_image?: string    // Generated on-demand
     scene_video?: string    // Pre-generated loops only
   }
-}
+}*/
 
 // PHASE 1: Story loading for static stories with better error handling
 export async function loadStory(storyId: string): Promise<Story> {
@@ -110,7 +95,7 @@ export async function loadStory(storyId: string): Promise<Story> {
     const story = (await res.json()) as Story
     
     // Validate required fields
-    if (!story.id || !story.scenes || !Array.isArray(story.scenes)) {
+    if (!story.id || !story.scenes || !Array.isArray(story.scenes) || !story.character) {
       throw new Error(`Invalid story structure for ${storyId}`)
     }
     
@@ -126,7 +111,7 @@ export function getScene(story: Story, sceneId: string): StoryScene | undefined 
 }
 
 export function startRun(story: Story): StoryRun {
-  const first = story.sceneIds[0]
+  const first = story.scenes[0]?.id
   if (!first) {
     throw new Error(`Story ${story.id} has no scenes`)
   }
@@ -140,49 +125,42 @@ export function applyChoice(story: Story, run: StoryRun, choiceId: string): Stor
   const choice = scene.choices.find((c) => c.id === choiceId)
   if (!choice) return run
   
-  const next = choice.next ?? run.currentSceneId
+  // For now, just track the choice - next scene will be AI generated
   const updated: StoryRun = {
     storyId: run.storyId,
-    currentSceneId: next,
-    history: [...run.history, { sceneId: next, choiceId }],
+    currentSceneId: run.currentSceneId, // Will be updated when AI generates next scene
+    history: [...run.history, { sceneId: run.currentSceneId, choiceId }],
   }
   return updated
-} 
+}
 
+// Add a new scene to the story (for AI-generated content)
+export function addSceneToStory(story: Story, scene: StoryScene): Story {
+  return {
+    ...story,
+    scenes: [...story.scenes, scene]
+  }
+}
+
+// Placeholder for AI scene generation (will implement next)
 export async function generateNextScene(
   story: Story, 
   run: StoryRun, 
   userChoice: string,
   userMemory: string[] = []
 ): Promise<StoryScene> {
-  const currentScene = getScene(story, run.currentSceneId)
-  const storyContext = `Story: ${story.title}. Setting: ${story.setting}. Current scene: ${currentScene?.narrative}`
-  
-  const response = await fetch("/api/generate-scene", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      storyContext,
-      userChoice,
-      characterId: story.characters[0]?.characterId, // Primary character
-      userMemory,
-      difficulty: story.difficulty
-    })
-  })
-
-  if (!response.ok) {
-    throw new Error("Failed to generate scene")
-  }
-
-  const { scene } = await response.json()
-  return scene as StoryScene
-}
-
-// Add dynamic scene to story
-export function addDynamicScene(story: Story, scene: StoryScene): Story {
+  // TODO: Implement AI generation
+  // For now, return a placeholder
   return {
-    ...story,
-    scenes: [...story.scenes, scene],
-    sceneIds: [...story.sceneIds, scene.id]
+    id: `generated-${Date.now()}`,
+    narrative: "AI scene generation coming soon...",
+    language_focus: ["placeholder"],
+    choices: [
+      {
+        id: "continue",
+        label: "Continuar...",
+        tags: ["continue"]
+      }
+    ]
   }
 } 

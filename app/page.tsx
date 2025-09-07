@@ -74,7 +74,7 @@ export default function Home() {
 
       <main className="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-[360px_1fr] gap-8">
         <section className="space-y-6">
-          <div>
+          {/*<div>
             <h1 className="text-3xl font-semibold">Elige tu compañera</h1>
             <p className="text-[#6E5555]">Personas with distinct vibes. Swap one with your own idea anytime.</p>
           </div>
@@ -93,7 +93,7 @@ export default function Home() {
             <button onClick={() => setShowCYOA((v) => !v)} className={`${rose.button} ${rose.secondary} w-full`}>
               {showCYOA ? "Hide adventures" : "Play an adventure"}
             </button>
-          </div>
+          </div>*/}
 
           <div className={`overflow-hidden transition-all duration-300 ${showCYOA ? "max-h:[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
             <CYOA speakNarrator={(line) => speakNarratorLine(line, "coral")} />
@@ -126,7 +126,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm flex flex-col">
+        {/*<section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm flex flex-col">
           <div className="flex items-center gap-3 pb-4 border-b border-[#EED9DF]">
             <div className="text-2xl">{selectedPersona.avatarEmoji}</div>
             <div>
@@ -153,6 +153,7 @@ export default function Home() {
           <audio ref={audioRef} autoPlay className="w-full hidden" />
           <div className="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(1200px_400px_at_80%_-100px,rgba(232,180,184,0.18),transparent),radial-gradient(800px_300px_at_10%_120%,rgba(255,230,238,0.5),transparent)]" />
         </section>
+        */}
       </main>
 
       <footer className="border-t border-[#EED9DF] py-8">

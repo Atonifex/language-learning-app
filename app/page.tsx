@@ -22,7 +22,6 @@ export default function Home() {
   const [selectedId, setSelectedId] = useState<string>(defaultPersonas[0].id)
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [toast, setToast] = useState<string>("")
-  const [showCYOA, setShowCYOA] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
   const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice, speakNarratorLine } = useRealtime(selectedId)
@@ -61,7 +60,7 @@ export default function Home() {
       )}
 
       <header className="sticky top-0 z-10 bg-white/60 backdrop-blur border-b border-[#EED9DF]">
-        <div className="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+        <div className="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#E8B4B8] to-[#F4C2C2] shadow flex items-center justify-center">💬</div>
             <div className="font-semibold tracking-tight">FluentAI</div>
@@ -71,10 +70,33 @@ export default function Home() {
           </div>
         </div>
       </header>
+      {/* Audio element for voice functionality */}
+      <audio ref={audioRef} autoPlay className="w-full hidden" />
 
+      {/* MUST FIX: Audio ref has an error and maybe needs to be initialized internally within CYOA or the useRealtime hook?  */}
+      <main className="mx-auto max-w-7xl px-4 py-6">
+        <CYOA 
+          speakNarrator={(line) => speakNarratorLine(line, "coral")}
+          voiceState={state}
+          voiceConnect={connect}
+          voiceDisconnect={disconnect}
+          setAudioElement={setAudioElement}
+          onTextDelta={onTextDelta}
+          onCompleted={onCompleted}
+          onUserTextDelta={onUserTextDelta}
+          onUserCompleted={onUserCompleted}
+          sendText={sendTextAndStartResponse}
+          createResponseNow={createResponseNow}
+          setVoice={handleSetVoice}
+          voices={voices}
+          audioRef={audioRef}
+        />
+      </main>
+
+      {/* Commented out for later recovery if needed
       <main className="mx-auto max-w-6xl px-4 py-10 grid md:grid-cols-[360px_1fr] gap-8">
         <section className="space-y-6">
-          {/*<div>
+          <div>
             <h1 className="text-3xl font-semibold">Elige tu compañera</h1>
             <p className="text-[#6E5555]">Personas with distinct vibes. Swap one with your own idea anytime.</p>
           </div>
@@ -90,13 +112,6 @@ export default function Home() {
                 <span className="ml-auto text-xs opacity-80">{p.locale}</span>
               </button>
             ))}
-            <button onClick={() => setShowCYOA((v) => !v)} className={`${rose.button} ${rose.secondary} w-full`}>
-              {showCYOA ? "Hide adventures" : "Play an adventure"}
-            </button>
-          </div>*/}
-
-          <div className={`overflow-hidden transition-all duration-300 ${showCYOA ? "max-h:[1000px] opacity-100" : "max-h-0 opacity-0"}`}>
-            <CYOA speakNarrator={(line) => speakNarratorLine(line, "coral")} />
           </div>
 
           <div className="pt-4 border-t border-[#EED9DF] space-y-3">
@@ -126,7 +141,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/*<section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm flex flex-col">
+        <section className="relative rounded-2xl border border-[#EED9DF] bg-white/70 backdrop-blur p-6 shadow-sm flex flex-col">
           <div className="flex items-center gap-3 pb-4 border-b border-[#EED9DF]">
             <div className="text-2xl">{selectedPersona.avatarEmoji}</div>
             <div>
@@ -153,12 +168,14 @@ export default function Home() {
           <audio ref={audioRef} autoPlay className="w-full hidden" />
           <div className="absolute inset-0 -z-10 pointer-events-none bg-[radial-gradient(1200px_400px_at_80%_-100px,rgba(232,180,184,0.18),transparent),radial-gradient(800px_300px_at_10%_120%,rgba(255,230,238,0.5),transparent)]" />
         </section>
-        */}
       </main>
+      */}
 
       <footer className="border-t border-[#EED9DF] py-8">
-        <div className="mx-auto max-w-6xl px-4 text-sm text-[#6E5555]">© {new Date().getFullYear()} FluentAI</div>
+        <div className="mx-auto max-w-7xl px-4 text-sm text-[#6E5555]">© {new Date().getFullYear()} FluentAI</div>
       </footer>
+
+      
     </div>
   )
 }

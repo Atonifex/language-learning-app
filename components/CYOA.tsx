@@ -1,9 +1,11 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
 import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
+import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
+import type { RealtimeState } from "@/hooks/use-realtime"
 
 // TODO: move to a database / shouldn't this just load dynamically?
 const storyMeta = [
@@ -14,11 +16,42 @@ const storyMeta = [
 
 const imgCache: Record<string, string> = {}
 
+type Message = { id: string; role: "user" | "assistant"; content: string }
+
+
 type Props = {
   speakNarrator?: (line: string) => void
+  voiceState: RealtimeState
+  voiceConnect: () => Promise<void>
+  voiceDisconnect: () => void
+  setAudioElement: (el: HTMLAudioElement | null) => void
+  onTextDelta: (cb: (delta: string) => void) => () => void
+  onCompleted: (cb: () => void) => () => void
+  onUserTextDelta?: (cb: (delta: string) => void) => () => void
+  onUserCompleted?: (cb: () => void) => () => void
+  sendText: (text: string) => void
+  createResponseNow?: () => void
+  setVoice: (voice: string) => void
+  voices: string[]
+  audioRef: React.RefObject<HTMLAudioElement | null>
 }
 
-export default function CYOA({ speakNarrator }: Props) {
+export default function CYOA({
+  speakNarrator,
+  voiceState,
+  voiceConnect,
+  voiceDisconnect,
+  setAudioElement,
+  onTextDelta,
+  onCompleted,
+  onUserTextDelta,
+  onUserCompleted,
+  sendText,
+  createResponseNow,
+  setVoice,
+  voices,
+  audioRef
+}: Props) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"B1" | "B2">("B1")
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
   const [story, setStory] = useState<Story | null>(null)
@@ -29,6 +62,17 @@ export default function CYOA({ speakNarrator }: Props) {
   const [attempt, setAttempt] = useState(0)
   const [answer, setAnswer] = useState("")
   const [loadingError, setLoadingError] = useState<string | null>(null)
+
+  // Chat functionality state
+  const { state: speech, start, stop } = useSpeechRecognition()
+  const [messages, setMessages] = useState<Message[]>([])
+  const [assistantStream, setAssistantStream] = useState("")
+  const [userStream, setUserStream] = useState("")
+  const [autoSend, setAutoSend] = useState(true)
+  const [inputValue, setInputValue] = useState("")
+
+  const endRef = useRef<HTMLDivElement | null>(null)
+  const prevListening = useRef(false)
 
   const available = useMemo(() => storyMeta.filter((s) => s.difficulty === selectedDifficulty), [selectedDifficulty])
   const currentScene: StoryScene | null = useMemo(() => {
@@ -43,6 +87,68 @@ export default function CYOA({ speakNarrator }: Props) {
     }
     return null
   }, [story])
+
+  // Set up audio element - why is audioRef passed in as a prop and not just initialized internally?
+  useEffect(() => {
+    setAudioElement(audioRef.current)
+  }, [setAudioElement, audioRef])
+
+  // Auto-scroll chat to bottom
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
+  }, [messages, assistantStream, userStream])
+
+  // Assistant stream subscription
+  useEffect(() => {
+    const offDelta = onTextDelta((delta) => {
+      setAssistantStream((prev) => prev + delta)
+    })
+    const offCompleted = onCompleted(() => {
+      const finalText = assistantStream.trim()
+      if (finalText) setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
+      setAssistantStream("")
+    })
+    return () => {
+      offDelta()
+      offCompleted()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onTextDelta, onCompleted, assistantStream])
+
+  // User stream subscription (server-side transcription of your speech)
+  useEffect(() => {
+    if (!onUserTextDelta || !onUserCompleted) return
+    const offUserDelta = onUserTextDelta((delta) => {
+      setUserStream((prev) => prev + delta)
+    })
+    const offUserCompleted = onUserCompleted(() => {
+      const finalText = userStream.trim()
+      if (finalText) setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: finalText }])
+      setUserStream("")
+    })
+    return () => {
+      offUserDelta()
+      offUserCompleted()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onUserTextDelta, onUserCompleted, userStream])
+
+  const lastUserText = useMemo(() => speech.transcript.trim(), [speech.transcript])
+
+  // Auto-trigger after mic stop
+  useEffect(() => {
+    if (prevListening.current && !speech.listening && voiceState.connected) {
+      if (createResponseNow) createResponseNow()
+      // If browser transcript present, optionally also send via text lane
+      if (autoSend && lastUserText) {
+        const t = lastUserText
+        setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: t }])
+        sendText(t)
+      }
+    }
+    prevListening.current = speech.listening
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [speech.listening, autoSend, lastUserText, voiceState.connected, createResponseNow])
 
   // Load story when selected
   useEffect(() => {
@@ -73,39 +179,6 @@ export default function CYOA({ speakNarrator }: Props) {
     setAttempt(0)
     setAnswer("")
   }, [currentScene?.id])
-
-  // Load scene image with client cache (for future AI-generated images)
-  useEffect(() => {
-    if (!story || !currentScene) return
-    const key = `sceneimg:${story.id}:${currentScene.id}`
-    const cached = imgCache[key] || (typeof window !== "undefined" ? localStorage.getItem(key) || "" : "")
-    if (cached) {
-      setImgB64(cached)
-      return
-    }
-    setImgB64(null)
-    /*
-    TODO NEXT: This currently uses /api/scene-image, but I now want to use gemini-2.5-flash-image-preview which will require a different backend endpoint., but the code here may end up being somewhat similar so you can reeference this if helpful then delete afterwards;.
-    const prompt = `Create a realistic image of the following scene:${story.setting}, ${currentScene.image_prompt_seed || "scene illustration"}`
-    ;(async () => {
-      try {
-        const res = await fetch("/api/scene-image", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ storyId: story.id, sceneId: currentScene.id, prompt })
-        })
-        const data = await res.json()
-        if (data?.b64) {
-          const b64uri = `data:image/png;base64,${data.b64}`
-          setImgB64(b64uri)
-          imgCache[key] = b64uri
-          try { localStorage.setItem(key, b64uri) } catch {}
-        }
-      } catch (error) {
-        console.error("Failed to load scene image:", error)
-      }
-    })()*/
-  }, [story, currentScene])
 
   const doAssess = async (text: string) => {
     if (!story || !currentScene) return
@@ -162,56 +235,70 @@ export default function CYOA({ speakNarrator }: Props) {
     console.log(`User chose: ${choice.label}`)
   }
 
+  const sendManual = () => {
+    const t = inputValue.trim()
+    if (!t || !voiceState.connected) return
+    setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: t }])
+    setInputValue("")
+    sendText(t)
+  }
+
   const isGated = !!currentScene?.assessment
   const maxAttempts = currentScene?.assessment?.maxAttempts ?? 3
   const canContinue = !isGated || assessResult?.ok || attempt >= maxAttempts
 
-  return (
-    <div className="max-w-5xl mx-auto px-4 py-6">
-      <h2 className="text-xl font-semibold mb-3">Choose Your Adventure</h2>
+  // If no story selected, show story selection
+  if (!story) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-6">
+        <h2 className="text-2xl font-semibold mb-6 text-center">Choose Your Adventure</h2>
 
-      {!story && (
-        <div className="mb-4 flex items-center gap-2">
-          <button onClick={() => setSelectedDifficulty("B1")} className={`px-3 py-1 rounded-full border ${selectedDifficulty === "B1" ? "bg-black text-white" : "bg-white"}`}>Intermediate B1</button>
-          <button onClick={() => setSelectedDifficulty("B2")} className={`px-3 py-1 rounded-full border ${selectedDifficulty === "B2" ? "bg-black text-white" : "bg-white"}`}>Upper-Intermediate B2</button>
+        <div className="mb-6 flex justify-center items-center gap-2">
+          <button onClick={() => setSelectedDifficulty("B1")} className={`px-4 py-2 rounded-full border ${selectedDifficulty === "B1" ? "bg-black text-white" : "bg-white"}`}>Intermediate B1</button>
+          <button onClick={() => setSelectedDifficulty("B2")} className={`px-4 py-2 rounded-full border ${selectedDifficulty === "B2" ? "bg-black text-white" : "bg-white"}`}>Upper-Intermediate B2</button>
         </div>
-      )}
 
-      {loadingError && (
-        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700">
-          {loadingError}
-          <button 
-            onClick={() => { setLoadingError(null); setActiveStoryId(null); }}
-            className="ml-2 text-sm underline"
-          >
-            Try again
-          </button>
-        </div>
-      )}
+        {loadingError && (
+          <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 max-w-md mx-auto">
+            {loadingError}
+            <button 
+              onClick={() => { setLoadingError(null); setActiveStoryId(null); }}
+              className="ml-2 text-sm underline"
+            >
+              Try again
+            </button>
+          </div>
+        )}
 
-      {!story && !loadingError && (
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
           {available.map((s) => (
-            <button key={s.id} onClick={() => setActiveStoryId(s.id)} className="text-left p-4 rounded-xl bg-orange-500 text-white border hover:shadow transition hover:bg-orange-600 hover:scale-105">
+            <button key={s.id} onClick={() => setActiveStoryId(s.id)} className="text-left p-6 rounded-xl bg-orange-500 text-white border hover:shadow transition hover:bg-orange-600 hover:scale-105">
               <div className="text-sm text-orange-100">{s.difficulty}</div>
-              <div className="font-medium">{s.title}</div>
+              <div className="font-medium text-lg">{s.title}</div>
             </button>
           ))}
         </div>
-      )}
+      </div>
+    )
+  }
 
-      {story && currentScene && (
-        <div className="mt-4 space-y-3">
-          <div className="text-sm text-gray-500">{story.title} • {story.difficulty}</div>
-
-          <div className="rounded-xl border bg-white/80 overflow-hidden">
+  // Main story interface with 2-column layout
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[calc(100vh-200px)]">
+        
+        {/* Story Column (Left) */}
+        <div className="flex flex-col">
+          <div className="text-sm text-gray-500 mb-4">{story.title} • {story.difficulty}</div>
+          
+          <div className="rounded-xl border bg-white/80 overflow-hidden flex-1 flex flex-col">
             {/* Character image section */}
-            <div className="h-48 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center">
+            <div className="h-64 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0">
               {characterImage ? (
                 <img 
                   src={characterImage} 
                   alt={story.character.name}
-                  className="h-44 w-44 object-cover rounded-lg shadow-lg"
+                  className="h-56 w-56 object-cover rounded-lg shadow-lg"
                   onError={(e) => {
                     console.error("Failed to load character image:", characterImage)
                     const target = e.target as HTMLImageElement
@@ -219,24 +306,24 @@ export default function CYOA({ speakNarrator }: Props) {
                   }}
                 />
               ) : (
-                <div className="h-44 w-44 bg-gray-200 rounded-lg flex items-center justify-center">
+                <div className="h-56 w-56 bg-gray-200 rounded-lg flex items-center justify-center">
                   <span className="text-gray-400">No Image</span>
                 </div>
               )}
             </div>
             
-            <div className="p-4">
-              <div className="mb-3">
-                <div className="text-sm text-gray-600 mb-1">
+            <div className="p-6 flex-1 flex flex-col">
+              <div className="mb-4">
+                <div className="text-sm text-gray-600 mb-2">
                   {story.character.name} • {story.setting}
                 </div>
-                <div className="text-gray-800 whitespace-pre-wrap font-medium">
-                  {currentScene.narrative}
+                <div className="text-gray-800 whitespace-pre-wrap font-medium text-lg leading-relaxed">
+                  {currentScene?.narrative}
                 </div>
               </div>
 
-              {currentScene.assessment && (
-                <div className="mb-3 p-3 rounded-lg border bg-gray-50">
+              {currentScene?.assessment && (
+                <div className="mb-4 p-4 rounded-lg border bg-gray-50">
                   <div className="text-sm text-gray-600 mb-2">
                     <span className="font-semibold">Práctica:</span> {currentScene.assessment.prompt}
                   </div>
@@ -246,7 +333,7 @@ export default function CYOA({ speakNarrator }: Props) {
                       value={answer}
                       onChange={(e) => setAnswer(e.target.value)}
                       placeholder="Say or type your answer…"
-                      className="flex-1 rounded border px-2 py-1 text-sm"
+                      className="flex-1 rounded border px-3 py-2 text-sm"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' && answer.trim() && !assessLoading) {
                           doAssess(answer.trim())
@@ -256,14 +343,14 @@ export default function CYOA({ speakNarrator }: Props) {
                     <button
                       disabled={assessLoading || (!answer.trim())}
                       onClick={() => doAssess(answer.trim())}
-                      className="text-xs px-3 py-1 rounded border disabled:opacity-50 bg-blue-500 text-white hover:bg-blue-600"
+                      className="text-sm px-4 py-2 rounded border disabled:opacity-50 bg-blue-500 text-white hover:bg-blue-600"
                     >
                       {assessLoading ? "Evaluando..." : "Evaluar"}
                     </button>
                   </div>
 
                   {assessResult && (
-                    <div className="mt-2 text-sm">
+                    <div className="mt-3 text-sm">
                       <div className={`${assessResult.ok ? "text-green-700" : "text-amber-700"}`}>
                         {assessResult.ok ? "✓ ¡Bien hecho!" : "Inténtalo de nuevo"} • Puntuación: {assessResult.score} • Intentos restantes: {assessResult.attemptsRemaining}
                       </div>
@@ -281,8 +368,8 @@ export default function CYOA({ speakNarrator }: Props) {
                 </div>
               )}
 
-              <div className="flex flex-wrap gap-2">
-                {currentScene.choices.map((c) => (
+              <div className="flex flex-wrap gap-2 mb-4">
+                {currentScene?.choices.map((c) => (
                   <button
                     key={c.id}
                     onClick={() => canContinue && handleChoice(c.id)}
@@ -293,7 +380,7 @@ export default function CYOA({ speakNarrator }: Props) {
                 ))}
               </div>
 
-              {currentScene.choices.length === 0 && (
+              {currentScene?.choices.length === 0 && (
                 <div className="text-center py-4 text-gray-500">
                   <p className="mb-2">¡Historia completada!</p>
                   <button 
@@ -304,14 +391,105 @@ export default function CYOA({ speakNarrator }: Props) {
                   </button>
                 </div>
               )}
+
+              <div className="mt-auto">
+                <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer(""); setLoadingError(null) }} className="text-sm text-gray-500 hover:underline">← Volver a las historias</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Chat Column (Right) */}
+        <div className="flex flex-col bg-white/80 rounded-xl border overflow-hidden">
+          {/* Voice Controls at top */}
+          <div className="p-4 border-b bg-gradient-to-r from-amber-50 to-orange-50">
+            <div className="flex items-center gap-3 mb-3">
+              <button
+                onClick={() => setAutoSend((v) => !v)}
+                className={`rounded-xl px-3 py-2 border text-sm ${autoSend ? "bg-[#E8B4B8] text-white border-transparent" : "bg-white text-[#5A3E3E] border-[#EED9DF]"}`}
+              >
+                Auto-Send: {autoSend ? "On" : "Off"}
+              </button>
+              <button
+                onClick={speech.listening ? stop : start}
+                className="rounded-xl bg-[#E8B4B8] text-white px-4 py-2 shadow-sm transition-transform hover:scale-[1.03] disabled:opacity-50 text-sm"
+                disabled={!voiceState.connected}
+              >
+                {speech.listening ? "Stop mic" : "Start mic"}
+              </button>
+            </div>
+
+            <div className="text-xs text-gray-600 flex items-center gap-2 mb-2">
+              <span>Status: {voiceState.connected ? "Connected" : "Disconnected"}</span>
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${voiceState.isServerListening ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-500"}`}>
+                {voiceState.isServerListening ? "Listening" : "Idle"}
+              </span>
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${voiceState.isProcessing ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-500"}`}>
+                {voiceState.isProcessing ? "Processing" : "Ready"}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap gap-1 items-center text-xs">
+              <span className="text-gray-600">Voice:</span>
+              {voices.map((v) => (
+                <button key={v} onClick={() => setVoice(v)} className="px-2 py-1 rounded-full border bg-white text-gray-600 hover:shadow-sm hover:scale-[1.02] transition">{v}</button>
+              ))}
+            </div>
+
+            {voiceState.error && <div className="text-xs text-red-500 mt-2">{voiceState.error}</div>}
+            
+            <div className="flex gap-2 mt-3">
+              {!voiceState.connected ? (
+                <button onClick={voiceConnect} className="px-3 py-1 rounded-xl bg-[#E8B4B8] text-white text-sm">Start conversation</button>
+              ) : (
+                <button onClick={voiceDisconnect} className="px-3 py-1 rounded-xl bg-white text-[#5A3E3E] border border-[#EED9DF] text-sm">End</button>
+              )}
             </div>
           </div>
 
-          <div>
-            <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer(""); setLoadingError(null) }} className="text-sm text-gray-500 hover:underline">← Volver a las historias</button>
+          {/* Chat Messages */}
+          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+            {messages.map((m) => (
+              <div key={m.id} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
+                <div className={`${m.role === "user" ? "bg-gradient-to-r from-blue-100 to-blue-50 text-blue-800" : "bg-gradient-to-r from-amber-100 to-orange-50 text-amber-800"} max-w-[75%] rounded-2xl px-3 py-2 shadow-sm text-sm`}>
+                  {m.content}
+                </div>
+              </div>
+            ))}
+            {userStream && (
+              <div className="flex justify-end">
+                <div className="bg-gradient-to-r from-blue-100 to-blue-50 text-blue-800 max-w-[75%] rounded-2xl px-3 py-2 opacity-80 shadow-sm text-sm">{userStream}</div>
+              </div>
+            )}
+            {assistantStream && (
+              <div className="flex justify-start">
+                <div className="bg-gradient-to-r from-amber-100 to-orange-50 text-amber-800 max-w-[75%] rounded-2xl px-3 py-2 opacity-90 shadow-sm whitespace-pre-wrap text-sm">{assistantStream}</div>
+              </div>
+            )}
+            <div ref={endRef} />
+          </div>
+
+          {/* Chat Input */}
+          <div className="p-4 border-t bg-white">
+            <div className="flex items-center gap-2">
+              <input
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") sendManual() }}
+                placeholder="Type a message…"
+                className="flex-1 rounded-xl border border-gray-300 bg-white px-3 py-2 outline-none focus:ring-2 focus:ring-[#E8B4B8] text-sm"
+              />
+              <button
+                onClick={sendManual}
+                disabled={!voiceState.connected || !inputValue.trim()}
+                className="rounded-xl bg-[#E8B4B8] text-white px-4 py-2 shadow-sm disabled:opacity-50 text-sm"
+              >
+                Send
+              </button>
+            </div>
           </div>
         </div>
-      )}
+      </div>
     </div>
   )
 } 

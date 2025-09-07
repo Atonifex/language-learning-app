@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react"
 import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
 import { loadStory, startRun, getScene, applyChoice, addDynamicScene, generateNextScene } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
+import { updateCharacterMemory, getCharacterMemory, getMemorySummary, type CharacterMemory } from "@/lib/character-memory"
+import { storage } from "@/lib/storage"
 
 // TODO: move to a database / shouldn't this just load dynamically?
 const storyMeta = [
@@ -30,6 +32,7 @@ export default function CYOA({ speakNarrator }: Props) {
   const [answer, setAnswer] = useState("")
   const [loadingError, setLoadingError] = useState<string | null>(null)
   const [isGenerating, setIsGenerating] = useState(false)
+  const [characterMemory, setCharacterMemory] = useState<CharacterMemory | null>(null)
 
   const available = useMemo(() => storyMeta.filter((s) => s.difficulty === selectedDifficulty), [selectedDifficulty])
   const currentScene: StoryScene | null = useMemo(() => {
@@ -120,6 +123,18 @@ export default function CYOA({ speakNarrator }: Props) {
     })()
   }, [story, currentScene])
 
+  // Load character memory when story starts
+  useEffect(() => {
+    if (story && story.characters.length > 0) {
+      const userId = storage.load().id
+      const characterId = story.characters[0].characterId
+      
+      getCharacterMemory(userId, characterId).then(memory => {
+        setCharacterMemory(memory)
+      })
+    }
+  }, [story])
+
   const doAssess = async (text: string) => {
     if (!story || !currentScene) return
     setAssessLoading(true)
@@ -191,6 +206,36 @@ export default function CYOA({ speakNarrator }: Props) {
       console.error("Failed to generate scene:", error)
     } finally {
       setIsGenerating(false)
+    }
+  }
+
+  const handleChoice = async (choiceId: string) => {
+    if (!story || !run || !currentScene) return
+    
+    const choice = currentScene.choices.find(c => c.id === choiceId)
+    if (!choice) return
+    
+    // Apply choice to story
+    const newRun = applyChoice(story, run, choiceId)
+    setRun(newRun)
+    
+    // Update character memory
+    if (characterMemory) {
+      try {
+        const userId = storage.load().id
+        const updatedMemory = await updateCharacterMemory(
+          userId,
+          story.characters[0].characterId,
+          {
+            narrative: currentScene.narrative,
+            userChoice: choice.label,
+            assessmentResult: assessResult
+          }
+        )
+        setCharacterMemory(updatedMemory)
+      } catch (error) {
+        console.error('Failed to update character memory:', error)
+      }
     }
   }
 
@@ -321,7 +366,7 @@ export default function CYOA({ speakNarrator }: Props) {
                 {currentScene.choices.map((c) => (
                   <button
                     key={c.id}
-                    onClick={() => canContinue && setRun((r) => (r && story ? applyChoice(story, r, c.id) : r))}
+                    onClick={() => canContinue && handleChoice(c.id)}
                     className={`px-3 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-sm hover:scale-[1.02]"}`}
                   >
                     {c.label}
@@ -353,6 +398,14 @@ export default function CYOA({ speakNarrator }: Props) {
           <div>
             <button onClick={() => { setStory(null); setRun(null); setActiveStoryId(null); setImgB64(null); setAssessResult(null); setAttempt(0); setAnswer(""); setLoadingError(null) }} className="text-sm text-gray-500 hover:underline">Back to stories</button>
           </div>
+        </div>
+      )}
+
+      {characterMemory && (
+        <div className="mt-4 p-3 bg-gray-50 rounded-lg text-xs">
+          <div className="font-semibold">Character Memory:</div>
+          <div>Relationship: {characterMemory.relationship.level}/100</div>
+          <div>Facts: {characterMemory.facts.map((f: { fact: string }) => f.fact).join(', ')}</div>
         </div>
       )}
     </div>

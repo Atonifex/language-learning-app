@@ -6,6 +6,7 @@ import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
 import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
 import { useRealtime, type RealtimeState } from "@/hooks/use-realtime"
+import { buildSceneHistory, addSceneToStory } from "@/lib/story-engine"
 
 // TODO: move to a database / shouldn't this just load dynamically?
 const storyMeta = [
@@ -43,6 +44,10 @@ export default function CYOA({voices, audioRef}: Props) {
   const [userStream, setUserStream] = useState("")
   const [autoSend, setAutoSend] = useState(true)
   const [inputValue, setInputValue] = useState("")
+  
+  // Scene generation state
+  const [isGenerating, setIsGenerating] = useState(false)
+  const [userMessageCount, setUserMessageCount] = useState(0)
 
   const endRef = useRef<HTMLDivElement | null>(null)
   const prevListening = useRef(false)
@@ -77,6 +82,51 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
 
   const storyRealtime = useRealtime(story?.character.id || "sofia", storySystemPrompt)
 
+  // Generate enhanced image prompt
+  const generateImagePrompt = (
+    choice: any, 
+    chatHistory: Message[], 
+    character: any,
+    setting: string,
+    sceneHistory: string
+  ) => {
+    // Extract conversation mood/direction
+    const recentChat = chatHistory.slice(-4).map(m => 
+      `${m.role}: ${m.content}`
+    ).join('\n')
+    
+    // Determine scene progression based on choice tags
+    const sceneType = choice.tags?.includes('action') ? 'dynamic action' :
+                     choice.tags?.includes('conversation') ? 'intimate conversation' :
+                     choice.tags?.includes('conflict') ? 'tense confrontation' : 'character interaction'
+    
+    return `A photorealistic medium shot showing the natural progression of this story moment. 
+
+      CHARACTER CONTEXT:
+      - Main character: ${character.name} (${character.personality})
+      - Current setting: ${setting}
+      - User just chose: "${choice.label}"
+
+      STORY PROGRESSION:
+      ${sceneHistory}
+
+      RECENT CONVERSATION CONTEXT:
+      ${recentChat}
+
+      SCENE DIRECTION:
+      Create a ${sceneType} scene that logically follows from the user's choice and conversation. The image should show ${character.name} and the environment in a way that advances the relationship and story in an exciting, engaging direction. 
+
+      VISUAL REQUIREMENTS:
+      - Photorealistic style with warm, natural lighting
+      - 1:1 aspect ratio format  
+      - Medium shot capturing both character expressions and environmental context
+      - Maintain character consistency with reference image
+      - Show the emotional tone and energy of this story moment
+      - Include relevant environmental details that support the narrative progression
+
+      The scene should feel like a natural next chapter that builds on everything that came before while opening new story possibilities.`
+  }
+
   // Set up audio element for story realtime
   useEffect(() => {
     storyRealtime.setAudioElement(audioRef.current)
@@ -86,6 +136,12 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
   }, [messages, assistantStream, userStream])
+
+  // Track user message count for generation trigger
+  useEffect(() => {
+    const userMessages = messages.filter(m => m.role === 'user')
+    setUserMessageCount(userMessages.length)
+  }, [messages])
 
   // Assistant stream subscription
   useEffect(() => {
@@ -209,19 +265,81 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
     }
   }
 
-  // Handle choice selection - simplified for now
+  // Handle choice selection - now triggers scene generation!
   const handleChoice = async (choiceId: string) => {
-    if (!story || !run || !currentScene) return
+    if (!story || !run || !currentScene || isGenerating) return
     
     const choice = currentScene.choices.find(c => c.id === choiceId)
     if (!choice) return
     
-    // For now, just apply the choice (later we'll generate next scene with AI)
+    // Apply choice to current run
     const newRun = applyChoice(story, run, choiceId)
     setRun(newRun)
     
-    // TODO: Generate next scene with AI based on user choice
-    console.log(`User chose: ${choice.label}`)
+    // 🚀 Generate next scene based on choice + conversation
+    await generateSceneFromChoice(choice, messages.slice(-10))
+  }
+
+  // Generate new scene from user choice
+  const generateSceneFromChoice = async (choice: any, chatHistory: Message[]) => {
+    if (!story || !currentScene) return
+    
+    setIsGenerating(true)
+    
+    try {
+      // Build comprehensive context
+      const sceneHistory = buildSceneHistory(story, run!)
+      const imagePrompt = generateImagePrompt(choice, chatHistory, story.character, story.setting, sceneHistory)
+      
+      // Call API with all context
+      const response = await fetch('/api/generate-scene-with-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          storyContext: {
+            title: story.title,
+            character: story.character,
+            setting: story.setting,
+            currentScene: currentScene.narrative,
+            sceneHistory
+          },
+          userChoice: choice,
+          chatHistory: chatHistory,
+          imagePrompt,
+          existingCharacterImage: story.character.image
+        })
+      })
+      
+      if (!response.ok) {
+        throw new Error(`API error: ${response.status}`)
+      }
+      
+      const { newScene, imageUrl } = await response.json()
+      
+      if (newScene) {
+        // Add to story and update state
+        const updatedStory = addSceneToStory(story, newScene)
+        setStory(updatedStory)
+        
+        // Update run to point to new scene
+        const updatedRun = {
+          ...run!,
+          currentSceneId: newScene.id,
+          history: [...run!.history, { sceneId: currentScene.id, choiceId: choice.id }]
+        }
+        setRun(updatedRun)
+        
+        // Reset chat and generation state
+        setMessages([])
+        setUserMessageCount(0)
+      }
+      
+    } catch (error) {
+      console.error('Scene generation failed:', error)
+      // TODO: Show user-friendly error message
+    } finally {
+      setIsGenerating(false)
+    }
   }
 
   const sendManual = () => {
@@ -274,31 +392,45 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
   // Main story interface with 2-column layout
   return (
     <div className="max-w-7xl mx-auto px-4 py-6">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 h-[calc(100vh-200px)]">
+      <div className="grid grid-cols-1 lg:grid-cols-[45%_55%] gap-8 h-[calc(100vh-200px)]">
         
         {/* Story Column (Left) */}
         <div className="flex flex-col">
-          <div className="text-sm text-gray-500 mb-4">{story.title} • {story.difficulty}</div>
+          {/*<div className="text-sm text-gray-500 mb-4">{story.title} • {story.difficulty}</div>*/}
           
           <div className="rounded-xl border bg-white/80 overflow-hidden flex-1 flex flex-col">
-            {/* Character image section */}
-            <div className="h-64 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0">
-              {characterImage ? (
-                <img 
-                  src={characterImage} 
-                  alt={story.character.name}
-                  className="h-56 w-56 object-cover rounded-lg shadow-lg"
-                  onError={(e) => {
-                    console.error("Failed to load character image:", characterImage)
-                    const target = e.target as HTMLImageElement
-                    target.style.display = 'none'
-                  }}
-                />
-              ) : (
-                <div className="h-56 w-56 bg-gray-200 rounded-lg flex items-center justify-center">
-                  <span className="text-gray-400">No Image</span>
-                </div>
-              )}
+            {/* Character/Scene image section */}
+            <div className="h-64 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0 p-4">
+              <div className="aspect-square h-full w-full max-w-full max-h-full">
+                {/* Show generated scene image if available, otherwise character image */}
+                {currentScene?.image_url ? (
+                  <img 
+                    src={currentScene.image_url} 
+                    alt="Generated scene"
+                    className="w-full h-full object-cover rounded-lg shadow-lg"
+                    onError={(e) => {
+                      console.error("Failed to load scene image:", currentScene.image_url)
+                      const target = e.target as HTMLImageElement
+                      target.style.display = 'none'
+                    }}
+                  />
+                ) : characterImage ? (
+                  <img 
+                    src={characterImage} 
+                    alt={story.character.name}
+                    className="w-full h-full object-cover rounded-lg shadow-lg"
+                    onError={(e) => {
+                      console.error("Failed to load character image:", characterImage)
+                      const target = e.target as HTMLImageElement
+                      target.style.display = 'none'
+                    }}
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gray-200 rounded-lg flex items-center justify-center">
+                    <span className="text-gray-400">No Image</span>
+                  </div>
+                )}
+              </div>
             </div>
             
             <div className="p-6 flex-1 flex flex-col">
@@ -306,12 +438,16 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
                 <div className="text-sm text-gray-600 mb-2">
                   {story.character.name} • {story.setting}
                 </div>
+                {/*9/7/2025: If the chat on the right is working, maybe don't need this anymore
                 <div className="text-gray-800 whitespace-pre-wrap font-medium text-lg leading-relaxed">
                   {currentScene?.narrative}
-                </div>
+                </div>*/}
               </div>
 
-              {currentScene?.assessment && (
+              {/*9/7/2025:
+              Not sure if I need this anymore...still curious about the evaluation/assessment feature so I'll leave it here for now
+
+              currentScene?.assessment && (
                 <div className="mb-4 p-4 rounded-lg border bg-gray-50">
                   <div className="text-sm text-gray-600 mb-2">
                     <span className="font-semibold">Práctica:</span> {currentScene.assessment.prompt}
@@ -355,18 +491,26 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
                     </div>
                   )}
                 </div>
-              )}
+              )*/}
 
               <div className="flex flex-wrap gap-2 mb-4">
-                {currentScene?.choices.map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => canContinue && handleChoice(c.id)}
-                    className={`px-4 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 border-blue-200"}`}
-                  >
-                    {c.label}
-                  </button>
-                ))}
+                {isGenerating ? (
+                  <div className="flex items-center gap-2 py-4">
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500"></div>
+                    <span className="text-sm text-gray-600">Generating next scene... {/* TODO: Add mini-games here later */}</span>
+                  </div>
+                ) : (
+                  currentScene?.choices.map((c) => (
+                    <button
+                      key={c.id}
+                      onClick={() => canContinue && handleChoice(c.id)}
+                      className={`px-4 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 border-blue-200"}`}
+                      disabled={isGenerating}
+                    >
+                      {c.label}
+                    </button>
+                  ))
+                )}
               </div>
 
               {currentScene?.choices.length === 0 && (
@@ -389,8 +533,10 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
         </div>
 
         {/* Chat Column (Right) */}
+        
         <div className="flex flex-col bg-white/80 rounded-xl border overflow-hidden">
           {/* Voice Controls at top */}
+          
           <div className="p-4 border-b bg-gradient-to-r from-amber-50 to-orange-50">
             <div className="flex items-center gap-3 mb-3">
               <button

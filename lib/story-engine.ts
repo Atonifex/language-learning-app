@@ -19,8 +19,10 @@ export type StoryScene = {
   narrative: string
   language_focus?: string[]
   image_prompt_seed?: string
+  image_url?: string // For generated images
   assessment?: Assessment
   choices: StoryChoice[]
+  isGenerated?: boolean // Track if AI-generated
 }
 
 export type Character = {
@@ -140,6 +142,26 @@ export function addSceneToStory(story: Story, scene: StoryScene): Story {
     ...story,
     scenes: [...story.scenes, scene]
   }
+}
+
+// Build scene history context for AI generation
+export function buildSceneHistory(story: Story, run: StoryRun): string {
+  const lastScenes = story.scenes.slice(-4) // Last 4 scenes
+  
+  return lastScenes.map((scene, index) => {
+    const historyEntry = run.history[index]
+    const userChoice = historyEntry?.choiceId 
+      ? scene.choices.find(c => c.id === historyEntry.choiceId)?.label || "Unknown choice"
+      : "No choice made"
+    
+    return `
+PREVIOUS SCENE ${index + 1}:
+Setting: ${story.setting}
+What happened: ${scene.narrative}
+User's choice: "${userChoice}"
+Language focus: ${scene.language_focus?.join(', ') || 'General conversation'}
+---`
+  }).join('\n')
 }
 
 // Placeholder for AI scene generation (will implement next)

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { defaultPersonas, type Persona } from "@/lib/personas"
 import { storage, type UserProfile } from "@/lib/storage"
-import { useRealtime } from "@/hooks/use-realtime"
+
 import { Chat } from "@/components/Chat"
 import CYOA from "@/components/CYOA"
 
@@ -24,8 +24,6 @@ export default function Home() {
   const [toast, setToast] = useState<string>("")
   const audioRef = useRef<HTMLAudioElement | null>(null)
 
-  const { state, connect, disconnect, setAudioElement, onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendTextAndStartResponse, createResponseNow, setVoice, speakNarratorLine } = useRealtime(selectedId)
-
   useEffect(() => {
     const p = storage.load()
     setProfile(p)
@@ -36,20 +34,10 @@ export default function Home() {
     storage.update({ selectedPersonaId: selectedId })
   }, [selectedId])
 
-  useEffect(() => {
-    setAudioElement(audioRef.current)
-  }, [setAudioElement])
-
   const selectedPersona = useMemo(
     () => personas.find((p) => p.id === selectedId) ?? personas[0],
     [personas, selectedId],
   )
-
-  const handleSetVoice = (v: string) => {
-    setVoice(v)
-    setToast(`Voice set to ${v} (applies next reply)`) 
-    setTimeout(() => setToast(""), 1800)
-  }
 
   return (
     <div className={`min-h-screen ${rose.bg} text-[#3B2A2A]`}> 
@@ -76,18 +64,6 @@ export default function Home() {
       {/* MUST FIX: Audio ref has an error and maybe needs to be initialized internally within CYOA or the useRealtime hook?  */}
       <main className="mx-auto max-w-7xl px-4 py-6">
         <CYOA 
-          speakNarrator={(line) => speakNarratorLine(line, "coral")}
-          voiceState={state}
-          voiceConnect={connect}
-          voiceDisconnect={disconnect}
-          setAudioElement={setAudioElement}
-          onTextDelta={onTextDelta}
-          onCompleted={onCompleted}
-          onUserTextDelta={onUserTextDelta}
-          onUserCompleted={onUserCompleted}
-          sendText={sendTextAndStartResponse}
-          createResponseNow={createResponseNow}
-          setVoice={handleSetVoice}
           voices={voices}
           audioRef={audioRef}
         />

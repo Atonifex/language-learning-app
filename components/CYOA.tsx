@@ -5,7 +5,7 @@ import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
 import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
 import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
-import type { RealtimeState } from "@/hooks/use-realtime"
+import { useRealtime, type RealtimeState } from "@/hooks/use-realtime"
 
 // TODO: move to a database / shouldn't this just load dynamically?
 const storyMeta = [
@@ -20,17 +20,11 @@ type Message = { id: string; role: "user" | "assistant"; content: string }
 
 
 type Props = {
-  speakNarrator?: (line: string) => void
   voices: string[]
   audioRef: React.RefObject<HTMLAudioElement | null>
 }
 
-export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisconnect, setAudioElement,
-  onTextDelta, onCompleted, onUserTextDelta, onUserCompleted, sendText,
-  createResponseNow, 
-  setVoice, voices,
-  audioRef
-}: Props) {
+export default function CYOA({voices, audioRef}: Props) {
   const [selectedDifficulty, setSelectedDifficulty] = useState<"B1" | "B2">("B1")
   const [activeStoryId, setActiveStoryId] = useState<string | null>(null)
   const [story, setStory] = useState<Story | null>(null)
@@ -42,7 +36,7 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
   const [answer, setAnswer] = useState("")
   const [loadingError, setLoadingError] = useState<string | null>(null)
 
-  // Chat functionality state
+  // Chat functionality state  
   const { state: speech, start, stop } = useSpeechRecognition()
   const [messages, setMessages] = useState<Message[]>([])
   const [assistantStream, setAssistantStream] = useState("")
@@ -67,10 +61,26 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
     return null
   }, [story])
 
-  // Set up audio element - why is audioRef passed in as a prop and not just initialized internally?
+  // Story-aware realtime connection
+  const storySystemPrompt = useMemo(() => {
+    if (!story || !currentScene) return undefined
+    
+    return `CURRENT STORY CONTEXT:
+- You are ${story.character.name}: ${story.character.personality}
+- Setting: ${story.setting}  
+- Current Scene: "${currentScene.narrative}"
+- Language Focus: ${currentScene.language_focus?.join(', ') || 'conversation'}
+- User Level: ${story.difficulty}
+
+ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedback when the user uses new vocabulary or grammar correctly (e.g., "¡Qué bien que uses el subjuntivo!"). Guide conversation to naturally progress this story scene. When the scene feels complete, ask "¿Qué quieres hacer ahora?" to signal the user can generate the next scene.`
+  }, [story, currentScene])
+
+  const storyRealtime = useRealtime(story?.character.id || "sofia", storySystemPrompt)
+
+  // Set up audio element for story realtime
   useEffect(() => {
-    setAudioElement(audioRef.current)
-  }, [setAudioElement, audioRef])
+    storyRealtime.setAudioElement(audioRef.current)
+  }, [storyRealtime.setAudioElement, audioRef])
 
   // Auto-scroll chat to bottom
   useEffect(() => {
@@ -79,10 +89,10 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
 
   // Assistant stream subscription
   useEffect(() => {
-    const offDelta = onTextDelta((delta) => {
+    const offDelta = storyRealtime.onTextDelta((delta) => {
       setAssistantStream((prev) => prev + delta)
     })
-    const offCompleted = onCompleted(() => {
+    const offCompleted = storyRealtime.onCompleted(() => {
       const finalText = assistantStream.trim()
       if (finalText) setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
       setAssistantStream("")
@@ -92,15 +102,15 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
       offCompleted()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onTextDelta, onCompleted, assistantStream])
+  }, [storyRealtime.onTextDelta, storyRealtime.onCompleted, assistantStream])
 
   // User stream subscription (server-side transcription of your speech)
   useEffect(() => {
-    if (!onUserTextDelta || !onUserCompleted) return
-    const offUserDelta = onUserTextDelta((delta) => {
+    if (!storyRealtime.onUserTextDelta || !storyRealtime.onUserCompleted) return
+    const offUserDelta = storyRealtime.onUserTextDelta((delta) => {
       setUserStream((prev) => prev + delta)
     })
-    const offUserCompleted = onUserCompleted(() => {
+    const offUserCompleted = storyRealtime.onUserCompleted(() => {
       const finalText = userStream.trim()
       if (finalText) setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: finalText }])
       setUserStream("")
@@ -110,24 +120,24 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
       offUserCompleted()
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onUserTextDelta, onUserCompleted, userStream])
+  }, [storyRealtime.onUserTextDelta, storyRealtime.onUserCompleted, userStream])
 
   const lastUserText = useMemo(() => speech.transcript.trim(), [speech.transcript])
 
   // Auto-trigger after mic stop
   useEffect(() => {
-    if (prevListening.current && !speech.listening && voiceState.connected) {
-      if (createResponseNow) createResponseNow()
+    if (prevListening.current && !speech.listening && storyRealtime.state.connected) {
+      if (storyRealtime.createResponseNow) storyRealtime.createResponseNow()
       // If browser transcript present, optionally also send via text lane
       if (autoSend && lastUserText) {
         const t = lastUserText
         setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: t }])
-        sendText(t)
+        storyRealtime.sendTextAndStartResponse(t)
       }
     }
     prevListening.current = speech.listening
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speech.listening, autoSend, lastUserText, voiceState.connected, createResponseNow])
+  }, [speech.listening, autoSend, lastUserText, storyRealtime.state.connected, storyRealtime.createResponseNow])
 
   // Load story when selected
   useEffect(() => {
@@ -186,11 +196,11 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
       setAssessResult(data)
       setAttempt((a) => a + 1)
       // Speak narrator encouragement nudges via Realtime with voice override
-      if (speakNarrator) {
+      if (storyRealtime.speakNarratorLine) {
         const line = data.ok
           ? `Excelente. ${data.feedback}`
           : `Casi. ${data.next_hint || data.retry_prompt || data.feedback}`
-        speakNarrator(line)
+        storyRealtime.speakNarratorLine(line, "coral")
       }
     } catch (error) {
       console.error("Assessment failed:", error)
@@ -216,10 +226,10 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
 
   const sendManual = () => {
     const t = inputValue.trim()
-    if (!t || !voiceState.connected) return
+    if (!t || !storyRealtime.state.connected) return
     setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: t }])
     setInputValue("")
-    sendText(t)
+    storyRealtime.sendTextAndStartResponse(t)
   }
 
   const isGated = !!currentScene?.assessment
@@ -392,36 +402,36 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
               <button
                 onClick={speech.listening ? stop : start}
                 className="rounded-xl bg-[#E8B4B8] text-white px-4 py-2 shadow-sm transition-transform hover:scale-[1.03] disabled:opacity-50 text-sm"
-                disabled={!voiceState.connected}
+                disabled={!storyRealtime.state.connected}
               >
                 {speech.listening ? "Stop mic" : "Start mic"}
               </button>
             </div>
 
             <div className="text-xs text-gray-600 flex items-center gap-2 mb-2">
-              <span>Status: {voiceState.connected ? "Connected" : "Disconnected"}</span>
-              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${voiceState.isServerListening ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-500"}`}>
-                {voiceState.isServerListening ? "Listening" : "Idle"}
+              <span>Status: {storyRealtime.state.connected ? "Connected" : "Disconnected"}</span>
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${storyRealtime.state.isServerListening ? "bg-amber-100 text-amber-700" : "bg-gray-100 text-gray-500"}`}>
+                {storyRealtime.state.isServerListening ? "Listening" : "Idle"}
               </span>
-              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${voiceState.isProcessing ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-500"}`}>
-                {voiceState.isProcessing ? "Processing" : "Ready"}
+              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full ${storyRealtime.state.isProcessing ? "bg-blue-100 text-blue-700" : "bg-gray-100 text-gray-500"}`}>
+                {storyRealtime.state.isProcessing ? "Processing" : "Ready"}
               </span>
             </div>
 
             <div className="flex flex-wrap gap-1 items-center text-xs">
               <span className="text-gray-600">Voice:</span>
               {voices.map((v) => (
-                <button key={v} onClick={() => setVoice(v)} className="px-2 py-1 rounded-full border bg-white text-gray-600 hover:shadow-sm hover:scale-[1.02] transition">{v}</button>
+                <button key={v} onClick={() => storyRealtime.setVoice(v)} className="px-2 py-1 rounded-full border bg-white text-gray-600 hover:shadow-sm hover:scale-[1.02] transition">{v}</button>
               ))}
             </div>
 
-            {voiceState.error && <div className="text-xs text-red-500 mt-2">{voiceState.error}</div>}
+            {storyRealtime.state.error && <div className="text-xs text-red-500 mt-2">{storyRealtime.state.error}</div>}
             
             <div className="flex gap-2 mt-3">
-              {!voiceState.connected ? (
-                <button onClick={voiceConnect} className="px-3 py-1 rounded-xl bg-[#E8B4B8] text-white text-sm">Start conversation</button>
+              {!storyRealtime.state.connected ? (
+                <button onClick={storyRealtime.connect} className="px-3 py-1 rounded-xl bg-[#E8B4B8] text-white text-sm">Start conversation</button>
               ) : (
-                <button onClick={voiceDisconnect} className="px-3 py-1 rounded-xl bg-white text-[#5A3E3E] border border-[#EED9DF] text-sm">End</button>
+                <button onClick={storyRealtime.disconnect} className="px-3 py-1 rounded-xl bg-white text-[#5A3E3E] border border-[#EED9DF] text-sm">End</button>
               )}
             </div>
           </div>
@@ -460,7 +470,7 @@ export default function CYOA({speakNarrator, voiceState, voiceConnect, voiceDisc
               />
               <button
                 onClick={sendManual}
-                disabled={!voiceState.connected || !inputValue.trim()}
+                disabled={!storyRealtime.state.connected || !inputValue.trim()}
                 className="rounded-xl bg-[#E8B4B8] text-white px-4 py-2 shadow-sm disabled:opacity-50 text-sm"
               >
                 Send

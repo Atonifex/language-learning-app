@@ -90,7 +90,7 @@ export type DynamicScene = {
 // PHASE 1: Story loading for static stories with better error handling
 export async function loadStory(storyId: string): Promise<Story> {
   try {
-    const res = await fetch(`/content/stories/${storyId}.json`, { cache: "no-store" })
+    const res = await fetch(`/stories/${storyId}.json`, { cache: "no-store" })
     if (!res.ok) {
       throw new Error(`Failed to load story ${storyId}: ${res.status} ${res.statusText}`)
     }

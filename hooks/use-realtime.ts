@@ -116,7 +116,7 @@ export function useRealtime(personaId: string, storySystemPrompt?: string) {
 				if (msg.type === "response.created" || msg.type === "output_audio_buffer.started") {
 					setState((s) => ({ ...s, isProcessing: true }))
 				}
-				if (msg.type === "response.done" || msg.type === "response.audio_transcript.done" || msg.type === "output_audio_buffer.stopped") {
+				if (msg.type === "response.done") {
 					setState((s) => ({ ...s, isProcessing: false }))
 				}
 			}
@@ -137,7 +137,7 @@ export function useRealtime(personaId: string, storySystemPrompt?: string) {
 				emit(userCompletedListeners.current)
 				return
 			}
-			if (msg?.type === "response.audio_transcript.done" || msg?.type === "response.completed") {
+			if (msg?.type === "response.done") {
 				emit(completedListeners.current)
 				return
 			}
@@ -185,11 +185,6 @@ export function useRealtime(personaId: string, storySystemPrompt?: string) {
 			dcRef.current = dc
 			dc.onopen = () => {
 				console.log("[realtime] data channel open")
-				try {
-					dc.send(JSON.stringify({ type: "response.create", response: { modalities: ["text", "audio"], voice } }))
-				} catch (e) {
-					console.warn("[realtime] greeting send failed", e)
-				}
 			}
 			dc.onclose = () => console.log("[realtime] data channel closed")
 			dc.onerror = (e) => console.warn("[realtime] data channel error", e)

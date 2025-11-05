@@ -23,6 +23,15 @@ export async function POST(request: Request) {
   const finalInstructions = storySystemPrompt 
     ? `${persona.systemPrompt}\n\nSTORY CONTEXT:\n${storySystemPrompt}`
     : persona.systemPrompt
+    
+  // Debug logging
+  console.log('=== REALTIME SESSION INSTRUCTIONS ===')
+  console.log('Persona:', personaId)
+  console.log('Has story context:', !!storySystemPrompt)
+  console.log('Final instructions length:', finalInstructions.length)
+  console.log('Instructions:', finalInstructions)
+  console.log('=====================================')
+  
 
   try {
     const res = await fetch("https://api.openai.com/v1/realtime/sessions", {

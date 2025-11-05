@@ -1,4 +1,4 @@
-import { CharacterMemory } from "@/lib/character-memory"
+/*import { CharacterMemory } from "@/lib/character-memory"
 import { MiniGame } from "@/lib/mini-games"
 import { useEffect, useState } from "react"
 
@@ -83,4 +83,4 @@ export function MiniGames({
         </div>
       </div>
     )
-  }
+  }*/

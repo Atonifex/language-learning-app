@@ -51,6 +51,8 @@ export default function CYOA({voices, audioRef}: Props) {
 
   const endRef = useRef<HTMLDivElement | null>(null)
   const prevListening = useRef(false)
+  const assistantCompletedRef = useRef(false)
+  const userCompletedRef = useRef(false)
 
   const available = useMemo(() => storyMeta.filter((s) => s.difficulty === selectedDifficulty), [selectedDifficulty])
   const currentScene: StoryScene | null = useMemo(() => {
@@ -68,16 +70,21 @@ export default function CYOA({voices, audioRef}: Props) {
 
   // Story-aware realtime connection
   const storySystemPrompt = useMemo(() => {
-    if (!story || !currentScene) return undefined
+    if (!story) return undefined
     
-    return `CURRENT STORY CONTEXT:
-- You are ${story.character.name}: ${story.character.personality}
-- Setting: ${story.setting}  
-- Current Scene: "${currentScene.narrative}"
-- Language Focus: ${currentScene.language_focus?.join(', ') || 'conversation'}
+    const basePrompt = `STORY CONTEXT:
+- Setting: ${story.setting}
 - User Level: ${story.difficulty}
 
-ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedback when the user uses new vocabulary or grammar correctly (e.g., "¡Qué bien que uses el subjuntivo!"). Guide conversation to naturally progress this story scene. When the scene feels complete, ask "¿Qué quieres hacer ahora?" to signal the user can generate the next scene.`
+ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or grammar correctly (e.g., "¡Qué bien que uses el subjuntivo!"). Guide conversation to naturally progress this story scene. When the scene feels complete, ask "¿Qué quieres hacer ahora?" to signal the user can generate the next scene.`
+
+    if (currentScene) {
+      return `${basePrompt}
+- Current Scene: "${currentScene.narrative}"
+- Language Focus: ${currentScene.language_focus?.join(', ') || 'conversation'}`
+    }
+    
+    return basePrompt
   }, [story, currentScene])
 
   const storyRealtime = useRealtime(story?.character.id || "sofia", storySystemPrompt)
@@ -145,38 +152,59 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
 
   // Assistant stream subscription
   useEffect(() => {
+    console.log('Setting up assistant response listeners')
+    assistantCompletedRef.current = false
+    
     const offDelta = storyRealtime.onTextDelta((delta) => {
+      console.log('Assistant response delta:', delta)
       setAssistantStream((prev) => prev + delta)
     })
     const offCompleted = storyRealtime.onCompleted(() => {
-      const finalText = assistantStream.trim()
-      if (finalText) setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
-      setAssistantStream("")
+      if (assistantCompletedRef.current) return
+      assistantCompletedRef.current = true
+      setAssistantStream((currentStream) => {
+        const finalText = currentStream.trim()
+        console.log('Assistant response completed:', finalText)
+        if (finalText) {
+          setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
+        }
+        return ""
+      })
     })
     return () => {
       offDelta()
       offCompleted()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storyRealtime.onTextDelta, storyRealtime.onCompleted, assistantStream])
+  }, [storyRealtime, assistantCompletedRef])
 
   // User stream subscription (server-side transcription of your speech)
   useEffect(() => {
     if (!storyRealtime.onUserTextDelta || !storyRealtime.onUserCompleted) return
+    
+    console.log('Setting up voice transcription listeners')
+    userCompletedRef.current = false
+    
     const offUserDelta = storyRealtime.onUserTextDelta((delta) => {
+      console.log('Voice transcription delta:', delta)
       setUserStream((prev) => prev + delta)
     })
     const offUserCompleted = storyRealtime.onUserCompleted(() => {
-      const finalText = userStream.trim()
-      if (finalText) setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: finalText }])
-      setUserStream("")
+      if (userCompletedRef.current) return
+      userCompletedRef.current = true
+      setUserStream((currentStream) => {
+        const finalText = currentStream.trim()
+        console.log('Voice transcription completed:', finalText)
+        if (finalText) {
+          setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: finalText }])
+        }
+        return ""
+      })
     })
     return () => {
       offUserDelta()
       offUserCompleted()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [storyRealtime.onUserTextDelta, storyRealtime.onUserCompleted, userStream])
+  }, [storyRealtime, userCompletedRef])
 
   const lastUserText = useMemo(() => speech.transcript.trim(), [speech.transcript])
 
@@ -354,6 +382,28 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
   const maxAttempts = currentScene?.assessment?.maxAttempts ?? 3
   const canContinue = !isGated || assessResult?.ok || attempt >= maxAttempts
 
+  // Allow choice buttons if not generating and either no assessment or assessment passed
+  const canMakeChoice = !isGenerating && canContinue
+  
+  // Debug logging
+  console.log('CYOA Debug:', {
+    isGenerating,
+    isGated,
+    assessResult: !!assessResult,
+    attempt,
+    maxAttempts,
+    canContinue,
+    canMakeChoice,
+    connected: storyRealtime.state.connected,
+    isServerListening: storyRealtime.state.isServerListening,
+    isProcessing: storyRealtime.state.isProcessing,
+    error: storyRealtime.state.error,
+    storySystemPrompt: !!storySystemPrompt,
+    messagesCount: messages.length,
+    userStream: userStream,
+    assistantStream: assistantStream
+  })
+
   // If no story selected, show story selection
   if (!story) {
     return (
@@ -400,7 +450,7 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
           
           <div className="rounded-xl border bg-white/80 overflow-hidden flex-1 flex flex-col">
             {/* Character/Scene image section */}
-            <div className="h-64 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0 p-4">
+            <div className="h-128 bg-gradient-to-r from-amber-50 to-orange-50 flex items-center justify-center flex-shrink-0 p-4">
               <div className="aspect-square h-full w-full max-w-full max-h-full">
                 {/* Show generated scene image if available, otherwise character image */}
                 {currentScene?.image_url ? (
@@ -503,14 +553,19 @@ ROLE: Stay in character as ${story.character.name}. Provide gentle Spanish feedb
                   currentScene?.choices.map((c) => (
                     <button
                       key={c.id}
-                      onClick={() => canContinue && handleChoice(c.id)}
-                      className={`px-4 py-2 rounded-full border bg-white transition text-sm ${!canContinue ? "opacity-50 cursor-not-allowed" : "hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 border-blue-200"}`}
-                      disabled={isGenerating}
+                      onClick={() => {
+                        console.log('Button clicked!', c.label, { isGenerating })
+                        handleChoice(c.id)
+                      }}
+                      className="px-4 py-2 rounded-full border bg-white transition text-sm hover:shadow-md hover:scale-[1.02] hover:bg-blue-50 border-blue-200"
                     >
                       {c.label}
                     </button>
                   ))
                 )}
+
+                {/*disabled={!canMakeChoice} canMakeChoice && */}
+                      {/*${!canMakeChoice ? "opacity-50 cursor-not-allowed" :}*/}
               </div>
 
               {currentScene?.choices.length === 0 && (

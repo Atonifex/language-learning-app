@@ -15,7 +15,7 @@
         "character_image": "/stories_and_characters/barcelona_barista/barcelona_barista_square.png"
       },
       "choices": [
-        { "id": "order-simple", "label": "Un café con leche, por favor.", "tags": ["ordering"], "next": "cafe-2" },
+        { "id": "order-simple", "label": "Un café americano, por favor.", "tags": ["ordering"], "next": "cafe-2" },
         { "id": "ask-recommend", "label": "¿Qué me recomiendas?", "tags": ["questions"], "next": "cafe-3" }
       ]
     },
@@ -39,7 +39,7 @@
       "language_focus": ["suggestions", "preferences"],
       "image_prompt_seed": "barista suggesting drinks, cozy counter",
       "media_assets": {
-        "character_image": "/stories_and_characters/barcelona_barista/barcelona_barista_with_sandwich.png"
+        "character_image": "/stories_and_characters/barcelona_barista/barcelona_barista_square.png"
       },
       "choices": [
         { "id": "pick-cortado", "label": "Voy con un cortado.", "tags": ["ordering"], "next": "cafe-2" },

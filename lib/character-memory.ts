@@ -1,4 +1,20 @@
 // lib/character-memory.ts
+import type { AssessResponse } from "./types"
+
+// Type for fact data structure
+type FactData = {
+  fact: string
+  confidence: number
+  lastSeen: Date
+}
+
+// Type for scene data used in memory updates
+type SceneData = {
+  narrative: string
+  userChoice: string
+  assessmentResult?: AssessResponse
+}
+
 export type CharacterMemory = {
   userId: string
   characterId: string
@@ -41,7 +57,7 @@ export async function getCharacterMemory(
     if (stored) {
       const parsed = JSON.parse(stored)
       // Convert date strings back to Date objects
-      parsed.facts = parsed.facts.map((f: any) => ({
+      parsed.facts = parsed.facts.map((f: FactData & { lastSeen: string }) => ({
         ...f,
         lastSeen: new Date(f.lastSeen)
       }))
@@ -85,11 +101,7 @@ export async function saveCharacterMemory(memory: CharacterMemory): Promise<void
 }
 
 // Extract facts from scene data using AI
-export async function extractFacts(sceneData: {
-  narrative: string
-  userChoice: string
-  assessmentResult?: any
-}): Promise<Array<{ fact: string; confidence: number; lastSeen: Date }>> {
+export async function extractFacts(sceneData: SceneData): Promise<FactData[]> {
   try {
     const response = await fetch('/api/extract-facts', {
       method: 'POST',
@@ -115,11 +127,7 @@ export async function extractFacts(sceneData: {
 }
 
 // Simple local fact extraction as fallback
-function extractFactsLocally(sceneData: {
-  narrative: string
-  userChoice: string
-  assessmentResult?: any
-}): Array<{ fact: string; confidence: number; lastSeen: Date }> {
+function extractFactsLocally(sceneData: SceneData): FactData[] {
   const facts: string[] = []
   
   // Extract from user choice
@@ -138,7 +146,7 @@ function extractFactsLocally(sceneData: {
   // Extract from assessment
   if (sceneData.assessmentResult?.ok) {
     facts.push('User is making progress in Spanish')
-  } else if (sceneData.assessmentResult?.score < 50) {
+  } else if (sceneData.assessmentResult && sceneData.assessmentResult.score < 50) {
     facts.push('User needs more practice with speaking')
   }
   
@@ -150,11 +158,7 @@ function extractFactsLocally(sceneData: {
 }
 
 // Calculate relationship change based on interaction
-export function calculateRelationshipChange(sceneData: {
-  narrative: string
-  userChoice: string
-  assessmentResult?: any
-}): number {
+export function calculateRelationshipChange(sceneData: SceneData): number {
   let delta = 1 // Base interaction bonus
   
   // Positive choices
@@ -169,7 +173,7 @@ export function calculateRelationshipChange(sceneData: {
   // Assessment performance
   if (sceneData.assessmentResult?.ok) {
     delta += 3 // Successful assessment
-  } else if (sceneData.assessmentResult?.score > 70) {
+  } else if (sceneData.assessmentResult && sceneData.assessmentResult.score > 70) {
     delta += 1 // Good attempt
   }
   
@@ -183,9 +187,9 @@ export function calculateRelationshipChange(sceneData: {
 
 // Merge new facts with existing facts
 export function mergeFacts(
-  existingFacts: Array<{ fact: string; confidence: number; lastSeen: Date }>,
-  newFacts: Array<{ fact: string; confidence: number; lastSeen: Date }>
-): Array<{ fact: string; confidence: number; lastSeen: Date }> {
+  existingFacts: FactData[],
+  newFacts: FactData[]
+): FactData[] {
   const merged = [...existingFacts]
   
   for (const newFact of newFacts) {
@@ -234,7 +238,7 @@ function areSimilarFacts(fact1: string, fact2: string): boolean {
 // Update learning progress based on assessment results
 export function updateLearningProgress(
   currentLearning: { strengths: string[]; struggles: string[]; lastAssessmentScore: number },
-  assessmentResult?: any
+  assessmentResult?: AssessResponse
 ): { strengths: string[]; struggles: string[]; lastAssessmentScore: number } {
   if (!assessmentResult) {
     return currentLearning
@@ -243,22 +247,19 @@ export function updateLearningProgress(
   const updated = { ...currentLearning }
   updated.lastAssessmentScore = assessmentResult.score || 0
   
-  // Update strengths and struggles based on assessment
-  if (assessmentResult.ok && assessmentResult.tags) {
+  // Update strengths and struggles based on assessment type
+  const assessmentType = assessmentResult.type
+  if (assessmentResult.ok && assessmentType) {
     // Add to strengths
-    for (const tag of assessmentResult.tags) {
-      if (!updated.strengths.includes(tag)) {
-        updated.strengths.push(tag)
-      }
-      // Remove from struggles if it was there
-      updated.struggles = updated.struggles.filter(s => s !== tag)
+    if (!updated.strengths.includes(assessmentType)) {
+      updated.strengths.push(assessmentType)
     }
-  } else if (assessmentResult.tags) {
+    // Remove from struggles if it was there
+    updated.struggles = updated.struggles.filter(s => s !== assessmentType)
+  } else if (!assessmentResult.ok && assessmentType) {
     // Add to struggles
-    for (const tag of assessmentResult.tags) {
-      if (!updated.struggles.includes(tag) && !updated.strengths.includes(tag)) {
-        updated.struggles.push(tag)
-      }
+    if (!updated.struggles.includes(assessmentType) && !updated.strengths.includes(assessmentType)) {
+      updated.struggles.push(assessmentType)
     }
   }
   
@@ -273,11 +274,7 @@ export function updateLearningProgress(
 export async function updateCharacterMemory(
   userId: string,
   characterId: string, 
-  sceneData: {
-    narrative: string
-    userChoice: string
-    assessmentResult?: any
-  }
+  sceneData: SceneData
 ): Promise<CharacterMemory> {
   const current = await getCharacterMemory(userId, characterId)
   

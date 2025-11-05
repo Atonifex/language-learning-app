@@ -1,7 +1,14 @@
 import { NextResponse } from "next/server"
-import { GoogleGenerativeAI } from "@google/generative-ai"
+import { GoogleGenerativeAI, type Part } from "@google/generative-ai"
 import * as fs from "node:fs/promises"
 import * as path from "path"
+
+// Type definitions for the API
+type Message = {
+  id: string
+  role: "user" | "assistant"
+  content: string
+}
 
 export async function POST(request: Request) {
   const apiKey = process.env.GEMINI_API_KEY
@@ -34,7 +41,7 @@ export async function POST(request: Request) {
         Choice tags: ${userChoice.tags?.join(', ') || 'none'}
 
         RECENT CONVERSATION:
-        ${chatHistory.slice(-4).map((m: any) => `${m.role}: ${m.content}`).join('\n')}
+        ${chatHistory.slice(-4).map((m: Message) => `${m.role}: ${m.content}`).join('\n')}
 
         TASK: Generate the next scene in JSON format that naturally follows from the user's choice, last scene's conversation, and overall narrative direction:
 
@@ -90,7 +97,7 @@ export async function POST(request: Request) {
     }
 
     // Prepare content for Gemini
-    const parts: any[] = [{ text: sceneGenerationPrompt }]
+    const parts: Part[] = [{ text: sceneGenerationPrompt }]
     if (characterImageData) {
       parts.push({
         inlineData: {

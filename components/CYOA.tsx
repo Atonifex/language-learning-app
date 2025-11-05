@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState } from "react"
-import type { Story, StoryRun, StoryScene } from "@/lib/story-engine"
+import type { Story, StoryRun, StoryScene, StoryChoice, Character } from "@/lib/story-engine"
 import { loadStory, startRun, getScene, applyChoice } from "@/lib/story-engine"
 import type { AssessResponse } from "@/lib/types"
 import { useSpeechRecognition } from "@/hooks/use-speech-recognition"
@@ -91,9 +91,9 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
 
   // Generate enhanced image prompt
   const generateImagePrompt = (
-    choice: any, 
+    choice: StoryChoice, 
     chatHistory: Message[], 
-    character: any,
+    character: Character,
     setting: string,
     sceneHistory: string
   ) => {
@@ -309,7 +309,7 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
   }
 
   // Generate new scene from user choice
-  const generateSceneFromChoice = async (choice: any, chatHistory: Message[]) => {
+  const generateSceneFromChoice = async (choice: StoryChoice, chatHistory: Message[]) => {
     if (!story || !currentScene) return
     
     setIsGenerating(true)

@@ -6,7 +6,7 @@
   "character": {
     "id": "sofia",
     "name": "Sofía",
-    "image": "/stories_and_characters/barcelona_barista_square.png",
+    "image": "/stories_and_characters/barcelona_barista/barcelona_barista_square.png",
     "personality": "Art student, flirty, coffee enthusiast, warm and welcoming"
   },
   "scenes": [

@@ -199,7 +199,9 @@ export function useRealtime(personaId: string, storySystemPrompt?: string) {
 			await pc.setLocalDescription(offer)
 			console.log("[realtime] local description set")
 
-			const baseUrl = "https://api.openai.com/v1/realtime?model=gpt-4o-realtime-preview-2024-12-17"
+			const baseUrl = "https://api.openai.com/v1/realtime?model=gpt-realtime-mini"
+			//OLD: const baseUrl = "https://api.openai.com/v1/realtime?model=gpt-realtime-mini", //gpt-realtime and mini were release in October 2025. Realtime is 8x more expensive but more powerful.
+
 			const sdpRes = await fetch(baseUrl, {
 				method: "POST",
 				headers: {

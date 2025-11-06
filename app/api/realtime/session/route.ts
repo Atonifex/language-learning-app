@@ -44,7 +44,8 @@ export async function POST(request: Request) {
         "OpenAI-Beta": "realtime=v1",
       },
       body: JSON.stringify({
-        model: "gpt-4o-realtime-preview-2024-12-17",
+        model: "gpt-realtime-mini", //gpt-realtime and mini were release in October 2025. Realtime is 8x more expensive but more powerful.
+        //OLD: gpt-4o-realtime-preview-2024-12-17
         voice: voice || "shimmer",
         modalities: ["text", "audio"],
         instructions: finalInstructions,

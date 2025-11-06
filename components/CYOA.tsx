@@ -72,16 +72,24 @@ export default function CYOA({voices, audioRef}: Props) {
   const storySystemPrompt = useMemo(() => {
     if (!story) return undefined
     
-    const basePrompt = `STORY CONTEXT:
-- Setting: ${story.setting}
-- User Level: ${story.difficulty}
+    // Create a natural, immersive prompt that helps the character stay in role
+    // Focus on being the character in the scene, not a language teacher
+    const basePrompt = `You are ${story.character.name}, a real person in this story. You are ${story.character.personality || 'friendly and engaging'}. 
 
-ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or grammar correctly (e.g., "¡Qué bien que uses el subjuntivo!"). Guide conversation to naturally progress this story scene. When the scene feels complete, ask "¿Qué quieres hacer ahora?" to signal the user can generate the next scene.`
+You are currently in: ${story.setting}
+The user is learning Spanish at a ${story.difficulty} level, so speak naturally but adjust your vocabulary complexity if needed.
+
+IMPORTANT: Stay in character as ${story.character.name}. Don't break character by saying you're a virtual guide or AI. You are ${story.character.name}, a real person in this world. If the user wants to roleplay scenarios (like going on a date, having a conversation, etc.), go along with it naturally. This is a language learning exercise where immersion and natural conversation are key.
+
+You can naturally provide gentle, encouraging feedback when the user uses Spanish well (like "¡Qué bien que uses el subjuntivo!"), but keep it brief and conversational. Don't make it feel like a formal lesson.
+
+When the conversation reaches a natural transition point, you can ask "¿Qué quieres hacer ahora?" to see if the user wants to continue the story.`
 
     if (currentScene) {
       return `${basePrompt}
-- Current Scene: "${currentScene.narrative}"
-- Language Focus: ${currentScene.language_focus?.join(', ') || 'conversation'}`
+
+Current situation: ${currentScene.narrative}
+${currentScene.language_focus?.length ? `You might naturally incorporate: ${currentScene.language_focus.join(', ')}` : ''}`
     }
     
     return basePrompt
@@ -157,16 +165,31 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
     
     const offDelta = storyRealtime.onTextDelta((delta) => {
       console.log('Assistant response delta:', delta)
+      // Reset completion flag when new text starts coming in
+      if (delta && assistantCompletedRef.current) {
+        assistantCompletedRef.current = false
+      }
       setAssistantStream((prev) => prev + delta)
     })
     const offCompleted = storyRealtime.onCompleted(() => {
-      if (assistantCompletedRef.current) return
+      if (assistantCompletedRef.current) {
+        console.log('Assistant response already processed, ignoring duplicate completion')
+        return
+      }
       assistantCompletedRef.current = true
       setAssistantStream((currentStream) => {
         const finalText = currentStream.trim()
         console.log('Assistant response completed:', finalText)
         if (finalText) {
-          setMessages((m) => [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }])
+          // Check for duplicate message before adding
+          setMessages((m) => {
+            const lastMessage = m[m.length - 1]
+            if (lastMessage?.role === "assistant" && lastMessage?.content === finalText) {
+              console.log('Duplicate assistant message detected, skipping')
+              return m
+            }
+            return [...m, { id: crypto.randomUUID(), role: "assistant", content: finalText }]
+          })
         }
         return ""
       })
@@ -186,16 +209,31 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
     
     const offUserDelta = storyRealtime.onUserTextDelta((delta) => {
       console.log('Voice transcription delta:', delta)
+      // Reset completion flag when new text starts coming in
+      if (delta && userCompletedRef.current) {
+        userCompletedRef.current = false
+      }
       setUserStream((prev) => prev + delta)
     })
     const offUserCompleted = storyRealtime.onUserCompleted(() => {
-      if (userCompletedRef.current) return
+      if (userCompletedRef.current) {
+        console.log('User transcription already processed, ignoring duplicate completion')
+        return
+      }
       userCompletedRef.current = true
       setUserStream((currentStream) => {
         const finalText = currentStream.trim()
         console.log('Voice transcription completed:', finalText)
         if (finalText) {
-          setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: finalText }])
+          // Check for duplicate message before adding
+          setMessages((m) => {
+            const lastMessage = m[m.length - 1]
+            if (lastMessage?.role === "user" && lastMessage?.content === finalText) {
+              console.log('Duplicate user message detected, skipping')
+              return m
+            }
+            return [...m, { id: crypto.randomUUID(), role: "user", content: finalText }]
+          })
         }
         return ""
       })
@@ -209,19 +247,20 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
   const lastUserText = useMemo(() => speech.transcript.trim(), [speech.transcript])
 
   // Auto-trigger after mic stop
+  // NOTE: We rely on server-side transcription (Realtime API) for voice input, so we don't
+  // add browser transcript to messages to avoid duplication. The server transcription
+  // handles adding the user message automatically.
   useEffect(() => {
     if (prevListening.current && !speech.listening && storyRealtime.state.connected) {
+      // Server-side transcription will handle creating the response automatically via turn detection
+      // We only need to trigger response creation if server transcription isn't working
       if (storyRealtime.createResponseNow) storyRealtime.createResponseNow()
-      // If browser transcript present, optionally also send via text lane
-      if (autoSend && lastUserText) {
-        const t = lastUserText
-        setMessages((m) => [...m, { id: crypto.randomUUID(), role: "user", content: t }])
-        storyRealtime.sendTextAndStartResponse(t)
-      }
+      // Browser transcript is only used as fallback if server transcription failed
+      // We don't add it to messages here to avoid duplication with server transcription
     }
     prevListening.current = speech.listening
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [speech.listening, autoSend, lastUserText, storyRealtime.state.connected, storyRealtime.createResponseNow])
+  }, [speech.listening, storyRealtime.state.connected, storyRealtime.createResponseNow])
 
   // Load story when selected
   useEffect(() => {
@@ -295,30 +334,69 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
 
   // Handle choice selection - now triggers scene generation!
   const handleChoice = async (choiceId: string) => {
-    if (!story || !run || !currentScene || isGenerating) return
+    console.log('[handleChoice] Called with choiceId:', choiceId)
+    console.log('[handleChoice] State check:', { story: !!story, run: !!run, currentScene: !!currentScene, isGenerating })
+    
+    if (!story || !run || !currentScene || isGenerating) {
+      console.log('[handleChoice] Early return - missing required state')
+      return
+    }
     
     const choice = currentScene.choices.find(c => c.id === choiceId)
-    if (!choice) return
+    if (!choice) {
+      console.log('[handleChoice] Choice not found:', choiceId)
+      return
+    }
     
-    // Apply choice to current run
+    console.log('[handleChoice] Found choice:', choice.label)
+    
+    // Store current scene data BEFORE updating run (to avoid stale state issues)
+    const sceneToUse = currentScene
+    const runToUse = run
+    
+    // Apply choice to current run (but don't wait for state update)
     const newRun = applyChoice(story, run, choiceId)
     setRun(newRun)
     
     // 🚀 Generate next scene based on choice + conversation
-    await generateSceneFromChoice(choice, messages.slice(-10))
+    // Use the stored scene/run values instead of relying on state that might be stale
+    console.log('[handleChoice] Calling generateSceneFromChoice with', messages.length, 'messages')
+    await generateSceneFromChoice(choice, messages.slice(-10), sceneToUse, runToUse)
   }
 
   // Generate new scene from user choice
-  const generateSceneFromChoice = async (choice: StoryChoice, chatHistory: Message[]) => {
-    if (!story || !currentScene) return
+  const generateSceneFromChoice = async (
+    choice: StoryChoice, 
+    chatHistory: Message[],
+    sceneOverride?: StoryScene,
+    runOverride?: StoryRun
+  ) => {
+    console.log('[generateSceneFromChoice] Called')
+    // Use override values if provided, otherwise use current state
+    const sceneToUse = sceneOverride || currentScene
+    const runToUse = runOverride || run
+    console.log('[generateSceneFromChoice] State check:', { 
+      story: !!story, 
+      currentScene: !!sceneToUse, 
+      run: !!runToUse,
+      usingOverride: !!(sceneOverride || runOverride)
+    })
     
+    if (!story || !sceneToUse) {
+      console.log('[generateSceneFromChoice] Early return - missing story or currentScene')
+      return
+    }
+    
+    console.log('[generateSceneFromChoice] Setting isGenerating to true')
     setIsGenerating(true)
     
     try {
-      // Build comprehensive context
-      const sceneHistory = buildSceneHistory(story, run!)
+      console.log('[generateSceneFromChoice] Building context...')
+      // Build comprehensive context using the provided scene/run
+      const sceneHistory = buildSceneHistory(story, runToUse!)
       const imagePrompt = generateImagePrompt(choice, chatHistory, story.character, story.setting, sceneHistory)
       
+      console.log('[generateSceneFromChoice] Calling API...')
       // Call API with all context
       const response = await fetch('/api/generate-scene-with-image', {
         method: 'POST',
@@ -328,7 +406,7 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
             title: story.title,
             character: story.character,
             setting: story.setting,
-            currentScene: currentScene.narrative,
+            currentScene: sceneToUse.narrative,
             sceneHistory
           },
           userChoice: choice,
@@ -338,34 +416,57 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
         })
       })
       
+      console.log('[generateSceneFromChoice] API response status:', response.status, response.ok)
+      
       if (!response.ok) {
-        throw new Error(`API error: ${response.status}`)
+        const errorText = await response.text()
+        console.error('[generateSceneFromChoice] API error response:', errorText)
+        throw new Error(`API error: ${response.status} - ${errorText}`)
       }
       
-      const { newScene, imageUrl } = await response.json()
+      console.log('[generateSceneFromChoice] Parsing response...')
+      const responseData = await response.json()
+      console.log('[generateSceneFromChoice] Full response data:', JSON.stringify(responseData, null, 2))
+      const { newScene, imageUrl } = responseData
+      console.log('[generateSceneFromChoice] Got response:', { 
+        hasScene: !!newScene, 
+        hasImage: !!imageUrl,
+        imageUrl: imageUrl,
+        sceneId: newScene?.id,
+        sceneNarrative: newScene?.narrative?.substring(0, 100)
+      })
       
       if (newScene) {
+        console.log('[generateSceneFromChoice] Adding new scene to story...')
         // Add to story and update state
         const updatedStory = addSceneToStory(story, newScene)
         setStory(updatedStory)
         
         // Update run to point to new scene
         const updatedRun = {
-          ...run!,
+          ...runToUse!,
           currentSceneId: newScene.id,
-          history: [...run!.history, { sceneId: currentScene.id, choiceId: choice.id }]
+          history: [...runToUse!.history, { sceneId: sceneToUse.id, choiceId: choice.id }]
         }
         setRun(updatedRun)
         
+        console.log('[generateSceneFromChoice] Scene added successfully, resetting chat')
         // Reset chat and generation state
         setMessages([])
         setUserMessageCount(0)
+      } else {
+        console.warn('[generateSceneFromChoice] No scene in response')
       }
       
     } catch (error) {
-      console.error('Scene generation failed:', error)
+      console.error('[generateSceneFromChoice] Error:', error)
+      if (error instanceof Error) {
+        console.error('[generateSceneFromChoice] Error message:', error.message)
+        console.error('[generateSceneFromChoice] Error stack:', error.stack)
+      }
       // TODO: Show user-friendly error message
     } finally {
+      console.log('[generateSceneFromChoice] Setting isGenerating to false')
       setIsGenerating(false)
     }
   }

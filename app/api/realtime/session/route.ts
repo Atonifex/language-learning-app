@@ -20,8 +20,10 @@ export async function POST(request: Request) {
   const persona: Persona = (defaultPersonas as Persona[]).find((p: Persona) => p.id === personaId) ?? defaultPersonas[0]
   
   // Combine persona prompt with story context if provided
+  // When story context exists, it should override/enhance the persona prompt naturally
+  // The story prompt already contains character instructions, so we prioritize it
   const finalInstructions = storySystemPrompt 
-    ? `${persona.systemPrompt}\n\nSTORY CONTEXT:\n${storySystemPrompt}`
+    ? storySystemPrompt
     : persona.systemPrompt
     
   // Debug logging

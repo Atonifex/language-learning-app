@@ -39,8 +39,7 @@ export async function POST(request: Request) {
     console.log(`Choice tags: ${userChoice.tags?.join(', ') || 'none'}`)
     console.log(`Recent Conversation: ${chatHistory.slice(-4).map((m: Message) => `${m.role}: ${m.content}`).join('\n')}`)
 
-    // Build comprehensive scene generation prompt
-    // Use narrative, descriptive prompts for better Gemini image generation
+    // Build scene JSON generation prompt (text only)
     const sceneGenerationPrompt = `You are a creative Spanish language learning story generator.
 
 STORY CONTEXT:
@@ -56,9 +55,8 @@ Choice tags: ${userChoice.tags?.join(', ') || 'none'}
 RECENT CONVERSATION:
 ${chatHistory.slice(-4).map((m: Message) => `${m.role}: ${m.content}`).join('\n')}
 
-TASK: Generate both the scene JSON and a photorealistic image.
+TASK: Generate the next scene in JSON format that naturally follows from the user's choice:
 
-First, provide the JSON scene data:
 {
   "id": "generated-${Date.now()}",
   "narrative": "Spanish narrative text (2-3 sentences) showing the natural progression after the user's choice",
@@ -88,112 +86,86 @@ First, provide the JSON scene data:
   "isGenerated": true
 }
 
-After providing the JSON, generate a photorealistic image based on this detailed description:
-
-${imagePrompt}
-
-Generate this image now.
-
-IMPORTANT RULES:
-- Build naturally on the user's choice and conversation
-- Keep narrative engaging and advance the relationship with ${storyContext.character.name}
-- Make choices feel meaningful and lead to different outcomes
-- Include appropriate Spanish difficulty level
-- Reference previous scenes and choices when relevant
-- Create an exciting story progression that opens new possibilities
-- The image should be photorealistic with natural lighting and authentic details
-- Show the character ${storyContext.character.name} in the scene with appropriate expression and setting`
-
-    // Read existing character image
-    let characterImageData = null
-    if (existingCharacterImage) {
-      try {
-        const imagePath = path.join(process.cwd(), 'public', existingCharacterImage)
-        const imageBuffer = await fs.readFile(imagePath)
-        characterImageData = imageBuffer.toString('base64')
-      } catch (error) {
-        console.warn('Could not read character image:', error)
-      }
-    }
-
-    // Prepare content for Gemini
-    const parts: Part[] = [{ text: sceneGenerationPrompt }]
-    if (characterImageData) {
-      parts.push({
-        inlineData: {
-          mimeType: "image/png",
-          data: characterImageData,
-        },
-      })
-    }
+Respond with ONLY the JSON object, no additional text.`
 
     const model = genAI.getGenerativeModel({ 
-      model: "gemini-2.5-flash-image" // Using latest model
+      model: "gemini-2.5-flash-image"
     })
 
-    // Generate content - Gemini will automatically return both text and image
-    // when the prompt requests it (which we do in the prompt)
-    const result = await model.generateContent({
-      contents: [{ 
-        role: "user",
-        parts 
-      }]
-    })
-
-    const response = await result.response
-    const candidates = response.candidates
-
-    if (!candidates || candidates.length === 0) {
-      throw new Error("No response from Gemini")
+    // Step 1: Generate scene JSON (text only)
+    console.log('[API] Generating scene JSON...')
+    const sceneResult = await model.generateContent(sceneGenerationPrompt)
+    
+    const sceneResponse = sceneResult.response
+    const sceneCandidates = sceneResponse.candidates
+    
+    if (!sceneCandidates || sceneCandidates.length === 0) {
+      throw new Error("No response from Gemini for scene generation")
     }
 
     let newScene = null
-    let imageBase64 = null
-
-    // Extract text and image from response
-    console.log('[API] Gemini response parts count:', candidates[0].content.parts.length)
-    console.log('[API] Gemini response parts:', candidates[0].content.parts.map(p => ({ 
-      hasText: !!p.text, 
-      hasInlineData: !!p.inlineData,
-      hasFunctionCall: !!p.functionCall,
-      mimeType: p.inlineData?.mimeType,
-      textLength: p.text?.length,
-      textPreview: p.text?.substring(0, 200)
-    })))
-    
-    for (const part of candidates[0].content.parts) {
+    // Extract JSON from text response
+    for (const part of sceneCandidates[0].content.parts) {
       if (part.text) {
-        console.log('[API] Processing text part, length:', part.text.length)
+        console.log('[API] Processing scene text, length:', part.text.length)
         try {
-          // Extract JSON from the text response
           const jsonMatch = part.text.match(/\{[\s\S]*\}/)
           if (jsonMatch) {
             console.log('[API] Found JSON in text, parsing...')
             newScene = JSON.parse(jsonMatch[0])
             console.log('[API] Scene parsed successfully, id:', newScene?.id)
-          } else {
-            console.warn('[API] No JSON found in text response')
           }
         } catch (error) {
           console.error('[API] Failed to parse scene JSON:', error)
         }
-      } else if (part.inlineData) {
-        console.log('[API] Found inline data (image)! MIME type:', part.inlineData.mimeType)
-        console.log('[API] Image data length:', part.inlineData.data?.length)
-        imageBase64 = part.inlineData.data
-      } else {
-        console.log('[API] Part has unknown type:', Object.keys(part))
       }
-    }
-    
-    console.log('[API] Final extraction - Scene parsed:', !!newScene, 'Image found:', !!imageBase64)
-    if (newScene) {
-      console.log('[API] Scene details:', { id: newScene.id, narrative: newScene.narrative?.substring(0, 100) })
     }
 
     if (!newScene) {
       throw new Error("Could not generate scene")
     }
+
+    // Step 2: Build enhanced image prompt using the ACTUAL generated scene narrative
+    // Use a simple, flowing narrative style (like docs examples) instead of structured sections
+    // This ensures the image matches what actually happened in the scene
+    const enhancedImagePrompt = `Create a photorealistic image of ${storyContext.character.name}, a ${storyContext.character.personality} ${storyContext.setting}. ${newScene.narrative} The scene should be a medium shot showing ${storyContext.character.name} and the ${storyContext.setting} environment with warm, natural lighting. Square format, photorealistic style.`
+
+    // Step 3: Generate image with the enhanced prompt that includes the actual scene
+    console.log('[API] Generating image with prompt:', enhancedImagePrompt)
+    console.log('[API] Prompt length:', enhancedImagePrompt.length)
+    const imageResult = await model.generateContent(enhancedImagePrompt)
+    
+    const imageResponse = imageResult.response
+    const imageCandidates = imageResponse.candidates
+    
+    let imageBase64 = null
+    if (imageCandidates && imageCandidates.length > 0) {
+      console.log('[API] Image response parts count:', imageCandidates[0].content.parts.length)
+      console.log('[API] Image response parts details:', imageCandidates[0].content.parts.map(p => ({
+        hasText: !!p.text,
+        hasInlineData: !!p.inlineData,
+        hasFunctionCall: !!p.functionCall,
+        keys: Object.keys(p),
+        textPreview: p.text?.substring(0, 100),
+        mimeType: p.inlineData?.mimeType
+      })))
+      
+      for (const part of imageCandidates[0].content.parts) {
+        if (part.inlineData) {
+          console.log('[API] ✅ Found inline data (image)! MIME type:', part.inlineData.mimeType)
+          console.log('[API] Image data length:', part.inlineData.data?.length)
+          imageBase64 = part.inlineData.data
+        } else if (part.text) {
+          console.log('[API] ❌ Image response has text instead of image:', part.text.substring(0, 200))
+        } else {
+          console.log('[API] ⚠️ Unknown part type:', Object.keys(part))
+        }
+      }
+    } else {
+      console.log('[API] ❌ No candidates in image response')
+    }
+    
+    console.log('[API] Final extraction - Scene parsed:', !!newScene, 'Image found:', !!imageBase64)
 
     // Save image locally if generated by Gemini
     let imageUrl = null

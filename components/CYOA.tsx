@@ -485,8 +485,13 @@ ROLE: Provide gentle Spanish feedback when the user uses new vocabulary or gramm
             
             <div className="p-6 flex-1 flex flex-col">
               <div className="mb-4">
-                <div className="text-sm text-gray-600 mb-2">
-                  {story.character.name} • {story.setting}
+                <div className="text-sm text-gray-600 mb-2 flex items-center justify-between">
+                  <span>{story.character.name} • {story.setting}</span>
+                  {currentScene?.isGenerated && (
+                    <span className="inline-flex items-center px-2 py-1 rounded-full text-xs bg-purple-100 text-purple-700 border border-purple-200">
+                      ✨ AI Generated
+                    </span>
+                  )}
                 </div>
                 {/*9/7/2025: If the chat on the right is working, maybe don't need this anymore
                 <div className="text-gray-800 whitespace-pre-wrap font-medium text-lg leading-relaxed">

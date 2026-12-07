@@ -12,6 +12,9 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(import.meta.dirname, "."), "server-only": path.resolve(import.meta.dirname, "tests/server-only-stub.ts") } },
   test: {
     environment: "jsdom",
+    // The container exports NODE_ENV=production, which makes React load its production
+    // build (no act(), so Testing Library breaks). Tests always run as "test".
+    env: { NODE_ENV: "test" },
     setupFiles: ["./tests/setup.ts"],
     include: ["**/*.test.ts", "**/*.test.tsx"],
     exclude: ["node_modules", ".next", "tests/e2e/**"],

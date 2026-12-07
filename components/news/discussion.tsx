@@ -144,7 +144,7 @@ export function Discussion({ item, version }: { item: NewsItem; version: GradedV
               <span aria-hidden className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gold-tint text-lg">📜</span>
               <div className="rounded-3xl rounded-tl-md border border-line bg-paper p-3">
                 <div className="flex items-start gap-2">
-                  <ZhText text={t.zh} size="md" />
+                  <ZhText starSource="news" text={t.zh} size="md" />
                   <button type="button" aria-label="Play" onClick={() => void speak(t.zh)} className="min-h-11 min-w-11 rounded-full text-lg hover:bg-canvas">🔊</button>
                 </div>
                 {showEn && <p className="mt-1 text-sm text-ink-soft">{t.en}</p>}
@@ -152,7 +152,7 @@ export function Discussion({ item, version }: { item: NewsItem; version: GradedV
             </div>
           ) : (
             <div key={i} className="ml-8 space-y-2">
-              <div className="rounded-3xl rounded-tr-md bg-accent-tint p-3 text-ink"><ZhText text={t.zh} size="md" /></div>
+              <div className="rounded-3xl rounded-tr-md bg-accent-tint p-3 text-ink"><ZhText starSource="news" text={t.zh} size="md" /></div>
               <TurnChips feedback={t.feedback ?? null} loading={t.loading} />
               {t.feedback === null && !t.loading && <p className="text-sm text-ink-soft">Feedback isn&apos;t available right now; the conversation still counts.</p>}
             </div>

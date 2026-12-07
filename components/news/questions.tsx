@@ -31,7 +31,7 @@ export function Questions({ item, version }: { item: NewsItem; version: GradedVe
           <div key={qi} className="rounded-3xl border border-line bg-paper p-4">
             <div className="mb-3 font-semibold text-ink">
               <span className="mr-2 text-ink-soft">{qi + 1}.</span>
-              <ZhText text={q.q} size="md" />
+              <ZhText starSource="news" text={q.q} size="md" />
             </div>
             <div className="grid gap-2">
               {q.options.map((opt, oi) => (

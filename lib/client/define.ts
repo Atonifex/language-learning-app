@@ -32,8 +32,13 @@ export function useDefinition(word: string) {
   return useQuery({ queryKey: ["define", word], queryFn: () => lookup(word), staleTime: Infinity });
 }
 
-/** Mark a word as wanted; the card factory picks up entries tagged "starred". */
-export async function starWord(word: string, def?: Definition): Promise<void> {
+/**
+ * Mark a word as wanted; the card factory picks up entries tagged "starred".
+ * `source` records where he met the word (story, news...), so Progress can show
+ * which reading feeds his vocabulary. An existing source (e.g. "pleco") wins,
+ * because the first place a word entered the lexicon is the useful one.
+ */
+export async function starWord(word: string, def?: Definition, source: LexiconEntry["source"] = "story"): Promise<void> {
   const existing = await db().lexicon.get(word);
   const entry: LexiconEntry = {
     zh: word,
@@ -42,7 +47,7 @@ export async function starWord(word: string, def?: Definition): Promise<void> {
     hsk: def?.hsk ?? existing?.hsk,
     traditional: def?.traditional ?? existing?.traditional,
     status: "learning",
-    source: existing?.source ?? "story",
+    source: existing?.source ?? source,
     categories: existing?.categories,
     tags: [...new Set([...(existing?.tags ?? []), "starred"])],
     updatedAt: new Date().toISOString(),

@@ -40,7 +40,7 @@ export function NewsReader({ item }: { item: NewsItem }) {
           <Chip>{TOPIC_LABEL[item.topic]}</Chip>
           {sample && <Chip tone="gold">Sample</Chip>}
         </div>
-        <h1><ZhText text={version.title} size="lg" className="font-bold leading-snug" /></h1>
+        <h1><ZhText starSource="news" text={version.title} size="lg" className="font-bold leading-snug" /></h1>
         <p className="text-sm text-ink-soft">
           {sample ? "Primer practice story (not a real report)" : `Retold by Primer from ${item.source}`} · {new Date(item.publishedAt).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}
         </p>
@@ -61,7 +61,7 @@ export function NewsReader({ item }: { item: NewsItem }) {
 
       <Card className="space-y-4">
         <div className="leading-loose">
-          <ZhText text={version.body} size="md" highlight={version.keyVocab.map((v) => v.zh)} />
+          <ZhText starSource="news" text={version.body} size="md" highlight={version.keyVocab.map((v) => v.zh)} />
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="secondary" size="sm" onClick={() => void speak(version.body)}>🔊 Listen</Button>
@@ -102,7 +102,7 @@ export function NewsReader({ item }: { item: NewsItem }) {
                 aria-label={starred.has(v.zh) ? `${v.zh} added` : `Make ${v.zh} a card`}
                 disabled={starred.has(v.zh)}
                 onClick={async () => {
-                  await starWord(v.zh, { zh: v.zh, pinyin: v.pinyin, en: v.en });
+                  await starWord(v.zh, { zh: v.zh, pinyin: v.pinyin, en: v.en }, "news");
                   setStarred((s) => new Set(s).add(v.zh));
                   haptic("good");
                   toast(`${v.zh} will become a card`, "good");

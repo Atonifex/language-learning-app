@@ -57,6 +57,17 @@ export function mockJudge(req: Judge): RawJudge {
   const scored = req.accepted.map((a) => ({ a, sim: similarity(normalizeZh(answer), normalizeZh(a)) })).sort((x, y) => y.sim - x.sim);
   const best = scored[0]!;
   const items = [...base.items];
+
+  // Pattern cards: the point is to use the target structure, and any sentence that
+  // does so cleanly is a right answer even when its content differs from the model
+  // answer (既然你来了，就… vs 既然下雨了，就…). Similarity alone rejected these.
+  if (req.targetPattern && errors.length === 0 && structuresUsed(answer).includes(req.targetPattern) && best.sim < 1) {
+    items.push({
+      category: "naturalness", severity: 3, confidence: 0.5, original: answer, corrected: best.a, natural: best.a,
+      explanation_en: "You used the target structure correctly. Here's the model answer for comparison.", acceptable_variants: [],
+    });
+    return { ...base, items, correct: true, score: Math.max(0.8, best.sim), acceptable_variants: [] };
+  }
   if (best.sim >= 0.75) {
     // Close but not identical, and no rule fired: likely a fine variant. Show the model
     // answer as a low-confidence suggestion only (the rules keep it from turning red).

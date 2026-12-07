@@ -13,14 +13,19 @@ import { useUi } from "@/lib/store/ui";
 import { Sheet, Button, haptic } from "@/components/ui/primitives";
 import { speak } from "@/lib/audio/speak";
 import { useDefinition, starWord } from "@/lib/client/define";
+import type { LexiconEntry } from "@/lib/local/db";
 
-export function ZhText({ text, className, highlight = [], pinyinMode, size = "md", onStar, defineEnabled = true }: {
+type LexiconSource = LexiconEntry["source"];
+
+export function ZhText({ text, className, highlight = [], pinyinMode, size = "md", onStar, defineEnabled = true, starSource = "story" }: {
   text: string;
   className?: string;
   highlight?: string[];
   pinyinMode?: "off" | "tap" | "always";
   size?: "sm" | "md" | "lg" | "xl";
   onStar?: (word: string) => void;
+  /** Where starred words are recorded as coming from (lexicon source). */
+  starSource?: LexiconSource;
   defineEnabled?: boolean;
 }) {
   const globalMode = useUi((s) => s.pinyinMode);
@@ -48,12 +53,12 @@ export function ZhText({ text, className, highlight = [], pinyinMode, size = "md
           );
         })}
       </span>
-      {selected && <DefineSheet word={selected} onClose={() => setSelected(null)} onStar={onStar} />}
+      {selected && <DefineSheet word={selected} onClose={() => setSelected(null)} onStar={onStar} source={starSource} />}
     </>
   );
 }
 
-function DefineSheet({ word, onClose, onStar }: { word: string; onClose: () => void; onStar?: (w: string) => void }) {
+function DefineSheet({ word, onClose, onStar, source }: { word: string; onClose: () => void; onStar?: (w: string) => void; source: LexiconSource }) {
   const { data, isLoading } = useDefinition(word);
   const [starred, setStarred] = useState(false);
   return (
@@ -69,7 +74,7 @@ function DefineSheet({ word, onClose, onStar }: { word: string; onClose: () => v
           variant={starred ? "good" : "primary"}
           className="w-full"
           onClick={async () => {
-            await starWord(word, data ?? undefined);
+            await starWord(word, data ?? undefined, source);
             onStar?.(word);
             setStarred(true);
             haptic("good");

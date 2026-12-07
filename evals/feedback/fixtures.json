@@ -1,0 +1,791 @@
+{
+  "description": "Feedback Engine eval fixtures (spec 6.6). seeded: utterances with one planted issue; categories lists the FeedbackItem categories that count as catching it; key is the expected error-log key (the mock's exact signature where the rule-based mock catches it, a descriptive key otherwise). mustNotFlag: correct, natural sentences (incl. regional and colloquial variants) that must come back green with no severity 1-2 items.",
+  "seeded": [
+    {
+      "id": "g01",
+      "kind": "grammar",
+      "text": "我去了商店昨天。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:去了商店昨天>昨天去了商店",
+      "note": "Time word at the end (English order)"
+    },
+    {
+      "id": "g02",
+      "kind": "grammar",
+      "text": "我们见面明天吧。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:见面明天>明天见面",
+      "note": "Time word after the verb"
+    },
+    {
+      "id": "g03",
+      "kind": "grammar",
+      "text": "我工作在北京。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:工作在北京>在北京工作",
+      "note": "在+place after the verb"
+    },
+    {
+      "id": "g04",
+      "kind": "grammar",
+      "text": "他跑的很快。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:的>得",
+      "note": "的 for 得 in a degree complement"
+    },
+    {
+      "id": "g05",
+      "kind": "grammar",
+      "text": "她长的很漂亮。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:的>得",
+      "note": "的 for 得 with 长"
+    },
+    {
+      "id": "g06",
+      "kind": "grammar",
+      "text": "我有二个哥哥。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:二>两",
+      "note": "二 before a measure word"
+    },
+    {
+      "id": "g07",
+      "kind": "grammar",
+      "text": "我买了二本书。",
+      "categories": [
+        "grammar",
+        "word_choice"
+      ],
+      "key": "grammar:二>两",
+      "note": "二 before 本"
+    },
+    {
+      "id": "g08",
+      "kind": "grammar",
+      "text": "我昨天没去了。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:了>",
+      "note": "了 with 没"
+    },
+    {
+      "id": "g09",
+      "kind": "grammar",
+      "text": "我小时候常常去了公园。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:了>",
+      "note": "了 on a past habit"
+    },
+    {
+      "id": "g10",
+      "kind": "grammar",
+      "text": "今天天气冷。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:>很",
+      "note": "Bare adjective predicate (missing 很)"
+    },
+    {
+      "id": "g11",
+      "kind": "grammar",
+      "text": "我是累。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:是>很",
+      "note": "是 + adjective"
+    },
+    {
+      "id": "g12",
+      "kind": "grammar",
+      "text": "你什么时候来了中国？",
+      "categories": [
+        "grammar"
+      ],
+      "key": "pattern:shide",
+      "note": "Missing 是…的 in a question about a past detail"
+    },
+    {
+      "id": "g13",
+      "kind": "grammar",
+      "text": "我是坐高铁来了。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "pattern:shide",
+      "note": "是…了 instead of 是…的"
+    },
+    {
+      "id": "g14",
+      "kind": "grammar",
+      "text": "我想见面你。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:见面你>跟你见面",
+      "note": "Separable verb with an object"
+    },
+    {
+      "id": "g15",
+      "kind": "grammar",
+      "text": "我比他很高。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:很>",
+      "note": "很 in a 比 comparison"
+    },
+    {
+      "id": "g16",
+      "kind": "grammar",
+      "text": "都我们喜欢吃火锅。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:都我们>我们都",
+      "note": "都 before the subject"
+    },
+    {
+      "id": "g17",
+      "kind": "grammar",
+      "text": "我非常很喜欢这个城市。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:很>",
+      "note": "Double degree adverb"
+    },
+    {
+      "id": "g18",
+      "kind": "grammar",
+      "text": "我今天一点儿累。",
+      "categories": [
+        "grammar",
+        "word_choice"
+      ],
+      "key": "grammar:一>有",
+      "note": "一点儿 before an adjective"
+    },
+    {
+      "id": "g19",
+      "kind": "grammar",
+      "text": "我昨天不去上班。",
+      "categories": [
+        "grammar",
+        "word_choice"
+      ],
+      "key": "grammar:不>没",
+      "note": "不 for a past non-event"
+    },
+    {
+      "id": "g20",
+      "kind": "grammar",
+      "text": "我去了超市，和我买了牛奶。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:和>然后",
+      "note": "和 joining clauses"
+    },
+    {
+      "id": "g21",
+      "kind": "grammar",
+      "text": "我把书看。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:>完了",
+      "note": "把 with a bare verb"
+    },
+    {
+      "id": "g22",
+      "kind": "grammar",
+      "text": "我已经吃饭。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:>了",
+      "note": "已经 without 了"
+    },
+    {
+      "id": "g23",
+      "kind": "grammar",
+      "text": "我们讨论了这个问题很长时间。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:duration_placement",
+      "note": "Duration placement (mock not expected to catch)"
+    },
+    {
+      "id": "g24",
+      "kind": "grammar",
+      "text": "他介绍我他的朋友。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:jieshao_objects",
+      "note": "介绍 with two objects (mock not expected to catch)"
+    },
+    {
+      "id": "g25",
+      "kind": "grammar",
+      "text": "我的中文是不好。",
+      "categories": [
+        "grammar"
+      ],
+      "key": "grammar:shi_adjective",
+      "note": "是 + negative adjective with a noun subject (mock not expected to catch)"
+    },
+    {
+      "id": "w01",
+      "kind": "word_choice",
+      "text": "我有兴趣在中国历史。",
+      "categories": [
+        "word_choice",
+        "grammar"
+      ],
+      "key": "word_choice:有兴趣在中国历史>对中国历史很感兴",
+      "note": "对…感兴趣"
+    },
+    {
+      "id": "w02",
+      "kind": "word_choice",
+      "text": "我很感兴趣中国文化。",
+      "categories": [
+        "word_choice",
+        "grammar"
+      ],
+      "key": "word_choice:很感兴趣中国文化>对中国文化很感兴",
+      "note": "感兴趣 + object"
+    },
+    {
+      "id": "w03",
+      "kind": "word_choice",
+      "text": "我买了一个书。",
+      "categories": [
+        "word_choice"
+      ],
+      "key": "word_choice:个>本",
+      "note": "个 for 本"
+    },
+    {
+      "id": "w04",
+      "kind": "word_choice",
+      "text": "我会进来吗？",
+      "categories": [
+        "word_choice"
+      ],
+      "key": "word_choice:会>可以",
+      "note": "会 for permission"
+    },
+    {
+      "id": "w05",
+      "kind": "word_choice",
+      "text": "明天能下雨吗？",
+      "categories": [
+        "word_choice"
+      ],
+      "key": "word_choice:能>会",
+      "note": "能 for a prediction"
+    },
+    {
+      "id": "w06",
+      "kind": "word_choice",
+      "text": "他昨天再来了。",
+      "categories": [
+        "word_choice",
+        "grammar"
+      ],
+      "key": "word_choice:再>又",
+      "note": "再 for a past repeat"
+    },
+    {
+      "id": "w07",
+      "kind": "word_choice",
+      "text": "我要问你一个帮忙。",
+      "categories": [
+        "word_choice",
+        "grammar"
+      ],
+      "key": "word_choice:bangmang_noun",
+      "note": "帮忙 used as a noun (mock not expected to catch)"
+    },
+    {
+      "id": "r01",
+      "kind": "register",
+      "text": "人家不想去嘛。",
+      "categories": [
+        "register"
+      ],
+      "key": "register:人家>我",
+      "note": "人家 as 'me'"
+    },
+    {
+      "id": "r02",
+      "kind": "register",
+      "text": "好哒，明天见！",
+      "categories": [
+        "register"
+      ],
+      "key": "register:哒>的",
+      "note": "哒"
+    },
+    {
+      "id": "r03",
+      "kind": "register",
+      "text": "嗯嗯，我知道啦~",
+      "categories": [
+        "register"
+      ],
+      "key": "register:嗯>",
+      "note": "嗯嗯 + dragged 啦~"
+    },
+    {
+      "id": "r04",
+      "kind": "register",
+      "text": "我们去吃饭饭吧。",
+      "categories": [
+        "register"
+      ],
+      "key": "register:饭>",
+      "note": "Baby-talk doubling"
+    },
+    {
+      "id": "r05",
+      "kind": "register",
+      "text": "么么哒，晚安。",
+      "categories": [
+        "register"
+      ],
+      "key": "register:么么哒>",
+      "note": "么么哒"
+    },
+    {
+      "id": "r06",
+      "kind": "register",
+      "text": "好的呀，人家等你哦~",
+      "categories": [
+        "register"
+      ],
+      "key": "register:人家>我",
+      "note": "人家 + 哦~ (mock not expected to catch)"
+    },
+    {
+      "id": "t01",
+      "kind": "tone",
+      "text": "我可以吻你一个问题吗？",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:wen4_wen3",
+      "note": "问/吻 tone slip",
+      "situation": "Speech transcript. Asking a stranger politely."
+    },
+    {
+      "id": "t02",
+      "kind": "tone",
+      "text": "我想卖一杯咖啡。",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:mai3_mai4",
+      "note": "买/卖 at a café",
+      "situation": "Speech transcript. Ordering at a café counter."
+    },
+    {
+      "id": "t03",
+      "kind": "tone",
+      "text": "咖啡里要放汤吗？",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:tang1_tang2",
+      "note": "糖/汤",
+      "situation": "Speech transcript. Barista asking about the coffee."
+    },
+    {
+      "id": "t04",
+      "kind": "tone",
+      "text": "我爱你一被子。",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:bei4_bei1",
+      "note": "辈子/被子",
+      "situation": "Speech transcript. Romantic moment with his partner."
+    },
+    {
+      "id": "t05",
+      "kind": "tone",
+      "text": "请吻，地铁站在哪儿？",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:wen4_wen3",
+      "note": "请问/请吻",
+      "situation": "Speech transcript. Asking for directions in Shanghai."
+    },
+    {
+      "id": "t06",
+      "kind": "tone",
+      "text": "我们去动物园看胸毛吧。",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:xiong2_xiong1",
+      "note": "熊猫/胸毛",
+      "situation": "Speech transcript. Planning a day out in Chengdu."
+    },
+    {
+      "id": "t07",
+      "kind": "tone",
+      "text": "我想吃一碗睡觉。",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:shui3jiao3",
+      "note": "水饺/睡觉",
+      "situation": "Speech transcript. Ordering food at a dumpling shop."
+    },
+    {
+      "id": "t08",
+      "kind": "tone",
+      "text": "我要洗早了。",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:zao3",
+      "note": "洗澡/洗早",
+      "situation": "Speech transcript. Telling his partner he's about to shower."
+    },
+    {
+      "id": "t09",
+      "kind": "tone",
+      "text": "服务员，卖单！",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:mai3_mai4",
+      "note": "买单/卖单",
+      "situation": "Speech transcript. Asking for the bill at a restaurant."
+    },
+    {
+      "id": "t10",
+      "kind": "tone",
+      "text": "我的女朋友很喜欢骑骂。",
+      "categories": [
+        "tone",
+        "word_choice",
+        "pronunciation"
+      ],
+      "key": "sound:ma3_ma4",
+      "note": "马/骂 (mock not expected to catch)",
+      "situation": "Speech transcript. Talking about his girlfriend's hobbies (horse riding)."
+    },
+    {
+      "id": "c01",
+      "kind": "complexity",
+      "text": "因为下雨，所以我们没去爬山。",
+      "categories": [
+        "complexity",
+        "naturalness"
+      ],
+      "key": "pattern:zhisuoyishiyinwei",
+      "note": "因为…所以 → 之所以…是因为"
+    },
+    {
+      "id": "c02",
+      "kind": "complexity",
+      "text": "虽然很累，但是我很开心。",
+      "categories": [
+        "complexity",
+        "naturalness"
+      ],
+      "key": "pattern:jinguanhaishi",
+      "note": "虽然…但是 → 尽管…还是"
+    },
+    {
+      "id": "c03",
+      "kind": "complexity",
+      "text": "我可以说中文。",
+      "categories": [
+        "word_choice",
+        "complexity",
+        "naturalness"
+      ],
+      "key": "word_choice:可以>会",
+      "note": "可以 for a learned skill → 会"
+    },
+    {
+      "id": "c04",
+      "kind": "complexity",
+      "text": "我觉得这个很好，我觉得我们应该买。",
+      "categories": [
+        "complexity",
+        "naturalness"
+      ],
+      "key": "pattern:zaikanlai",
+      "note": "Repeated 我觉得"
+    },
+    {
+      "id": "c05",
+      "kind": "complexity",
+      "text": "我昨天看了一个电影。",
+      "categories": [
+        "word_choice",
+        "complexity",
+        "naturalness"
+      ],
+      "key": "word_choice:个>部",
+      "note": "个 → 部 (upgrade)"
+    }
+  ],
+  "mustNotFlag": [
+    {
+      "id": "n01",
+      "text": "你说的很对，我们明天再聊。",
+      "note": "说的很对 is standard (的 nominalises)"
+    },
+    {
+      "id": "n02",
+      "text": "好久没见了，最近怎么样？",
+      "note": "好久没…了 is correct"
+    },
+    {
+      "id": "n03",
+      "text": "我们是在上海认识的。",
+      "note": "Correct 是…的"
+    },
+    {
+      "id": "n04",
+      "text": "这个咖啡挺好喝的。",
+      "note": "这个 + drink = this kind"
+    },
+    {
+      "id": "n05",
+      "text": "我住在成都。",
+      "note": "住在 is correct"
+    },
+    {
+      "id": "n06",
+      "text": "他跑得很快。",
+      "note": "Correct 得"
+    },
+    {
+      "id": "n07",
+      "text": "第二个问题我不太明白。",
+      "note": "第二个 is ordinal"
+    },
+    {
+      "id": "n08",
+      "text": "既然来了，就多住几天吧。",
+      "note": "Target pattern used correctly"
+    },
+    {
+      "id": "n09",
+      "text": "反正我也不急，你慢慢来。",
+      "note": "Male-register filler"
+    },
+    {
+      "id": "n10",
+      "text": "啥时候到的？",
+      "note": "Colloquial 啥 + dropped 是 (northern)"
+    },
+    {
+      "id": "n11",
+      "text": "咱俩去喝一杯呗。",
+      "note": "Colloquial 咱俩 + 呗"
+    },
+    {
+      "id": "n12",
+      "text": "你吃了没？",
+      "note": "Colloquial question with 没"
+    },
+    {
+      "id": "n13",
+      "text": "人家都这么说，你就信吧。",
+      "note": "人家 = other people (not cutesy)"
+    },
+    {
+      "id": "n14",
+      "text": "我对中国历史很感兴趣。",
+      "note": "Correct 对…感兴趣"
+    },
+    {
+      "id": "n15",
+      "text": "今天有点儿冷。",
+      "note": "Correct 有点儿"
+    },
+    {
+      "id": "n16",
+      "text": "我是去年开始学的。",
+      "note": "Correct 是…的"
+    },
+    {
+      "id": "n17",
+      "text": "要不咱们改天再说？",
+      "note": "Natural suggestion"
+    },
+    {
+      "id": "n18",
+      "text": "他昨天没来上班。",
+      "note": "Correct 没"
+    },
+    {
+      "id": "n19",
+      "text": "你晓得不？",
+      "note": "Southern 晓得 (regional variant)"
+    },
+    {
+      "id": "n20",
+      "text": "巴适得很！",
+      "note": "Sichuanese (regional variant)"
+    },
+    {
+      "id": "n21",
+      "text": "这个地方贼好玩。",
+      "note": "Northeastern 贼 (regional variant)"
+    },
+    {
+      "id": "n22",
+      "text": "两点钟见。",
+      "note": "Correct 两点"
+    },
+    {
+      "id": "n23",
+      "text": "我比他高一点儿。",
+      "note": "Correct comparison"
+    },
+    {
+      "id": "n24",
+      "text": "他每天都去健身房。",
+      "note": "Habit without 了"
+    },
+    {
+      "id": "n25",
+      "text": "我觉得这个方案不太靠谱。",
+      "note": "Natural, male register"
+    },
+    {
+      "id": "n26",
+      "text": "说实话，我有点儿紧张。",
+      "note": "Natural"
+    },
+    {
+      "id": "n27",
+      "text": "老板，买单！",
+      "note": "Correct 买单"
+    },
+    {
+      "id": "n28",
+      "text": "我得走了，明天见。",
+      "note": "得 = must; 明天见 is fine"
+    },
+    {
+      "id": "n29",
+      "text": "我一点儿也不累。",
+      "note": "一点儿也不 is correct"
+    },
+    {
+      "id": "n30",
+      "text": "叔叔阿姨，您二位身体还好吧？",
+      "note": "您二位 is idiomatic"
+    },
+    {
+      "id": "n31",
+      "text": "这个设计很特别。",
+      "note": "很特别 = very special"
+    },
+    {
+      "id": "n32",
+      "text": "和你在一起很开心。",
+      "note": "和-phrase as subject"
+    },
+    {
+      "id": "n33",
+      "text": "比赛很精彩。",
+      "note": "比赛 is a noun, not 比"
+    },
+    {
+      "id": "n34",
+      "text": "我已经吃过了。",
+      "note": "Correct 已经…了"
+    },
+    {
+      "id": "n35",
+      "text": "他被老板骂了一顿。",
+      "note": "Correct passive"
+    },
+    {
+      "id": "n36",
+      "text": "我想去北京，下个月。",
+      "note": "Afterthought time phrase (spoken)"
+    },
+    {
+      "id": "n37",
+      "text": "你做的菜很好吃。",
+      "note": "的 before a noun"
+    },
+    {
+      "id": "n38",
+      "text": "你怎么来了？",
+      "note": "= what brings you here"
+    },
+    {
+      "id": "n39",
+      "text": "我昨天说不去了。",
+      "note": "不 inside reported intention"
+    },
+    {
+      "id": "n40",
+      "text": "我们好久没聊天了。",
+      "note": "好久没…了"
+    },
+    {
+      "id": "n41",
+      "text": "你吃饭没得？",
+      "note": "Sichuanese 没得 (regional variant)"
+    },
+    {
+      "id": "n42",
+      "text": "这事儿整得挺好。",
+      "note": "Northeastern 整 (regional variant)"
+    }
+  ]
+}

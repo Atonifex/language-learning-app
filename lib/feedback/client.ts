@@ -8,11 +8,12 @@
  *  - getTurnFeedback:   chips + recast for one line in a scene (async, non-blocking)
  *  - getUpgradeReport:  end-of-scene / end-of-session top-3 fixes
  *  - scorePronunciation: Azure (or mock) + one tip, per character
+ *  - getWeeklyReport:   Narrator's weekly summary from local aggregates (layer 5)
  * Each result is persisted locally (feedback table) and fed to the error log via
  * lib/feedback/error-log.ts so the app can track whether fixes stick.
  */
 import { z } from "zod";
-import { AttemptContext, PronunciationResult, TurnFeedback, UpgradeReport } from "@/lib/schemas";
+import { AttemptContext, FeedbackCategory, PronunciationResult, TurnFeedback, UpgradeReport, WeeklyReport } from "@/lib/schemas";
 import { postAudio, postJson } from "@/lib/client/api";
 
 export const JudgeRequest = z.object({
@@ -53,8 +54,35 @@ export const ReportRequest = z.object({
 });
 export type ReportRequest = z.input<typeof ReportRequest>;
 
+/**
+ * Weekly Report input: aggregates the browser computes from the local error log and
+ * session history (lib/feedback/error-log.ts `weeklyAggregates`). Sending aggregates,
+ * not raw transcripts, keeps the request small and private.
+ */
+const WeeklyErrorRef = z.object({
+  key: z.string().max(80),
+  errorType: FeedbackCategory,
+  example: z.string().max(200),
+  correction: z.string().max(200).optional(),
+  count: z.number().int().min(0).default(1),
+});
+export const WeeklyRequest = z.object({
+  lang: z.enum(["zh", "es"]).default("zh"),
+  weekOf: z.string().max(40), // ISO date of the week's Monday
+  partnerName: z.string().max(40).optional(),
+  minutesPracticed: z.number().min(0).max(10_000).optional(),
+  sessions: z.number().int().min(0).max(200).optional(),
+  errorsFixed: z.array(WeeklyErrorRef).max(20).default([]),
+  errorsImproving: z.array(WeeklyErrorRef).max(20).default([]),
+  errorsActive: z.array(WeeklyErrorRef).max(20).default([]),
+  structuresUsed: z.array(z.string().max(60)).max(40).default([]), // pattern ids used unprompted this week
+  accent: z.array(z.object({ week: z.string().max(40), score: z.number().min(0).max(100) })).max(12).default([]),
+});
+export type WeeklyRequest = z.input<typeof WeeklyRequest>;
+
 export const TurnResponse = TurnFeedback.extend({ mock: z.boolean().default(false) });
 export const ReportResponse = UpgradeReport.extend({ mock: z.boolean().default(false) });
+export const WeeklyResponse = WeeklyReport.extend({ mock: z.boolean().default(false) });
 export const PronResponse = PronunciationResult.extend({ mock: z.boolean().default(false) });
 
 export function judgeAnswer(req: JudgeRequest, signal?: AbortSignal) {
@@ -67,6 +95,10 @@ export function getTurnFeedback(req: TurnRequest, signal?: AbortSignal) {
 
 export function getUpgradeReport(req: ReportRequest) {
   return postJson("/api/feedback/report", ReportRequest.parse(req), ReportResponse);
+}
+
+export function getWeeklyReport(req: WeeklyRequest) {
+  return postJson("/api/feedback/weekly", WeeklyRequest.parse(req), WeeklyResponse);
 }
 
 export function scorePronunciation(wav: Blob, referenceText: string, lang: "zh" | "es" = "zh") {

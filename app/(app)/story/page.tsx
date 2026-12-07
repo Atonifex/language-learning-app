@@ -1,9 +1,8 @@
-/** Story library (placeholder until its milestone lands). */
-export default function Page() {
-  return (
-    <div className="space-y-3">
-      <h1 className="text-2xl font-extrabold">Stories</h1>
-      <p className="text-ink-soft">Story Engine v2 arrives in M3.</p>
-    </div>
-  );
+/** Story library (spec 6.3): continue, all stories, remixes, side quests, Arcade and Talk. */
+import { StoryLibrary } from "@/components/story/library";
+
+export const metadata = { title: "Stories · Primer" };
+
+export default function StoryPage() {
+  return <StoryLibrary />;
 }

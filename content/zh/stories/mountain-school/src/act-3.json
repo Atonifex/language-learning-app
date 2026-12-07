@@ -53,6 +53,16 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "手机信号只有一格。短信要短，要清楚。把词块排成一句话。", "en": "One bar of signal. The text has to be short and clear. Put the chunks into one sentence." },
+          "config": {
+            "chunks": ["乌坪村", "塌方了，", "路断了，", "有个孩子", "发高烧，", "请快来！"],
+            "answer": "乌坪村塌方了，路断了，有个孩子发高烧，请快来！"
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -128,6 +138,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "石头拉着你的袖子：“老师，再讲一遍愚公移山！我要回家讲给我爸听。”", "en": "Shitou tugs your sleeve: 'Teacher, tell Yugong again! I want to tell my dad.'" }, "config": { "prompt": "用简单的话，把愚公移山讲给孩子们听。", "seconds": 45 } },
         {
           "id": "b2",
           "type": "speak",
@@ -207,6 +218,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "directions_dash", "framing": { "zh": "村长指着山坡给你分工：哪儿挖，土堆哪儿，哪儿是危险区。听清楚。", "en": "The village head points along the slope to assign jobs: where to dig, where to dump, where's dangerous. Listen carefully." }, "config": { "route": "landslide site: dig zone, dump zone, danger zone" } },
         {
           "id": "b2",
           "type": "speak",
@@ -280,6 +292,19 @@
             "haoburongyi"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "accent_listening",
+          "framing": { "zh": "村长在坡上大喊，口音特别重。他在喊什么？听错了会出事。", "en": "The village head is shouting from the slope in a heavy accent. What's he shouting? Mishear and someone gets hurt." },
+          "config": {
+            "lines": [
+              { "heard": "要垮咯！", "meant": "要塌了！" },
+              { "heard": "莫过去！", "meant": "不要过去！" },
+              { "heard": "退后头！", "meant": "往后退！" }
+            ]
+          }
         },
         {
           "id": "b2",

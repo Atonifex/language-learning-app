@@ -50,6 +50,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "钟伯一边整理信，一边讲这家邮局的两条规矩。听清楚，回答三个问题。", "en": "Zhong Bo sorts letters while explaining the post office's two rules. Listen, then answer three questions." }, "config": { "topic": "无法投递的信和两条规矩", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",
@@ -124,6 +125,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "钟伯说：跟唐朝人说话，太白了不行。把这句话说得更有分量。", "en": "Zhong Bo says: to a Tang poet, plain words won't do. Give this sentence more weight." }, "config": { "plain": "你不要放弃。", "pattern": "jiranjiu", "model": "既然已经走到这一步了，就别放弃。" } },
         {
           "id": "b2",
           "type": "speak",
@@ -195,6 +197,16 @@
             "wulundou"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "小雨把信的开头剪成了几块：“格式就是设计，顺序不能错。”", "en": "Xiaoyu has cut the letter's opening into pieces: 'Format is design. Order matters.'" },
+          "config": {
+            "chunks": ["韦青兄：", "见字如面。", "我叫伊万，", "是一个住在上海的美国人。"],
+            "answer": "韦青兄：见字如面。我叫伊万，是一个住在上海的美国人。"
+          }
         },
         {
           "id": "b2",

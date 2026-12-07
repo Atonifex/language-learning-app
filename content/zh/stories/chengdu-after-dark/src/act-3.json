@@ -56,6 +56,14 @@
           ]
         },
         {
+          "id": "b1b",
+          "type": "narration",
+          "requires": { "flags": { "sawBuyer": true } },
+          "text": [
+            { "zh": "剧院门口停着一辆黑色商务车。车里坐着的，就是那天包厢里的灰西装。", "en": "A black van idles by the theatre door. Inside sits the grey suit from the VIP box." }
+          ]
+        },
+        {
           "id": "b2a",
           "type": "dialogue",
           "requires": {
@@ -108,6 +116,13 @@
           ]
         },
         {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "对讲机响了：“收到请回答。”用对讲机回答林夏，说清楚你在哪儿、要去干什么。", "en": "The radio crackles: 'Respond if you copy.' Answer 林夏: say where you are and what you're doing." },
+          "modelAnswers": ["收到。我已经进来了，现在去化妆间找小吴。", "收到收到。我在后台走廊，马上到化妆间，有情况告诉你。"],
+          "character": "lin_xia"
+        },
+        {
           "id": "b3",
           "type": "dialogue",
           "lines": [
@@ -132,6 +147,14 @@
               "zh": "小吴不说话了。他嘴里很小声地哼：匡、匡、七、匡……跟录音里一模一样。",
               "en": "小吴 goes quiet. Under his breath he hums: kuang, kuang, qi, kuang... exactly like the recording."
             }
+          ]
+        },
+        {
+          "id": "b3w",
+          "type": "dialogue",
+          "requires": { "flags": { "wuMoment": "called" } },
+          "lines": [
+            { "speaker": "xiao_wu", "zh": "你……你就是那天晚上叫我名字的人。你说你们只要带子。", "en": "You… you're the one who called my name that night. You said you only wanted the tape." }
           ]
         },
         {
@@ -362,6 +385,30 @@
           ]
         },
         {
+          "id": "b1k",
+          "type": "dialogue",
+          "requires": { "flags": { "answeredK": "price" } },
+          "lines": [
+            { "speaker": "lao_k", "zh": "第一次见面你就说过：价钱合适，什么都好谈。我记性很好。", "en": "The first time we met, you said it yourself: at the right price, anything's negotiable. I have a good memory." }
+          ]
+        },
+        {
+          "id": "b1h",
+          "type": "dialogue",
+          "requires": { "flags": { "answeredK": "home" } },
+          "lines": [
+            { "speaker": "lao_k", "zh": "你说过，这首歌的家在成都。可是新加坡，也可以是家。", "en": "You told me this song's home is Chengdu. But Singapore can be a home too." }
+          ]
+        },
+        {
+          "id": "b1o",
+          "type": "dialogue",
+          "requires": { "flags": { "answeredK": "owner" } },
+          "lines": [
+            { "speaker": "lao_k", "zh": "你说过，这是张老板的事，你的意见不算数。那今晚，你就当什么都没看见。", "en": "You said it was 张老板's call and your opinion didn't count. So tonight, you saw nothing." }
+          ]
+        },
+        {
           "id": "b2",
           "type": "choice",
           "prompt": {
@@ -452,7 +499,7 @@
             },
             {
               "speaker": "pang_ge",
-              "zh": "（门外）兄弟！你在里面噻？让开！",
+              "zh": "（门外）兄弟！你在里面不？让开！",
               "en": "(outside) Bro! You in there? Stand back!"
             },
             {
@@ -466,6 +513,13 @@
               "en": "Silly kid (瓜娃子), run! The seventh face is coming on!"
             }
           ]
+        },
+        {
+          "id": "b3s",
+          "type": "speak",
+          "prompt": { "zh": "台上，第七张脸已经上场了。拿起对讲机，告诉林夏：现在，放录音！", "en": "On stage, the seventh face is on. Grab the radio and tell 林夏: play the recording, now!" },
+          "modelAnswers": ["林夏，就是现在！把录音放出来！", "第七张脸上场了。林夏，放！", "林夏，全场的音箱，现在就放！"],
+          "character": "lin_xia"
         },
         {
           "id": "b4a",
@@ -582,44 +636,44 @@
           "id": "b7",
           "type": "dialogue",
           "lines": [
+            { "speaker": "narrator", "zh": "王警官打开面具箱。上面是七张薄薄的丝绸脸谱。下面，有一个夹层。", "en": "王警官 opens the mask case. On top, seven thin silk masks. Underneath, a false bottom." },
+            { "speaker": "narrator", "zh": "夹层里，是一个旧铁盒。手写的标签：何秋云《锦江月》1986.10 母带。", "en": "In it, an old metal box. Handwritten label: 何秋云, Jinjiang Moon, Oct 1986, master." },
+            { "speaker": "pang_ge", "zh": "果然在这儿！", "en": "Knew it! Right there!", "keyLine": true },
+            { "speaker": "xiao_wu", "zh": "柯先生，对不起。我不想再演了。", "en": "Mr Ke, I'm sorry. I don't want to keep acting.", "emotion": "shaking, relieved" }
+          ]
+        },
+        {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "小吴低着头，手上的绷带又渗出了血。你……", "en": "小吴 hangs his head; blood is seeping through the bandage again. You…" },
+          "options": [
             {
-              "speaker": "narrator",
-              "zh": "王警官打开面具箱。上面是七张薄薄的丝绸脸谱。下面，有一个夹层。",
-              "en": "王警官 opens the mask case. On top, seven thin silk masks. Underneath, a false bottom."
+              "id": "pat_wu",
+              "zh": "拍拍他的肩膀：“你做得对。”",
+              "en": "Pat his shoulder: 'You did the right thing.'",
+              "effects": { "meters": { "pang_ge": 3 } },
+              "response": [
+                { "speaker": "xiao_wu", "zh": "……谢谢。", "en": "…Thank you.", "emotion": "tearful" }
+              ]
             },
             {
-              "speaker": "narrator",
-              "zh": "夹层里，是一个旧铁盒。手写的标签：何秋云《锦江月》1986.10 母带。",
-              "en": "In it, an old metal box. Handwritten label: 何秋云, Jinjiang Moon, Oct 1986, master."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "果然在这儿！",
-              "en": "Knew it! Right there!",
-              "keyLine": true
-            },
-            {
-              "speaker": "xiao_wu",
-              "zh": "柯先生，对不起。我不想再演了。",
-              "en": "Mr Ke, I'm sorry. I don't want to keep acting.",
-              "emotion": "shaking, relieved"
-            },
-            {
-              "speaker": "lao_k",
-              "zh": "你们懂什么！这种东西放在那个破棚里，迟早发霉！只有我……只有我配得上它！",
-              "en": "What do any of you understand! Left in that dump of a studio it would rot sooner or later! Only I... only I deserve it!",
-              "emotion": "polish cracking, shouting"
-            },
-            {
-              "speaker": "wang_jingguan",
-              "zh": "柯先生，请跟我们走一趟。",
-              "en": "Mr Ke, please come with us."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "巴适！兄弟，巴适惨了！",
-              "en": "Bashi! Bro, that was bashi to the max!"
+              "id": "speak_for_wu",
+              "zh": "对王警官说：“王警官，他是被逼的。他妈妈还在医院。”",
+              "en": "Tell 王警官: 'He was forced into it. His mum is still in hospital.'",
+              "effects": { "flags": { "spokeForWu": true } },
+              "response": [
+                { "speaker": "wang_jingguan", "zh": "我知道。我会写进笔录里。", "en": "I know. I'll put it in the statement." }
+              ]
             }
+          ]
+        },
+        {
+          "id": "b7b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lao_k", "zh": "你们懂什么！这种东西放在那个破棚里，迟早发霉！只有我……只有我配得上它！", "en": "What do any of you understand! Left in that dump of a studio it would rot sooner or later! Only I... only I deserve it!", "emotion": "polish cracking, shouting" },
+            { "speaker": "wang_jingguan", "zh": "柯先生，请跟我们走一趟。", "en": "Mr Ke, please come with us." },
+            { "speaker": "pang_ge", "zh": "巴适！兄弟，巴适惨了！", "en": "Bashi! Bro, that was bashi to the max!" }
           ]
         },
         {

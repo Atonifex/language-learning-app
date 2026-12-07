@@ -54,6 +54,20 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "say_it_like_a_local",
+          "framing": { "zh": "第三碗酒又端过来了。怎么推，才不让主人没面子？", "en": "A third bowl of wine is coming your way. How do you decline without costing your host face?" },
+          "config": {
+            "prompt": "村长：老师，再来一碗！",
+            "options": [
+              { "zh": "对不起，我不能再喝了。", "kind": "textbook", "why": "Correct, but blunt" },
+              { "zh": "村长，心意我领了，这碗我喝一半，您别见怪！", "kind": "natural", "why": "Respectful, gives face, still drinks a little" },
+              { "zh": "不喝了不喝了，喝多了要死人的！", "kind": "too_slangy", "why": "Dramatic and a bit rude" }
+            ]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -127,6 +141,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "吴老师说：“表扬要具体。”把这句话升级一下，再说给阿朵听。", "en": "Teacher Wu says: 'Praise should be specific.' Upgrade this sentence, then say it to Aduo." }, "config": { "plain": "你讲得很好。", "pattern": "bujinerqie", "model": "你不仅讲得清楚，而且特别有感情。" } },
         {
           "id": "b2",
           "type": "speak",

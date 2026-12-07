@@ -52,6 +52,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "龙飞一边抓鱼一边直播稻田养鱼。听三十秒，回答三个问题。", "en": "Long Fei livestreams the rice-fish harvest while he catches carp. Listen for thirty seconds, then answer three questions." }, "config": { "topic": "稻田养鱼：什么时候放鱼，什么时候抓鱼，为什么", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",
@@ -128,6 +129,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "杨阿婆唱了一句敬酒歌，冲你点头。跟着她念一遍，节奏要稳。", "en": "Grandma Yang sings a line of the toasting song and nods at you. Say it after her, keeping the rhythm." }, "config": { "line": "酒是新米酿，歌是老人唱。" } },
         {
           "id": "b2",
           "type": "speak",
@@ -200,6 +202,15 @@
             "zhiyoucai"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "chengyu_duel",
+          "framing": { "zh": "吴老师讲完拔苗助长，问你：“那你说，这些成语用在哪儿？”", "en": "After the seedling story, Teacher Wu asks: 'So where do these idioms belong?'" },
+          "config": {
+            "chengyu": ["拔苗助长", "欲速则不达", "循序渐进"]
+          }
         },
         {
           "id": "b2",
@@ -281,6 +292,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "村里的大喇叭在广播天气预警。听清楚：雨还要下几天？哪儿危险？", "en": "The village loudspeaker broadcasts a weather warning. Catch it: how many more days of rain, and where is dangerous?" }, "config": { "topic": "村广播：暴雨预警和注意事项", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",

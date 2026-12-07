@@ -12,7 +12,7 @@
       "cliffhanger": "王师傅 saw a Shenzhen Mercedes (粤B plates) at the office yesterday and 陈总 went downstairs in person to greet the man. Ivan's client is not the only bidder.",
       "estMinutes": 6,
       "targets": {
-        "patterns": ["duilaishuo", "weiwan_hedge"],
+        "patterns": ["duilaishuo", "kongpa"],
         "vocab": ["接机", "司机", "顾问", "并购", "合作", "扫码", "加微信", "二维码", "梅雨"],
         "canDo": ["Introduce your job simply and naturally", "Add someone on WeChat and handle who scans whom", "Recognise four Shanghainese words"],
         "culture": ["WeChat etiquette: the guest or junior usually scans", "Shanghainese words in everyday Mandarin (阿拉, 侬, 伐, 老灵额)", "Plum-rain season"]
@@ -32,8 +32,20 @@
           "id": "b2",
           "type": "dialogue",
           "lines": [
-            { "speaker": "wang_shifu", "zh": "侬好侬好！侬就是 Ivan 伐？", "en": "Hello hello! You're Ivan, right?", "emotion": "beaming" },
-            { "speaker": "you", "zh": "对，我是 Ivan。您是……王师傅吧？", "en": "Yes, I'm Ivan. You must be... Master Wang?" },
+            { "speaker": "wang_shifu", "zh": "侬好侬好！侬就是 Ivan 伐？", "en": "Hello hello! You're Ivan, right?", "emotion": "beaming" }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "王师傅举着写着“IVEN”的牌子，热情得不得了。跟他打个招呼。", "en": "Master Wang is holding his 'IVEN' sign and beaming. Greet him." },
+          "modelAnswers": ["对，我是Ivan。您是王师傅吧？下雨天还来接我，辛苦了！", "是我是我。王师傅好，麻烦您了。"],
+          "character": "wang_shifu"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "wang_shifu", "zh": "老灵额！中文讲得老灵额！阿拉陈总讲了，美国来了个大顾问，叫我一定要接好。", "en": "Great! Your Chinese is great! Our boss Chen said a big adviser is coming from America and I'd better pick him up properly." },
             { "speaker": "wang_shifu", "zh": "我跟侬讲，牌子上的名字是我自己写的。拼错了伐？", "en": "Let me tell you, I wrote the sign myself. Did I spell it wrong?" },
             { "speaker": "you", "zh": "就差一个字母，没事，挺好的。", "en": "Just one letter off. No problem, it's fine." },
@@ -148,7 +160,7 @@
       "cliffhanger": "陈总 wants an answer by next week's banquet, and 周敏 quietly confirms the Shenzhen car belongs to a rival bidder.",
       "estMinutes": 7,
       "targets": {
-        "patterns": ["yifangmianlingyifangmian", "wanyi_numbers", "baifenzhi"],
+        "patterns": ["yifangmianlingyifangmian", "baifenzhi"],
         "vocab": ["名片", "尽职调查", "尽调", "估值", "股权", "贵公司", "荣幸", "营收", "亿", "百分之"],
         "canDo": ["Address people correctly by title in a Chinese company", "Give and receive business cards properly", "Explain two reasons for a partnership with 一方面…另一方面…"],
         "culture": ["Titles: 陈总, 周总, 王师傅, 小刘", "Business cards with both hands; read it, keep it on the table", "Chinese bosses often arrive late and talk long: let them"]
@@ -160,9 +172,41 @@
           "lines": [
             { "speaker": "narrator", "zh": "张江，一栋玻璃大楼的十八层。会议室里，一个戴金边眼镜的女人已经在等你了。", "en": "Zhangjiang, eighteenth floor of a glass tower. In the meeting room a woman in gold-rimmed glasses is already waiting." },
             { "speaker": "narrator", "zh": "她把一叠厚厚的纸放在桌上。砰。那是你们发过来的尽职调查清单。", "en": "She puts a thick stack of paper on the table. Thump. It's the due-diligence request list your side sent." },
-            { "speaker": "zhou_min", "zh": "一百二十七项。第一次见面，你们美国人送的礼都这么重吗？", "en": "One hundred and twenty-seven items. Are American first-meeting gifts always this heavy?", "emotion": "deadpan" },
-            { "speaker": "you", "zh": "其实已经删掉不少了。原来是一百五十项。", "en": "Actually we cut a lot. It was a hundred and fifty." },
-            { "speaker": "zhou_min", "zh": "那我是不是应该说谢谢？", "en": "So should I say thank you?", "emotion": "the corner of her mouth moves" }
+            { "speaker": "zhou_min", "zh": "一百二十七项。第一次见面，你们美国人送的礼都这么重吗？", "en": "One hundred and twenty-seven items. Are American first-meeting gifts always this heavy?", "emotion": "deadpan" }
+          ]
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "周敏推了推眼镜，等你接话。", "en": "Zhou Min pushes up her glasses and waits for your comeback." },
+          "options": [
+            {
+              "id": "cut_already",
+              "zh": "其实已经删掉不少了。原来是一百五十项。",
+              "en": "Actually we cut a lot. It was a hundred and fifty.",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "那我是不是应该说谢谢？", "en": "So should I say thank you?", "emotion": "dry" }
+              ]
+            },
+            {
+              "id": "heavy_sincere",
+              "zh": "重一点儿，说明我们有诚意。",
+              "en": "Heavy means sincere.",
+              "effects": { "meters": { "chen_zong": 2 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "诚意论斤称？你跟陈总一定聊得来。", "en": "Sincerity by the jin? You and Mr Chen will get on just fine.", "emotion": "dry" }
+              ]
+            },
+            {
+              "id": "digital",
+              "zh": "不好意思，下次我们发电子版。",
+              "en": "Sorry. Next time we'll send it digitally.",
+              "effects": { "meters": { "zhou_min": 1 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "电子版也是一百二十七项。", "en": "Digitally it's still a hundred and twenty-seven items." }
+              ]
+            }
           ]
         },
         {
@@ -254,8 +298,20 @@
           "lines": [
             { "speaker": "chen_zong", "zh": "讲得好！我跟你讲，做生意就是做人。你们看上我们，我很高兴。", "en": "Well said! I tell you, doing business is about being a decent person. I'm glad you've taken a liking to us." },
             { "speaker": "chen_zong", "zh": "不过嘛，价钱我心里有数。百分之三十的股权，估值五个亿。一分不能少。", "en": "But on price, I know my mind. Thirty percent of the equity, a valuation of five hundred million. Not one fen less.", "emotion": "smiling, firm", "keyLine": true },
-            { "speaker": "zhou_min", "zh": "也就是一点五个亿人民币。按今天的汇率，大概两千一百万美元。", "en": "That's 150 million yuan. At today's rate, about 21 million US dollars.", "emotion": "instantly" },
-            { "speaker": "you", "zh": "五个亿……这个估值，我们回去要再研究研究。", "en": "Five hundred million... we'll need to study this valuation a bit more." },
+            { "speaker": "zhou_min", "zh": "也就是一点五个亿人民币。按今天的汇率，大概两千一百万美元。", "en": "That's 150 million yuan. At today's rate, about 21 million US dollars.", "emotion": "instantly" }
+          ]
+        },
+        {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "五个亿。不能说“好”，也不能说“不行”。客客气气地争取时间。", "en": "Five hundred million. You can't say yes and you can't say no. Buy time, politely." },
+          "modelAnswers": ["五个亿……这个估值，我们回去要再研究研究。", "陈总的意思我明白了。这个数字，我们回去认真研究一下，尽快给您答复。"],
+          "character": "chen_zong"
+        },
+        {
+          "id": "b7b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "chen_zong", "zh": "研究可以。别研究太久哈。", "en": "Study away. Just don't study too long.", "emotion": "laughing, but not really" }
           ]
         },
@@ -279,7 +335,7 @@
       "cliffhanger": "赵总 steps out of the black 粤B Mercedes, calls Ivan 年轻有为, and tells 陈总: 「晚上的事，我们老地方见？」",
       "estMinutes": 7,
       "targets": {
-        "patterns": ["wanyi_numbers", "geimianzi", "nanguai"],
+        "patterns": ["baifenzhi", "nanguai"],
         "vocab": ["本帮菜", "浓油赤酱", "红烧肉", "腌笃鲜", "清炒虾仁", "夹菜", "营收", "利润", "千万", "买单"],
         "canDo": ["Order a dish for a group with constraints", "Give a host face with a specific compliment", "Convert 万 and 亿 figures quickly"],
         "culture": ["本帮菜: sweet, soy-dark Shanghai home cooking", "Hosts over-order; leaving a little food shows generosity", "夹菜: the host puts food in your bowl; accept it", "The host pays; fighting for the bill is a ritual you usually lose"]
@@ -328,7 +384,7 @@
             "您太客气了，点这么多。说实话，这是我来中国吃过最地道的本帮菜，您真会挑地方。",
             "这个味道，我得记住。陈总，下次我带我老板来，还得麻烦您给我们点菜。"
           ],
-          "targetPattern": "geimianzi",
+          "targetPattern": "nanguai",
           "character": "chen_zong"
         },
         {
@@ -336,8 +392,8 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "chen_zong", "zh": "哈哈！会说话！好，我也跟你说说我们晟云。", "en": "Haha! Smooth talker! Fine, let me tell you about Shengyun." },
-            { "speaker": "chen_zong", "zh": "去年营收两个亿八千万，利润三千五百万。合肥那边三百个工程师，客户有一半是银行。", "en": "Last year revenue was two hundred and eighty million, profit thirty-five million. Three hundred engineers in Hefei, half our clients are banks.", "emotion": "proud", "keyLine": true },
-            { "speaker": "chen_zong", "zh": "九二年我来上海，就一个箱子，一台借来的电脑。你算算，三十年。", "en": "In '92 I came to Shanghai with one suitcase and a borrowed computer. Do the maths: thirty years." }
+            { "speaker": "chen_zong", "zh": "去年营收两亿八千万，利润三千五百万。合肥那边三百个工程师，客户有一半是银行。", "en": "Last year revenue was two hundred and eighty million, profit thirty-five million. Three hundred engineers in Hefei, half our clients are banks.", "emotion": "proud", "keyLine": true },
+            { "speaker": "chen_zong", "zh": "九二年我来上海，就一个箱子，一台借来的电脑。你算算，三十多年。", "en": "In '92 I came to Shanghai with one suitcase and a borrowed computer. Do the maths: over thirty years." }
           ]
         },
         {
@@ -346,7 +402,7 @@
           "game": "gist_grab",
           "framing": { "zh": "马克在微信上问：「What did he say? Revenue? Profit? In dollars please.」趁陈总在敬茶，你得把数字抓住。", "en": "Mark asks on WeChat: 'What did he say? Revenue? Profit? In dollars please.' While Mr Chen pours tea, grab the numbers." },
           "config": {
-            "clip": "去年营收两个亿八千万，利润三千五百万。合肥那边三百个工程师，客户有一半是银行。",
+            "clip": "去年营收两亿八千万，利润三千五百万。合肥那边三百个工程师，客户有一半是银行。",
             "questions": [
               { "q": "营收是多少？", "options": ["2,800万", "2.8亿", "28亿"], "answer": "2.8亿 (280,000,000 RMB ≈ US$39m)" },
               { "q": "利润是多少？", "options": ["350万", "3,500万", "3.5亿"], "answer": "3,500万 (35,000,000 RMB ≈ US$4.9m)" },
@@ -361,8 +417,20 @@
           "lines": [
             { "speaker": "narrator", "zh": "你借口去洗手间，想偷偷去买单。服务员笑了：「陈总的账，早就结了。」", "en": "You excuse yourself to the restroom, planning to pay secretly. The waitress smiles: 'Mr Chen's bill was settled long ago.'" },
             { "speaker": "zhou_min", "zh": "别试了。陈总请客，从来不给别人机会。", "en": "Don't bother. When Mr Chen hosts, nobody else gets a chance.", "emotion": "appearing behind you, amused" },
-            { "speaker": "zhou_min", "zh": "不过我提醒你一句：他请的饭越贵，开的价就越高。", "en": "But a word of warning: the more expensive his dinner, the higher his price." },
-            { "speaker": "you", "zh": "那今天这顿，大概值多少？", "en": "So what's today's meal worth?" },
+            { "speaker": "zhou_min", "zh": "不过我提醒你一句：他请的饭越贵，开的价就越高。", "en": "But a word of warning: the more expensive his dinner, the higher his price." }
+          ]
+        },
+        {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "周敏说他请的饭越贵，开的价就越高。一本正经地问她：今天这顿饭值多少？", "en": "Zhou Min says the pricier his dinners, the higher his price. Ask her, deadpan, what today's meal was worth." },
+          "modelAnswers": ["那今天这顿，大概值多少？", "照你这么说，今天这顿饭多少钱？"],
+          "character": "zhou_min"
+        },
+        {
+          "id": "b7b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "zhou_min", "zh": "五个亿。", "en": "Five hundred million.", "emotion": "deadpan, walking away" }
           ]
         },
@@ -386,7 +454,7 @@
       "cliffhanger": "A WeChat message from 小刘's personal account: 「华东数联那部分，您仔细看看。别说是我说的。」",
       "estMinutes": 7,
       "targets": {
-        "patterns": ["buhaoyisimafan", "weiwan_hedge", "kongpa"],
+        "patterns": ["kongpa"],
         "vocab": ["数据室", "交付中心", "报表", "发票", "明细", "经销商", "渠道", "合同", "原始数据"],
         "canDo": ["Request documents politely and specifically", "Decode fast casual speech", "Handle an improper offer without embarrassing anyone"],
         "culture": ["不好意思麻烦您 softens a request to a senior", "Hierarchy: go through the person who owns the process", "Data rooms and confidentiality in Chinese deals"]
@@ -396,9 +464,32 @@
           "id": "b1",
           "type": "dialogue",
           "lines": [
-            { "speaker": "zhou_min", "zh": "数据室的规矩：下载要申请，打印要签字。截图——我会知道。", "en": "Data room rules: downloads need approval, printing needs a signature. Screenshots: I'll know.", "emotion": "pleasant, absolutely serious" },
-            { "speaker": "you", "zh": "明白。那喝咖啡要不要申请？", "en": "Understood. Do I need approval for coffee?" },
-            { "speaker": "zhou_min", "zh": "咖啡可以。不过不能放在键盘旁边。上一个顾问洒了一杯拿铁，我们的服务器到现在还有点甜。", "en": "Coffee's fine. Just not next to the keyboard. The last adviser spilled a latte; our server is still a little sweet.", "emotion": "deadpan" }
+            { "speaker": "zhou_min", "zh": "数据室的规矩：下载要申请，打印要签字。截图——我会知道。", "en": "Data room rules: downloads need approval, printing needs a signature. Screenshots: I'll know.", "emotion": "pleasant, absolutely serious" }
+          ]
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "周敏说完规矩，看着你。", "en": "Zhou Min finishes the rules and looks at you." },
+          "options": [
+            {
+              "id": "coffee_joke",
+              "zh": "明白。那喝咖啡要不要申请？",
+              "en": "Understood. Do I need approval for coffee?",
+              "effects": { "meters": { "zhou_min": 2 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "咖啡可以。不过不能放在键盘旁边。上一个顾问洒了一杯拿铁，我们的服务器到现在还有点儿甜。", "en": "Coffee's fine. Just not next to the keyboard. The last adviser spilled a latte; our server is still a little sweet." }
+              ]
+            },
+            {
+              "id": "by_rules",
+              "zh": "没问题，全都按规矩来。",
+              "en": "No problem. Everything by the rules.",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "很好。上一个顾问也这么说，然后把一杯拿铁洒在了服务器上。", "en": "Good. The last adviser said that too. Then he spilled a latte on the server." }
+              ]
+            }
           ]
         },
         {
@@ -406,8 +497,14 @@
           "type": "generated",
           "brief": "周敏 walks Ivan past the open-plan office (slogans like 客户第一 on the wall) to a big screen showing the live Hefei delivery centre. A Hefei team lead waves and explains in quick, friendly Mandarin that 300 engineers support bank core systems and that the biggest client is 江淮农商银行. 周敏 adds one precise fact (utilisation rate 82%). Ivan notices how proud 周敏 is of the Hefei team.",
           "characters": ["zhou_min"],
-          "targetPatterns": ["wanyi_numbers", "baifenzhi"],
+          "targetPatterns": ["baifenzhi"],
           "maxChars": 260
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "大屏幕上，合肥的组长在冲你挥手。跟合肥团队打个招呼，再问一个问题。", "en": "On the big screen the Hefei team lead is waving at you. Greet the Hefei team and ask them one question." },
+          "modelAnswers": ["大家好！我是Ivan。你们三百个工程师，主要做哪些银行项目？", "合肥的朋友们好！利用率百分之八十二，很厉害。你们平时加班多吗？"]
         },
         {
           "id": "b3",
@@ -443,7 +540,6 @@
             "周总，还有个小请求。不好意思麻烦您一下，我们可能还需要发票明细和渠道合同，主要是想把收入口径对清楚。",
             "不好意思，再麻烦您一件事。过去两年的增值税发票和经销商合同，方便的话能不能给我们看一下？"
           ],
-          "targetPattern": "buhaoyisimafan",
           "character": "zhou_min"
         },
         {
@@ -496,7 +592,37 @@
           "type": "narration",
           "text": [
             { "zh": "晚上十一点，酒店房间。窗外是陆家嘴的灯，雨还在下。", "en": "Eleven at night, the hotel room. Outside, the lights of Lujiazui; the rain hasn't stopped." },
-            { "zh": "你还在看晟云的报表。数字很漂亮。漂亮得有点太整齐了。", "en": "You're still reading Shengyun's reports. The numbers are beautiful. A little too neat." },
+            { "zh": "你还在看晟云的报表。数字很漂亮。漂亮得有点太整齐了。", "en": "You're still reading Shengyun's reports. The numbers are beautiful. A little too neat." }
+          ]
+        },
+        {
+          "id": "b8c",
+          "type": "choice",
+          "prompt": { "zh": "数字太整齐了。你怎么办？", "en": "The numbers are too neat. What do you do?" },
+          "options": [
+            {
+              "id": "recheck",
+              "zh": "把渠道收入和项目收入分开，自己再算一遍。",
+              "en": "Separate channel and project revenue and run the numbers yourself.",
+              "effects": { "flags": { "recheck": true }, "meters": { "mark": 3 } },
+              "response": [
+                { "speaker": "narrator", "zh": "算到一半，你在笔记本上写了三个字：华东数联。后面画了一个问号。", "en": "Halfway through, you write one name in your notebook: 华东数联. Then a question mark." }
+              ]
+            },
+            {
+              "id": "sleep",
+              "zh": "太累了。明天再看。",
+              "en": "Too tired. Tomorrow.",
+              "response": [
+                { "speaker": "narrator", "zh": "你关了电脑。可是闭上眼睛，那些数字还在你脑子里排队。", "en": "You shut the laptop. But when you close your eyes, the numbers are still lining up in your head." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b8b",
+          "type": "narration",
+          "text": [
             { "zh": "手机亮了。一个新的好友申请，没有头像，名字只有一个字母：L。", "en": "Your phone lights up. A new friend request, no avatar, the name just one letter: L." }
           ]
         },

@@ -53,6 +53,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "haggle", "framing": { "zh": "方姐给你们开了驻场的价。你得往上谈，但别谈崩了。", "en": "Fang Jie names her price for the residency. Push it up without blowing the deal." }, "config": { "item": "每周五晚驻场演出（每场）", "startPrice": 800, "targetPrice": 1200, "direction": "up" } },
         {
           "id": "b2",
           "type": "speak",
@@ -128,6 +129,16 @@
             "haibieshuo"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "toast_master",
+          "framing": { "zh": "阿哲带着啤酒来了。站起来，给他敬一杯，把过去的事放下。", "en": "A Zhe has brought beer. Stand up, toast him, and put the past to rest." },
+          "config": {
+            "occasion": "跟阿哲和好",
+            "mustInclude": ["不打不相识", "都在酒里"]
+          }
         },
         {
           "id": "b2",

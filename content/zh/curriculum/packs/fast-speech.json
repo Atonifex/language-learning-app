@@ -4,7 +4,7 @@
     "zh": "快语速",
     "en": "Fast speech"
   },
-  "description": "Spec 6.7 fast-speech library as a pack: careful vs natural pairs (这样 → 酱, 这样子 → 酱紫, 那样 → 酿, 不知道 → bu'r dao, 我们 → m'men, 怎么 → zem and more), short listening chunks where several reductions stack, particle linking (啊 → ya/wa/na), and recognition-only items for her family's eastern-Anhui accent (n/l merger, -eng heard as -en). Reduction items mirror fast-speech.json and stay unverified until the language auditor approves them. Mostly a listening pack: produce the neutral reductions (half-third 我, light 不, zhèige), recognise the regional and online ones.",
+  "description": "Spec 6.7 fast-speech library as a pack: careful vs natural pairs (这样 → 酱, 这样子 → 酱紫, 那样 → 酿, 不知道 → bu'r dao, 我们 → m'men, 怎么 → zem and more), short listening chunks where several reductions stack, particle linking (啊 → ya/wa/na), and recognition-only items for her family's eastern-Anhui accent (n/l merger, -eng heard as -en). Reduction items mirror fast-speech.json and were checked by the language auditor (verified). Mostly a listening pack: produce the neutral reductions (half-third 我, light 不, zhèige), recognise the regional and online ones.",
   "items": [
     {
       "id": "fsp-zhege",
@@ -17,7 +17,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -31,7 +31,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -45,7 +45,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -59,7 +59,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -73,21 +73,21 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
       "id": "fsp-zenmeyang",
       "kind": "fast_speech",
       "zh": "怎么样",
-      "pinyin": "zěnmeyàng → zěm yàng / zěyàng",
+      "pinyin": "zěnmeyàng → zěm yàng",
       "en": "how about it, how is it",
       "notes": "Middle syllable nearly disappears. 你觉得怎么样 often sounds like nǐ jué'de zěmyàng.",
       "register": "casual",
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -101,7 +101,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -115,7 +115,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -129,7 +129,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -143,7 +143,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -157,7 +157,7 @@
       "tags": [
         "reduction",
         "online",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -171,7 +171,7 @@
       "tags": [
         "reduction",
         "online",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -185,7 +185,7 @@
       "tags": [
         "reduction",
         "online",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -199,7 +199,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -213,7 +213,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -227,7 +227,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -241,7 +241,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -255,7 +255,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -269,7 +269,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -283,7 +283,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -297,21 +297,21 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
       "id": "fsp-juede",
       "kind": "fast_speech",
       "zh": "我觉得",
-      "pinyin": "wǒ juéde → wǒ jué'd / wǒ juě'd",
+      "pinyin": "wǒ juéde → wǒ jué'd",
       "en": "I think",
-      "notes": "我 becomes a half third tone, 得 shrinks to a schwa or vanishes, and in fast speech 觉 can dip. The whole chunk is one beat. Very high frequency: worth automating.",
+      "notes": "我 becomes a half third tone and 得 shrinks to a schwa or vanishes. The whole chunk is one beat. Very high frequency: worth automating.",
       "register": "neutral",
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -325,7 +325,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -339,35 +339,35 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
       "id": "fsp-dengxia",
       "kind": "fast_speech",
       "zh": "等一下 → 等下",
-      "pinyin": "děng yíxià → děng xià / děng'ia",
+      "pinyin": "děng yíxià → děng xià / děng xia",
       "en": "wait a moment; in a bit",
       "notes": "一 disappears: 等下 is common in speech and texts, especially in the south and in Anhui and Shanghai (等下见 = see you in a bit). Same with 看下, 试下.",
       "register": "casual",
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
       "id": "fsp-zheme",
       "kind": "fast_speech",
       "zh": "这么",
-      "pinyin": "zhème → zhèm / zème",
+      "pinyin": "zhème → zhèm / zhènme / zème",
       "en": "so, like this",
-      "notes": "么 shrinks to m. Taiwan and some southern speakers flatten zh to z (zème). In Beijing it may be zèn me or zhèm.",
+      "notes": "么 shrinks to m. Beijing speakers often say zhènme (with an -n). Taiwan and some southern speakers flatten zh to z (zème).",
       "register": "neutral",
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -381,7 +381,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -395,7 +395,7 @@
       "tags": [
         "reduction",
         "spoken",
-        "unverified"
+        "verified"
       ]
     },
     {
@@ -505,7 +505,7 @@
         "linking",
         "particle"
       ],
-      "notes": "After -a/-e/-i/-o/-ü: ya (是呀, 去呀); after -u/-ao/-ou: wa (好哇, 走哇); after -n: na (看哪). These are automatic sound changes, not feminine forms; it's the drawn-out, high-pitched version that sounds soft."
+      "notes": "After -a/-e/-i/-o/-ü: ya (来呀, 去呀, 写呀); after -u/-ao/-ou: wa (好哇, 走哇); after -n: na (看哪). After the buzzing i of 是/吃 it sounds more like ra (是啊 → shì ra). These are automatic sound changes, not feminine forms; it's the drawn-out, high-pitched version that sounds soft."
     },
     {
       "id": "fsp-family-nl",

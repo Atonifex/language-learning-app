@@ -211,7 +211,7 @@
       "health and symptoms (头疼, 恶心, 呼吸, 缺氧, 吸氧)",
       "weather (暴风雪, 气温, 结冰, 能见度)",
       "directions and terrain (山口, 海拔, 左转, 顺时针)",
-      "travel logistics (边防证, 护照号, 集合, 行程)",
+      "travel logistics (入藏函, 护照号, 集合, 行程)",
       "feelings (紧张, 害怕, 感动, 舍不得)",
       "food and drink (酥油茶, 糌粑, 牦牛肉)"
     ],
@@ -354,6 +354,35 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "直播间的弹幕刷屏了：“小哥怕不怕高反？”先选一个最自然的回答。",
+                "en": "Chen Lu's livestream chat floods: 'Is he scared of altitude sickness?' Pick the most natural reply first."
+              },
+              "config": {
+                "prompt": "家人们问你：怕不怕高反？",
+                "options": [
+                  {
+                    "zh": "我对高原反应感到非常担心。",
+                    "kind": "textbook",
+                    "why": "Correct but stiff, like a textbook"
+                  },
+                  {
+                    "zh": "有点儿怕，不过来都来了！",
+                    "kind": "natural",
+                    "why": "Casual and confident"
+                  },
+                  {
+                    "zh": "高反？小意思，绝绝子！",
+                    "kind": "too_slangy",
+                    "why": "Trying too hard with slang"
+                  }
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -428,6 +457,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "车厢广播在介绍唐古拉山口。听三十秒，回答三个问题。",
+                "en": "The train announcement describes the Tanggula pass. Listen for thirty seconds, then answer three questions."
+              },
+              "config": {
+                "topic": "唐古拉山口：海拔、温度、乘客注意事项",
+                "questions": 3
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -500,6 +542,31 @@
                 "debu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "accent_listening",
+              "framing": {
+                "zh": "扎西的普通话是第二语言。听清他的三条规矩，弄明白他的意思。",
+                "en": "Tashi's Mandarin is his second language. Catch his three rules and work out what he means."
+              },
+              "config": {
+                "lines": [
+                  {
+                    "heard": "今天你洗澡不要",
+                    "meant": "今天你不要洗澡"
+                  },
+                  {
+                    "heard": "慢慢的走，不要跑",
+                    "meant": "慢慢地走，不要跑"
+                  },
+                  {
+                    "heard": "头很疼，你叫我",
+                    "meant": "如果头很疼，就叫我"
+                  }
+                ]
+              }
             },
             {
               "id": "b2",
@@ -582,6 +649,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "phone_call",
+              "framing": {
+                "zh": "凌晨两点，诊所的医生在电话里问你的症状。没有画面，只有声音。",
+                "en": "2 a.m. The clinic doctor asks about your symptoms over the phone. No pictures, only voices."
+              },
+              "config": {
+                "scenario": "Describe headache, nausea and when they started; ask whether to come in now."
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -611,7 +690,7 @@
           "id": "lhasa-ch05",
           "number": 5,
           "title": {
-            "zh": "边防证上的一个数字",
+            "zh": "入藏函上的一个数字",
             "en": "One Digit on the Permit"
           },
           "summary": "Gao Ming discovers that Ivan's passport number on the group permit for Namtso has one wrong digit. Fixing it properly means a trip to the office and half a day lost; Gao suggests he could 'just handle it'.",
@@ -624,7 +703,7 @@
               "budebu"
             ],
             "vocab": [
-              "边防证",
+              "入藏函",
               "护照号",
               "盖章",
               "办事处",
@@ -654,6 +733,25 @@
                 "budebu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "sentence_forge",
+              "framing": {
+                "zh": "高明让你在更正申请上写一句话。把词块排好，再念出来。",
+                "en": "Gao Ming needs one sentence on the correction form. Put the chunks in order, then read it out."
+              },
+              "config": {
+                "chunks": [
+                  "麻烦您",
+                  "帮我",
+                  "把护照号码上的",
+                  "这个数字",
+                  "改一下"
+                ],
+                "answer": "麻烦您帮我把护照号码上的这个数字改一下"
+              }
             },
             {
               "id": "b2",
@@ -730,6 +828,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "directions_dash",
+              "framing": {
+                "zh": "阿妈拉姆拉着你转经。顺时针走，听清楚每个路口往哪儿拐。",
+                "en": "Ama Lhamo leads you round the kora. Walk clockwise and catch which way to turn at each corner."
+              },
+              "config": {
+                "route": "Barkhor kora, clockwise, four corners"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -801,6 +911,23 @@
                 "jiranjiu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "tone_sniper",
+              "framing": {
+                "zh": "卓玛一边打茶一边教你说这些词。声调说对了，她才给你倒下一碗。",
+                "en": "Drolma teaches you these words while she churns. Get the tones right and you earn the next bowl."
+              },
+              "config": {
+                "words": [
+                  "酥油茶",
+                  "糌粑",
+                  "青稞",
+                  "哈达"
+                ]
+              }
             },
             {
               "id": "b2",
@@ -875,6 +1002,19 @@
                 "buguandou"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "debate_corner",
+              "framing": {
+                "zh": "老周求你保密。你心里有两个声音在吵架。给自己一分钟，选一边。",
+                "en": "Lao Zhou begs you to keep quiet. Two voices are arguing in your head. One minute: pick a side."
+              },
+              "config": {
+                "prompt": "该不该替老周保密，不告诉扎西？选一边，说出两个理由。",
+                "seconds": 60
+              }
             },
             {
               "id": "b2",
@@ -960,6 +1100,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "司机打开收音机，正在播天气预报。听清楚：雪什么时候来，会有多大？",
+                "en": "The driver turns on the radio weather report. Catch it: when is the snow coming, and how bad?"
+              },
+              "config": {
+                "topic": "那根拉山口天气预报",
+                "questions": 3
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1032,6 +1185,19 @@
                 "debu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "speed_decoder",
+              "framing": {
+                "zh": "高明慌得说话特别快。他到底说了什么？",
+                "en": "Gao Ming is panicking and talking very fast. What did he actually say?"
+              },
+              "config": {
+                "careful": "大家先别乱走，我再数一遍人数，一个都不能少。",
+                "natural": "大家别乱走啊我再数一遍一个都不能少"
+              }
             },
             {
               "id": "b2",
@@ -1110,6 +1276,31 @@
                 "chadianer"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "accent_listening",
+              "framing": {
+                "zh": "风把扎西的话吹得断断续续。把听到的碎片拼回完整的意思。",
+                "en": "The wind tears Tashi's words to pieces. Rebuild what he actually said."
+              },
+              "config": {
+                "lines": [
+                  {
+                    "heard": "……左……三步……停！",
+                    "meant": "往左走三步，停！"
+                  },
+                  {
+                    "heard": "下面……冰！",
+                    "meant": "下面是冰，小心！"
+                  },
+                  {
+                    "heard": "绳子……不要放！",
+                    "meant": "别放开绳子！"
+                  }
+                ]
+              }
             },
             {
               "id": "b2",
@@ -1193,6 +1384,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "医生让你从头讲一遍：老周什么时候不见的，你们是怎么找到他的。",
+                "en": "The doctor asks you to start from the beginning: when Lao Zhou went missing and how you found him."
+              },
+              "config": {
+                "prompt": "按时间顺序讲讲暴风雪里发生的事，用上“是……的”。",
+                "seconds": 45
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1270,6 +1474,18 @@
                 "yaobushi"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "shadow_chase",
+              "framing": {
+                "zh": "老周请你把信里的一句话慢慢读出来。跟着录音读，读得稳一点儿。",
+                "en": "Lao Zhou asks you to read one line of the letter slowly. Shadow the recording; keep it steady."
+              },
+              "config": {
+                "line": "你替我去看看纳木错，看看那片蓝。"
+              }
             },
             {
               "id": "b2",
@@ -1354,6 +1570,22 @@
                 "xingkui"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "toast_master",
+              "framing": {
+                "zh": "卓玛把你推起来：“孩子，你先说！”给扎西敬一杯。",
+                "en": "Drolma pushes you to your feet: 'You first, child!' Toast Tashi."
+              },
+              "config": {
+                "occasion": "告别晚宴，敬导游扎西",
+                "mustInclude": [
+                  "辛苦了",
+                  "扎西德勒"
+                ]
+              }
             },
             {
               "id": "b2",

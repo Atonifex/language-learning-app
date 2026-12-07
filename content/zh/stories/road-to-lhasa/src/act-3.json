@@ -53,6 +53,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "司机打开收音机，正在播天气预报。听清楚：雪什么时候来，会有多大？", "en": "The driver turns on the radio weather report. Catch it: when is the snow coming, and how bad?" }, "config": { "topic": "那根拉山口天气预报", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",
@@ -127,6 +128,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "speed_decoder", "framing": { "zh": "高明慌得说话特别快。他到底说了什么？", "en": "Gao Ming is panicking and talking very fast. What did he actually say?" }, "config": { "careful": "大家先别乱走，我再数一遍人数，一个都不能少。", "natural": "大家别乱走啊我再数一遍一个都不能少" } },
         {
           "id": "b2",
           "type": "speak",
@@ -204,6 +206,19 @@
             "chadianer"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "accent_listening",
+          "framing": { "zh": "风把扎西的话吹得断断续续。把听到的碎片拼回完整的意思。", "en": "The wind tears Tashi's words to pieces. Rebuild what he actually said." },
+          "config": {
+            "lines": [
+              { "heard": "……左……三步……停！", "meant": "往左走三步，停！" },
+              { "heard": "下面……冰！", "meant": "下面是冰，小心！" },
+              { "heard": "绳子……不要放！", "meant": "别放开绳子！" }
+            ]
+          }
         },
         {
           "id": "b2",

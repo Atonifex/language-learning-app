@@ -55,6 +55,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "龙飞开着车，把镜头对准你：“老师，跟家人们讲讲这六个星期！”", "en": "Long Fei points the camera at you as he drives: 'Teacher, tell the family about these six weeks!'" }, "config": { "prompt": "讲讲你在乌坪村的六个星期。", "seconds": 60 } },
         {
           "id": "b2",
           "type": "speak",

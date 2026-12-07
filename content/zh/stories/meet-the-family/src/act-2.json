@@ -29,6 +29,32 @@
           "illustrationPrompt": "Misty fish pond at dawn in rural Anhui, rice fields, an older Chinese man and a younger foreign man sitting on folding stools with fishing rods, an e-bike parked behind them"
         },
         {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "下楼的时候，爸爸一只手拿着两根鱼竿，一只手拎着桶。", "en": "Going downstairs, Dad has both rods in one hand and the bucket in the other." },
+          "options": [
+            {
+              "id": "carry",
+              "zh": "叔叔，桶给我吧，我来拿。",
+              "en": "Uncle, give me the bucket. I'll carry it.",
+              "effects": { "meters": { "dad": 3 } },
+              "response": [
+                { "speaker": "dad", "zh": "……嗯。", "en": "…Mm." },
+                { "speaker": "narrator", "zh": "他把桶给了你。里面是鱼饵，味道很冲。", "en": "He hands you the bucket. It's full of bait. It reeks." }
+              ]
+            },
+            {
+              "id": "chat",
+              "zh": "叔叔早！您每天都起这么早吗？",
+              "en": "Morning, Uncle! Do you get up this early every day?",
+              "response": [
+                { "speaker": "dad", "zh": "嗯。", "en": "Mm." },
+                { "speaker": "narrator", "zh": "这就是今天早上的全部对话。", "en": "That is the entire conversation for the morning." }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b2",
           "type": "dialogue",
           "lines": [
@@ -87,7 +113,38 @@
           "lines": [
             { "speaker": "dad", "zh": "拉！", "en": "Pull!", "emotion": "sudden" },
             { "speaker": "narrator", "zh": "你一拉，一条小鲫鱼在空中乱跳。", "en": "You yank. A little crucian carp flips about in the air." },
-            { "speaker": "dad", "zh": "小了。放了。", "en": "Too small. Let it go." },
+            { "speaker": "dad", "zh": "小了。放了。", "en": "Too small. Let it go." }
+          ]
+        },
+        {
+          "id": "b5c",
+          "type": "choice",
+          "prompt": { "zh": "这是你这辈子钓到的第一条鱼。爸爸说要放回去。", "en": "It's the first fish you've ever caught. Dad says let it go." },
+          "options": [
+            {
+              "id": "release",
+              "zh": "好，放了吧。等它长大了，我再来钓。",
+              "en": "OK, let it go. I'll come back for it when it's grown.",
+              "effects": { "meters": { "dad": 5 } },
+              "response": [
+                { "speaker": "dad", "zh": "嗯。这话对。", "en": "Mm. That's right." }
+              ]
+            },
+            {
+              "id": "photo_fish",
+              "zh": "叔叔，放之前，能不能让我拍张照？第一条鱼！",
+              "en": "Uncle, before it goes, can I take a photo? My first fish!",
+              "effects": { "meters": { "ajie": 3 } },
+              "response": [
+                { "speaker": "narrator", "zh": "爸爸叹了口气，还是举着鱼让你拍了一张。照片里，他的嘴角好像动了一下。", "en": "Dad sighs, but holds the fish up for your photo. In the picture, the corner of his mouth seems to twitch." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b5b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "narrator", "zh": "他看着水面，没看你。", "en": "He watches the water, not you." },
             { "speaker": "dad", "zh": "你对{partnerName}，是怎么打算的？", "en": "With {partnerName}. What are your plans?", "keyLine": true, "emotion": "quiet, heavy" }
           ]
@@ -270,6 +327,13 @@
           ]
         },
         {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "妈妈说“还不是女婿”，刘阿姨在旁边捂着嘴笑。接一句，又谦虚又幽默。", "en": "Mom says 'not a son-in-law yet' while Auntie Liu giggles behind her hand. Say something modest and funny." },
+          "modelAnswers": ["阿姨说得对，现在还不是。我还在实习期呢。", "刘阿姨，您别急，我得先过了叔叔那一关。", "还不是，不过我在努力。今天这个西瓜，就是我交的第一份作业。"],
+          "character": "mom"
+        },
+        {
           "id": "b9",
           "type": "cliffhanger",
           "text": [
@@ -373,6 +437,15 @@
           ]
         },
         {
+          "id": "b6d",
+          "type": "challenge",
+          "game": "debate_corner",
+          "framing": { "zh": "阿杰把啤酒瓶往桌上一放：“你说，我该不该去当主播？给你一分钟，说服我。”", "en": "Ajie thumps his bottle on the table: 'So tell me, should I become a streamer? You've got one minute. Convince me.'" },
+          "config": { "prompt": "阿杰该不该全职去做游戏主播？选一边，说出两个理由，再提一个具体的办法。", "seconds": 60 },
+          "targets": ["其实", "毕竟", "不管…都…"],
+          "onSuccess": { "meters": { "ajie": 5 } }
+        },
+        {
           "id": "b7",
           "type": "choice",
           "prompt": { "zh": "阿杰看着你：“这事儿，你先别跟我爸说，行吗？”", "en": "Ajie looks at you: \"Don't tell my dad about this yet, OK?\"" },
@@ -450,6 +523,13 @@
             { "speaker": "partner", "zh": "你自己啊。你行的。", "en": "You do. You've got this.", "emotion": "grinning, already out the door" },
             { "speaker": "narrator", "zh": "门关上了。奶奶从柜子里拿出一个生锈的饼干盒，冲你招手。", "en": "The door shuts. Grandma takes a rusty biscuit tin from the cupboard and beckons you." }
           ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "门关上了，只剩你和奶奶。奶奶冲你招手。走过去，跟她说句话。记得用“您”。", "en": "The door shuts. Just you and Grandma. She beckons. Go over and say something to her. Remember to use 您." },
+          "modelAnswers": ["奶奶，我来了。您要给我看什么好东西？", "来了来了。奶奶，这个盒子里装的是什么？", "奶奶，您慢点儿，我帮您拿吧。"],
+          "character": "grandma"
         },
         {
           "id": "b2",
@@ -553,7 +633,7 @@
           "type": "cliffhanger",
           "text": [
             { "zh": "楼下，一辆黑色的车按了三下喇叭。", "en": "Downstairs, a black car honks three times." },
-            { "zh": "一个大嗓门从一楼一直响到六楼：“妈！我回来了！我那个洋外甥女婿在哪儿呢？！”", "en": "A booming voice climbs from the ground floor to the sixth: \"Ma! I'm back! Where's my foreign nephew-in-law?!\"" },
+            { "zh": "一个大嗓门从一楼一直响到六楼：“姐！我回来了！我那个洋外甥女婿在哪儿呢？！”", "en": "A booming voice climbs from the ground floor to the sixth: \"Sis! I'm back! Where's my foreign nephew-in-law?!\"" },
             { "zh": "奶奶叹了口气：“建国来了。li 小心点儿。”", "en": "Grandma sighs: \"Jianguo's here. Be careful (你小心点儿).\"" }
           ]
         }
@@ -579,7 +659,7 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "门被推开。一个红脸大汉提着一箱白酒、两盒海参、一个大西瓜冲了进来。", "en": "The door bursts open. A red-faced, stocky man charges in carrying a crate of baijiu, two boxes of sea cucumber and a giant watermelon." },
-            { "speaker": "jiujiu", "zh": "姐！姐夫！妈！来来来，让我看看我们家的洋女婿！", "en": "Sis! Brother-in-law! Ma! Come on, let me see our foreign son-in-law!", "emotion": "booming" },
+            { "speaker": "jiujiu", "zh": "姐！姐夫！大娘！来来来，让我看看我们家的洋女婿！", "en": "Sis! Brother-in-law! Grandma! Come on, let me see our foreign son-in-law!", "emotion": "booming" },
             { "speaker": "jiujiu", "zh": "兄弟！个子真高！我跟你讲啊，舅舅这个人说话直：一个月挣多少？阿杰说五万？", "en": "Brother! So tall! Listen, your uncle is a straight talker: how much do you make a month? Ajie says fifty grand?" },
             { "speaker": "narrator", "zh": "阿杰在他身后，双手合十，用嘴型说：“对不起。”", "en": "Behind him Ajie presses his palms together and mouths: \"Sorry.\"" }
           ]
@@ -670,13 +750,47 @@
           ]
         },
         {
+          "id": "b6s",
+          "type": "speak",
+          "prompt": { "zh": "桌子底下，{partnerName}踢了你一下，小声问：“刚才到底怎么回事？”小声地、老实地回答她。试试用“恐怕”。", "en": "Under the table {partnerName} kicks you and whispers: 'What just happened?' Whisper back honestly. Try 恐怕." },
+          "modelAnswers": ["舅舅说得太快，我差点儿就答应了。恐怕他不会就这么算了。", "我说得有点儿直，恐怕舅舅现在挺没面子的。", "说实话，我没全听懂。恐怕这事儿还没完。"],
+          "targetPattern": "kongpa",
+          "character": "partner"
+        },
+        {
           "id": "b7",
           "type": "dialogue",
           "lines": [
             { "speaker": "jiujiu", "zh": "对了！还有一件大事！", "en": "Oh! One more big thing!" },
-            { "speaker": "jiujiu", "zh": "后天妈大寿，三十多个亲戚都来。我都安排好了：我们家这个洋女婿，要上台给妈敬酒祝寿！用中文！", "en": "The day after tomorrow is Ma's birthday; thirty-odd relatives are coming. I've arranged it all: our foreign son-in-law will go up and toast Ma's birthday! In Chinese!", "keyLine": true },
+            { "speaker": "jiujiu", "zh": "后天老太太八十大寿，三十多个亲戚都来。我都安排好了：我们家这个洋女婿，要上台给老太太敬酒祝寿！用中文！", "en": "The day after tomorrow is Grandma's big birthday; thirty-odd relatives are coming. I've arranged it all: our foreign son-in-law will go up and toast Grandma! In Chinese!", "keyLine": true },
             { "speaker": "narrator", "zh": "大家鼓掌。奶奶笑得眼睛都没了。{partnerName}看着你，脸都白了。", "en": "Everyone claps. Grandma laughs until her eyes disappear. {partnerName} looks at you, white as a sheet." },
             { "speaker": "you", "zh": "（小声）后天？我恐怕来不及准备……", "en": "(quietly) The day after tomorrow? I'm afraid I won't have time to prepare…", "keyLine": true }
+          ]
+        },
+        {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "舅舅一拍你的肩膀：“兄弟，没问题吧？”一屋子的人都在看你。", "en": "舅舅 slaps your shoulder: 'Brother, no problem, right?' The whole room is looking at you." },
+          "options": [
+            {
+              "id": "bold",
+              "zh": "没问题！包在我身上。",
+              "en": "No problem! Leave it to me.",
+              "effects": { "meters": { "jiujiu": 5 }, "flags": { "toast_promise": "bold" } },
+              "response": [
+                { "speaker": "jiujiu", "zh": "好！痛快！", "en": "Great! That's the spirit!" },
+                { "speaker": "partner", "zh": "（小声）你刚才说的……其实还是“好”。", "en": "(whispering) What you just said… was basically still '好'.", "emotion": "despairing" }
+              ]
+            },
+            {
+              "id": "modest",
+              "zh": "舅舅，我尽量。说得不好，大家别笑我。",
+              "en": "Uncle, I'll do my best. If it comes out badly, don't laugh at me.",
+              "effects": { "meters": { "grandma": 5 }, "flags": { "toast_promise": "modest" } },
+              "response": [
+                { "speaker": "grandma", "zh": "谁笑你，我打谁。", "en": "Whoever laughs at you, I'll smack them.", "emotion": "fierce, smiling" }
+              ]
+            }
           ]
         },
         {

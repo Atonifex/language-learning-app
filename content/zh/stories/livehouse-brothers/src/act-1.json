@@ -53,6 +53,15 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "slang_decode",
+          "framing": { "zh": "大刘他们一开口全是东北话和网络词。听懂了，才接得上话。", "en": "Da Liu and co. talk in northeastern slang and internet speak. Understand it, or you're out of the conversation." },
+          "config": {
+            "terms": ["整", "老铁", "杠杠的", "别磨叽"]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -126,6 +135,20 @@
             "jianzhi"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "say_it_like_a_local",
+          "framing": { "zh": "大刘又在烤你。选一个最像哥们儿的回法。", "en": "Da Liu is roasting you again. Pick the most bro-like comeback." },
+          "config": {
+            "prompt": "大刘说：你这中文，跟你的键盘一样，有点跑调。",
+            "options": [
+              { "zh": "谢谢你的意见，我会继续努力。", "kind": "textbook", "why": "Polite, but way too formal for a barbecue" },
+              { "zh": "那也比你的鼓准！", "kind": "natural", "why": "Quick, cheeky, exactly how guys rib each other" },
+              { "zh": "你说啥呢老铁，杠杠的绝绝子！", "kind": "too_slangy", "why": "Random slang pile-up" }
+            ]
+          }
         },
         {
           "id": "b2",
@@ -204,6 +227,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "方姐飞快地讲完了比赛规则。三个问题：几分钟？几首歌？怎么打分？", "en": "Fang Jie rattles off the competition rules. Three questions: how long, how many songs, how is it scored?" }, "config": { "topic": "乐队比赛规则", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",

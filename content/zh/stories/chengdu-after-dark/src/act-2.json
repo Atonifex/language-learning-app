@@ -54,8 +54,8 @@
             },
             {
               "speaker": "pang_ge",
-              "zh": "兄弟！饿了噻？钵钵鸡，冷的，辣的，巴适得很！吃了再查！",
-              "en": "Bro! Hungry, eh? Bobo chicken: cold, spicy, bashi de hen! (巴适 = great). Eat first, then investigate!",
+              "zh": "兄弟！饿了噻！钵钵鸡，冷的，辣的，巴适得很！吃了再查！",
+              "en": "Bro! You must be starving! Bobo chicken: cold, spicy, bashi de hen! (巴适 = great). Eat first, then investigate!",
               "emotion": "too loud"
             },
             {
@@ -67,6 +67,31 @@
               "speaker": "pang_ge",
               "zh": "啥子底噪？……好好好，我闭嘴。",
               "en": "Noise what? (啥子 = 什么) ...OK, OK, I'm shutting up."
+            }
+          ]
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "胖哥把钵钵鸡推到你面前，林夏已经戴上了耳机。", "en": "胖哥 pushes the bobo chicken at you; 林夏 already has her headphones on." },
+          "options": [
+            {
+              "id": "eat_first",
+              "zh": "先吃！胖哥，来一串最辣的。",
+              "en": "Eat first! 胖哥, give me the spiciest skewer.",
+              "effects": { "meters": { "pang_ge": 3 } },
+              "response": [
+                { "speaker": "pang_ge", "zh": "要得！这才是兄弟！", "en": "Yaode! That's my brother!" }
+              ]
+            },
+            {
+              "id": "work_first",
+              "zh": "胖哥，你先吃，我们先听录音。",
+              "en": "胖哥, you eat. We listen to the recording first.",
+              "effects": { "meters": { "lin_xia": 3 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "终于有个正经人了。", "en": "Finally, someone serious." }
+              ]
             }
           ]
         },
@@ -86,6 +111,14 @@
               "zh": "她把声音推大。你戴上耳机，闭上眼睛。",
               "en": "She pushes the volume up. You put on the headphones and close your eyes."
             }
+          ]
+        },
+        {
+          "id": "b2l",
+          "type": "dialogue",
+          "requires": { "flags": { "darkMove": "listen" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "你说停电的时候你听见了两个人的脚步？好。先听，看跟你记得的一样不一样。", "en": "You said you heard two sets of footsteps in the blackout? Good. Listen, and see if it matches what you remember." }
           ]
         },
         {
@@ -246,6 +279,16 @@
           ]
         },
         {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "林夏和胖哥都看着你：“下一步怎么办？”提一个计划。（别忘了，张老板说过：去人民公园找陈阿婆。）", "en": "林夏 and 胖哥 both look at you: 'What now?' Propose a plan. (Remember: 张老板 said to find 陈阿婆 in People's Park.)" },
+          "modelAnswers": [
+            "明天一早，我们去人民公园找陈阿婆。然后再去剧院看看第七张脸。",
+            "我们分头行动吧：林夏再处理一下录音，胖哥问问他的人，我去人民公园找陈阿婆。",
+            "先别打草惊蛇。我们先找陈阿婆，看她知道些什么。"
+          ]
+        },
+        {
           "id": "b8",
           "type": "cliffhanger",
           "text": [
@@ -336,32 +379,24 @@
           "id": "b2",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "chen_apo",
-              "zh": "小伙子，你是老张的客人嘛。坐。你昨晚莫得睡好，眼睛都是红的。",
-              "en": "Young man, you're Old Zhang's guest, aren't you. Sit. You didn't sleep last night (莫得 = 没有). Your eyes are red.",
-              "emotion": "unhurried"
-            },
-            {
-              "speaker": "chen_apo",
-              "zh": "我晓得你们为啥子来。不急。先喝茶。",
-              "en": "I know why you've come (晓得 = 知道). No hurry. Tea first."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "阿婆，张老板他……",
-              "en": "Granny, 张老板 is..."
-            },
-            {
-              "speaker": "chen_apo",
-              "zh": "丫头，急啥子？茶都没喝就说事，不懂规矩。",
-              "en": "Girl, what's the rush? Talking business before you've even had tea. No manners."
-            },
-            {
-              "speaker": "chen_apo",
-              "zh": "小伙子，看好：要加水，就把盖子斜放在碗边上。师傅看见了，自己就过来了。",
-              "en": "Young man, watch: if you want more water, rest the lid tilted on the edge of the bowl. The server sees it and comes over by himself."
-            }
+            { "speaker": "chen_apo", "zh": "小伙子，你是老张的客人嘛。坐。你昨晚莫得睡好，眼睛都是红的。", "en": "Young man, you're Old Zhang's guest, aren't you. Sit. You didn't sleep last night (莫得 = 没有). Your eyes are red.", "emotion": "unhurried" },
+            { "speaker": "chen_apo", "zh": "我晓得你们为啥子来。不急。先喝茶。", "en": "I know why you've come (晓得 = 知道). No hurry. Tea first." }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "陈阿婆好像什么都知道。有礼貌地跟她打个招呼，问问她是怎么看出来的。记得用“您”。", "en": "陈阿婆 seems to know everything already. Greet her politely and ask how she could tell. Remember 您." },
+          "modelAnswers": ["阿婆好。您怎么知道我昨晚没睡好？", "阿婆，您眼睛真厉害。我是张老板的朋友，叫我伊万就行。"],
+          "character": "chen_apo"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "阿婆，张老板他……", "en": "Granny, 张老板 is..." },
+            { "speaker": "chen_apo", "zh": "丫头，急啥子？茶都没喝就说事，不懂规矩。", "en": "Girl, what's the rush? Talking business before you've even had tea. No manners." },
+            { "speaker": "chen_apo", "zh": "小伙子，看好：要加水，就把盖子斜放在碗边上。师傅看见了，自己就过来了。", "en": "Young man, watch: if you want more water, rest the lid tilted on the edge of the bowl. The server sees it and comes over by himself." }
           ]
         },
         {
@@ -445,6 +480,31 @@
           ]
         },
         {
+          "id": "b4c",
+          "type": "choice",
+          "prompt": { "zh": "采耳师傅已经拿着一排小工具走过来了。", "en": "The ear-cleaner is already walking over with a row of tiny tools." },
+          "options": [
+            {
+              "id": "brave_ear",
+              "zh": "好，阿婆，听您的。",
+              "en": "OK, Granny, whatever you say.",
+              "effects": { "meters": { "chen_apo": 3 } },
+              "response": [
+                { "speaker": "chen_apo", "zh": "这才对嘛。来都来了。", "en": "That's more like it. You're here now, aren't you." }
+              ]
+            },
+            {
+              "id": "scared_ear",
+              "zh": "阿婆……我是做音乐的，耳朵比命还重要……",
+              "en": "Granny… I'm a musician. My ears matter more than my life…",
+              "effects": { "meters": { "chen_apo": 3 } },
+              "response": [
+                { "speaker": "chen_apo", "zh": "放心。他掏了四十年，没掏聋过一个。", "en": "Relax. Forty years he's been doing this. Hasn't deafened anyone yet." }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b5",
           "type": "generated",
           "brief": "Ear cleaning (采耳) at the teahouse. The ear-cleaner uses tiny tools and a feather, then strikes a tuning fork and holds it by Ivan's ear; Ivan, a musician, can't help smiling because it's an A. Sensory, funny, relaxing; he can't help closing his eyes (忍不住). The ear-cleaner chats to 陈阿婆 that last week a man in white gloves sat in this very chair and talked on the phone about 'the theatre backstage' (剧场后台). Ivan hears it all.",
@@ -474,31 +534,23 @@
           "id": "b7",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "chen_apo",
-              "zh": "嗯，你这个娃儿，嘴巴还甜。",
-              "en": "Mm. You've got a sweet tongue, boy."
-            },
-            {
-              "speaker": "chen_apo",
-              "zh": "上个礼拜，白手套跟一个年轻娃儿在这儿喝茶。那个娃儿瘦瘦的，耳朵后面有油彩，莫得洗干净。唱戏的人才会这样。",
-              "en": "Last week the white gloves had tea here with a young lad. Skinny. Greasepaint behind his ears he hadn't washed off. Only opera people have that."
-            },
-            {
-              "speaker": "chen_apo",
-              "zh": "他背着一个铁皮箱子，上面有个字：柯。",
-              "en": "He carried a tin case with one character on it: 柯."
-            },
-            {
-              "speaker": "you",
-              "zh": "柯……老K！",
-              "en": "柯... Old K!"
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "他在宽窄巷子有一个古董店，叫柯氏雅藏。",
-              "en": "He has an antique shop in 宽窄巷子. It's called 柯氏雅藏, the Ke Collection."
-            }
+            { "speaker": "chen_apo", "zh": "嗯，你这个娃儿，嘴巴还甜。", "en": "Mm. You've got a sweet tongue, boy." },
+            { "speaker": "chen_apo", "zh": "上个礼拜，白手套跟一个年轻娃儿在这儿喝茶。那个娃儿瘦瘦的，耳朵后面有油彩，莫得洗干净。唱戏的人才会这样。", "en": "Last week the white gloves had tea here with a young lad. Skinny. Greasepaint behind his ears he hadn't washed off. Only opera people have that." },
+            { "speaker": "chen_apo", "zh": "他背着一个铁皮箱子，上面有个字：柯。", "en": "He carried a tin case with one character on it: 柯." }
+          ]
+        },
+        {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "箱子上的那个字：柯。你想到了谁？说出来。", "en": "The character on the case: 柯. Who does that make you think of? Say it out loud." },
+          "modelAnswers": ["柯……老K不就姓柯吗？果然是他！", "柯？难道是老K？"],
+          "targetPattern": "guoran"
+        },
+        {
+          "id": "b7b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "他在宽窄巷子有一个古董店，叫柯氏雅藏。", "en": "He has an antique shop in 宽窄巷子. It's called 柯氏雅藏, the Ke Collection." }
           ]
         },
         {
@@ -569,33 +621,23 @@
           "id": "b1",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "narrator",
-              "zh": "宽窄巷子。三条老巷子：宽巷子、窄巷子、井巷子。游客、茶馆、卖“三大炮”的小摊，糯米团子砸在铜板上，砰砰砰。",
-              "en": "宽窄巷子: three old lanes, Wide, Narrow and Well Lane. Tourists, teahouses and a stall selling 'three cannons' rice cakes, thrown at a brass board, bang bang bang."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "老K还在人民公园喝茶，现在是最好的机会。可是他店里的伙计认识我。你一个人进去，我在对面茶摊盯着门口。",
-              "en": "老K is still drinking tea at the park. This is our chance. But his clerk knows me. You go in alone; I'll watch the door from the tea stall opposite."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "幸亏老K今天在公园喝茶，不然我们连门都进不去。",
-              "en": "Lucky 老K is drinking tea in the park today, or we couldn't even get through the door.",
-              "keyLine": true
-            },
-            {
-              "speaker": "you",
-              "zh": "行。要是有事，你就给我打电话。",
-              "en": "OK. If anything happens, call me."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "放心，我要是打电话，就说明你已经完蛋了。",
-              "en": "Relax. If I'm calling you, it means you're already done for.",
-              "emotion": "teasing, but tense"
-            }
+            { "speaker": "narrator", "zh": "宽窄巷子。三条老巷子：宽巷子、窄巷子、井巷子。游客、茶馆、卖“三大炮”的小摊，糯米团子砸在铜板上，砰砰砰。", "en": "宽窄巷子: three old lanes, Wide, Narrow and Well Lane. Tourists, teahouses and a stall selling 'three cannons' rice cakes, thrown at a brass board, bang bang bang." },
+            { "speaker": "lin_xia", "zh": "老K还在人民公园喝茶，现在是最好的机会。可是他店里的伙计认识我。你一个人进去，我在对面茶摊盯着门口。", "en": "老K is still drinking tea at the park. This is our chance. But his clerk knows me. You go in alone; I'll watch the door from the tea stall opposite." },
+            { "speaker": "lin_xia", "zh": "幸亏老K今天在公园喝茶，不然我们连门都进不去。", "en": "Lucky 老K is drinking tea in the park today, or we couldn't even get through the door.", "keyLine": true }
+          ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "林夏让你一个人进去。答应她，再加一个条件。", "en": "林夏 wants you to go in alone. Agree, and add one condition." },
+          "modelAnswers": ["行，没问题。要是有事，你就给我打电话。", "好。要是五分钟我还没出来，你就打电话给我。", "可以。不过出来以后，你请我吃三大炮。"],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b1b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "放心，我要是打电话，就说明你已经完蛋了。", "en": "Relax. If I'm calling you, it means you're already done for.", "emotion": "teasing, but tense" }
           ]
         },
         {
@@ -713,7 +755,7 @@
             },
             {
               "speaker": "lin_xia",
-              "zh": "（微信）拿到什么了？给我。我有朋友在剧场做音响，今晚就能查到第七张脸是谁。别告诉胖哥，他嘴大，半个成都都会知道。",
+              "zh": "（微信）拿到什么了？给我。我有朋友在剧场做音响，今晚就能查到第七张脸是谁。别告诉胖哥，他是个大嘴巴，半个成都都会知道。",
               "en": "(WeChat) What did you get? Give it to me. A friend of mine runs sound at the theatre; we'll know who the seventh face is tonight. Don't tell 胖哥. Big mouth. Half of Chengdu will know."
             },
             {
@@ -875,32 +917,23 @@
           "id": "b2",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "pang_ge",
-              "zh": "兄弟们，这是伊万，我兄弟。他的事，就是我的事。",
-              "en": "Brothers, this is Ivan. My brother. His business is my business."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "（小声）兄弟，我跟你说，成都的外卖小哥，比警察还晓得事。哪条巷子通哪儿，哪个人几点回家，他们都晓得。",
-              "en": "(quietly) Bro, I'm telling you, Chengdu's delivery guys know more than the cops. Which alley goes where, who gets home when. They know it all."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "对了，你跟那个林夏……嘿嘿嘿。",
-              "en": "By the way, you and that 林夏... heh heh heh.",
-              "emotion": "eyebrows wiggling"
-            },
-            {
-              "speaker": "you",
-              "zh": "什么嘿嘿嘿？我们在查案子。",
-              "en": "What 'heh heh heh'? We're working a case."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "查案子，要得。我跟胖嫂当年也是“查案子”查到一起的。现在我是成都第一耙耳朵！",
-              "en": "Working a case, sure (要得). Me and my wife were also 'working a case' back then. Now I'm the number one pa'erduo in Chengdu! (耙耳朵 = henpecked husband, said proudly)"
-            }
+            { "speaker": "pang_ge", "zh": "兄弟们，这是伊万，我兄弟。他的事，就是我的事。", "en": "Brothers, this is Ivan. My brother. His business is my business." },
+            { "speaker": "pang_ge", "zh": "（小声）兄弟，我跟你说，成都的外卖小哥，比警察还晓得事。哪条巷子通哪儿，哪个人几点回家，他们都晓得。", "en": "(quietly) Bro, I'm telling you, Chengdu's delivery guys know more than the cops. Which alley goes where, who gets home when. They know it all." },
+            { "speaker": "pang_ge", "zh": "对了，你跟那个林夏……嘿嘿嘿。", "en": "By the way, you and that 林夏... heh heh heh.", "emotion": "eyebrows wiggling" }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "胖哥当着十几个骑手的面，冲你“嘿嘿嘿”。否认，像哥们儿之间那样。", "en": "In front of a dozen riders, 胖哥 goes 'heh heh heh' at you. Deny it, the way guys do." },
+          "modelAnswers": ["嘿嘿什么嘿嘿？我们在查案子！", "少来。我们是正经查案子，好吗？"],
+          "character": "pang_ge"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "pang_ge", "zh": "查案子，要得。我跟胖嫂当年也是“查案子”查到一起的。现在我是成都第一耙耳朵！", "en": "Working a case, sure (要得). Me and my wife were also 'working a case' back then. Now I'm the number one pa'erduo in Chengdu! (耙耳朵 = henpecked husband, said proudly)" }
           ]
         },
         {
@@ -1049,31 +1082,32 @@
           "id": "b7",
           "type": "dialogue",
           "lines": [
+            { "speaker": "pang_ge", "zh": "哈哈哈！说得好！兄弟们听到没？这个老外，会怼人了！", "en": "Hahaha! Nice! You hear that, boys? The foreigner can talk back now!" },
+            { "speaker": "lin_xia", "zh": "今晚十一点，建设路。我骑摩托去。", "en": "Tonight, eleven, 建设路. I'll take my motorbike." },
+            { "speaker": "pang_ge", "zh": "我有电驴！", "en": "I've got my e-scooter!" }
+          ]
+        },
+        {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "林夏骑摩托，胖哥骑电驴。你呢？", "en": "林夏 has her motorbike, 胖哥 has his e-scooter. And you?" },
+          "options": [
             {
-              "speaker": "pang_ge",
-              "zh": "哈哈哈！说得好！兄弟们听到没？这个老外，会怼人了！",
-              "en": "Hahaha! Nice! You hear that, boys? The foreigner can talk back now!"
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "今晚十一点，建设路。我骑摩托去。",
-              "en": "Tonight, eleven, 建设路. I'll take my motorbike."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "我有电驴！",
-              "en": "I've got my e-scooter!"
-            },
-            {
-              "speaker": "you",
+              "id": "legs",
               "zh": "我……我有两条腿。",
-              "en": "I... have two legs."
+              "en": "I… have two legs.",
+              "response": [
+                { "speaker": "lin_xia", "zh": "你坐我后面。别想多。", "en": "You ride behind me. Don't get ideas." }
+              ]
             },
             {
-              "speaker": "lin_xia",
-              "zh": "你坐我后面。别想多。",
-              "en": "You ride behind me. Don't get ideas.",
-              "emotion": "not looking at you"
+              "id": "ask_ride",
+              "zh": "林夏，我能坐你的摩托吗？",
+              "en": "Lin Xia, can I ride on your motorbike?",
+              "effects": { "meters": { "lin_xia": 3 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "可以。别想多。", "en": "Fine. Don't get ideas." }
+              ]
             }
           ]
         },
@@ -1163,6 +1197,32 @@
               "speaker": "pang_ge",
               "zh": "（电驴上，耳机里）看到了看到了！红摩托，前面五十米！",
               "en": "(on the e-scooter, in your earbuds) Got him, got him! Red bike, fifty metres ahead!"
+            }
+          ]
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "摩托车冲了出去。你的手……放哪儿？", "en": "The motorbike shoots forward. Your hands… go where?" },
+          "options": [
+            {
+              "id": "rail",
+              "zh": "老老实实抓住后面的扶手。",
+              "en": "Grip the rear rail like a good boy.",
+              "effects": { "meters": { "lin_xia": 2 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "……很好。", "en": "…Good." }
+              ]
+            },
+            {
+              "id": "waist",
+              "zh": "（假装没听见）抱住她的腰。",
+              "en": "(Pretend you didn't hear) Hold on to her waist.",
+              "effects": { "meters": { "lin_xia": 4 }, "flags": { "heldWaist": true } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "……我说的是扶手。", "en": "…I said the rail." },
+                { "speaker": "narrator", "zh": "可是她没让你松手。", "en": "But she doesn't tell you to let go." }
+              ]
             }
           ]
         },
@@ -1368,44 +1428,44 @@
           "id": "b6",
           "type": "dialogue",
           "lines": [
+            { "speaker": "narrator", "zh": "死胡同。墙很高。小吴跳下摩托，背着箱子，往墙上爬。", "en": "Dead end. A high wall. 小吴 jumps off the bike, case on his back, and starts climbing." },
+            { "speaker": "xiao_wu", "zh": "别过来！我……我不是……不关我的事！", "en": "Stay back! I... I'm not... It's nothing to do with me!" }
+          ]
+        },
+        {
+          "id": "b6c",
+          "type": "choice",
+          "prompt": { "zh": "小吴已经爬上了墙头。只有一秒钟！", "en": "小吴 is already at the top of the wall. One second!" },
+          "options": [
             {
-              "speaker": "narrator",
-              "zh": "死胡同。墙很高。小吴跳下摩托，背着箱子，往墙上爬。",
-              "en": "Dead end. A high wall. 小吴 jumps off the bike, case on his back, and starts climbing."
+              "id": "grab_case",
+              "zh": "冲过去，一把抓住他的箱子！",
+              "en": "Lunge and grab his case!",
+              "effects": { "flags": { "wuMoment": "grab" } },
+              "response": [
+                { "speaker": "xiao_wu", "zh": "放手！", "en": "Let go!" }
+              ]
             },
             {
-              "speaker": "xiao_wu",
-              "zh": "别过来！我……我不是……不关我的事！",
-              "en": "Stay back! I... I'm not... It's nothing to do with me!"
-            },
-            {
-              "speaker": "narrator",
-              "zh": "他的右手按在了摩托车滚烫的排气管上。",
-              "en": "His right hand lands on the motorbike's red-hot exhaust pipe."
-            },
-            {
-              "speaker": "xiao_wu",
-              "zh": "啊——烫！",
-              "en": "Aaah! Hot!",
-              "emotion": "pain"
-            },
-            {
-              "speaker": "narrator",
-              "zh": "铁皮箱子掉在地上。他抱着右手，翻过墙，不见了。",
-              "en": "The tin case drops to the ground. Clutching his right hand, he goes over the wall and is gone."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "差点儿！就差一点儿就抓住他了！",
-              "en": "So close! We were this close to grabbing him!",
-              "keyLine": true,
-              "emotion": "furious"
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "他的手烫伤了。这几天，他的右手肯定好不了。",
-              "en": "He burned his hand. That right hand won't heal for days."
+              "id": "call_name",
+              "zh": "喊：“小吴！我们不是警察，我们只要那盘带子！”",
+              "en": "Shout: '小吴! We're not the police, we just want the tape!'",
+              "effects": { "flags": { "wuMoment": "called" } },
+              "response": [
+                { "speaker": "narrator", "zh": "听到自己的名字，他愣了一下。", "en": "At the sound of his own name, he freezes for a split second." }
+              ]
             }
+          ]
+        },
+        {
+          "id": "b6b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "他的右手按在了摩托车滚烫的排气管上。", "en": "His right hand lands on the motorbike's red-hot exhaust pipe." },
+            { "speaker": "xiao_wu", "zh": "啊——烫！", "en": "Aaah! Hot!", "emotion": "pain" },
+            { "speaker": "narrator", "zh": "铁皮箱子掉在地上。他抱着右手，翻过墙，不见了。", "en": "The tin case drops to the ground. Clutching his right hand, he goes over the wall and is gone." },
+            { "speaker": "lin_xia", "zh": "差点儿！就差一点儿就抓住他了！", "en": "So close! We were this close to grabbing him!", "keyLine": true, "emotion": "furious" },
+            { "speaker": "lin_xia", "zh": "他的手烫伤了。这几天，他的右手肯定好不了。", "en": "He burned his hand. That right hand won't heal for days." }
           ]
         },
         {
@@ -1520,6 +1580,13 @@
               "emotion": "bitter laugh"
             }
           ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "拼了命追回来的，居然是一盘卡拉OK。说出你的感受，用上“居然”。", "en": "You risked your neck, and got back… karaoke. Say how you feel. Use 居然." },
+          "modelAnswers": ["我们拼了命，居然追回来一盘卡拉OK。", "居然是假的？那真带子现在在哪儿？", "这个老K，居然连假带子都准备好了。"],
+          "targetPattern": "juran"
         },
         {
           "id": "b2",
@@ -1861,41 +1928,46 @@
           ]
         },
         {
+          "id": "b3s",
+          "type": "speak",
+          "prompt": { "zh": "你看到了绷带！马上小声告诉林夏。", "en": "You see the bandage! Whisper it to 林夏, quickly." },
+          "modelAnswers": ["你看他的右手！有绷带。", "果然是他！右手上缠着绷带。"],
+          "targetPattern": "guoran",
+          "character": "lin_xia"
+        },
+        {
           "id": "b4",
           "type": "dialogue",
           "lines": [
+            { "speaker": "lin_xia", "zh": "绷带……果然是他。小吴。", "en": "A bandage... It really is him. 小吴.", "keyLine": true },
+            { "speaker": "you", "zh": "那天晚上他的手按在排气管上了。怪不得他今天第七张脸变得慢了半拍。", "en": "That night his hand hit the exhaust pipe. No wonder the seventh face was half a beat late tonight.", "keyLine": true },
+            { "speaker": "lin_xia", "zh": "你连半拍都听得出来？", "en": "You can hear half a beat?" },
+            { "speaker": "you", "zh": "做音乐的人，半拍就是一辈子。", "en": "For a musician, half a beat is a lifetime." },
+            { "speaker": "lin_xia", "zh": "……切，装。", "en": "...Tch. Show-off.", "emotion": "smiling in the dark" }
+          ]
+        },
+        {
+          "id": "b4c",
+          "type": "choice",
+          "prompt": { "zh": "楼上的包厢里，白手套还在慢慢鼓掌。他身边坐着一个陌生人。", "en": "Up in the VIP box, the white gloves are still clapping slowly. A stranger sits beside him." },
+          "options": [
             {
-              "speaker": "you",
-              "zh": "你看他的右手！",
-              "en": "Look at his right hand!"
+              "id": "watch_box",
+              "zh": "盯着包厢，记住他身边那个人的样子。",
+              "en": "Watch the box and memorise the stranger's face.",
+              "effects": { "flags": { "sawBuyer": true } },
+              "response": [
+                { "speaker": "narrator", "zh": "灰西装，金表，说话的时候一直在看手机。你记住了。", "en": "Grey suit, gold watch, eyes on his phone the whole time. You've got him." }
+              ]
             },
             {
-              "speaker": "lin_xia",
-              "zh": "绷带……果然是他。小吴。",
-              "en": "A bandage... It really is him. 小吴.",
-              "keyLine": true
-            },
-            {
-              "speaker": "you",
-              "zh": "那天晚上他的手按在排气管上了。怪不得他今天第七张脸变得慢了半拍。",
-              "en": "That night his hand hit the exhaust pipe. No wonder the seventh face was half a beat late tonight.",
-              "keyLine": true
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "你连半拍都听得出来？",
-              "en": "You can hear half a beat?"
-            },
-            {
-              "speaker": "you",
-              "zh": "做音乐的人，半拍就是一辈子。",
-              "en": "For a musician, half a beat is a lifetime."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "……切，装。",
-              "en": "...Tch. Show-off.",
-              "emotion": "smiling in the dark"
+              "id": "leave_quietly",
+              "zh": "拉着林夏马上走，别让他看见你们。",
+              "en": "Pull 林夏 away at once before he spots you.",
+              "effects": { "meters": { "lin_xia": 3 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "拉这么紧干嘛？……行，走就走。", "en": "Why are you holding on so tight?… Fine, let's go." }
+              ]
             }
           ]
         },
@@ -1917,6 +1989,37 @@
             }
           ],
           "illustrationPrompt": "Chengdu rooftop at night, old tiled roofs and distant tower lights, a man and a woman sitting close sharing one pair of earbuds, her headphones around her neck, a bandage on her wrist."
+        },
+        {
+          "id": "b5c",
+          "type": "choice",
+          "prompt": { "zh": "她的耳机里有上千个录音。你想先听哪个？", "en": "Her earbuds hold a thousand recordings. Which one first?" },
+          "options": [
+            {
+              "id": "mahjong",
+              "zh": "凌晨四点的麻将声。",
+              "en": "The 4 a.m. mahjong.",
+              "response": [
+                { "speaker": "lin_xia", "zh": "楼下王嬢嬢。她输了就骂，赢了就唱。今晚是唱的。", "en": "Auntie Wang downstairs. When she loses she swears; when she wins she sings. That night, she sang." }
+              ]
+            },
+            {
+              "id": "cat",
+              "zh": "那只特别吵的猫。",
+              "en": "The very loud cat.",
+              "response": [
+                { "speaker": "lin_xia", "zh": "它叫“大师”。每天晚上十二点准时开演唱会，比你准时。", "en": "His name's 'Maestro'. Concert every night at midnight sharp. More punctual than you." }
+              ]
+            },
+            {
+              "id": "rain",
+              "zh": "下雨的铁皮屋顶。",
+              "en": "Rain on the tin roof.",
+              "response": [
+                { "speaker": "lin_xia", "zh": "……这个我从来没给别人听过。", "en": "…I've never played this one for anyone.", "emotion": "quiet" }
+              ]
+            }
+          ]
         },
         {
           "id": "b6",

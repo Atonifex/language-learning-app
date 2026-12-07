@@ -365,6 +365,31 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "accent_listening",
+              "framing": {
+                "zh": "龙飞一边开车一边直播，说话一半是贵州话。听懂他在说什么。",
+                "en": "Long Fei drives and livestreams at the same time, half in Guizhou dialect. Work out what he's saying."
+              },
+              "config": {
+                "lines": [
+                  {
+                    "heard": "搞快点",
+                    "meant": "快一点"
+                  },
+                  {
+                    "heard": "莫得事",
+                    "meant": "没事"
+                  },
+                  {
+                    "heard": "晓得了",
+                    "meant": "知道了"
+                  }
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -440,6 +465,23 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "tone_sniper",
+              "framing": {
+                "zh": "寨门口的歌声里有几个词反复出现。听准声调，你才知道她们在唱什么。",
+                "en": "A few words keep repeating in the song at the gate. Catch their tones to know what they're singing."
+              },
+              "config": {
+                "words": [
+                  "拦门酒",
+                  "牛角",
+                  "芦笙",
+                  "欢迎"
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -447,7 +489,7 @@
                 "en": "After the wine, everyone wants a few words. Thank them for the welcome."
               },
               "modelAnswers": [
-                "谢谢大家！你们的酒太好喝了，不管多远，我都觉得值了。",
+                "谢谢大家！你们的酒太好喝了。不管路多远，来这一趟都值了！",
                 "我是来学习的，也是来帮忙的。请大家多多关照！"
               ],
               "targetPattern": "buguandou"
@@ -511,6 +553,19 @@
                 "debu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "speed_decoder",
+              "framing": {
+                "zh": "阿朵的问题像机关枪一样。她刚才到底问了什么？",
+                "en": "Aduo's questions come like a machine gun. What exactly did she just ask?"
+              },
+              "config": {
+                "careful": "老师，外国也有山吗？你们那边也吃米饭吗？",
+                "natural": "老师外国也有山吗你们那边也吃米饭吗"
+              }
             },
             {
               "id": "b2",
@@ -595,6 +650,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "龙飞一边抓鱼一边直播稻田养鱼。听三十秒，回答三个问题。",
+                "en": "Long Fei livestreams the rice-fish harvest while he catches carp. Listen for thirty seconds, then answer three questions."
+              },
+              "config": {
+                "topic": "稻田养鱼：什么时候放鱼，什么时候抓鱼，为什么",
+                "questions": 3
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -671,6 +739,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "shadow_chase",
+              "framing": {
+                "zh": "杨阿婆唱了一句敬酒歌，冲你点头。跟着她念一遍，节奏要稳。",
+                "en": "Grandma Yang sings a line of the toasting song and nods at you. Say it after her, keeping the rhythm."
+              },
+              "config": {
+                "line": "酒是新米酿，歌是老人唱。"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -742,6 +822,22 @@
                 "zhiyoucai"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "chengyu_duel",
+              "framing": {
+                "zh": "吴老师讲完拔苗助长，问你：“那你说，这些成语用在哪儿？”",
+                "en": "After the seedling story, Teacher Wu asks: 'So where do these idioms belong?'"
+              },
+              "config": {
+                "chengyu": [
+                  "拔苗助长",
+                  "欲速则不达",
+                  "循序渐进"
+                ]
+              }
             },
             {
               "id": "b2",
@@ -822,6 +918,19 @@
                 "laidejilaibuji"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "村里的大喇叭在广播天气预警。听清楚：雨还要下几天？哪儿危险？",
+                "en": "The village loudspeaker broadcasts a weather warning. Catch it: how many more days of rain, and where is dangerous?"
+              },
+              "config": {
+                "topic": "村广播：暴雨预警和注意事项",
+                "questions": 3
+              }
             },
             {
               "id": "b2",
@@ -905,6 +1014,26 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "sentence_forge",
+              "framing": {
+                "zh": "手机信号只有一格。短信要短，要清楚。把词块排成一句话。",
+                "en": "One bar of signal. The text has to be short and clear. Put the chunks into one sentence."
+              },
+              "config": {
+                "chunks": [
+                  "乌坪村",
+                  "塌方了，",
+                  "路断了，",
+                  "有个孩子",
+                  "发高烧，",
+                  "请快来！"
+                ],
+                "answer": "乌坪村塌方了，路断了，有个孩子发高烧，请快来！"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -979,6 +1108,19 @@
                 "liandouye"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "石头拉着你的袖子：“老师，再讲一遍愚公移山！我要回家讲给我爸听。”",
+                "en": "Shitou tugs your sleeve: 'Teacher, tell Yugong again! I want to tell my dad.'"
+              },
+              "config": {
+                "prompt": "用简单的话，把愚公移山讲给孩子们听。",
+                "seconds": 45
+              }
             },
             {
               "id": "b2",
@@ -1060,6 +1202,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "directions_dash",
+              "framing": {
+                "zh": "村长指着山坡给你分工：哪儿挖，土堆哪儿，哪儿是危险区。听清楚。",
+                "en": "The village head points along the slope to assign jobs: where to dig, where to dump, where's dangerous. Listen carefully."
+              },
+              "config": {
+                "route": "landslide site: dig zone, dump zone, danger zone"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1132,6 +1286,31 @@
                 "haoburongyi"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "accent_listening",
+              "framing": {
+                "zh": "村长在坡上大喊，口音特别重。他在喊什么？听错了会出事。",
+                "en": "The village head is shouting from the slope in a heavy accent. What's he shouting? Mishear and someone gets hurt."
+              },
+              "config": {
+                "lines": [
+                  {
+                    "heard": "要垮咯！",
+                    "meant": "要塌了！"
+                  },
+                  {
+                    "heard": "莫过去！",
+                    "meant": "不要过去！"
+                  },
+                  {
+                    "heard": "退后头！",
+                    "meant": "往后退！"
+                  }
+                ]
+              }
             },
             {
               "id": "b2",
@@ -1216,6 +1395,35 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "第三碗酒又端过来了。怎么推，才不让主人没面子？",
+                "en": "A third bowl of wine is coming your way. How do you decline without costing your host face?"
+              },
+              "config": {
+                "prompt": "村长：老师，再来一碗！",
+                "options": [
+                  {
+                    "zh": "对不起，我不能再喝了。",
+                    "kind": "textbook",
+                    "why": "Correct, but blunt"
+                  },
+                  {
+                    "zh": "村长，心意我领了，这碗我喝一半，您别见怪！",
+                    "kind": "natural",
+                    "why": "Respectful, gives face, still drinks a little"
+                  },
+                  {
+                    "zh": "不喝了不喝了，喝多了要死人的！",
+                    "kind": "too_slangy",
+                    "why": "Dramatic and a bit rude"
+                  }
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1288,6 +1496,20 @@
                 "liandouye"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "upgrade_it",
+              "framing": {
+                "zh": "吴老师说：“表扬要具体。”把这句话升级一下，再说给阿朵听。",
+                "en": "Teacher Wu says: 'Praise should be specific.' Upgrade this sentence, then say it to Aduo."
+              },
+              "config": {
+                "plain": "你讲得很好。",
+                "pattern": "bujinerqie",
+                "model": "你不仅讲得清楚，而且特别有感情。"
+              }
             },
             {
               "id": "b2",
@@ -1373,6 +1595,19 @@
                 "zhiyaojiu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "龙飞开着车，把镜头对准你：“老师，跟家人们讲讲这六个星期！”",
+                "en": "Long Fei points the camera at you as he drives: 'Teacher, tell the family about these six weeks!'"
+              },
+              "config": {
+                "prompt": "讲讲你在乌坪村的六个星期。",
+                "seconds": 60
+              }
             },
             {
               "id": "b2",

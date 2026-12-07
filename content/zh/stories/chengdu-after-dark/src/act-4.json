@@ -65,33 +65,57 @@
           "id": "b2",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "zhang_laoban",
-              "zh": "胖子，特辣！全部！",
-              "en": "Fatty! Extra hot! Everything!",
-              "emotion": "loud, grinning"
-            },
-            {
-              "speaker": "zhang_laoban",
-              "zh": "伊万。我在里面待了好几天，好不容易出来，第一个想见的就是你。谢谢你，兄弟。",
-              "en": "Ivan. I spent days in there, and now I'm finally out, the first person I wanted to see was you. Thank you, brother.",
-              "keyLine": true
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "兄弟，第一天你点的那个锅，我还记得哦。今天，特辣，敢不敢？",
-              "en": "Bro, I still remember the pot you ordered that first night. Today: extra hot. You in?"
-            },
-            {
-              "speaker": "you",
-              "zh": "来都来了。",
-              "en": "I'm here now, aren't I."
-            },
-            {
-              "speaker": "pang_ge",
-              "zh": "哈哈哈！听到没？他会说“来都来了”了！这个老外，成都人了！",
-              "en": "Hahaha! Hear that? He says 'laidoulaile' now! This foreigner's a Chengdu guy!"
-            }
+            { "speaker": "zhang_laoban", "zh": "胖子，特辣！全部！", "en": "Fatty! Extra hot! Everything!", "emotion": "loud, grinning" },
+            { "speaker": "zhang_laoban", "zh": "伊万。我在里面待了好几天，好不容易出来，第一个想见的就是你。谢谢你，兄弟。", "en": "Ivan. I spent days in there, and now I'm finally out, the first person I wanted to see was you. Thank you, brother.", "keyLine": true }
+          ]
+        },
+        {
+          "id": "b2r",
+          "type": "challenge",
+          "game": "retell",
+          "framing": { "zh": "张老板放下杯子：“我在里面关着，什么都不知道。从火锅店那天晚上开始，一五一十讲给我听！”", "en": "张老板 puts down his glass: 'I was locked up and knew nothing. Start from that night at the hotpot shop, and tell me everything!'" },
+          "config": { "prompt": "从火锅店开始，按顺序讲一讲：带子是怎么丢的，你们怎么找到小吴，最后怎么揭穿老K。用上“先……然后……最后……”、“居然”、“幸亏”。", "seconds": 60 },
+          "targets": ["居然", "幸亏", "差点儿"]
+        },
+        {
+          "id": "b2m",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "mild" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你点微辣，还辣得满头大汗。今天呢？", "en": "Bro, the first night you ordered mild and still sweated buckets. And today?" }
+          ]
+        },
+        {
+          "id": "b2n",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "medium" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你说你“能吃辣”，点了中辣，后来喝了三碗冰粉。今天呢？", "en": "Bro, the first night you said you 'can handle spice', ordered medium, then drank three bowls of ice jelly. And today?" }
+          ]
+        },
+        {
+          "id": "b2o",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "hot" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你就敢点特辣，我就晓得你是条汉子。", "en": "Bro, the first night you dared order extra hot. I knew right then you were the real deal." }
+          ]
+        },
+        {
+          "id": "b2p",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "yuanyang" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你点鸳鸯锅！今天我把清汤那半边扔了，哈哈哈！", "en": "Bro, the first night you ordered half-and-half! Today I threw the clear-broth half away, hahaha!" }
+          ]
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你点的那个锅，我还记得哦。今天，特辣，敢不敢？", "en": "Bro, I still remember the pot you ordered that first night. Today: extra hot. You in?" },
+            { "speaker": "you", "zh": "来都来了。", "en": "I'm here now, aren't I." },
+            { "speaker": "pang_ge", "zh": "哈哈哈！听到没？他会说“来都来了”了！这个老外，成都人了！", "en": "Hahaha! Hear that? He says 'laidoulaile' now! This foreigner's a Chengdu guy!" }
           ]
         },
         {
@@ -369,27 +393,46 @@
           "id": "b2",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "lin_xia",
-              "zh": "前面三段用原版。最后一段，第四十九小节，你进。第二句我进来唱和声。",
-              "en": "First three verses from the original. Last verse, bar forty-nine, you come in. On the second line I come in with harmony."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "你的吉他……这次居然没跑调。难得。",
-              "en": "Your guitar... is actually in tune this time. A miracle."
-            },
-            {
-              "speaker": "you",
-              "zh": "那是因为调音师好。",
-              "pinyin": "Nà shì yīnwèi tiáoyīnshī hǎo.",
-              "en": "That's because the sound engineer is good. (调音师: what livehouses call the sound engineer, i.e. her)"
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "少拍马屁。不许想，唱就行。",
-              "en": "Stop sucking up. Don't think. Just sing."
-            }
+            { "speaker": "lin_xia", "zh": "前面三段用原版。最后一段，第四十九小节，你进。第二句我进来唱和声。", "en": "First three verses from the original. Last verse, bar forty-nine, you come in. On the second line I come in with harmony." },
+            { "speaker": "lin_xia", "zh": "你的吉他……这次居然没跑调。难得。", "en": "Your guitar... is actually in tune this time. A miracle." }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "她说你的吉他这次没跑调，“难得”。回她一句，顺便夸夸她。", "en": "She says your guitar is in tune for once, 'a rarity'. Answer back, and give her the credit." },
+          "modelAnswers": ["那是因为调音师好。", "不是难得。是因为第一天就有人说我的第三根弦不准。", "有你在，我哪敢跑调？"],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "少拍马屁。不许想，唱就行。", "en": "Stop sucking up. Don't think. Just sing." }
+          ]
+        },
+        {
+          "id": "b2l",
+          "type": "dialogue",
+          "requires": { "flags": { "singer": "lin_xia" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "说好了，我唱，你弹。……第二句你要是不跟着唱，我就停。", "en": "Deal's a deal: I sing, you play. …If you don't join in on the second line, I stop." }
+          ]
+        },
+        {
+          "id": "b2d",
+          "type": "dialogue",
+          "requires": { "flags": { "singer": "duet" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "说好了，一起唱。谁跑调，谁请冰粉。", "en": "Deal's a deal: we sing it together. Whoever goes off-key buys the ice jelly." }
+          ]
+        },
+        {
+          "id": "b2c",
+          "type": "dialogue",
+          "requires": { "flags": { "singer": "chen_apo" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "阿婆的录音放在最前面。她说：“你们唱，我听着。”那我们就唱给她听。", "en": "Granny's recording goes first. She said: 'You sing, I'll listen.' So we sing it for her." }
           ]
         },
         {
@@ -558,6 +601,13 @@
               "en": "She turns to bounce the mix, but you can see it: she's smiling."
             }
           ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "混音快导出了。林夏问：“文件名叫什么？”给这首歌起个名字，说说为什么。", "en": "The mix is nearly bounced. 林夏 asks: 'What do I call the file?' Name the track and say why." },
+          "modelAnswers": ["就叫《锦江月》完整版吧。等了四十年，终于完整了。", "叫《锦江月·回家》。因为这首歌终于回家了。"],
+          "character": "lin_xia"
         },
         {
           "id": "b9",

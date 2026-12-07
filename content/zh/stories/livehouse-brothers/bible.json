@@ -355,6 +355,23 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "slang_decode",
+              "framing": {
+                "zh": "大刘他们一开口全是东北话和网络词。听懂了，才接得上话。",
+                "en": "Da Liu and co. talk in northeastern slang and internet speak. Understand it, or you're out of the conversation."
+              },
+              "config": {
+                "terms": [
+                  "整",
+                  "老铁",
+                  "杠杠的",
+                  "别磨叽"
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -428,6 +445,35 @@
                 "jianzhi"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "大刘又在烤你。选一个最像哥们儿的回法。",
+                "en": "Da Liu is roasting you again. Pick the most bro-like comeback."
+              },
+              "config": {
+                "prompt": "大刘说：你这中文，跟你的键盘一样，有点跑调。",
+                "options": [
+                  {
+                    "zh": "谢谢你的意见，我会继续努力。",
+                    "kind": "textbook",
+                    "why": "Polite, but way too formal for a barbecue"
+                  },
+                  {
+                    "zh": "那也比你的鼓准！",
+                    "kind": "natural",
+                    "why": "Quick, cheeky, exactly how guys rib each other"
+                  },
+                  {
+                    "zh": "你说啥呢老铁，杠杠的绝绝子！",
+                    "kind": "too_slangy",
+                    "why": "Random slang pile-up"
+                  }
+                ]
+              }
             },
             {
               "id": "b2",
@@ -505,6 +551,19 @@
                 "bijing"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "方姐飞快地讲完了比赛规则。三个问题：几分钟？几首歌？怎么打分？",
+                "en": "Fang Jie rattles off the competition rules. Three questions: how long, how many songs, how is it scored?"
+              },
+              "config": {
+                "topic": "乐队比赛规则",
+                "questions": 3
+              }
             },
             {
               "id": "b2",
@@ -588,6 +647,25 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "sentence_forge",
+              "framing": {
+                "zh": "排练又乱了。你的想法得一句话说清楚。把词块排好，再说出来。",
+                "en": "Rehearsal's a mess again. Your idea needs to fit in one sentence. Order the chunks, then say it."
+              },
+              "config": {
+                "chunks": [
+                  "说白了，",
+                  "问题不是",
+                  "谁快谁慢，",
+                  "是我们",
+                  "都不听贝斯。"
+                ],
+                "answer": "说白了，问题不是谁快谁慢，是我们都不听贝斯。"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -661,6 +739,19 @@
                 "chadianer"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "speed_decoder",
+              "framing": {
+                "zh": "霓虹野兽的队员在场边飞快地放狠话。他到底说了什么？",
+                "en": "A Neon Beasts player trash-talks fast from the touchline. What did he actually say?"
+              },
+              "config": {
+                "careful": "今天你们输定了，回去好好练练吧。",
+                "natural": "今儿你们输定了回去好好练练吧"
+              }
             },
             {
               "id": "b2",
@@ -737,6 +828,20 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "upgrade_it",
+              "framing": {
+                "zh": "老骆非要把吉他推大。把你的意见说得更有说服力。",
+                "en": "Lao Luo insists on pushing his guitar up. Make your point more persuasive."
+              },
+              "config": {
+                "plain": "你的吉他太大声了。",
+                "pattern": "huashuohuilai",
+                "model": "你的吉他是好听，不过话说回来，太大声了，贝斯就听不见了。"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -810,6 +915,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "shadow_chase",
+              "framing": {
+                "zh": "老骆把最后一段歌词念给你听。跟着念，节奏和语气都要对。",
+                "en": "Lao Luo speaks the last verse to you. Shadow him: rhythm and feeling both count."
+              },
+              "config": {
+                "line": "外滩没有海，可是这里有我们。"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -817,7 +934,7 @@
                 "en": "Lao Luo asks why you're learning Chinese. Answer him honestly."
               },
               "modelAnswers": [
-                "说实话，一开始是为了{partnerName}，后来是因为我非学会不可，我想真正听懂你们。",
+                "说实话，一开始是为了{partnerName}，后来觉得非学会不可，因为我想真正听懂你们。",
                 "毕竟音乐和语言差不多，你得听懂了，才能一起玩。"
               ],
               "targetPattern": "feibuke",
@@ -888,6 +1005,19 @@
                 "shuobaile"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "debate_corner",
+              "framing": {
+                "zh": "两个人吵得不可开交。轮到你了：歌名下面，该不该写小马的名字？一分钟。",
+                "en": "They're at each other's throats. Your turn: should Xiao Ma's name go on the song? One minute."
+              },
+              "config": {
+                "prompt": "《外滩没有海》的贝斯是小马写的。署名该不该加上他？说出理由。",
+                "seconds": 60
+              }
             },
             {
               "id": "b2",
@@ -969,6 +1099,35 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "阿哲请你加入霓虹野兽。怎么拒绝，才不伤和气？",
+                "en": "A Zhe invites you to join Neon Beasts. How do you say no without burning the bridge?"
+              },
+              "config": {
+                "prompt": "阿哲：来不来？我们这边vibe很好的呀。",
+                "options": [
+                  {
+                    "zh": "对不起，我不能接受你的邀请。",
+                    "kind": "textbook",
+                    "why": "Correct but cold"
+                  },
+                  {
+                    "zh": "谢了兄弟，不过我那边还没散呢。",
+                    "kind": "natural",
+                    "why": "Warm, honest, leaves the door open"
+                  },
+                  {
+                    "zh": "滚吧你，叛徒！",
+                    "kind": "too_slangy",
+                    "why": "Picks a fight you don't need"
+                  }
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1042,6 +1201,22 @@
                 "jianzhi"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "chengyu_duel",
+              "framing": {
+                "zh": "老骆听完廉颇的故事，挠挠头：“这些成语，到底怎么用？”",
+                "en": "After the Lian Po story, Lao Luo scratches his head: 'So how do you actually use these idioms?'"
+              },
+              "config": {
+                "chengyu": [
+                  "负荆请罪",
+                  "不打不相识",
+                  "握手言和"
+                ]
+              }
             },
             {
               "id": "b2",
@@ -1126,6 +1301,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "directions_dash",
+              "framing": {
+                "zh": "灯全灭了。方姐在对讲机里喊：“备用电闸在后台！”听清路线，摸黑找到它。",
+                "en": "Blackout. Fang Jie shouts over the radio: 'Backup switch is backstage!' Follow her directions in the dark."
+              },
+              "config": {
+                "route": "stage left, down the corridor, second door, red switch"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1134,7 +1321,7 @@
               },
               "modelAnswers": [
                 "大家别走！今天这首歌，非唱完不可！跟我一起唱副歌！",
-                "没电也没事，鼓手的手比电还硬。大家给大刘鼓个掌！"
+                "没电也没事，鼓不用插电！大家给大刘鼓个掌！"
               ],
               "targetPattern": "feibuke"
             },
@@ -1206,6 +1393,21 @@
                 "bijing"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "haggle",
+              "framing": {
+                "zh": "方姐给你们开了驻场的价。你得往上谈，但别谈崩了。",
+                "en": "Fang Jie names her price for the residency. Push it up without blowing the deal."
+              },
+              "config": {
+                "item": "每周五晚驻场演出（每场）",
+                "startPrice": 800,
+                "targetPrice": 1200,
+                "direction": "up"
+              }
             },
             {
               "id": "b2",
@@ -1282,6 +1484,22 @@
                 "haibieshuo"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "toast_master",
+              "framing": {
+                "zh": "阿哲带着啤酒来了。站起来，给他敬一杯，把过去的事放下。",
+                "en": "A Zhe has brought beer. Stand up, toast him, and put the past to rest."
+              },
+              "config": {
+                "occasion": "跟阿哲和好",
+                "mustInclude": [
+                  "不打不相识",
+                  "都在酒里"
+                ]
+              }
             },
             {
               "id": "b2",
@@ -1364,6 +1582,19 @@
                 "fanzheng"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "天快亮了。老骆说：“兄弟，从你来试音那天讲起，讲讲这三个星期。”",
+                "en": "Dawn's coming. Lao Luo says: 'Bro, start from your audition and tell us about these three weeks.'"
+              },
+              "config": {
+                "prompt": "从试音那天开始，讲讲这三个星期发生的事。",
+                "seconds": 60
+              }
             },
             {
               "id": "b2",

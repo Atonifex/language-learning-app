@@ -3109,5 +3109,44 @@
       "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
       "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
     ]
+  },
+  {
+    "id": "baifenzhi",
+    "pattern": "占…的百分之… / 比…增长了百分之…",
+    "pinyin": "zhàn… de bǎi fēn zhī… / bǐ… zēngzhǎng le bǎi fēn zhī…",
+    "category": "other",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Talking about shares and changes in figures: X makes up N% of Y (占…的百分之…); X rose or fell by N% compared with Y (比…增长/下降了百分之…).",
+    "usage_notes": "Percentages put the whole first and the part last: 百分之三十 = 30%, 百分之八点五 = 8.5%. For a share: 占 + whole + 的 + 百分之N (银行客户占收入的百分之六十). For a change: 比 + baseline + 增长/提高/下降/减少 + 了 + 百分之N; 同比 (year on year) is the business shorthand. 增长了 gives the size of the change, 增长到 gives the new level. In speech 百分之十五 is often just 十五个点. Large sums use 万 and 亿: 两亿八千万 = 280 million. 百分之 and 增长 are HSK 4 words; 占 is higher, so the full frame's level is an estimate.",
+    "examples": [
+      {
+        "zh": "银行客户占我们收入的百分之六十。",
+        "pinyin": "Yínháng kèhù zhàn wǒmen shōurù de bǎi fēn zhī liùshí.",
+        "en": "Bank clients make up 60% of our revenue."
+      },
+      {
+        "zh": "去年营收两亿八千万，比前年增长了百分之十八。",
+        "pinyin": "Qùnián yíngshōu liǎng yì bāqiān wàn, bǐ qiánnián zēngzhǎng le bǎi fēn zhī shíbā.",
+        "en": "Revenue last year was 280 million, up 18% on the year before."
+      },
+      {
+        "zh": "调整以后，收入下降了百分之十五，不过利润还是挺好的。",
+        "pinyin": "Tiáozhěng yǐhòu, shōurù xiàjiàng le bǎi fēn zhī shíwǔ, búguò lìrùn háishi tǐng hǎo de.",
+        "en": "After the adjustment revenue is down 15%, but profit is still pretty good."
+      }
+    ],
+    "commonErrors": [
+      "English word order: *三十百分之 → 百分之三十.",
+      "Mixing up 增长了 (rose by) and 增长到 (rose to): 增长了百分之二十 is not the same as 增长到百分之二十.",
+      "Putting 百分之N before 占: *百分之六十占收入 → 银行客户占收入的百分之六十 (the thing first, then 占 + whole + 的 + share).",
+      "Reading 亿 as a thousand million: 一亿 = 100 million, 十亿 = 1 billion."
+    ],
+    "drillTemplate": "{item}占{whole}的百分之{share}，比{baseline}{change}了百分之{amount}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list: 百分之 and 增长 at level 4, 占 at a higher level; frame level estimated",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
   }
 ]

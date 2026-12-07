@@ -140,7 +140,7 @@
       "nameEn": "Bai Mei",
       "age": 26,
       "role": "Jazz singer at a 1930s Shanghai dance hall",
-      "bio": "Sings other people's songs every night at a Bund-side dance hall in 1934. Secretly writes her own melodies and wants to record one under her own name, but the hall's owner says a singer should 'just sing'.",
+      "bio": "Sings other people's songs every night at the Paramount (百乐门) dance hall in 1934. Secretly writes her own melodies and wants to record one under her own name, but the hall's owner says a singer should 'just sing'.",
       "personality": "Glamorous, sharp-tongued, lonely, fiercely ambitious.",
       "speechStyle": "Flirty, quick and theatrical, mixing old Shanghai words ('侬', '嗲', '老灵额') with English loanwords of the era ('派对', '摩登', '爵士'). Writes in a hurry, with dashes and exclamation marks, and signs off '你的白玫'.",
       "register": "casual",
@@ -354,6 +354,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "钟伯一边整理信，一边讲这家邮局的两条规矩。听清楚，回答三个问题。",
+                "en": "Zhong Bo sorts letters while explaining the post office's two rules. Listen, then answer three questions."
+              },
+              "config": {
+                "topic": "无法投递的信和两条规矩",
+                "questions": 3
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -428,6 +441,20 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "upgrade_it",
+              "framing": {
+                "zh": "钟伯说：跟唐朝人说话，太白了不行。把这句话说得更有分量。",
+                "en": "Zhong Bo says: to a Tang poet, plain words won't do. Give this sentence more weight."
+              },
+              "config": {
+                "plain": "你不要放弃。",
+                "pattern": "jiranjiu",
+                "model": "既然已经走到这一步了，就别放弃。"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -498,6 +525,24 @@
                 "wulundou"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "sentence_forge",
+              "framing": {
+                "zh": "小雨把信的开头剪成了几块：“格式就是设计，顺序不能错。”",
+                "en": "Xiaoyu has cut the letter's opening into pieces: 'Format is design. Order matters.'"
+              },
+              "config": {
+                "chunks": [
+                  "韦青兄：",
+                  "见字如面。",
+                  "我叫伊万，",
+                  "是一个住在上海的美国人。"
+                ],
+                "answer": "韦青兄：见字如面。我叫伊万，是一个住在上海的美国人。"
+              }
             },
             {
               "id": "b2",
@@ -581,6 +626,23 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "tone_sniper",
+              "framing": {
+                "zh": "沈三娘的信里全是茶的行话。先把这些词的声调念对，她才把你当行家。",
+                "en": "Shen Sanniang's letter is full of tea jargon. Get the tones right and she'll treat you as an insider."
+              },
+              "config": {
+                "words": [
+                  "点茶",
+                  "茶汤",
+                  "咬盏",
+                  "斗茶"
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -656,6 +718,22 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "chengyu_duel",
+              "framing": {
+                "zh": "钟伯讲完故事，考你：这些成语，用在哪儿最合适？",
+                "en": "Story told, Zhong Bo tests you: where does each idiom fit best?"
+              },
+              "config": {
+                "chengyu": [
+                  "破釜沉舟",
+                  "背水一战",
+                  "卧薪尝胆"
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -715,7 +793,7 @@
               "Suggest lines of lyrics in Chinese"
             ],
             "culture": [
-              "1930s Shanghai popular music (时代曲) and dance halls on the Bund",
+              "1930s Shanghai popular music (时代曲) and dance halls such as the Paramount (百乐门)",
               "Old Shanghai words (侬, 老灵额)"
             ]
           },
@@ -735,6 +813,18 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "shadow_chase",
+              "framing": {
+                "zh": "白梅在信里哼了一句旋律。你跟着把这句歌词念出来，节奏要对。",
+                "en": "Bai Mei hums a melody in her letter. Speak the lyric along with it, on the beat."
+              },
+              "config": {
+                "line": "外滩的灯，一盏一盏亮了。"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -742,7 +832,7 @@
                 "en": "Help Bai Mei with a line for the chorus. Say why you wrote it that way."
               },
               "modelAnswers": [
-                "随着雨越下越大，我的心越来越近。这句旋律往上走，正好配。",
+                "随着雨越下越大，我离你越来越近。这句旋律往上走，正好配。",
                 "既然你的歌是写上海的雨，那副歌就用'雨'开头吧。"
               ],
               "targetPattern": "suizhe",
@@ -808,6 +898,19 @@
                 "wulundou"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "debate_corner",
+              "framing": {
+                "zh": "陈建华的信让你和小雨吵了起来：他该不该辞掉铁饭碗？给你一分钟。",
+                "en": "Chen Jianhua's letter starts an argument with Xiaoyu: should he quit his iron rice bowl? You have one minute."
+              },
+              "config": {
+                "prompt": "1984年，陈建华该不该辞职去深圳？选一边，说出两个理由。",
+                "seconds": 60
+              }
             },
             {
               "id": "b2",
@@ -882,6 +985,19 @@
                 "bijing"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "钟伯放了一段老广播：上海，1937年。听完，回答三个问题。",
+                "en": "Zhong Bo plays an old radio broadcast: Shanghai, 1937. Listen, then answer three questions."
+              },
+              "config": {
+                "topic": "1937年上海的一段新闻广播（不涉及政治细节，只听时间和地点）",
+                "questions": 3
+              }
             },
             {
               "id": "b2",
@@ -964,6 +1080,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "小雨要你把爷爷和陈建华的故事讲给她听，从1984年讲起。",
+                "en": "Xiaoyu wants you to tell her the story of her grandfather and Chen Jianhua, starting from 1984."
+              },
+              "config": {
+                "prompt": "从1984年开始，讲讲钟伯和陈建华的故事。",
+                "seconds": 45
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1041,6 +1170,19 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "speed_decoder",
+              "framing": {
+                "zh": "灯在闪，四封信同时到了。钟伯飞快地说了一句，你听清了吗？",
+                "en": "The lamp flickers and four letters land at once. Zhong Bo says something fast. Did you catch it?"
+              },
+              "config": {
+                "careful": "四封信一起来了，你打算先回哪一封？",
+                "natural": "四封信一块儿来了你先回哪封"
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1113,6 +1255,20 @@
                 "zhisuoyishiyinwei"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "upgrade_it",
+              "framing": {
+                "zh": "信的结尾太平淡了。钟伯说：“信的最后一句，要让人记一辈子。”",
+                "en": "The letter's ending is too flat. Zhong Bo says: 'A letter's last line should be remembered for a lifetime.'"
+              },
+              "config": {
+                "plain": "我会记得你们。",
+                "pattern": "buguandou",
+                "model": "不管隔着多少年，我都会记得你们。"
+              }
             },
             {
               "id": "b2",
@@ -1203,6 +1359,23 @@
               "maxChars": 260
             },
             {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "chengyu_duel",
+              "framing": {
+                "zh": "小雨把四个朋友的结局摆在桌上：“哪个成语配哪个人？”",
+                "en": "Xiaoyu lays the four friends' endings on the counter: 'Which idiom goes with whom?'"
+              },
+              "config": {
+                "chengyu": [
+                  "苦尽甘来",
+                  "一举成名",
+                  "有情人终成眷属",
+                  "落叶归根"
+                ]
+              }
+            },
+            {
               "id": "b2",
               "type": "speak",
               "prompt": {
@@ -1275,6 +1448,18 @@
                 "jiranjiu"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "phone_call",
+              "framing": {
+                "zh": "小雨拨通了深圳的电话。电话那头，七十三岁的陈建华嗓门很大，带着湖南口音。",
+                "en": "Xiaoyu dials Shenzhen. On the line, 73-year-old Chen Jianhua is loud, with a Hunan accent."
+              },
+              "config": {
+                "scenario": "Introduce yourself to Chen Jianhua and arrange for Zhong Bo to visit him."
+              }
             },
             {
               "id": "b2",
@@ -1356,6 +1541,19 @@
                 "wulundou"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "钟伯把钥匙交给你：“走之前，把这些信的故事讲一遍。邮局没了，故事还在。”",
+                "en": "Zhong Bo hands you the key: 'Before you go, tell the story of these letters. The post office goes; the stories stay.'"
+              },
+              "config": {
+                "prompt": "讲讲这间邮局和四位朋友的故事。",
+                "seconds": 60
+              }
             },
             {
               "id": "b2",

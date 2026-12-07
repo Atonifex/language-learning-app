@@ -77,6 +77,22 @@
           ]
         },
         {
+          "id": "b1t",
+          "type": "dialogue",
+          "requires": { "flags": { "toast_style": "funny" } },
+          "lines": [
+            { "speaker": "narrator", "zh": "一个老头儿拿扇子指着你：“听刘阿姨说，你在寿宴上说自己胖了五斤？哈哈哈！”", "en": "One old man points his fan at you: 'Auntie Liu says you told the whole banquet you'd gained five jin? Hahaha!'" }
+          ]
+        },
+        {
+          "id": "b1u",
+          "type": "dialogue",
+          "requires": { "flags": { "toast_style": "poetic" } },
+          "lines": [
+            { "speaker": "narrator", "zh": "一个老头儿拿扇子指着你：“听刘阿姨说，你讲了个‘冷豆腐’，把一桌人都讲哭了？”", "en": "One old man points his fan at you: 'Auntie Liu says your \"cold tofu\" toast had a whole table in tears?'" }
+          ]
+        },
+        {
           "id": "b2",
           "type": "challenge",
           "game": "tone_sniper",
@@ -328,7 +344,7 @@
               "en": "A sixth-floor window flies open. Mom leans out."
             },
             {
-              "zh": "“老李！别下了！今天去琅琊山！我包了一百个饺子！你弟开车！”",
+              "zh": "“老李！别下了！今天去琅琊山！我包了一百个饺子！建国开车！”",
               "en": "\"Old Li! Stop playing! We're going to Langya Mountain today! I've wrapped a hundred dumplings! My brother's driving!\""
             },
             {
@@ -478,6 +494,14 @@
           ]
         },
         {
+          "id": "b5k",
+          "type": "dialogue",
+          "requires": { "flags": { "knows_jiujiu_story": true } },
+          "lines": [
+            { "speaker": "narrator", "zh": "你想起妈妈在菜市场说的话：“他就是太要面子。”", "en": "You remember what Mom said at the market: 'That man just lives for face.'" }
+          ]
+        },
+        {
           "id": "b6",
           "type": "live_scene",
           "characters": [
@@ -566,33 +590,26 @@
           "id": "b8",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "narrator",
-              "zh": "后来，亭子边只剩下你和{partnerName}。山下的城很小，像一张旧照片。",
-              "en": "Later only you and {partnerName} are left by the pavilion. The town below looks tiny, like an old photo."
-            },
-            {
-              "speaker": "partner",
-              "zh": "你喜欢我家吗？说实话。",
-              "en": "Do you like my family? Honestly."
-            },
-            {
-              "speaker": "you",
-              "zh": "说实话？你家的饭太多，酒太多，亲戚太多。",
-              "en": "Honestly? Too much food, too much baijiu, too many relatives."
-            },
-            {
-              "speaker": "you",
-              "zh": "我挺喜欢的。",
-              "en": "I really like them.",
-              "keyLine": true
-            },
-            {
-              "speaker": "partner",
-              "zh": "（笑着打了你一下，然后不笑了）我妈昨天问我……我们打算什么时候结婚。我说我不知道。",
-              "en": "(laughs and smacks your arm, then the smile fades) Yesterday my mum asked me… when we're planning to get married. I said I didn't know.",
-              "emotion": "careful"
-            }
+            { "speaker": "narrator", "zh": "后来，亭子边只剩下你和{partnerName}。山下的城很小，像一张旧照片。", "en": "Later only you and {partnerName} are left by the pavilion. The town below looks tiny, like an old photo." },
+            { "speaker": "partner", "zh": "你喜欢我家吗？说实话。", "en": "Do you like my family? Honestly." }
+          ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "她问你喜不喜欢她的家人。先开个玩笑，再说真心话。", "en": "She asks if you like her family. Make a joke first, then say what you really mean." },
+          "modelAnswers": [
+            "说实话？吃的太多，酒太多，亲戚也太多。……不过我真的很喜欢他们。",
+            "老实说，有点儿累。可是你家人对我太好了，我都舍不得走了。",
+            "喜欢。连舅舅我都喜欢。这个你别告诉你爸。"
+          ],
+          "character": "partner"
+        },
+        {
+          "id": "b8b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "partner", "zh": "（笑着打了你一下，然后不笑了）我妈昨天问我……我们打算什么时候结婚。我说我不知道。", "en": "(laughs and smacks your arm, then the smile fades) Yesterday my mum asked me… when we're planning to get married. I said I didn't know.", "emotion": "careful" }
           ]
         },
         {

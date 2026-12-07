@@ -12,7 +12,7 @@
       "cliffhanger": "Ivan overhears 周敏 in the corridor: 「……对，全部。包括华东数联的。……我知道会出事。」",
       "estMinutes": 8,
       "targets": {
-        "patterns": ["zaiyanjiuyanjiu", "kongpa", "geimianzi", "weiwan_hedge"],
+        "patterns": ["zaishuo", "kongpa"],
         "vocab": ["包间", "主位", "主宾", "敬酒", "先干为敬", "随意", "以茶代酒", "盛情款待", "诚意", "茅台"],
         "canDo": ["Toast a host on behalf of your client", "Turn down a price without saying no", "Decline or limit drinking while keeping face"],
         "culture": ["Seating: host faces the door, guest of honour on his right", "Wait for the host's first toast; keep your rim lower than a senior's", "干杯 means empty it; 随意 means sip; 以茶代酒 is acceptable with a reason", "研究研究 = a polite no for now"]
@@ -32,11 +32,23 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "mark", "zh": "干杯！", "en": "Gan bei!", "emotion": "proud, too loud, before anyone else" },
-            { "speaker": "narrator", "zh": "马克一口喝光了。主人还没举杯。五十三度的白酒。他的脸从白变红，又从红变紫。", "en": "Mark knocks it back. The host hasn't even raised his glass. Fifty-three-proof baijiu. His face goes from white to red to purple." },
+            { "speaker": "narrator", "zh": "马克一口喝光了。主人还没举杯。五十三度的白酒。他的脸从白变红，又从红变紫。", "en": "Mark knocks it back. The host hasn't even raised his glass. 53% baijiu. His face goes from white to red to purple." },
             { "speaker": "zhou_min", "zh": "（小声）你的老板刚刚跳过了序章。", "en": "(quietly) Your boss just skipped the prologue.", "emotion": "biting back a laugh" },
-            { "speaker": "chen_zong", "zh": "哈哈哈！痛快！美国人痛快！", "en": "Hahaha! Straightforward! Americans are straightforward!", "emotion": "delighted, but watching" },
-            { "speaker": "you", "zh": "陈总，马克太激动了。他说，第一杯应该您先来，他刚才是先替您试试酒，看看够不够好。", "en": "Mr Chen, Mark got excited. He says the first glass should be yours; he was just testing the wine for you to make sure it's good enough.", "emotion": "smooth" },
-            { "speaker": "chen_zong", "zh": "哈哈！会说话！那我先干为敬！", "en": "Ha! Nicely said! Then I'll drink first, out of respect!", "emotion": "roaring" }
+            { "speaker": "chen_zong", "zh": "哈哈哈！痛快！美国人痛快！", "en": "Hahaha! Straightforward! Americans are straightforward!", "emotion": "delighted, but watching" }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "马克先干了，主人还没举杯。替他圆回来：让陈总觉得这是尊重，不是失礼。", "en": "Mark drank before the host. Save it: make Mr Chen feel it was respect, not rudeness." },
+          "modelAnswers": ["陈总，马克太激动了。他说第一杯应该您先来，他刚才是先替您试试酒，看看够不够好。", "陈总，马克是想先干为敬，表示他的诚意。他性子急，您别见怪。"],
+          "character": "chen_zong"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "chen_zong", "zh": "哈哈！会说话！来，我陪马克干一杯！", "en": "Ha! Nicely said! Come on, I'll match Mark with one of my own!", "emotion": "roaring" }
           ]
         },
         {
@@ -54,6 +66,14 @@
           "onSuccess": { "meters": { "chen_zong": 8, "mark": 5 } }
         },
         {
+          "id": "b3f",
+          "type": "dialogue",
+          "requires": { "flags": { "card_faux_pas": true } },
+          "lines": [
+            { "speaker": "chen_zong", "zh": "好！这一杯，比你那天接名片强多了！哈哈哈！", "en": "Good! That toast beats the way you took my business card, hahaha!" }
+          ]
+        },
+        {
           "id": "b4",
           "type": "dialogue",
           "lines": [
@@ -68,9 +88,9 @@
           "modelAnswers": [
             "陈总，我们非常有诚意，马克这次专门飞过来，就是最好的证明。估值这块，我们回去再研究研究，尽快给您一个满意的答复。",
             "陈总，晟云这家公司我们是真心喜欢。不过五个亿这个数字，恐怕我们还需要一点时间研究研究，等尽调做完，我们一定给您一个说法。",
-            "陈总，您开的价，我们很重视。今天先不谈数字，喝酒！估值的事，我们再研究研究，下礼拜一定给您回话。"
+            "陈总，您开的价，我们很重视。今天先不谈数字，喝酒！估值的事，我们回去研究研究再说，下礼拜一定给您回话。"
           ],
-          "targetPattern": "zaiyanjiuyanjiu",
+          "targetPattern": "zaishuo",
           "character": "chen_zong"
         },
         {
@@ -90,8 +110,8 @@
             },
             {
               "id": "half",
-              "zh": "「陈总，我酒量不行，我喝一半，心意是满的。您随意。」",
-              "en": "'Mr Chen, I'm a lightweight. I'll drink half, but my respect is full. You drink as you like.'",
+              "zh": "「陈总，我酒量不行，我喝一半，心意是满的。」",
+              "en": "'Mr Chen, I'm a lightweight. I'll drink half, but my respect is full.'",
               "effects": { "meters": { "chen_zong": 4, "zhou_min": 4 } },
               "response": [
                 { "speaker": "chen_zong", "zh": "心意是满的！哈哈，这句话我要记下来。", "en": "'Respect is full!' Ha, I'm writing that one down." },
@@ -121,6 +141,32 @@
           ]
         },
         {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "陈总的胳膊搭在你肩上，周敏的脸白了。你……", "en": "Mr Chen's arm is round your shoulders and Zhou Min has gone white. You…" },
+          "options": [
+            {
+              "id": "strike_iron",
+              "zh": "趁热打铁：“陈总，那发票明细，明天就能给我吗？”",
+              "en": "Strike while it's hot: 'Mr Chen, so can I have the invoice details tomorrow?'",
+              "effects": { "meters": { "chen_zong": 3, "zhou_min": -3 } },
+              "response": [
+                { "speaker": "chen_zong", "zh": "给！周敏，明天！", "en": "Yes! Zhou Min, tomorrow!" },
+                { "speaker": "narrator", "zh": "周敏没说话，把筷子轻轻放下了。", "en": "Zhou Min says nothing and quietly sets down her chopsticks." }
+              ]
+            },
+            {
+              "id": "cover_zhou",
+              "zh": "看了周敏一眼，帮她解围：“陈总，今天不谈工作，喝茶，喝茶。”",
+              "en": "Glance at Zhou Min and bail her out: 'Mr Chen, no work tonight. Tea, have some tea.'",
+              "effects": { "meters": { "zhou_min": 5 }, "flags": { "covered_zhou": true } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "（很小声）……谢谢。", "en": "(very quietly) …Thanks." }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b8",
           "type": "cliffhanger",
           "text": [
@@ -140,7 +186,7 @@
       "cliffhanger": "华东数联's legal representative is 林建华, the younger brother of 陈总's late wife. The double count runs through family.",
       "estMinutes": 8,
       "targets": {
-        "patterns": ["zhisuoyishiyinwei", "wanyi_numbers", "baifenzhi", "weiwan_hedge", "guoran"],
+        "patterns": ["zhisuoyishiyinwei", "baifenzhi", "kongpa", "guoran"],
         "vocab": ["发票", "开票", "确认收入", "授权费", "实施", "打包合同", "去重", "系统迁移", "关联方", "法定代表人"],
         "canDo": ["Explain a cause with 之所以…是因为…", "Ask a nervous junior a precise question without scaring him", "Describe a percentage gap"],
         "culture": ["VAT invoices (发票) as the hard evidence of revenue in China", "企查查-style registry apps show who owns a company", "Breakfast cures: 咸豆浆 and 粢饭团"]
@@ -151,8 +197,8 @@
           "type": "narration",
           "text": [
             { "zh": "第二天早上九点，数据室里多了一个新文件夹：发票明细。", "en": "Nine the next morning, a new folder in the data room: invoice details." },
-            { "zh": "你把去年一整年的发票加了一遍。两个亿三千八百万。", "en": "You add up every invoice from last year. Two hundred and thirty-eight million." },
-            { "zh": "报表上写的是两个亿八千万。差了四千二百万。百分之十五。", "en": "The reports say two hundred and eighty million. A gap of forty-two million. Fifteen percent.", "illustrationPrompt": "Laptop screen with two columns of numbers, one circled in red, a paper cup of soy milk beside it, rain on the office window" }
+            { "zh": "你把去年一整年的发票加了一遍。两亿三千八百万。", "en": "You add up every invoice from last year. Two hundred and thirty-eight million." },
+            { "zh": "报表上写的是两亿八千万。差了四千二百万。百分之十五。", "en": "The reports say two hundred and eighty million. A gap of forty-two million. Fifteen percent.", "illustrationPrompt": "Laptop screen with two columns of numbers, one circled in red, a paper cup of soy milk beside it, rain on the office window" }
           ]
         },
         {
@@ -166,13 +212,53 @@
           ]
         },
         {
+          "id": "b2c",
+          "type": "choice",
+          "prompt": { "zh": "四千二百万。从哪儿开始查？", "en": "Forty-two million. Where do you start digging?" },
+          "options": [
+            {
+              "id": "big_client",
+              "zh": "先查最大的客户：江淮农商银行。",
+              "en": "The biggest client first: 江淮农商银行.",
+              "response": [
+                { "speaker": "narrator", "zh": "银行合同里有一个名字，反复出现：华东数联。", "en": "One name keeps turning up in the bank contracts: 华东数联." }
+              ]
+            },
+            {
+              "id": "resellers",
+              "zh": "先查经销商合同。",
+              "en": "The reseller contracts first.",
+              "response": [
+                { "speaker": "narrator", "zh": "最大的一笔经销商收入，来自同一家公司：华东数联。", "en": "The biggest reseller deal comes from a single company: 华东数联." }
+              ]
+            },
+            {
+              "id": "migration",
+              "zh": "先查去年系统迁移前后的数据。",
+              "en": "Before and after last year's system migration.",
+              "effects": { "meters": { "zhou_min": 2 } },
+              "response": [
+                { "speaker": "narrator", "zh": "迁移以后，有一批收入同时出现在两张表里。客户名：华东数联。", "en": "After the migration, one batch of revenue shows up in two tables at once. Client: 华东数联." }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b3",
           "type": "narration",
           "text": [
             { "zh": "你一笔一笔对。问题很快就出来了。", "en": "You check entry by entry. The problem shows itself quickly." },
             { "zh": "去年，华东数联从晟云买了一批软件授权，四千二百万。晟云当时就把它算成了渠道收入。", "en": "Last year 华东数联 bought a batch of software licences from Shengyun: forty-two million. Shengyun booked it straight away as channel revenue." },
-            { "zh": "然后，华东数联把这些授权卖给了江淮农商银行。可是合肥团队跟银行签的一个亿一千万的打包合同里，也包括了同样的授权。", "en": "Then 华东数联 sold those licences on to 江淮农商银行. But the 110-million bundled contract the Hefei team signed with the bank included the same licences." },
+            { "zh": "然后，华东数联把这些授权卖给了江淮农商银行。可是合肥团队跟银行签的一亿一千万的打包合同里，也包括了同样的授权。", "en": "Then 华东数联 sold those licences on to 江淮农商银行. But the 110-million bundled contract the Hefei team signed with the bank included the same licences." },
             { "zh": "同一套软件，算了两次。", "en": "The same software, counted twice." }
+          ]
+        },
+        {
+          "id": "b3r",
+          "type": "dialogue",
+          "requires": { "flags": { "recheck": true } },
+          "lines": [
+            { "speaker": "you", "zh": "（心想）那天晚上我就觉得太整齐了。果然。", "en": "(thinking) That night I thought it looked too neat. I was right." }
           ]
         },
         {
@@ -195,6 +281,14 @@
           ]
         },
         {
+          "id": "b5r",
+          "type": "dialogue",
+          "requires": { "flags": { "got_raw_data": true } },
+          "lines": [
+            { "speaker": "xiao_liu", "zh": "还有……我那天晚上发给你的文件，你千万别跟周总说是我发的！", "en": "And… the file I sent you that night, please, never tell Ms Zhou it came from me!", "emotion": "panicking" }
+          ]
+        },
+        {
           "id": "b6",
           "type": "speak",
           "prompt": { "zh": "小刘吓坏了。让他放松，然后问一个很具体的问题：去年系统迁移以后，渠道收入和项目收入有没有做去重？", "en": "Xiao Liu is terrified. Put him at ease, then ask one precise question: after last year's system migration, were channel revenue and project revenue de-duplicated?" },
@@ -203,7 +297,6 @@
             "放心，L是谁我不关心。我只是想问一个技术问题：CRM和ERP合到一起的时候，同一个客户的收入，是不是可能被算了两次？",
             "没事，咖啡我请。就一个小问题：你搭dashboard的时候，华东数联和江淮农商银行这两边的数据，有没有对过？"
           ],
-          "targetPattern": "weiwan_hedge",
           "character": "xiao_liu"
         },
         {
@@ -271,9 +364,37 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "晚上八点。整层楼只剩你一个人。门开了，周敏拿着两杯咖啡进来。", "en": "Eight p.m. You're the only one left on the floor. The door opens; Zhou Min walks in with two coffees." },
-            { "speaker": "zhou_min", "zh": "数据室九点关门。你还有一个小时，或者一杯咖啡的时间，告诉我你看到了什么。", "en": "The data room closes at nine. You have one hour, or one coffee, to tell me what you've seen.", "emotion": "calm, setting the cup well away from the keyboard" },
-            { "speaker": "you", "zh": "你记得咖啡不能放键盘旁边。", "en": "You remembered: no coffee by the keyboard." },
+            { "speaker": "zhou_min", "zh": "数据室九点关门。你还有一个小时，或者一杯咖啡的时间，告诉我你看到了什么。", "en": "The data room closes at nine. You have one hour, or one coffee, to tell me what you've seen.", "emotion": "calm, setting the cup well away from the keyboard" }
+          ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "她带了两杯咖啡。说一句话，让她知道你记得她的规矩。", "en": "She's brought two coffees. Say something that shows you remember her rule." },
+          "modelAnswers": ["你还记得：咖啡不能放键盘旁边。", "谢谢。这杯我放远一点儿，不能让服务器再变甜了。"],
+          "character": "zhou_min"
+        },
+        {
+          "id": "b1b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "zhou_min", "zh": "我什么都记得。这是我的问题。", "en": "I remember everything. That's my problem." }
+          ]
+        },
+        {
+          "id": "b1t",
+          "type": "dialogue",
+          "requires": { "flags": { "by_the_book": true } },
+          "lines": [
+            { "speaker": "zhou_min", "zh": "小刘跟我说了，那天你没要他的数据。所以这杯咖啡，我请。", "en": "Xiao Liu told me you turned down his data that day. So this coffee's on me." }
+          ]
+        },
+        {
+          "id": "b1u",
+          "type": "dialogue",
+          "requires": { "flags": { "covered_zhou": true } },
+          "lines": [
+            { "speaker": "zhou_min", "zh": "那天晚上在饭桌上，你帮我解围。这杯咖啡，算我还你的。", "en": "That night at dinner, you bailed me out. This coffee is me paying you back." }
           ]
         },
         {
@@ -362,8 +483,20 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "zhou_min", "zh": "我爸是宁波一个工厂的会计，干了三十年。他跟我说：账可以做得漂亮，但不能做假。", "en": "My dad was an accountant at a factory in Ningbo for thirty years. He told me: books can be made pretty, but never fake." },
-            { "speaker": "zhou_min", "zh": "……我为什么要跟你说这些？一定是咖啡的问题。", "en": "...Why am I telling you this? It must be the coffee.", "emotion": "suddenly businesslike" },
-            { "speaker": "you", "zh": "那明天我再请你喝一杯，看看还有什么问题。", "en": "Then tomorrow I'll buy you another, and we'll see what other problems come out." },
+            { "speaker": "zhou_min", "zh": "……我为什么要跟你说这些？一定是咖啡的问题。", "en": "...Why am I telling you this? It must be the coffee.", "emotion": "suddenly businesslike" }
+          ]
+        },
+        {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "她说“一定是咖啡的问题”。轻松地接一句。", "en": "She says 'it must be the coffee'. Answer lightly." },
+          "modelAnswers": ["那明天我再请你喝一杯，看看还有什么问题。", "那以后我们开会，都喝咖啡。"],
+          "character": "zhou_min"
+        },
+        {
+          "id": "b7b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "zhou_min", "zh": "你是第一个在数据室待到九点的顾问。上一个八点就去喝酒了。", "en": "You're the first adviser to stay in the data room till nine. The last one left for drinks at eight.", "emotion": "almost smiling" }
           ]
         },
@@ -387,7 +520,7 @@
       "cliffhanger": "In the KTV corridor, 赵总 raises a glass of red wine: 「Ivan先生，久仰。明天晚上有空吗？就我们两个人。」",
       "estMinutes": 8,
       "targets": {
-        "patterns": ["geimianzi", "budebu", "yaobushi", "huashuohuilai"],
+        "patterns": ["budebu", "yaobushi", "huashuohuilai"],
         "vocab": ["抢红包", "包厢", "点歌", "麦霸", "合唱", "跑调", "透露", "双倍工资", "留意"],
         "canDo": ["Banter in a natural male register", "Decode slurred, fast casual speech", "Ask a friend for a discreet favour"],
         "culture": ["Grabbing red packets (抢红包) in work WeChat groups", "KTV as team bonding; singing for the boss gives him face", "Drivers' networks: everyone's driver talks to everyone's driver"]
@@ -402,6 +535,12 @@
             { "zh": "你手快，抢到八块八毛八。周敏抢到零点零一。她发了一个表情：微笑。", "en": "Quick fingers: you grab 8.88. Zhou Min gets 0.01. She posts an emoji: the smile." },
             { "zh": "昨天赵总去了陈总家。今天陈总什么都没说。这比说了更让人不安。", "en": "Yesterday Mr Zhao went to Mr Chen's house. Today Mr Chen has said nothing about it. That's more unsettling than if he had." }
           ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "在群里谢谢陈总的红包，顺便表个态：今晚一定到。", "en": "Thank Mr Chen for the red packet in the group chat, and make it clear you'll be there tonight." },
+          "modelAnswers": ["谢谢陈总！今晚一定到！", "谢谢陈总的红包！八块八，好兆头。今晚一定准时到！"]
         },
         {
           "id": "b2",
@@ -424,7 +563,7 @@
               "en": "Wakin Chau's 'Friends', dedicated to Mr Chen.",
               "effects": { "meters": { "chen_zong": 8 } },
               "response": [
-                { "speaker": "chen_zong", "zh": "《朋友》！好歌！这首歌，我九二年在上海天天听！", "en": "'Friends'! Great song! I listened to it every day in Shanghai back in '92!", "emotion": "singing along, eyes wet" }
+                { "speaker": "chen_zong", "zh": "《朋友》！好歌！这首歌，我九七年在上海天天听！", "en": "'Friends'! Great song! I listened to it every day in Shanghai back in '97!", "emotion": "singing along, eyes wet" }
               ]
             },
             {
@@ -489,7 +628,7 @@
           "modelAnswers": [
             "王师傅，我跟你说个事，你别往外传。小刘可能把我们的消息透给深圳那边了。你帮我留意一下赵总那边的动静，行吗？",
             "兄弟，帮我个忙。赵总那边最近在干嘛，你们司机圈子里要是有人说什么，你跟我讲一声。",
-            "其实吧，这事挺麻烦的。要不是小刘喝多了，我还不知道。你帮我盯着点深圳那辆车，靠谱吗？"
+            "其实吧，这事挺麻烦的。要不是小刘喝多了，我还不知道。你帮我盯着点深圳那辆车，行不？"
           ],
           "targetPattern": "yaobushi",
           "character": "wang_shifu"
@@ -522,7 +661,7 @@
       "cliffhanger": "陈总's 60-second voice message: 赵总's price is higher; three days to answer, then he signs with Shenzhen.",
       "estMinutes": 8,
       "targets": {
-        "patterns": ["zhisuoyishiyinwei", "zaiyanjiuyanjiu", "shuobaile", "huashuohuilai", "buhaoyisimafan"],
+        "patterns": ["zhisuoyishiyinwei", "zaishuo", "shuobaile", "huashuohuilai"],
         "vocab": ["报价", "控股", "现金", "对赌协议", "业绩承诺", "回购", "利息", "挖人", "年薪", "转告"],
         "canDo": ["Decline an invitation politely and indirectly", "Probe a rival's terms without revealing your own", "Explain a hidden motive with 之所以…是因为…"],
         "culture": ["对赌协议 (VAM): founders often personally guarantee buy-backs if targets are missed", "Indirect refusal of a powerful person's invitation", "Leaving a message through a secretary: 麻烦您转告"]
@@ -534,8 +673,8 @@
           "lines": [
             { "speaker": "zhou_min", "zh": "拓海今天早上发了正式报价。估值五点五个亿，收购百分之五十一，全部现金。", "en": "Tuohai sent a formal offer this morning. Valuation five hundred and fifty million, fifty-one percent, all cash.", "emotion": "reading from her tablet, flat" },
             { "speaker": "you", "zh": "百分之五十一？那陈总就不是老板了。", "en": "Fifty-one percent? Then Mr Chen is no longer the boss." },
-            { "speaker": "zhou_min", "zh": "还有一个对赌条款。如果明年的收入不到两个亿八千万，陈总要自己掏钱，按百分之八的利息，把股份买回来。", "en": "There's also a performance-guarantee clause. If next year's revenue is under 280 million, Mr Chen has to buy the shares back with his own money, at eight percent interest.", "keyLine": true },
-            { "speaker": "you", "zh": "两个亿八千万……正好是那个有水分的数字。", "en": "Two hundred and eighty million... exactly the inflated number." },
+            { "speaker": "zhou_min", "zh": "还有一个对赌条款。如果明年的收入不到两亿八千万，陈总要自己掏钱，按百分之八的利息，把股份买回来。", "en": "There's also a performance-guarantee clause. If next year's revenue is under 280 million, Mr Chen has to buy the shares back with his own money, at eight percent interest.", "keyLine": true },
+            { "speaker": "you", "zh": "两亿八千万……正好是那个有水分的数字。", "en": "Two hundred and eighty million... exactly the inflated number." },
             { "speaker": "zhou_min", "zh": "对。正好。", "en": "Yes. Exactly.", "emotion": "eyes meeting yours" }
           ]
         },
@@ -582,7 +721,7 @@
             { "zh": "别回答他的问题。反过来问他：为什么要对赌？对赌的数字是怎么定的？", "en": "Don't answer his question. Turn it around: why a performance guarantee? How did he pick that revenue number?" },
             { "zh": "Try: 赵总出价这么高，对赌也定得这么高，是不是对晟云的收入特别有信心？", "en": "Try: 'Mr Zhao, such a high price and such a high guarantee: you must be very confident in their revenue?'" }
           ],
-          "targetPatterns": ["weiwan_hedge", "zhisuoyishiyinwei"],
+          "targetPatterns": ["kongpa", "zhisuoyishiyinwei"],
           "maxMinutes": 4,
           "onSuccess": { "meters": { "zhao_zong": 8 }, "flags": { "zhao_plan_known": true, "zhao_plan_firsthand": true } },
           "onFail": { "flags": { "zhao_plan_known": true } }
@@ -630,8 +769,7 @@
             "好的，不好意思麻烦您。能不能请您转告陈总，我有一件很重要的事想当面跟他汇报，不会占用他太多时间。",
             "没关系。麻烦您跟陈总说一声，Ivan有件事想当面请教他，十分钟就够了，什么时候都可以。",
             "不好意思打扰了。这件事对陈总很重要，电话里不方便说。麻烦您帮我约一下，我随时都可以过去。"
-          ],
-          "targetPattern": "buhaoyisimafan"
+          ]
         },
         {
           "id": "b8",

@@ -55,6 +55,15 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "chengyu_duel",
+          "framing": { "zh": "小雨把四个朋友的结局摆在桌上：“哪个成语配哪个人？”", "en": "Xiaoyu lays the four friends' endings on the counter: 'Which idiom goes with whom?'" },
+          "config": {
+            "chengyu": ["苦尽甘来", "一举成名", "有情人终成眷属", "落叶归根"]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -128,6 +137,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "phone_call", "framing": { "zh": "小雨拨通了深圳的电话。电话那头，七十三岁的陈建华嗓门很大，带着湖南口音。", "en": "Xiaoyu dials Shenzhen. On the line, 73-year-old Chen Jianhua is loud, with a Hunan accent." }, "config": { "scenario": "Introduce yourself to Chen Jianhua and arrange for Zhong Bo to visit him." } },
         {
           "id": "b2",
           "type": "speak",

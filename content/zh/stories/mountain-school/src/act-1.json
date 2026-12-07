@@ -51,6 +51,19 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "accent_listening",
+          "framing": { "zh": "龙飞一边开车一边直播，说话一半是贵州话。听懂他在说什么。", "en": "Long Fei drives and livestreams at the same time, half in Guizhou dialect. Work out what he's saying." },
+          "config": {
+            "lines": [
+              { "heard": "搞快点", "meant": "快一点" },
+              { "heard": "莫得事", "meant": "没事" },
+              { "heard": "晓得了", "meant": "知道了" }
+            ]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -126,6 +139,15 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "tone_sniper",
+          "framing": { "zh": "寨门口的歌声里有几个词反复出现。听准声调，你才知道她们在唱什么。", "en": "A few words keep repeating in the song at the gate. Catch their tones to know what they're singing." },
+          "config": {
+            "words": ["拦门酒", "牛角", "芦笙", "欢迎"]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -133,7 +155,7 @@
             "en": "After the wine, everyone wants a few words. Thank them for the welcome."
           },
           "modelAnswers": [
-            "谢谢大家！你们的酒太好喝了，不管多远，我都觉得值了。",
+            "谢谢大家！你们的酒太好喝了。不管路多远，来这一趟都值了！",
             "我是来学习的，也是来帮忙的。请大家多多关照！"
           ],
           "targetPattern": "buguandou"
@@ -198,6 +220,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "speed_decoder", "framing": { "zh": "阿朵的问题像机关枪一样。她刚才到底问了什么？", "en": "Aduo's questions come like a machine gun. What exactly did she just ask?" }, "config": { "careful": "老师，外国也有山吗？你们那边也吃米饭吗？", "natural": "老师外国也有山吗你们那边也吃米饭吗" } },
         {
           "id": "b2",
           "type": "speak",

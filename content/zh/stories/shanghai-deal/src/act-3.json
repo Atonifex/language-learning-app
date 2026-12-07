@@ -12,7 +12,7 @@
       "cliffhanger": "周敏 texts: 「明天九点，陈总让我做汇报。」 Then: 「我还不知道，我会讲哪一套数字。」",
       "estMinutes": 8,
       "targets": {
-        "patterns": ["zaikanlai", "yuqiburu", "buzhiyu", "weiwan_hedge", "bijing"],
+        "patterns": ["zaikanlai", "yuqiburu", "buzhiyu", "kongpa", "bijing"],
         "vocab": ["三顾茅庐", "诚意", "私下", "当面", "口径", "重复确认", "自查", "更正", "关联交易", "为难"],
         "canDo": ["Listen first, then ask an open question with 在您看来", "Raise bad news privately and let a senior own the fix", "Match chengyu to real situations"],
         "culture": ["三顾茅庐: sincerity and patience when courting someone", "Correct a senior privately so he can announce the fix himself", "Morning tea houses and tai chi in the old town (老城厢)"]
@@ -51,7 +51,7 @@
             "pairs": [
               { "chengyu": "三顾茅庐", "situation": "Ivan 第三次来找陈总，一次比一次有耐心。" },
               { "chengyu": "如鱼得水", "situation": "周敏在晟云当COO，做得特别顺手。" },
-              { "chengyu": "求贤若渴", "situation": "马克特别想找到一个靠谱的中国合作伙伴，急得睡不着觉。" }
+              { "chengyu": "求贤若渴", "situation": "马克特别想找一个懂中国的顾问，到处打听，急得睡不着觉。" }
             ],
             "distractors": ["负荆请罪", "卧薪尝胆"]
           },
@@ -127,7 +127,7 @@
             { "zh": "先说晟云好的地方，再说「我们在对数据的时候，发现有一个口径的问题」。最后说：与其让别人发现，不如晟云自己先更正。", "en": "Start with what's good about Shengyun, then: 'while reconciling data we found a definitional issue'. End with: better that Shengyun corrects it first than someone else finds it." },
             { "zh": "Try: 这个问题不至于影响我们合作，但是最好由您这边自己提出来。", "en": "Try: 'This needn't stop our partnership, but it's best if it comes from your side.'" }
           ],
-          "targetPatterns": ["yuqiburu", "buzhiyu", "weiwan_hedge"],
+          "targetPatterns": ["yuqiburu", "buzhiyu", "kongpa"],
           "maxMinutes": 4,
           "onSuccess": { "meters": { "chen_zong": 15 }, "flags": { "chen_prepared": true } },
           "onFail": { "meters": { "chen_zong": -5 }, "flags": { "chen_prepared": false } }
@@ -173,9 +173,40 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "晚上十一点，酒店大堂吧。门开了，周敏走进来，头发和外套全湿了。", "en": "Eleven at night, the hotel lobby bar. The door opens and Zhou Min walks in, hair and coat soaked." },
-            { "speaker": "zhou_min", "zh": "我没带伞。也没带答案。", "en": "I didn't bring an umbrella. Or an answer.", "emotion": "trying to sound light, failing" },
-            { "speaker": "you", "zh": "先坐。我给你点杯热的。不是咖啡，咖啡会让你说实话。", "en": "Sit down first. I'll get you something hot. Not coffee. Coffee makes you tell the truth." },
-            { "speaker": "zhou_min", "zh": "……今天晚上，我可能需要咖啡。", "en": "...Tonight I might need coffee.", "emotion": "a small laugh" }
+            { "speaker": "zhou_min", "zh": "我没带伞。也没带答案。", "en": "I didn't bring an umbrella. Or an answer.", "emotion": "trying to sound light, failing" }
+          ]
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "她浑身是雨。你给她点什么？", "en": "She's soaked through. What do you order her?" },
+          "options": [
+            {
+              "id": "coffee",
+              "zh": "一杯热咖啡。今晚可能需要说实话。",
+              "en": "A hot coffee. Tonight might need some truth.",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "……你还记得。", "en": "…You remembered.", "emotion": "soft" }
+              ]
+            },
+            {
+              "id": "ginger",
+              "zh": "一杯热姜茶。先别感冒。",
+              "en": "Hot ginger tea. Don't catch cold.",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "姜茶？你跟我妈一样。……谢谢。", "en": "Ginger tea? You sound like my mum. …Thanks." }
+              ]
+            },
+            {
+              "id": "whisky",
+              "zh": "两杯威士忌。",
+              "en": "Two whiskies.",
+              "response": [
+                { "speaker": "zhou_min", "zh": "明天九点开会，顾问先生。", "en": "Nine a.m. meeting tomorrow, Mr Adviser." }
+              ]
+            }
           ]
         },
         {
@@ -183,7 +214,7 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "zhou_min", "zh": "一方面，陈总对我有知遇之恩，没有他，就没有今天的我。", "en": "On one hand, I owe Mr Chen everything. Without him, there's no me today." },
-            { "speaker": "zhou_min", "zh": "另一方面，这些数字是假的。明天我要是站在那儿，把两个亿八千万再说一遍……我爸会怎么看我？", "en": "On the other hand, those numbers are false. If I stand up tomorrow and say two hundred and eighty million again... what would my dad think of me?", "keyLine": true },
+            { "speaker": "zhou_min", "zh": "另一方面，这些数字是假的。明天我要是站在那儿，把两亿八千万再说一遍……我爸会怎么看我？", "en": "On the other hand, those numbers are false. If I stand up tomorrow and say two hundred and eighty million again... what would my dad think of me?", "keyLine": true },
             { "speaker": "zhou_min", "zh": "你知道最可笑的是什么吗？我做了八年COO，从来没这么不知道该怎么办过。", "en": "You know the funniest part? Eight years as COO, and I've never been this lost." }
           ]
         },
@@ -261,6 +292,14 @@
           ]
         },
         {
+          "id": "b7s",
+          "type": "speak",
+          "requires": { "flags": { "trusted_zhou_min": true } },
+          "prompt": { "zh": "她拿着你的伞，走到了门口。在她走进雨里之前，说一句。", "en": "She's at the door with your umbrella. Say one thing before she walks into the rain." },
+          "modelAnswers": ["明天见。不管你讲哪一套数字，我都在。", "雨大，路上小心。明天九点，我等你。"],
+          "character": "zhou_min"
+        },
+        {
           "id": "b8",
           "type": "cliffhanger",
           "text": [
@@ -274,13 +313,13 @@
     {
       "id": "ch12",
       "number": 12,
-      "title": { "zh": "两个亿八千万", "en": "Two Hundred and Eighty Million" },
+      "title": { "zh": "两亿八千万", "en": "Two Hundred and Eighty Million" },
       "summary": "The negotiation, with both bidders in the room. 周敏 chooses a side: if Ivan trusted her, she corrects the revenue herself as an internal finding; if not, she presents the old numbers and Ivan must raise the problem without humiliating 陈总. Ivan then shows that 赵总's buy-back clause is set exactly at the inflated revenue. 陈总's reaction depends on whether he heard it privately first.",
       "hook": "Ivan walks into the boardroom at 9:00 and 赵总 is already sitting at the table, smiling, a thin folder in front of him.",
       "cliffhanger": "陈总 stands: 「大家休息十分钟。Ivan，你跟我出来。」 In the corridor he hands Ivan the 对赌 page: 「你说，我该怎么办？」",
       "estMinutes": 9,
       "targets": {
-        "patterns": ["weiwan_hedge", "zhisuoyishiyinwei", "buzhiyu", "yuqiburu", "zaikanlai", "geimianzi"],
+        "patterns": ["kongpa", "zhisuoyishiyinwei", "buzhiyu", "yuqiburu", "zaikanlai"],
         "vocab": ["汇报", "更正", "重复确认", "调整后", "口径", "门槛", "回购义务", "利息", "个人担保", "留面子"],
         "canDo": ["Raise a serious problem in a meeting with hedged, face-saving language", "Expose the logic of a rival's offer with 之所以…是因为…", "Support someone else's correction without stealing credit"],
         "culture": ["Giving face in public: credit the team, blame the system, let the senior speak last", "对赌 with personal buy-back obligations is a real risk for Chinese founders", "Silence in a Chinese meeting is often the loudest response"]
@@ -291,7 +330,38 @@
           "type": "narration",
           "text": [
             { "zh": "上午九点，晟云最大的会议室。窗外是陆家嘴。", "en": "Nine a.m., Shengyun's largest boardroom. Lujiazui through the windows." },
-            { "zh": "赵总已经坐在桌边了，面前放着一个很薄的文件夹。他对你笑了笑，好像你们是老朋友。", "en": "Mr Zhao is already at the table, a thin folder in front of him. He smiles at you as if you were old friends." },
+            { "zh": "赵总已经坐在桌边了，面前放着一个很薄的文件夹。他对你笑了笑，好像你们是老朋友。", "en": "Mr Zhao is already at the table, a thin folder in front of him. He smiles at you as if you were old friends." }
+          ],
+          "illustrationPrompt": "Glass boardroom with Shanghai skyline, an older Chinese chairman at the head of the table, a smooth man in grey suit with a thin folder, a woman in a charcoal blazer at a screen, an American face on a video call"
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "赵总笑着冲你点头：“Ivan先生，早。”", "en": "Mr Zhao nods at you with a smile: 'Morning, Mr Ivan.'" },
+          "options": [
+            {
+              "id": "yanjiu",
+              "zh": "赵总早。今天您也来研究研究？",
+              "en": "Morning, Mr Zhao. Here to 'look into things' too?",
+              "response": [
+                { "speaker": "zhao_zong", "zh": "哈哈，学得真快。", "en": "Ha, you learn fast." }
+              ]
+            },
+            {
+              "id": "thin_folder",
+              "zh": "赵总早。您的文件夹挺薄的。",
+              "en": "Morning, Mr Zhao. That's a thin folder.",
+              "effects": { "meters": { "zhao_zong": -3 } },
+              "response": [
+                { "speaker": "zhao_zong", "zh": "薄的东西，才锋利。", "en": "Thin things are the sharpest.", "emotion": "smiling" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b1b",
+          "type": "narration",
+          "text": [
             { "zh": "屏幕上，马克在奥斯汀，那边是晚上九点。他喝着第三杯咖啡。", "en": "On the screen, Mark in Austin, where it's 9 p.m. He's on his third coffee." },
             { "zh": "周敏站起来，打开了第一页PPT。", "en": "Zhou Min stands and opens the first slide." }
           ],
@@ -303,7 +373,7 @@
           "requires": { "flags": { "trusted_zhou_min": true } },
           "lines": [
             { "speaker": "zhou_min", "zh": "汇报之前，我先更正一个数字。", "en": "Before I begin, I need to correct one number.", "emotion": "steady" },
-            { "speaker": "zhou_min", "zh": "我们财务团队自查发现，去年系统迁移的时候，有四千二百万的授权收入在渠道和项目里重复确认了。调整后，去年营收是两个亿三千八百万。", "en": "Our finance team found in an internal review that during last year's system migration, 42 million of licence revenue was recognised twice, in channel and in projects. Adjusted, last year's revenue is 238 million.", "keyLine": true },
+            { "speaker": "zhou_min", "zh": "我们财务团队自查发现，去年系统迁移的时候，有四千二百万的授权收入在渠道和项目里重复确认了。调整后，去年营收是两亿三千八百万。", "en": "Our finance team found in an internal review that during last year's system migration, 42 million of licence revenue was recognised twice, in channel and in projects. Adjusted, last year's revenue is 238 million.", "keyLine": true },
             { "speaker": "zhou_min", "zh": "相关的关联交易，我们也会全部披露。", "en": "We will also fully disclose the related-party transactions involved." },
             { "speaker": "narrator", "zh": "她没有看你。她看着陈总。赵总的笑，停了半秒。", "en": "She doesn't look at you. She looks at Mr Chen. Mr Zhao's smile pauses for half a second." }
           ]
@@ -313,7 +383,7 @@
           "type": "dialogue",
           "requires": { "flags": { "trusted_zhou_min": false } },
           "lines": [
-            { "speaker": "zhou_min", "zh": "去年营收两个亿八千万，同比增长百分之十八。利润三千五百万。", "en": "Last year's revenue was 280 million, up eighteen percent year on year. Profit 35 million.", "emotion": "even, not looking at you" },
+            { "speaker": "zhou_min", "zh": "去年营收两亿八千万，同比增长百分之十八。利润三千五百万。", "en": "Last year's revenue was 280 million, up eighteen percent year on year. Profit 35 million.", "emotion": "even, not looking at you" },
             { "speaker": "narrator", "zh": "她讲得很好，一个字都没错。除了那个最重要的数字。", "en": "She presents beautifully, not a word wrong. Except the one number that matters most." },
             { "speaker": "zhao_zong", "zh": "数字都很清楚嘛。陈总，我看今天就可以签了。", "en": "The numbers are all very clear. Mr Chen, I'd say we could sign today.", "emotion": "spreading his hands" }
           ]
@@ -325,8 +395,8 @@
           "framing": { "zh": "轮到你了。你脑子里第一句话太直了，会让陈总在所有人面前丢面子。在开口之前，把它改得委婉一点。", "en": "Your turn. The first sentence in your head is too blunt; it would make Mr Chen lose face in front of everyone. Soften it before you open your mouth." },
           "config": {
             "plain": "你们的收入多算了四千二百万。",
-            "pattern": "weiwan_hedge",
-            "model": "我们这边在核对数据的时候，发现收入口径上可能有一些地方需要再对一对，主要是渠道这一块，金额大概在四千二百万左右。这个应该是系统迁移造成的。"
+            "pattern": "kongpa",
+            "model": "我们这边在核对数据的时候，发现收入口径上可能有一些地方需要再对一对，主要是渠道这一块，金额恐怕在四千二百万左右。这个应该是系统迁移造成的。"
           },
           "targets": ["口径", "可能", "核对", "系统迁移"]
         },
@@ -347,7 +417,7 @@
             { "zh": "先感谢周总和晟云的团队，再说「在我们看来，这是一个系统迁移造成的口径问题」，最后说怎么解决。", "en": "Thank Ms Zhou and Shengyun's team first, then: 'As we see it, this is a definitional issue caused by the system migration', then the fix." },
             { "zh": "Try: 这个问题不至于影响我们合作的基础。与其纠结过去，不如我们按调整后的数字，重新谈一个对双方都公平的结构。", "en": "Try: 'This needn't undermine the basis of our partnership. Rather than dwell on the past, let's renegotiate a structure that's fair to both sides on the adjusted numbers.'" }
           ],
-          "targetPatterns": ["weiwan_hedge", "buzhiyu", "yuqiburu", "zaikanlai"],
+          "targetPatterns": ["kongpa", "buzhiyu", "yuqiburu", "zaikanlai"],
           "maxMinutes": 4,
           "onSuccess": { "meters": { "chen_zong": 10, "zhou_min": 5, "zhao_zong": 5 }, "flags": { "table_won": true } },
           "onFail": { "meters": { "chen_zong": -10 }, "flags": { "table_won": false } }
@@ -363,9 +433,9 @@
         {
           "id": "b7",
           "type": "speak",
-          "prompt": { "zh": "告诉陈总赵总为什么「不在乎」：对赌的门槛正好是两个亿八千万。到时候掏钱回购的是陈总自己。用「之所以……是因为……」，要客气，但要说清楚。", "en": "Tell Mr Chen why Zhao 'doesn't care': the guarantee threshold is exactly 280 million. Mr Chen would pay for the buy-back himself. Use 之所以…是因为…, politely but clearly." },
+          "prompt": { "zh": "告诉陈总赵总为什么「不在乎」：对赌的门槛正好是两亿八千万。到时候掏钱回购的是陈总自己。用「之所以……是因为……」，要客气，但要说清楚。", "en": "Tell Mr Chen why Zhao 'doesn't care': the guarantee threshold is exactly 280 million. Mr Chen would pay for the buy-back himself. Use 之所以…是因为…, politely but clearly." },
           "modelAnswers": [
-            "陈总，赵总之所以不在乎这四千二百万，是因为对赌的门槛正好定在两个亿八千万。明年做不到，要掏钱回购的，不是拓海，是您自己。",
+            "陈总，赵总之所以不在乎这四千二百万，是因为对赌的门槛正好定在两亿八千万。明年做不到，要掏钱回购的，不是拓海，是您自己。",
             "赵总当然大方。之所以价格不变，是因为对赌条款已经替他算好了：按百分之八的利息，回购的钱是您个人出。我觉得这一点，您一定要看清楚。",
             "我不是说赵总有什么恶意。不过在我们看来，这个价格之所以这么高，是因为风险全在您个人身上。"
           ],
@@ -378,7 +448,7 @@
           "requires": { "flags": { "raised_in_private": true } },
           "lines": [
             { "speaker": "chen_zong", "zh": "这个问题，Ivan昨天早上已经私下跟我说了。是我的责任，不是周敏的，也不是小刘的。", "en": "Ivan told me about this privately yesterday morning. It's my responsibility. Not Zhou Min's, not Xiao Liu's.", "emotion": "calm, loud enough for everyone", "keyLine": true },
-            { "speaker": "chen_zong", "zh": "赵总，谢谢你看得起晟云。不过，我陈国栋还不至于为了五个半亿，把自己卖了。", "en": "Mr Zhao, thank you for valuing Shengyun so highly. But I, Chen Guodong, haven't sunk so low as to sell myself for five hundred and fifty million.", "emotion": "smiling now" },
+            { "speaker": "chen_zong", "zh": "赵总，谢谢你看得起晟云。不过，我陈国栋还不至于为了五亿五，把自己卖了。", "en": "Mr Zhao, thank you for valuing Shengyun so highly. But I, Chen Guodong, haven't sunk so low as to sell myself for five hundred and fifty million.", "emotion": "smiling now" },
             { "speaker": "narrator", "zh": "赵总合上了他的文件夹。他里面的那份「材料」，已经没用了。", "en": "Mr Zhao closes his folder. The 'document' inside is worthless now." }
           ]
         },

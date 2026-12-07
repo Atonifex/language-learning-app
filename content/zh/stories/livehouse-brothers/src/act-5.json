@@ -53,6 +53,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "天快亮了。老骆说：“兄弟，从你来试音那天讲起，讲讲这三个星期。”", "en": "Dawn's coming. Lao Luo says: 'Bro, start from your audition and tell us about these three weeks.'" }, "config": { "prompt": "从试音那天开始，讲讲这三个星期发生的事。", "seconds": 60 } },
         {
           "id": "b2",
           "type": "speak",

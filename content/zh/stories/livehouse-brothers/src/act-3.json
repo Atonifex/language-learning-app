@@ -51,6 +51,20 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "say_it_like_a_local",
+          "framing": { "zh": "阿哲请你加入霓虹野兽。怎么拒绝，才不伤和气？", "en": "A Zhe invites you to join Neon Beasts. How do you say no without burning the bridge?" },
+          "config": {
+            "prompt": "阿哲：来不来？我们这边vibe很好的呀。",
+            "options": [
+              { "zh": "对不起，我不能接受你的邀请。", "kind": "textbook", "why": "Correct but cold" },
+              { "zh": "谢了兄弟，不过我那边还没散呢。", "kind": "natural", "why": "Warm, honest, leaves the door open" },
+              { "zh": "滚吧你，叛徒！", "kind": "too_slangy", "why": "Picks a fight you don't need" }
+            ]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -124,6 +138,15 @@
             "jianzhi"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "chengyu_duel",
+          "framing": { "zh": "老骆听完廉颇的故事，挠挠头：“这些成语，到底怎么用？”", "en": "After the Lian Po story, Lao Luo scratches his head: 'So how do you actually use these idioms?'" },
+          "config": {
+            "chengyu": ["负荆请罪", "不打不相识", "握手言和"]
+          }
         },
         {
           "id": "b2",
@@ -207,6 +230,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "directions_dash", "framing": { "zh": "灯全灭了。方姐在对讲机里喊：“备用电闸在后台！”听清路线，摸黑找到它。", "en": "Blackout. Fang Jie shouts over the radio: 'Backup switch is backstage!' Follow her directions in the dark." }, "config": { "route": "stage left, down the corridor, second door, red switch" } },
         {
           "id": "b2",
           "type": "speak",
@@ -216,7 +240,7 @@
           },
           "modelAnswers": [
             "大家别走！今天这首歌，非唱完不可！跟我一起唱副歌！",
-            "没电也没事，鼓手的手比电还硬。大家给大刘鼓个掌！"
+            "没电也没事，鼓不用插电！大家给大刘鼓个掌！"
           ],
           "targetPattern": "feibuke"
         },

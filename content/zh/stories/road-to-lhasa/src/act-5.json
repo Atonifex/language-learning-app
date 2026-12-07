@@ -55,6 +55,16 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "toast_master",
+          "framing": { "zh": "卓玛把你推起来：“孩子，你先说！”给扎西敬一杯。", "en": "Drolma pushes you to your feet: 'You first, child!' Toast Tashi." },
+          "config": {
+            "occasion": "告别晚宴，敬导游扎西",
+            "mustInclude": ["辛苦了", "扎西德勒"]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {

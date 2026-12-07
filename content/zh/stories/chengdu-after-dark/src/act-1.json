@@ -68,8 +68,8 @@
           "lines": [
             {
               "speaker": "pang_ge",
-              "zh": "哎哟，老张！你还带了个老外来！兄弟，第一次来成都噻？",
-              "en": "Hey, Old Zhang! You brought a foreigner! Bro, first time in Chengdu, eh? (噻 = Sichuanese sentence particle)",
+              "zh": "哎哟，老张！你还带了个老外来！兄弟，第一次来成都嗦？",
+              "en": "Hey, Old Zhang! You brought a foreigner! Bro, first time in Chengdu, eh? (嗦 = Sichuanese 'right?' particle for checking a guess)",
               "emotion": "booming"
             },
             {
@@ -307,6 +307,40 @@
           ]
         },
         {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "那个人走了。刚才他捡东西的时候，你注意到了什么？", "en": "The man is gone. While he was picking things up, what did you notice?" },
+          "options": [
+            {
+              "id": "gloves",
+              "zh": "他的白手套特别干净，在火锅店里一点儿油都没沾。",
+              "en": "His white gloves were spotless. Not a drop of hotpot oil on them.",
+              "effects": { "flags": { "firstClue": "gloves" } },
+              "response": [
+                { "speaker": "pang_ge", "zh": "对头！我开了十年火锅店，没见过哪个手套这么白。", "en": "Right! Ten years running a hotpot shop and I've never seen gloves that white." }
+              ]
+            },
+            {
+              "id": "scent",
+              "zh": "他身上有一股檀香味，像庙里的那种。",
+              "en": "He smelled of sandalwood, like a temple.",
+              "effects": { "flags": { "firstClue": "sandalwood" } },
+              "response": [
+                { "speaker": "zhang_laoban", "zh": "檀香？你鼻子倒是灵。", "en": "Sandalwood? You've got a good nose." }
+              ]
+            },
+            {
+              "id": "nothing",
+              "zh": "什么也没注意。你的嘴还在着火，只顾着喝冰粉。",
+              "en": "Nothing. Your mouth is still on fire; you're busy with the ice jelly.",
+              "effects": { "flags": { "firstClue": "none" }, "meters": { "pang_ge": 2 } },
+              "response": [
+                { "speaker": "pang_ge", "zh": "哈哈哈！兄弟，冰粉管够！", "en": "Hahaha! Bro, all the ice jelly you want!" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b8",
           "type": "cliffhanger",
           "text": [
@@ -393,31 +427,23 @@
           "id": "b2",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "lin_xia",
-              "zh": "你就是张老板说的那个美国人？你的吉他，第三根弦低了一点。",
-              "pinyin": "Nǐ jiù shì Zhāng lǎobǎn shuō de nà ge Měiguó rén? Nǐ de jítā, dì sān gēn xián dī le yìdiǎn.",
-              "en": "You're the American 张老板 mentioned? Your guitar's third string is a bit flat.",
-              "emotion": "flat, not looking up"
-            },
-            {
-              "speaker": "narrator",
-              "zh": "你拿出调音器一看。果然，低了十几音分。她刚才只听你背着吉他走进来，琴弦碰了一下门。",
-              "en": "You check with your tuner. Sure enough, a dozen cents flat. All she heard was the strings brushing the door as you walked in."
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "我耳朵比你的调音器准。我叫林夏。张老板说你中文很好？来，说句话我听听。",
-              "en": "My ears are more accurate than your tuner. I'm 林夏. 张老板 says your Chinese is good? Go on, say something.",
-              "emotion": "teasing"
-            },
-            {
-              "speaker": "lin_xia",
-              "zh": "……嗯，还行。就是声调有点跑。",
-              "pinyin": "……Ńg, hái xíng. Jiù shì shēngdiào yǒudiǎn pǎo.",
-              "en": "...Hm. Not bad. Your tones drift a bit, though.",
-              "emotion": "smirking"
-            }
+            { "speaker": "lin_xia", "zh": "你就是张老板说的那个美国人？你的吉他，第三根弦低了一点。", "pinyin": "Nǐ jiù shì Zhāng lǎobǎn shuō de nà ge Měiguó rén? Nǐ de jítā, dì sān gēn xián dī le yìdiǎn.", "en": "You're the American 张老板 mentioned? Your guitar's third string is a bit flat.", "emotion": "flat, not looking up" },
+            { "speaker": "narrator", "zh": "你拿出调音器一看。果然，低了十几音分。她刚才只听你背着吉他走进来，琴弦碰了一下门。", "en": "You check with your tuner. Sure enough, a dozen cents flat. All she heard was the strings brushing the door as you walked in." },
+            { "speaker": "lin_xia", "zh": "我耳朵比你的调音器准。我叫林夏。张老板说你中文很好？来，说句话我听听。", "en": "My ears are more accurate than your tuner. I'm 林夏. 张老板 says your Chinese is good? Go on, say something.", "emotion": "teasing" }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "林夏终于抬头看你了：“来，说句话我听听。”介绍一下自己，说得自信一点儿。", "en": "林夏 finally looks up: 'Go on, say something.' Introduce yourself, and sound confident." },
+          "modelAnswers": ["你好，我叫伊万，从美国来的，做音乐的。明天在张老板那儿录歌。", "我是伊万。弦低了你都听得出来，佩服。明天录音，多关照。"],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "……嗯，还行。就是声调有点跑。", "pinyin": "……Ńg, hái xíng. Jiù shì shēngdiào yǒudiǎn pǎo.", "en": "...Hm. Not bad. Your tones drift a bit, though.", "emotion": "smirking" }
           ]
         },
         {
@@ -479,8 +505,8 @@
             },
             {
               "speaker": "lin_xia",
-              "zh": "还可以。哪怕你说话的声调跑了，你唱歌的音准倒是一点也没跑。",
-              "en": "Not bad. Even if your speaking tones drift, your pitch when you sing doesn't drift at all.",
+              "zh": "还可以。你说话声调会跑，唱歌倒是一点不跑。哪怕上台唱，也不丢人。",
+              "en": "Not bad. Your speaking tones wander, but your singing doesn't wander at all. Even on a real stage, you wouldn't embarrass yourself.",
               "keyLine": true,
               "emotion": "grudging"
             },
@@ -500,7 +526,7 @@
           },
           "modelAnswers": [
             "哟，你居然会夸人？我差点儿没听出来。",
-            "刚才那句是夸我吧？说得这么难，我差点儿以为你在骂我。",
+            "刚才那句是夸我吧？夸得这么费劲，我差点儿以为你在骂我。",
             "行啊你，原来你也会说好话。"
           ],
           "targetPattern": "chadianer",
@@ -529,8 +555,8 @@
             },
             {
               "speaker": "lao_k",
-              "zh": "恕我直言，何秋云的嗓子是天籁，锁在一个旧柜子里，实在是明珠暗投。",
-              "en": "If I may be frank, 何秋云's voice is heavenly. Locking it in an old cabinet is a pearl thrown into the dark."
+              "zh": "恕我直言，何秋云的嗓子是天籁，锁在一个旧柜子里，实在是明珠蒙尘。",
+              "en": "If I may be frank, 何秋云's voice is heavenly. Locking it in an old cabinet is leaving a pearl to gather dust."
             },
             {
               "speaker": "narrator",
@@ -645,6 +671,13 @@
           ]
         },
         {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "林夏说你迟到一分钟就把你的声音调成花栗鼠。接她的话，回她一句。", "en": "林夏 says one minute late and she'll pitch your vocal up to a chipmunk. Fire one back." },
+          "modelAnswers": ["放心，我九点五十就到。你别迟到就行。", "行。要是我早到了，你请我吃冰粉。", "花栗鼠也行啊，说不定更好听。"],
+          "character": "lin_xia"
+        },
+        {
           "id": "b9",
           "type": "cliffhanger",
           "text": [
@@ -736,6 +769,7 @@
             }
           ]
         },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "试音。林夏在玻璃后面说：“先把你歌词的第一句念一遍，我听听你的咬字。字咬准了，唱才准。”", "en": "Soundcheck. Behind the glass 林夏 says: 'Speak the first line of your lyric for me first. I want to hear your diction. Get the words right and the singing follows.'" }, "config": { "line": "今晚的成都，下着小雨，我在等一个人。" } },
         {
           "id": "b2",
           "type": "speak",
@@ -791,6 +825,40 @@
           "illustrationPrompt": "Pitch-black recording studio corridor, a thin beam of phone light, an open safe door in the tape room, a red silk thread with a gold sequin on the floor."
         },
         {
+          "id": "b4c",
+          "type": "choice",
+          "prompt": { "zh": "一片漆黑。你怎么办？", "en": "Pitch black. What do you do?" },
+          "options": [
+            {
+              "id": "listen",
+              "zh": "摘下耳机，屏住呼吸，听走廊里的声音。",
+              "en": "Pull off the headphones, hold your breath and listen to the corridor.",
+              "effects": { "flags": { "darkMove": "listen" }, "meters": { "lin_xia": 3 } },
+              "response": [
+                { "speaker": "narrator", "zh": "你听见了：一个人走得快，很轻；另一个人很慢，是皮鞋。", "en": "You hear it: one person fast and light; another slow, in leather shoes." }
+              ]
+            },
+            {
+              "id": "shout",
+              "zh": "大声喊：“林夏？张老板？你们没事吧？”",
+              "en": "Shout: 'Lin Xia? 张老板? Are you OK?'",
+              "effects": { "flags": { "darkMove": "shout" } },
+              "response": [
+                { "speaker": "narrator", "zh": "走廊里的脚步声一下子停了。然后，更快了。", "en": "The footsteps in the corridor stop dead. Then they speed up." }
+              ]
+            },
+            {
+              "id": "torch",
+              "zh": "摸出手机，打开手电筒。",
+              "en": "Fumble for your phone and switch on the torch.",
+              "effects": { "flags": { "darkMove": "torch" } },
+              "response": [
+                { "speaker": "narrator", "zh": "光一照，玻璃外面什么也没有。只有一根红线，在门口晃了一下。", "en": "The beam hits the glass: nothing out there. Just a red thread, swaying in the doorway." }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b5",
           "type": "dialogue",
           "lines": [
@@ -812,9 +880,25 @@
             },
             {
               "speaker": "narrator",
-              "zh": "一根红色的丝线，很细，上面挂着一片小小的金片片。",
+              "zh": "一根红色的丝线，很细，上面挂着一片小小的金色亮片。",
               "en": "A thin red silk thread with a tiny gold sequin hanging from it."
             }
+          ]
+        },
+        {
+          "id": "b5g",
+          "type": "dialogue",
+          "requires": { "flags": { "firstClue": "gloves" } },
+          "lines": [
+            { "speaker": "you", "zh": "（心想）一点儿指纹都没有……火锅店门口那个人，手套白得发亮。", "en": "(thinking) Not a single fingerprint… That man at the hotpot door, his gloves were spotless." }
+          ]
+        },
+        {
+          "id": "b5h",
+          "type": "dialogue",
+          "requires": { "flags": { "firstClue": "sandalwood" } },
+          "lines": [
+            { "speaker": "you", "zh": "（心想）檀香……跟火锅店门口那个人身上的味道一模一样。", "en": "(thinking) Sandalwood… exactly like the man at the hotpot door." }
           ]
         },
         {
@@ -896,39 +980,25 @@
           "id": "b7",
           "type": "dialogue",
           "lines": [
-            {
-              "speaker": "wang_jingguan",
-              "zh": "张先生，门禁记录显示，十点四十一分，是您的卡开的带库门。",
-              "en": "Mr Zhang, the access log shows your card opened the tape room door at 10:41.",
-              "emotion": "calm"
-            },
-            {
-              "speaker": "zhang_laoban",
-              "zh": "我的卡丢了！我昨天就说了！",
-              "en": "My card's lost! I said so yesterday!"
-            },
-            {
-              "speaker": "zhang_laoban",
-              "zh": "停电的时候，我连控制室的门都没出过！丫头可以作证！",
-              "en": "When the power went out, I didn't even leave the control room! The kid can vouch for me!",
-              "keyLine": true,
-              "emotion": "desperate"
-            },
-            {
-              "speaker": "wang_jingguan",
-              "zh": "还有，我们在您车的后备箱里，找到了这个。",
-              "en": "Also, we found this in the boot of your car."
-            },
-            {
-              "speaker": "narrator",
-              "zh": "他手里是那个铁盒子。空的。",
-              "en": "In his hand is the metal box. Empty."
-            },
-            {
-              "speaker": "wang_jingguan",
-              "zh": "张先生，请跟我们走一趟。",
-              "en": "Mr Zhang, please come with us."
-            }
+            { "speaker": "wang_jingguan", "zh": "张先生，门禁记录显示，十点四十一分，是您的卡开的带库门。", "en": "Mr Zhang, the access log shows your card opened the tape room door at 10:41.", "emotion": "calm" },
+            { "speaker": "zhang_laoban", "zh": "我的卡丢了！我昨天就说了！", "en": "My card's lost! I said so yesterday!" },
+            { "speaker": "zhang_laoban", "zh": "停电的时候，我连控制室的门都没出过！丫头可以作证！", "en": "When the power went out, I didn't even leave the control room! The kid can vouch for me!", "keyLine": true, "emotion": "desperate" }
+          ]
+        },
+        {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "张老板说你可以作证。告诉王警官你看到的，或者你想到的。", "en": "张老板 says you can vouch for him. Tell 王警官 what you saw, or what you've worked out." },
+          "modelAnswers": ["我可以作证。灯一亮，张老板就坐在控制室里，哪儿也没去。", "王警官，停电只有九十秒。他膝盖不好，九十秒根本走不到带库。"],
+          "character": "wang_jingguan"
+        },
+        {
+          "id": "b7b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "wang_jingguan", "zh": "还有，我们在您车的后备箱里，找到了这个。", "en": "Also, we found this in the boot of your car." },
+            { "speaker": "narrator", "zh": "他手里是那个铁盒子。空的。", "en": "In his hand is the metal box. Empty." },
+            { "speaker": "wang_jingguan", "zh": "张先生，请跟我们走一趟。", "en": "Mr Zhang, please come with us." }
           ]
         },
         {

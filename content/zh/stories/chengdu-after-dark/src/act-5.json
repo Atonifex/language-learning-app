@@ -29,6 +29,13 @@
           "illustrationPrompt": "Chengdu rooftops at dawn in soft mist, a thin line of sunlight breaking through, a man and a woman sitting close, a phone playing music between them, her headphones around her neck."
         },
         {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "最后一段唱完了。用一句话说出你现在的感受。", "en": "The last verse finishes. Say how you feel, in one line." },
+          "modelAnswers": ["四十年了，这首歌终于唱完了。", "真好听。陈阿婆要是听到了，一定会哭。", "哪怕只有我们两个人听，也值了。"],
+          "character": "lin_xia"
+        },
+        {
           "id": "b2",
           "type": "dialogue",
           "lines": [
@@ -83,7 +90,38 @@
           "id": "b6",
           "type": "dialogue",
           "lines": [
-            { "speaker": "narrator", "zh": "中午。你在林夏的小厨房里煮面，她坐在桌子上，晃着腿。", "en": "Noon. You're cooking noodles in 林夏's tiny kitchen; she sits on the table, swinging her legs." },
+            { "speaker": "narrator", "zh": "中午。你在林夏的小厨房里煮面，她坐在桌子上，晃着腿。", "en": "Noon. You're cooking noodles in 林夏's tiny kitchen; she sits on the table, swinging her legs." }
+          ]
+        },
+        {
+          "id": "b6c",
+          "type": "choice",
+          "prompt": { "zh": "林夏看着你往锅里放辣椒：“你放这么多？”", "en": "林夏 watches you tip chilli into the pot: 'That much?'" },
+          "options": [
+            {
+              "id": "half_local",
+              "zh": "在成都待了一个星期，我已经是半个成都人了。",
+              "en": "A week in Chengdu. I'm half a local now.",
+              "effects": { "meters": { "lin_xia": 2 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "半个？那一半还在喝冰粉吧。", "en": "Half? The other half's still drinking ice jelly." }
+              ]
+            },
+            {
+              "id": "for_her",
+              "zh": "这碗是你的。我那碗……微辣。",
+              "en": "This bowl's yours. Mine is… mild.",
+              "effects": { "meters": { "lin_xia": 3 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "哈！诚实。我喜欢诚实的人。", "en": "Ha! Honest. I like honest men." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "lin_xia", "zh": "跟你说个事。下个月我跟一个乐队去巡演：重庆、昆明、大理，最后一站拉萨。", "en": "Something to tell you. Next month I'm touring with a band: Chongqing, Kunming, Dali, last stop Lhasa." },
             { "speaker": "lin_xia", "zh": "他们缺一个吉他手。……还缺一个会说“来都来了”的外国人。", "en": "They need a guitarist. ...And a foreigner who says 'laidoulaile'." },
             { "speaker": "lin_xia", "zh": "说不定你会被辣死在重庆。你敢不敢？", "en": "You might die of spice in Chongqing. Do you dare?" }
@@ -124,6 +162,15 @@
           ]
         },
         {
+          "id": "b7g",
+          "type": "challenge",
+          "game": "slang_decode",
+          "framing": { "zh": "“成都夜话”群里的语音一条接一条，全是四川话。先听懂，再回。", "en": "Voice messages pour into the 'Chengdu After Dark' group, all in Sichuanese. Understand them before you reply." },
+          "config": {
+            "terms": ["巴适", "安逸", "莫得", "要得", "雄起"]
+          }
+        },
+        {
           "id": "b8",
           "type": "dialogue",
           "lines": [
@@ -132,6 +179,12 @@
             { "speaker": "chen_apo", "zh": "（语音）小伙子，莫忘了成都的老街头哦。也莫忘了来看阿婆。", "en": "(voice message) Young man, don't forget Chengdu's old streets. And don't forget to come and see Granny." },
             { "speaker": "zhang_laoban", "zh": "（文字）《锦江月》放你专辑最后一首。何秋云、陈阿姨、林夏、伊万，四个名字，一个都不能少。", "en": "(text) 'Jinjiang Moon' goes last on your album. 何秋云, Auntie Chen, 林夏, Ivan. Four names, not one left off." }
           ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "在“成都夜话”群里回一条语音。", "en": "Send one voice reply to the 'Chengdu After Dark' group chat." },
+          "modelAnswers": ["今晚见！不过这次我请客，特辣！", "胖哥，今晚我请！阿婆，明天我去公园看您。", "收到！张老板，谢谢您。四个名字，一个都不能少。"]
         },
         {
           "id": "b9",

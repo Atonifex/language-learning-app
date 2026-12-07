@@ -53,6 +53,20 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "say_it_like_a_local",
+          "framing": { "zh": "直播间的弹幕刷屏了：“小哥怕不怕高反？”先选一个最自然的回答。", "en": "Chen Lu's livestream chat floods: 'Is he scared of altitude sickness?' Pick the most natural reply first." },
+          "config": {
+            "prompt": "家人们问你：怕不怕高反？",
+            "options": [
+              { "zh": "我对高原反应感到非常担心。", "kind": "textbook", "why": "Correct but stiff, like a textbook" },
+              { "zh": "有点儿怕，不过来都来了！", "kind": "natural", "why": "Casual and confident" },
+              { "zh": "高反？小意思，绝绝子！", "kind": "too_slangy", "why": "Trying too hard with slang" }
+            ]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -126,6 +140,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "车厢广播在介绍唐古拉山口。听三十秒，回答三个问题。", "en": "The train announcement describes the Tanggula pass. Listen for thirty seconds, then answer three questions." }, "config": { "topic": "唐古拉山口：海拔、温度、乘客注意事项", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",
@@ -199,6 +214,19 @@
             "debu"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "accent_listening",
+          "framing": { "zh": "扎西的普通话是第二语言。听清他的三条规矩，弄明白他的意思。", "en": "Tashi's Mandarin is his second language. Catch his three rules and work out what he means." },
+          "config": {
+            "lines": [
+              { "heard": "今天你洗澡不要", "meant": "今天你不要洗澡" },
+              { "heard": "慢慢的走，不要跑", "meant": "慢慢地走，不要跑" },
+              { "heard": "头很疼，你叫我", "meant": "如果头很疼，就叫我" }
+            ]
+          }
         },
         {
           "id": "b2",

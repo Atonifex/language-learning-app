@@ -35,8 +35,38 @@
             { "speaker": "partner", "zh": "那个……有件事，我忘了跟你说。", "en": "So… there's something I forgot to tell you.", "emotion": "guilty" },
             { "speaker": "partner", "zh": "这周六是我奶奶的八十大寿。补办的，两年前她住院，没办成。", "en": "This Saturday is my grandma's 80th birthday. A make-up one: two years ago she was in hospital, so it never happened." },
             { "speaker": "you", "zh": "好事啊。那就是吃顿饭呗？", "en": "That's great. So it's just a dinner, right?" },
-            { "speaker": "partner", "zh": "嗯……三十多个亲戚的饭。", "en": "Mm… a dinner with thirty-odd relatives.", "emotion": "wincing" },
-            { "speaker": "you", "zh": "三十多个？！", "en": "Thirty-odd?!", "emotion": "shocked" },
+            { "speaker": "partner", "zh": "嗯……三十多个亲戚的饭。", "en": "Mm… a dinner with thirty-odd relatives.", "emotion": "wincing" }
+          ]
+        },
+        {
+          "id": "b2r",
+          "type": "choice",
+          "prompt": { "zh": "三十多个亲戚？！你的第一反应是……", "en": "Thirty-odd relatives?! Your first reaction is…" },
+          "options": [
+            {
+              "id": "escape",
+              "zh": "三十多个？那我现在买票回上海还来得及吗？",
+              "en": "Thirty-odd? Is it too late to buy a ticket back to Shanghai?",
+              "effects": { "flags": { "first_reaction": "joke" } },
+              "response": [
+                { "speaker": "partner", "zh": "来不及了。票是我买的，你的护照也在我包里。", "en": "Too late. I bought the tickets, and your passport is in my bag.", "emotion": "sweetly evil" }
+              ]
+            },
+            {
+              "id": "brave",
+              "zh": "行，没问题。人多热闹，正好练练中文。",
+              "en": "Fine, no problem. The more the merrier. Good practice for my Chinese.",
+              "effects": { "flags": { "first_reaction": "brave" } },
+              "response": [
+                { "speaker": "partner", "zh": "嘴挺硬啊。到时候别躲我后面就行。", "en": "Big talk. Just don't hide behind me when the time comes.", "emotion": "amused" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "partner", "zh": "放心，有我呢。还有，你记住啊：我舅舅问你什么，你都别随便说“好”。", "en": "Relax, I've got you. And remember this: whatever my uncle asks you, don't just casually say \"好\".", "keyLine": true },
             { "speaker": "partner", "zh": "对了，我们还没给奶奶买东西。既然是大寿，就得买点儿像样的。", "en": "Oh, and we haven't bought Grandma anything. Since it's a big birthday, it has to be something decent.", "keyLine": true }
           ]
@@ -130,6 +160,14 @@
           ]
         },
         {
+          "id": "b7s",
+          "type": "speak",
+          "prompt": { "zh": "{partnerName}一脸担心。给自己定个规矩，让她放心。试试用“不管……都……”。", "en": "{partnerName} looks worried. Set yourself a rule about 舅舅 so she can relax. Try 不管…都…." },
+          "modelAnswers": ["放心吧。不管舅舅说什么，我都先说“我考虑考虑”。", "别担心，不管他问什么，我都不随便说“好”。", "没事儿。不管是什么项目，我都先问你再说。"],
+          "targetPattern": "buguandou",
+          "character": "partner"
+        },
+        {
           "id": "b8",
           "type": "cliffhanger",
           "text": [
@@ -196,7 +234,38 @@
           "lines": [
             { "speaker": "narrator", "zh": "门开了。一股红烧肉的香味冲出来。门口摆着一双新拖鞋，标签还没撕。", "en": "The door swings open. The smell of braised pork rushes out. A pair of brand-new slippers waits at the door, tag still on." },
             { "speaker": "mom", "zh": "哎呀来了来了！快进来快进来！路上累不累啊？热不热啊？饿了吧？先换鞋先换鞋！", "en": "Oh, you're here, you're here! Come in, come in! Tired from the trip? Hot? Hungry, I bet? Slippers first, slippers first!", "emotion": "flustered, delighted" },
-            { "speaker": "dad", "zh": "嗯。来了。", "en": "Mm. You're here.", "emotion": "neutral" },
+            { "speaker": "dad", "zh": "嗯。来了。", "en": "Mm. You're here.", "emotion": "neutral" }
+          ]
+        },
+        {
+          "id": "b3s",
+          "type": "choice",
+          "prompt": { "zh": "新拖鞋就在门口，标签还没撕。妈妈正看着你的脚。", "en": "The new slippers are right at the door, tag still on. Mom is looking at your feet." },
+          "options": [
+            {
+              "id": "change",
+              "zh": "马上换上拖鞋，把自己的鞋摆整齐。",
+              "en": "Change into the slippers at once and line your shoes up neatly.",
+              "effects": { "meters": { "mom": 5 } },
+              "response": [
+                { "speaker": "mom", "zh": "哎呀，这孩子，还知道摆鞋！", "en": "Oh my, this boy even lines up his shoes!", "emotion": "delighted" }
+              ]
+            },
+            {
+              "id": "skip",
+              "zh": "阿姨，不用换了，我的鞋挺干净的。",
+              "en": "No need, Auntie, my shoes are pretty clean.",
+              "effects": { "meters": { "mom": -3 } },
+              "response": [
+                { "speaker": "partner", "zh": "（小声）换！这是我妈专门给你买的！", "en": "(whispering) Change! My mum bought those specially for you!", "emotion": "urgent" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3b",
+          "type": "dialogue",
+          "lines": [
             { "speaker": "narrator", "zh": "对门的门也开了一条缝。", "en": "The door across the landing opens a crack too." },
             { "speaker": "liu_ayi", "zh": "哎哟喂！这就是那个外国男朋友啊？长得还挺精神！", "en": "Well, well! So this is the foreign boyfriend? Quite the handsome one!", "emotion": "nosy" },
             { "speaker": "partner", "zh": "（小声）快，打招呼！一个一个来！", "en": "(whispering) Quick, greet them! One by one!" }
@@ -264,6 +333,31 @@
           ]
         },
         {
+          "id": "b8p",
+          "type": "choice",
+          "prompt": { "zh": "刘阿姨已经举起了手机：“来来来，小伙子，跟阿姨合个影！”", "en": "Auntie Liu already has her phone up: 'Come, come, young man, a photo with Auntie!'" },
+          "options": [
+            {
+              "id": "photo",
+              "zh": "好啊！阿姨，您站中间，拍得好看点儿。",
+              "en": "Sure! Auntie, you stand in the middle. Make it a good one.",
+              "effects": { "meters": { "liu_ayi": 10 }, "flags": { "liu_photo": true } },
+              "response": [
+                { "speaker": "liu_ayi", "zh": "哎哟，还挺会说话！马上发群里！", "en": "Oh my, a smooth talker too! Straight into the group chat!", "emotion": "thrilled" }
+              ]
+            },
+            {
+              "id": "dodge",
+              "zh": "阿姨，不好意思，我坐了一天车，脸都没洗。下次吧！",
+              "en": "Sorry, Auntie, I've been on a train all day, haven't even washed my face. Next time!",
+              "effects": { "meters": { "liu_ayi": -3 } },
+              "response": [
+                { "speaker": "liu_ayi", "zh": "没事没事，阿姨刚才已经偷偷拍了一张。", "en": "No problem, no problem. Auntie already snuck one.", "emotion": "unashamed" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b9",
           "type": "cliffhanger",
           "text": [
@@ -299,6 +393,31 @@
             { "speaker": "mom", "zh": "妈，人家喝茶，不喝奶茶！来来来，吃饭吃饭，菜都凉了！", "en": "Ma, he drinks tea, not milk tea! Come on, let's eat, the food's getting cold!" },
             { "speaker": "narrator", "zh": "桌上：红烧肉、清蒸鱼、炒青菜，还有一盘闻起来很奇怪的鱼。", "en": "On the table: braised pork, steamed fish, stir-fried greens, and a plate of fish that smells… strange." },
             { "speaker": "partner", "zh": "臭鳜鱼。闻着臭，吃着香。你要是敢吃，我爸会多看你一眼。", "en": "Stinky mandarin fish. Smells bad, tastes great. If you dare eat it, my dad will notice." }
+          ]
+        },
+        {
+          "id": "b1f",
+          "type": "choice",
+          "prompt": { "zh": "臭鳜鱼就在你面前。爸爸好像没在看你……其实在看。", "en": "The stinky mandarin fish is right in front of you. Dad doesn't seem to be watching… he is." },
+          "options": [
+            {
+              "id": "eat_fish",
+              "zh": "夹一大块臭鳜鱼，大大方方地吃。",
+              "en": "Take a big piece of stinky fish and eat it without flinching.",
+              "effects": { "meters": { "dad": 5 }, "flags": { "ate_stinky_fish": true } },
+              "response": [
+                { "speaker": "narrator", "zh": "闻着臭，吃着……真香！你忍不住又夹了一块。", "en": "Smells awful, tastes… amazing. You can't help taking another piece." },
+                { "speaker": "dad", "zh": "嗯。", "en": "Mm.", "emotion": "approving" }
+              ]
+            },
+            {
+              "id": "pork_first",
+              "zh": "先吃红烧肉。鱼……等会儿再说。",
+              "en": "Braised pork first. The fish… later.",
+              "response": [
+                { "speaker": "partner", "zh": "（小声）胆小鬼。", "en": "(whispering) Coward.", "emotion": "teasing" }
+              ]
+            }
           ]
         },
         {
@@ -410,6 +529,13 @@
             { "speaker": "mom", "zh": "老李！人家坐了一天的车！", "en": "Old Li! He's been travelling all day!", "emotion": "protesting" },
             { "speaker": "dad", "zh": "六点。", "en": "Six." }
           ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "桌上安静了。爸爸看着你，等你回答。妈妈还在抗议。简单、干脆地接受邀请。", "en": "The table goes quiet. Dad is looking at you, waiting. Mom is still protesting. Accept the invitation: short and clear." },
+          "modelAnswers": ["好，叔叔，六点，我准时到。", "行！阿姨您放心，我不累。叔叔，明天六点见。", "没问题。叔叔，我五点五十就在楼下等您。"],
+          "character": "dad"
         },
         {
           "id": "b9",

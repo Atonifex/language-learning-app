@@ -50,6 +50,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "phone_call", "framing": { "zh": "凌晨两点，诊所的医生在电话里问你的症状。没有画面，只有声音。", "en": "2 a.m. The clinic doctor asks about your symptoms over the phone. No pictures, only voices." }, "config": { "scenario": "Describe headache, nausea and when they started; ask whether to come in now." } },
         {
           "id": "b2",
           "type": "speak",
@@ -80,7 +81,7 @@
       "id": "lhasa-ch05",
       "number": 5,
       "title": {
-        "zh": "边防证上的一个数字",
+        "zh": "入藏函上的一个数字",
         "en": "One Digit on the Permit"
       },
       "summary": "Gao Ming discovers that Ivan's passport number on the group permit for Namtso has one wrong digit. Fixing it properly means a trip to the office and half a day lost; Gao suggests he could 'just handle it'.",
@@ -93,7 +94,7 @@
           "budebu"
         ],
         "vocab": [
-          "边防证",
+          "入藏函",
           "护照号",
           "盖章",
           "办事处",
@@ -123,6 +124,16 @@
             "budebu"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "高明让你在更正申请上写一句话。把词块排好，再念出来。", "en": "Gao Ming needs one sentence on the correction form. Put the chunks in order, then read it out." },
+          "config": {
+            "chunks": ["麻烦您", "帮我", "把护照号码上的", "这个数字", "改一下"],
+            "answer": "麻烦您帮我把护照号码上的这个数字改一下"
+          }
         },
         {
           "id": "b2",
@@ -198,6 +209,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "directions_dash", "framing": { "zh": "阿妈拉姆拉着你转经。顺时针走，听清楚每个路口往哪儿拐。", "en": "Ama Lhamo leads you round the kora. Walk clockwise and catch which way to turn at each corner." }, "config": { "route": "Barkhor kora, clockwise, four corners" } },
         {
           "id": "b2",
           "type": "speak",
@@ -270,6 +282,15 @@
             "jiranjiu"
           ],
           "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "tone_sniper",
+          "framing": { "zh": "卓玛一边打茶一边教你说这些词。声调说对了，她才给你倒下一碗。", "en": "Drolma teaches you these words while she churns. Get the tones right and you earn the next bowl." },
+          "config": {
+            "words": ["酥油茶", "糌粑", "青稞", "哈达"]
+          }
         },
         {
           "id": "b2",
@@ -345,6 +366,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "debate_corner", "framing": { "zh": "老周求你保密。你心里有两个声音在吵架。给自己一分钟，选一边。", "en": "Lao Zhou begs you to keep quiet. Two voices are arguing in your head. One minute: pick a side." }, "config": { "prompt": "该不该替老周保密，不告诉扎西？选一边，说出两个理由。", "seconds": 60 } },
         {
           "id": "b2",
           "type": "speak",

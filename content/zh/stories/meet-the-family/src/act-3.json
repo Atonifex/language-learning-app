@@ -9,7 +9,7 @@
       "title": { "zh": "祝酒词", "en": "Rehearsing the Toast" },
       "summary": "With one day to go, {partnerName} and Ajie run a toast boot camp: the birthday formulas, the rules of 敬酒, and how to say no to 舅舅 without saying no. Late at night on the rooftop, {partnerName} admits why this visit matters so much to her.",
       "hook": "7 a.m.: Ajie turns up with a ring light and a phone tripod. 'Rehearsal, bro. I'm recording. If you mess up, it goes on Douyin.'",
-      "cliffhanger": "Ajie bursts onto the rooftop: his dad has changed the seating plan. Ivan is at the main table right next to 舅舅, who has ordered ten bottles of 52-proof baijiu.",
+      "cliffhanger": "Ajie bursts onto the rooftop: his dad has changed the seating plan. Ivan is at the main table right next to 舅舅, who has ordered ten bottles of 52% baijiu.",
       "estMinutes": 8,
       "targets": {
         "patterns": ["yaobushi", "bijing", "buguandou", "kongpa"],
@@ -107,7 +107,7 @@
           "text": [
             { "zh": "楼顶的门“砰”地开了。阿杰喘着气。", "en": "The rooftop door bangs open. Ajie, out of breath." },
             { "zh": "“哥！姐！出事了！我爸把明天的座位表改了。你坐主桌，就在他旁边。”", "en": "\"Bro! Sis! Trouble! My dad changed tomorrow's seating plan. You're at the main table, right next to him.\"" },
-            { "zh": "“他还订了十瓶五十二度的白酒。”", "en": "\"And he's ordered ten bottles of fifty-two-proof baijiu.\"" }
+            { "zh": "“他还订了十瓶五十二度的白酒。”", "en": "\"And he's ordered ten bottles of 52% baijiu.\"" }
           ]
         }
       ]
@@ -137,6 +137,22 @@
             { "zh": "{partnerName}在门口收礼，远远冲你做了个“加油”的手势。", "en": "{partnerName} is at the door taking gifts, and gives you a 'you've got this' fist from across the room." }
           ],
           "illustrationPrompt": "Chinese banquet room decorated in red, golden 寿 character on the wall, pyramid of peach-shaped buns, two large round tables with lazy susans, crowd of relatives of all ages, elderly grandmother in a red jacket at the seat facing the door"
+        },
+        {
+          "id": "b1r",
+          "type": "dialogue",
+          "requires": { "flags": { "first_reaction": "joke" } },
+          "lines": [
+            { "speaker": "partner", "zh": "（微信）还想买票回上海吗？来不及了。加油！", "en": "(WeChat) Still want that ticket back to Shanghai? Too late. You've got this!" }
+          ]
+        },
+        {
+          "id": "b1q",
+          "type": "dialogue",
+          "requires": { "flags": { "first_reaction": "brave" } },
+          "lines": [
+            { "speaker": "partner", "zh": "（微信）“人多热闹”，这可是你说的。好好享受吧。", "en": "(WeChat) 'The more the merrier': your words. Enjoy." }
+          ]
         },
         {
           "id": "b2",
@@ -191,12 +207,20 @@
           "onSuccess": { "meters": { "mom": 5, "grandma": 5 } }
         },
         {
+          "id": "b3g",
+          "type": "dialogue",
+          "requires": { "flags": { "served_grandma": true } },
+          "lines": [
+            { "speaker": "grandma", "zh": "（对亲戚们）这孩子，第一天吃饭就知道先给我夹菜。", "en": "(to the relatives) This boy, on his very first night, knew to serve me first.", "emotion": "proud" }
+          ]
+        },
+        {
           "id": "b4",
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "菜上了一轮又一轮。然后，敬酒开始了。", "en": "Course after course arrives. Then the toasting begins." },
-            { "speaker": "jiujiu", "zh": "来！兄弟！今天妈大寿，咱俩先走一个！", "en": "Come on! Brother! It's Ma's birthday; you and me, let's have one first!", "emotion": "booming" },
-            { "speaker": "narrator", "zh": "他给你倒了满满一杯五十二度的白酒。二两。", "en": "He fills your glass to the brim with 52-proof baijiu. A hundred millilitres." },
+            { "speaker": "jiujiu", "zh": "来！兄弟！今天老太太大寿，咱俩先走一个！", "en": "Come on! Brother! It's Grandma's big day; you and me, let's have one first!", "emotion": "booming" },
+            { "speaker": "narrator", "zh": "他给你倒了满满一杯五十二度的白酒。二两。", "en": "He fills your glass to the brim with 52% baijiu. A hundred millilitres." },
             { "speaker": "narrator", "zh": "桌上的亲戚开始拍桌子：“干！干！干！”", "en": "The relatives start banging the table: \"Down it! Down it! Down it!\"" }
           ]
         },
@@ -214,7 +238,7 @@
           ],
           "openingLine": { "speaker": "jiujiu", "zh": "兄弟，男人喝酒，要痛快！你不干，就是看不起舅舅啊！", "en": "Brother, a man drinks without fuss! If you don't down it, you're looking down on your uncle!", "emotion": "loud, half joking" },
           "hints": [
-            { "zh": "先敬舅舅，再敬叔叔阿姨。可以说：“舅舅，我酒量不行，恐怕……”", "en": "Toast 舅舅 first, then Uncle and Auntie. Try: 舅舅，我酒量不行，恐怕……" },
+            { "zh": "舅舅先敬你，先接住他这一杯；自己敬酒时按辈分来，从奶奶开始。可以说：“舅舅，我酒量不行，恐怕……”", "en": "舅舅 is toasting you, so answer his glass first; when you toast, go by seniority, starting with Grandma. Try: 舅舅，我酒量不行，恐怕……" },
             { "zh": "敬叔叔：“叔叔，这几天麻烦您了，我敬您一杯，我干了，您随意。”", "en": "To Dad: 叔叔，这几天麻烦您了，我敬您一杯，我干了，您随意." },
             { "zh": "站起来，两只手，杯子比长辈的低。每次敬酒说短一点儿。", "en": "Stand up, both hands, glass lower than the elder's. Keep each toast short." }
           ],
@@ -241,7 +265,7 @@
             },
             {
               "id": "sip",
-              "zh": "舅舅，我酒量真不行，我抿一口，表示心意，您随意。",
+              "zh": "舅舅，我酒量真不行，我抿一口，意思一下，您别见怪。",
               "en": "Uncle, I really can't hold my drink. I'll take a sip to show my respect; you drink as you like.",
               "effects": { "meters": { "jiujiu": 5, "dad": 5 }, "flags": { "drank": "sip" } },
               "response": [
@@ -280,11 +304,36 @@
           ]
         },
         {
+          "id": "b8n",
+          "type": "choice",
+          "prompt": { "zh": "长寿面端上来了。按规矩，今天第一碗面……", "en": "The longevity noodles arrive. By custom, today the first bowl…" },
+          "options": [
+            {
+              "id": "serve_noodles",
+              "zh": "站起来，先给奶奶盛一碗，双手端过去。",
+              "en": "Stand, serve Grandma the first bowl and hand it over with both hands.",
+              "effects": { "meters": { "grandma": 5, "mom": 3 } },
+              "response": [
+                { "speaker": "grandma", "zh": "好，好。面长，寿也长。", "en": "Good, good. Long noodles, long life.", "emotion": "beaming" }
+              ]
+            },
+            {
+              "id": "wait_grandma",
+              "zh": "先别动筷子，等奶奶先吃。",
+              "en": "Keep your chopsticks down until Grandma has started.",
+              "effects": { "meters": { "dad": 3 } },
+              "response": [
+                { "speaker": "mom", "zh": "看看，懂规矩！", "en": "See that? He knows the rules!" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b9",
           "type": "cliffhanger",
           "text": [
             { "zh": "舅舅拿筷子敲了敲杯子，站了起来。", "en": "舅舅 taps his glass with a chopstick and stands up." },
-            { "zh": "“各位！各位！今天除了妈大寿，还有一件大喜事要宣布！”", "en": "\"Everyone! Everyone! Besides Ma's birthday, there's one more happy event to announce today!\"" },
+            { "zh": "“各位！各位！今天除了老太太大寿，还有一件大喜事要宣布！”", "en": "\"Everyone! Everyone! Besides Grandma's birthday, there's one more happy event to announce today!\"" },
             { "zh": "“我跟我们家这个洋外甥女婿，要合作了！来，兄弟，跟大家说两句！”", "en": "\"Me and our foreign nephew-in-law are going into business! Come, brother, say a few words!\"" },
             { "zh": "话筒，递到了你手里。", "en": "The microphone lands in your hand." }
           ]
@@ -314,6 +363,12 @@
             { "zh": "{partnerName}在另一桌，端着生日蛋糕，动不了。她用嘴型说：“慢慢说。”", "en": "{partnerName} is at the other table holding the birthday cake, stuck. She mouths: \"Take it slow.\"" },
             { "zh": "奶奶坐在主位上，笑眯眯地看着你。爸爸低着头，在转手里的杯子。", "en": "Grandma sits in the seat of honour, smiling at you. Dad's head is down, turning the glass in his hand." }
           ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "先别急着说“合作”。拿起话筒，先跟满屋子的长辈打个招呼。", "en": "Don't rush into the 'partnership'. Microphone up: greet the room full of elders first." },
+          "modelAnswers": ["各位长辈，各位亲戚，大家好！", "奶奶，叔叔阿姨，各位亲戚，晚上好！我先给大家问个好。"]
         },
         {
           "id": "b2",

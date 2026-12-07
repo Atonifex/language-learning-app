@@ -12,7 +12,7 @@
       "cliffhanger": "Mark: board approved. Then a message from 赵总: 「恭喜。不过，账还没算完。」",
       "estMinutes": 8,
       "targets": {
-        "patterns": ["yifangmianlingyifangmian", "yuqiburu", "wanyi_numbers", "baifenzhi", "zhiyaojiu"],
+        "patterns": ["yifangmianlingyifangmian", "yuqiburu", "baifenzhi", "zhiyaojiu"],
         "vocab": ["重组", "估值调整", "业绩对赌", "补偿", "共管账户", "董事会席位", "总经理", "关联交易", "按市场价", "吉利"],
         "canDo": ["Propose a deal structure with two balancing parts", "Negotiate a number while respecting number superstitions", "Argue for a second chance"],
         "culture": ["8 (发) is lucky, 4 (死) is unlucky: numbers in deals matter", "A founder-friendly earn-out vs a punitive 对赌", "Forgiving a junior's mistake can build loyalty and face"]
@@ -33,7 +33,7 @@
           "type": "speak",
           "prompt": { "zh": "提出新的结构。用「一方面……另一方面……」：一方面按真实收入重新算估值；另一方面加一个对陈总有利的业绩奖励，做到了，瑞岭补钱。", "en": "Propose the new structure with 一方面…另一方面…: on one hand re-base the valuation on real revenue; on the other, add an earn-out in Mr Chen's favour, so if he hits the target, Ridgeline pays more." },
           "modelAnswers": [
-            "陈总，有救。一方面，估值按调整后的收入重新算，大家心里都踏实；另一方面，我们加一个业绩奖励，只要明年真实收入做到两个亿八千万，瑞岭再补一笔钱给您。",
+            "陈总，有救。一方面，估值按调整后的收入重新算，大家心里都踏实；另一方面，我们加一个业绩奖励，只要明年真实收入做到两亿八千万，瑞岭再补一笔钱给您。",
             "我的想法是这样：一方面，价格要建立在真实的数字上；另一方面，风险不应该全在您一个人身上。赵总的对赌是罚您，我们的是奖励您。",
             "当然有救。一方面我们把基础估值降下来，另一方面把上限留给您。做得好，钱照样拿得到，而且是干干净净的钱。"
           ],
@@ -45,8 +45,8 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "回到会议室。周敏在白板上写，马克在屏幕上点头。新的结构一条一条出来了：", "en": "Back in the boardroom. Zhou Min writes on the whiteboard, Mark nods on screen. The new structure emerges line by line:" },
-            { "speaker": "zhou_min", "zh": "第一，基础估值四个亿两千万，百分之三十，就是一个亿两千六百万。", "en": "One: base valuation 420 million. Thirty percent of that is 126 million." },
-            { "speaker": "zhou_min", "zh": "第二，业绩奖励：明年经审计的收入达到两个亿八千万，瑞岭再付一千八百万。", "en": "Two: earn-out. If next year's audited revenue reaches 280 million, Ridgeline pays another 18 million." },
+            { "speaker": "zhou_min", "zh": "第一，基础估值四亿两千万，百分之三十，就是一亿两千六百万。", "en": "One: base valuation 420 million. Thirty percent of that is 126 million." },
+            { "speaker": "zhou_min", "zh": "第二，业绩奖励：明年经审计的收入达到两亿八千万，瑞岭再付一千八百万。", "en": "Two: earn-out. If next year's audited revenue reaches 280 million, Ridgeline pays another 18 million." },
             { "speaker": "zhou_min", "zh": "第三，百分之十的款放进共管账户，十二个月。第四，华东数联的合同按市场价重新签，作为关联交易披露。", "en": "Three: ten percent of the payment goes into escrow for twelve months. Four: 华东数联's contract is re-signed at market price and disclosed as a related-party transaction." },
             { "speaker": "zhou_min", "zh": "第五，瑞岭要一个董事会席位。", "en": "Five: Ridgeline gets a board seat.", "emotion": "pen pausing" }
           ]
@@ -55,7 +55,7 @@
           "id": "b4",
           "type": "challenge",
           "game": "haggle",
-          "framing": { "zh": "陈总皱着眉头：「四个亿两千万？四开头，不吉利！」马克给你的上限是四点五。帮马克守住价格，也帮陈总找个吉利的说法。", "en": "Mr Chen frowns: 'Four-twenty? Starting with a four, that's unlucky!' Mark's ceiling is 4.5. Hold the price for Mark, and find Mr Chen a lucky way to say it." },
+          "framing": { "zh": "陈总皱着眉头：「四亿两千万？四开头，不吉利！」马克给你的上限是四点五。帮马克守住价格，也帮陈总找个吉利的说法。", "en": "Mr Chen frowns: 'Four-twenty? Starting with a four, that's unlucky!' Mark's ceiling is 4.5. Hold the price for Mark, and find Mr Chen a lucky way to say it." },
           "config": {
             "item": "晟云百分之三十股权的基础估值（亿元）",
             "startPrice": 4.8,
@@ -119,9 +119,42 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "会散了。周敏走到你身边，看着手里的平板，好像在说工作：", "en": "The meeting breaks up. Zhou Min stops beside you, eyes on her tablet, as if discussing work:" },
-            { "speaker": "zhou_min", "zh": "今天晚上，有空吗？", "en": "Are you free tonight?" },
-            { "speaker": "you", "zh": "这是邀请，还是尽调？", "en": "Is this an invitation, or due diligence?" },
-            { "speaker": "zhou_min", "zh": "看你表现。外滩，八点。不谈工作。", "en": "Depends how you perform. The Bund, eight o'clock. No work talk.", "emotion": "walking off before you can answer" }
+            { "speaker": "zhou_min", "zh": "今天晚上，有空吗？", "en": "Are you free tonight?" }
+          ]
+        },
+        {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "她还在看平板，好像在说工作。你怎么回？", "en": "She's still looking at her tablet as if this were work. How do you answer?" },
+          "options": [
+            {
+              "id": "due_diligence",
+              "zh": "这是邀请，还是尽调？",
+              "en": "Is this an invitation, or due diligence?",
+              "effects": { "meters": { "zhou_min": 4 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "看你表现。外滩，八点。不谈工作。", "en": "Depends how you perform. The Bund, eight o'clock. No work talk." }
+              ]
+            },
+            {
+              "id": "what_time",
+              "zh": "有空。几点？",
+              "en": "I'm free. What time?",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "八点，外滩。别迟到，迟到算加班。", "en": "Eight, the Bund. Don't be late; lateness counts as overtime." }
+              ]
+            },
+            {
+              "id": "ask_mark",
+              "zh": "今晚？我得先问问马克。",
+              "en": "Tonight? I'd have to check with Mark.",
+              "effects": { "meters": { "zhou_min": -2 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "……那算了。", "en": "…Forget it then." },
+                { "speaker": "narrator", "zh": "她走了两步，又回头：“八点，外滩。马克不用来。”", "en": "She takes two steps, then turns back: 'Eight, the Bund. Mark isn't invited.'" }
+              ]
+            }
           ]
         },
         {
@@ -155,11 +188,43 @@
           "type": "dialogue",
           "lines": [
             { "speaker": "narrator", "zh": "晚上八点，外滩。江风很凉。周敏没穿西装，一件简单的裙子，一双白球鞋。", "en": "Eight p.m., the Bund. A cool wind off the river. Zhou Min isn't in a suit: a simple dress, white sneakers." },
-            { "speaker": "zhou_min", "zh": "周总今天请假了。规定：今晚谁提工作，谁请宵夜。", "en": "Ms Zhou has the night off. Rule: whoever mentions work tonight buys the late-night snacks." },
-            { "speaker": "you", "zh": "那我得小心点。我的宵夜预算，还没过董事会。", "en": "Then I'll be careful. My snack budget hasn't been approved by the board." },
-            { "speaker": "zhou_min", "zh": "董事会。工作。你请。", "en": "Board. Work. You're buying.", "emotion": "pointing at you, triumphant" }
+            { "speaker": "zhou_min", "zh": "周总今天请假了。规定：今晚谁提工作，谁请宵夜。", "en": "Ms Zhou has the night off. Rule: whoever mentions work tonight buys the late-night snacks." }
           ],
           "illustrationPrompt": "Night on the Bund, Shanghai, Garden Bridge lit up, Pudong towers glowing across the river, a woman in a simple dress and white sneakers laughing, wind in her hair, a man beside her holding two paper cups"
+        },
+        {
+          "id": "b1c",
+          "type": "choice",
+          "prompt": { "zh": "“谁提工作，谁请宵夜。”你怎么接？", "en": "'Whoever mentions work buys the late-night snacks.' Your move." },
+          "options": [
+            {
+              "id": "budget",
+              "zh": "那我得小心点。我的宵夜预算，还没过董事会。",
+              "en": "Then I'll be careful. My snack budget hasn't been approved by the board.",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "董事会。工作。你请。", "en": "Board. Work. You're buying." }
+              ]
+            },
+            {
+              "id": "scenery",
+              "zh": "好，今晚只聊风景。",
+              "en": "Fine. Tonight we only talk about the view.",
+              "effects": { "meters": { "zhou_min": 1 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "……这么乖？没意思。", "en": "…That obedient? Boring." }
+              ]
+            },
+            {
+              "id": "prepay",
+              "zh": "那我先请，提前付款。",
+              "en": "Then I'll pay up front. In advance.",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "提前付款？顾问先生，这叫贿赂。……我收了。", "en": "Paying in advance? Mr Adviser, that's called a bribe. …Accepted." }
+              ]
+            }
+          ]
         },
         {
           "id": "b2",
@@ -255,6 +320,30 @@
           ]
         },
         {
+          "id": "b7c",
+          "type": "choice",
+          "prompt": { "zh": "王师傅探出头：“出事了！”周敏还站在你旁边。", "en": "Master Wang leans out: 'Something's happened!' Zhou Min is still standing beside you." },
+          "options": [
+            {
+              "id": "what_happened",
+              "zh": "王师傅，慢慢说，出什么事了？",
+              "en": "Master Wang, slow down. What's happened?",
+              "response": [
+                { "speaker": "wang_shifu", "zh": "上车讲，上车讲！", "en": "Get in and I'll tell you!" }
+              ]
+            },
+            {
+              "id": "owe_snack",
+              "zh": "（先对周敏）今晚的宵夜，我欠你的。",
+              "en": "(To Zhou Min first) I owe you tonight's snacks.",
+              "effects": { "meters": { "zhou_min": 4 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "记账上。利息很高。", "en": "I'm putting it on your tab. The interest is steep.", "emotion": "almost smiling" }
+              ]
+            }
+          ]
+        },
+        {
           "id": "b8",
           "type": "dialogue",
           "lines": [
@@ -263,6 +352,13 @@
             { "speaker": "wang_shifu", "zh": "《晟云科技收入涉嫌造假：四千二百万去哪了？》", "en": "'Shengyun Tech Suspected of Faking Revenue: Where Did the 42 Million Go?'", "keyLine": true },
             { "speaker": "zhou_min", "zh": "签约仪式是明天下午三点。", "en": "The signing ceremony is tomorrow at three p.m.", "emotion": "already on her phone, COO again" }
           ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "周敏看着你：“现在怎么办？”提一个今晚就能做的计划。", "en": "Zhou Min looks at you: 'What now?' Propose a plan you can act on tonight." },
+          "modelAnswers": ["先别慌。今晚我们把声明写好，明天让陈总自己先说。", "我们得比文章快。今晚就给陈总打电话，仪式不能取消。", "一方面，我们马上联系马克；另一方面，今晚就准备一份声明。"],
+          "character": "zhou_min"
         },
         {
           "id": "b9",

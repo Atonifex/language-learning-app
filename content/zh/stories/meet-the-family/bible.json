@@ -243,7 +243,7 @@
       "Gift taboos: never 送钟 (sounds like 送终, attending a death); also avoid pears (梨/离) and umbrellas (伞/散). Paying one yuan turns a gift into a 'purchase'.",
       "客气 and the refusal dance: decline food, gifts and red envelopes two or three times before accepting, with both hands.",
       "Slippers at the door; guests are urged to sit and are served tea first.",
-      "Forms of address: 叔叔/阿姨 for a partner's parents until marriage, then 改口 to 爸/妈; 舅舅 is mother's brother, 表弟 a cousin through a mother or aunt.",
+      "Forms of address: 叔叔/阿姨 for a partner's parents until marriage, then 改口 to 爸/妈; 舅舅 is mother's brother, 表弟 a younger male cousin on the mother's side or through the father's sister.",
       "A child may take the mother's surname to carry on her family line, which is why 舅舅 is a 张 while Mom is a 王.",
       "夹菜: hosts put food in the guest's bowl; leaving a little shows you're full, finishing everything invites more.",
       "Asking salary is normal for older relatives; a vague, humble answer is the polite move.",
@@ -521,8 +521,8 @@
           "en": "Meaning: I don't come here for the wine. I come for the mountains and the water, and to be with everyone."
         },
         {
-          "zh": "他还写了山里的四季。秋天水少了，河里的石头就露出来了：“水落石出”。",
-          "en": "He also described the mountain's seasons. In autumn the water drops and the stones in the stream appear: \"the water falls and the stones emerge\"."
+          "zh": "他还写了山里的四季。冬天水少了，河里的石头就露出来了：“水落石出”。",
+          "en": "He also described the mountain's seasons. In winter the water drops and the stones in the stream appear: \"the water falls and the stones emerge\"."
         },
         {
           "zh": "后来，人们用“水落石出”来说：时间久了，真相总会出来。",
@@ -646,13 +646,59 @@
                   "zh": "嗯……三十多个亲戚的饭。",
                   "en": "Mm… a dinner with thirty-odd relatives.",
                   "emotion": "wincing"
+                }
+              ]
+            },
+            {
+              "id": "b2r",
+              "type": "choice",
+              "prompt": {
+                "zh": "三十多个亲戚？！你的第一反应是……",
+                "en": "Thirty-odd relatives?! Your first reaction is…"
+              },
+              "options": [
+                {
+                  "id": "escape",
+                  "zh": "三十多个？那我现在买票回上海还来得及吗？",
+                  "en": "Thirty-odd? Is it too late to buy a ticket back to Shanghai?",
+                  "effects": {
+                    "flags": {
+                      "first_reaction": "joke"
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "partner",
+                      "zh": "来不及了。票是我买的，你的护照也在我包里。",
+                      "en": "Too late. I bought the tickets, and your passport is in my bag.",
+                      "emotion": "sweetly evil"
+                    }
+                  ]
                 },
                 {
-                  "speaker": "you",
-                  "zh": "三十多个？！",
-                  "en": "Thirty-odd?!",
-                  "emotion": "shocked"
-                },
+                  "id": "brave",
+                  "zh": "行，没问题。人多热闹，正好练练中文。",
+                  "en": "Fine, no problem. The more the merrier. Good practice for my Chinese.",
+                  "effects": {
+                    "flags": {
+                      "first_reaction": "brave"
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "partner",
+                      "zh": "嘴挺硬啊。到时候别躲我后面就行。",
+                      "en": "Big talk. Just don't hide behind me when the time comes.",
+                      "emotion": "amused"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "b2b",
+              "type": "dialogue",
+              "lines": [
                 {
                   "speaker": "partner",
                   "zh": "放心，有我呢。还有，你记住啊：我舅舅问你什么，你都别随便说“好”。",
@@ -873,6 +919,21 @@
               ]
             },
             {
+              "id": "b7s",
+              "type": "speak",
+              "prompt": {
+                "zh": "{partnerName}一脸担心。给自己定个规矩，让她放心。试试用“不管……都……”。",
+                "en": "{partnerName} looks worried. Set yourself a rule about 舅舅 so she can relax. Try 不管…都…."
+              },
+              "modelAnswers": [
+                "放心吧。不管舅舅说什么，我都先说“我考虑考虑”。",
+                "别担心，不管他问什么，我都不随便说“好”。",
+                "没事儿。不管是什么项目，我都先问你再说。"
+              ],
+              "targetPattern": "buguandou",
+              "character": "partner"
+            },
+            {
               "id": "b8",
               "type": "cliffhanger",
               "text": [
@@ -1035,7 +1096,59 @@
                   "zh": "嗯。来了。",
                   "en": "Mm. You're here.",
                   "emotion": "neutral"
+                }
+              ]
+            },
+            {
+              "id": "b3s",
+              "type": "choice",
+              "prompt": {
+                "zh": "新拖鞋就在门口，标签还没撕。妈妈正看着你的脚。",
+                "en": "The new slippers are right at the door, tag still on. Mom is looking at your feet."
+              },
+              "options": [
+                {
+                  "id": "change",
+                  "zh": "马上换上拖鞋，把自己的鞋摆整齐。",
+                  "en": "Change into the slippers at once and line your shoes up neatly.",
+                  "effects": {
+                    "meters": {
+                      "mom": 5
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "mom",
+                      "zh": "哎呀，这孩子，还知道摆鞋！",
+                      "en": "Oh my, this boy even lines up his shoes!",
+                      "emotion": "delighted"
+                    }
+                  ]
                 },
+                {
+                  "id": "skip",
+                  "zh": "阿姨，不用换了，我的鞋挺干净的。",
+                  "en": "No need, Auntie, my shoes are pretty clean.",
+                  "effects": {
+                    "meters": {
+                      "mom": -3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "partner",
+                      "zh": "（小声）换！这是我妈专门给你买的！",
+                      "en": "(whispering) Change! My mum bought those specially for you!",
+                      "emotion": "urgent"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "b3b",
+              "type": "dialogue",
+              "lines": [
                 {
                   "speaker": "narrator",
                   "zh": "对门的门也开了一条缝。",
@@ -1227,6 +1340,55 @@
               ]
             },
             {
+              "id": "b8p",
+              "type": "choice",
+              "prompt": {
+                "zh": "刘阿姨已经举起了手机：“来来来，小伙子，跟阿姨合个影！”",
+                "en": "Auntie Liu already has her phone up: 'Come, come, young man, a photo with Auntie!'"
+              },
+              "options": [
+                {
+                  "id": "photo",
+                  "zh": "好啊！阿姨，您站中间，拍得好看点儿。",
+                  "en": "Sure! Auntie, you stand in the middle. Make it a good one.",
+                  "effects": {
+                    "meters": {
+                      "liu_ayi": 10
+                    },
+                    "flags": {
+                      "liu_photo": true
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "liu_ayi",
+                      "zh": "哎哟，还挺会说话！马上发群里！",
+                      "en": "Oh my, a smooth talker too! Straight into the group chat!",
+                      "emotion": "thrilled"
+                    }
+                  ]
+                },
+                {
+                  "id": "dodge",
+                  "zh": "阿姨，不好意思，我坐了一天车，脸都没洗。下次吧！",
+                  "en": "Sorry, Auntie, I've been on a train all day, haven't even washed my face. Next time!",
+                  "effects": {
+                    "meters": {
+                      "liu_ayi": -3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "liu_ayi",
+                      "zh": "没事没事，阿姨刚才已经偷偷拍了一张。",
+                      "en": "No problem, no problem. Auntie already snuck one.",
+                      "emotion": "unashamed"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "b9",
               "type": "cliffhanger",
               "text": [
@@ -1318,6 +1480,55 @@
                   "speaker": "partner",
                   "zh": "臭鳜鱼。闻着臭，吃着香。你要是敢吃，我爸会多看你一眼。",
                   "en": "Stinky mandarin fish. Smells bad, tastes great. If you dare eat it, my dad will notice."
+                }
+              ]
+            },
+            {
+              "id": "b1f",
+              "type": "choice",
+              "prompt": {
+                "zh": "臭鳜鱼就在你面前。爸爸好像没在看你……其实在看。",
+                "en": "The stinky mandarin fish is right in front of you. Dad doesn't seem to be watching… he is."
+              },
+              "options": [
+                {
+                  "id": "eat_fish",
+                  "zh": "夹一大块臭鳜鱼，大大方方地吃。",
+                  "en": "Take a big piece of stinky fish and eat it without flinching.",
+                  "effects": {
+                    "meters": {
+                      "dad": 5
+                    },
+                    "flags": {
+                      "ate_stinky_fish": true
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "narrator",
+                      "zh": "闻着臭，吃着……真香！你忍不住又夹了一块。",
+                      "en": "Smells awful, tastes… amazing. You can't help taking another piece."
+                    },
+                    {
+                      "speaker": "dad",
+                      "zh": "嗯。",
+                      "en": "Mm.",
+                      "emotion": "approving"
+                    }
+                  ]
+                },
+                {
+                  "id": "pork_first",
+                  "zh": "先吃红烧肉。鱼……等会儿再说。",
+                  "en": "Braised pork first. The fish… later.",
+                  "response": [
+                    {
+                      "speaker": "partner",
+                      "zh": "（小声）胆小鬼。",
+                      "en": "(whispering) Coward.",
+                      "emotion": "teasing"
+                    }
+                  ]
                 }
               ]
             },
@@ -1582,6 +1793,20 @@
               ]
             },
             {
+              "id": "b8s",
+              "type": "speak",
+              "prompt": {
+                "zh": "桌上安静了。爸爸看着你，等你回答。妈妈还在抗议。简单、干脆地接受邀请。",
+                "en": "The table goes quiet. Dad is looking at you, waiting. Mom is still protesting. Accept the invitation: short and clear."
+              },
+              "modelAnswers": [
+                "好，叔叔，六点，我准时到。",
+                "行！阿姨您放心，我不累。叔叔，明天六点见。",
+                "没问题。叔叔，我五点五十就在楼下等您。"
+              ],
+              "character": "dad"
+            },
+            {
               "id": "b9",
               "type": "cliffhanger",
               "text": [
@@ -1663,6 +1888,55 @@
                 }
               ],
               "illustrationPrompt": "Misty fish pond at dawn in rural Anhui, rice fields, an older Chinese man and a younger foreign man sitting on folding stools with fishing rods, an e-bike parked behind them"
+            },
+            {
+              "id": "b1c",
+              "type": "choice",
+              "prompt": {
+                "zh": "下楼的时候，爸爸一只手拿着两根鱼竿，一只手拎着桶。",
+                "en": "Going downstairs, Dad has both rods in one hand and the bucket in the other."
+              },
+              "options": [
+                {
+                  "id": "carry",
+                  "zh": "叔叔，桶给我吧，我来拿。",
+                  "en": "Uncle, give me the bucket. I'll carry it.",
+                  "effects": {
+                    "meters": {
+                      "dad": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "dad",
+                      "zh": "……嗯。",
+                      "en": "…Mm."
+                    },
+                    {
+                      "speaker": "narrator",
+                      "zh": "他把桶给了你。里面是鱼饵，味道很冲。",
+                      "en": "He hands you the bucket. It's full of bait. It reeks."
+                    }
+                  ]
+                },
+                {
+                  "id": "chat",
+                  "zh": "叔叔早！您每天都起这么早吗？",
+                  "en": "Morning, Uncle! Do you get up this early every day?",
+                  "response": [
+                    {
+                      "speaker": "dad",
+                      "zh": "嗯。",
+                      "en": "Mm."
+                    },
+                    {
+                      "speaker": "narrator",
+                      "zh": "这就是今天早上的全部对话。",
+                      "en": "That is the entire conversation for the morning."
+                    }
+                  ]
+                }
+              ]
             },
             {
               "id": "b2",
@@ -1806,7 +2080,57 @@
                   "speaker": "dad",
                   "zh": "小了。放了。",
                   "en": "Too small. Let it go."
+                }
+              ]
+            },
+            {
+              "id": "b5c",
+              "type": "choice",
+              "prompt": {
+                "zh": "这是你这辈子钓到的第一条鱼。爸爸说要放回去。",
+                "en": "It's the first fish you've ever caught. Dad says let it go."
+              },
+              "options": [
+                {
+                  "id": "release",
+                  "zh": "好，放了吧。等它长大了，我再来钓。",
+                  "en": "OK, let it go. I'll come back for it when it's grown.",
+                  "effects": {
+                    "meters": {
+                      "dad": 5
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "dad",
+                      "zh": "嗯。这话对。",
+                      "en": "Mm. That's right."
+                    }
+                  ]
                 },
+                {
+                  "id": "photo_fish",
+                  "zh": "叔叔，放之前，能不能让我拍张照？第一条鱼！",
+                  "en": "Uncle, before it goes, can I take a photo? My first fish!",
+                  "effects": {
+                    "meters": {
+                      "ajie": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "narrator",
+                      "zh": "爸爸叹了口气，还是举着鱼让你拍了一张。照片里，他的嘴角好像动了一下。",
+                      "en": "Dad sighs, but holds the fish up for your photo. In the picture, the corner of his mouth seems to twitch."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "b5b",
+              "type": "dialogue",
+              "lines": [
                 {
                   "speaker": "narrator",
                   "zh": "他看着水面，没看你。",
@@ -2243,6 +2567,20 @@
               ]
             },
             {
+              "id": "b8s",
+              "type": "speak",
+              "prompt": {
+                "zh": "妈妈说“还不是女婿”，刘阿姨在旁边捂着嘴笑。接一句，又谦虚又幽默。",
+                "en": "Mom says 'not a son-in-law yet' while Auntie Liu giggles behind her hand. Say something modest and funny."
+              },
+              "modelAnswers": [
+                "阿姨说得对，现在还不是。我还在实习期呢。",
+                "刘阿姨，您别急，我得先过了叔叔那一关。",
+                "还不是，不过我在努力。今天这个西瓜，就是我交的第一份作业。"
+              ],
+              "character": "mom"
+            },
+            {
               "id": "b9",
               "type": "cliffhanger",
               "text": [
@@ -2488,6 +2826,29 @@
               ]
             },
             {
+              "id": "b6d",
+              "type": "challenge",
+              "game": "debate_corner",
+              "framing": {
+                "zh": "阿杰把啤酒瓶往桌上一放：“你说，我该不该去当主播？给你一分钟，说服我。”",
+                "en": "Ajie thumps his bottle on the table: 'So tell me, should I become a streamer? You've got one minute. Convince me.'"
+              },
+              "config": {
+                "prompt": "阿杰该不该全职去做游戏主播？选一边，说出两个理由，再提一个具体的办法。",
+                "seconds": 60
+              },
+              "targets": [
+                "其实",
+                "毕竟",
+                "不管…都…"
+              ],
+              "onSuccess": {
+                "meters": {
+                  "ajie": 5
+                }
+              }
+            },
+            {
               "id": "b7",
               "type": "choice",
               "prompt": {
@@ -2668,6 +3029,20 @@
                   "en": "The door shuts. Grandma takes a rusty biscuit tin from the cupboard and beckons you."
                 }
               ]
+            },
+            {
+              "id": "b1s",
+              "type": "speak",
+              "prompt": {
+                "zh": "门关上了，只剩你和奶奶。奶奶冲你招手。走过去，跟她说句话。记得用“您”。",
+                "en": "The door shuts. Just you and Grandma. She beckons. Go over and say something to her. Remember to use 您."
+              },
+              "modelAnswers": [
+                "奶奶，我来了。您要给我看什么好东西？",
+                "来了来了。奶奶，这个盒子里装的是什么？",
+                "奶奶，您慢点儿，我帮您拿吧。"
+              ],
+              "character": "grandma"
             },
             {
               "id": "b2",
@@ -2882,8 +3257,8 @@
                   "en": "Downstairs, a black car honks three times."
                 },
                 {
-                  "zh": "一个大嗓门从一楼一直响到六楼：“妈！我回来了！我那个洋外甥女婿在哪儿呢？！”",
-                  "en": "A booming voice climbs from the ground floor to the sixth: \"Ma! I'm back! Where's my foreign nephew-in-law?!\""
+                  "zh": "一个大嗓门从一楼一直响到六楼：“姐！我回来了！我那个洋外甥女婿在哪儿呢？！”",
+                  "en": "A booming voice climbs from the ground floor to the sixth: \"Sis! I'm back! Where's my foreign nephew-in-law?!\""
                 },
                 {
                   "zh": "奶奶叹了口气：“建国来了。li 小心点儿。”",
@@ -2944,8 +3319,8 @@
                 },
                 {
                   "speaker": "jiujiu",
-                  "zh": "姐！姐夫！妈！来来来，让我看看我们家的洋女婿！",
-                  "en": "Sis! Brother-in-law! Ma! Come on, let me see our foreign son-in-law!",
+                  "zh": "姐！姐夫！大娘！来来来，让我看看我们家的洋女婿！",
+                  "en": "Sis! Brother-in-law! Grandma! Come on, let me see our foreign son-in-law!",
                   "emotion": "booming"
                 },
                 {
@@ -3165,6 +3540,21 @@
               ]
             },
             {
+              "id": "b6s",
+              "type": "speak",
+              "prompt": {
+                "zh": "桌子底下，{partnerName}踢了你一下，小声问：“刚才到底怎么回事？”小声地、老实地回答她。试试用“恐怕”。",
+                "en": "Under the table {partnerName} kicks you and whispers: 'What just happened?' Whisper back honestly. Try 恐怕."
+              },
+              "modelAnswers": [
+                "舅舅说得太快，我差点儿就答应了。恐怕他不会就这么算了。",
+                "我说得有点儿直，恐怕舅舅现在挺没面子的。",
+                "说实话，我没全听懂。恐怕这事儿还没完。"
+              ],
+              "targetPattern": "kongpa",
+              "character": "partner"
+            },
+            {
               "id": "b7",
               "type": "dialogue",
               "lines": [
@@ -3175,8 +3565,8 @@
                 },
                 {
                   "speaker": "jiujiu",
-                  "zh": "后天妈大寿，三十多个亲戚都来。我都安排好了：我们家这个洋女婿，要上台给妈敬酒祝寿！用中文！",
-                  "en": "The day after tomorrow is Ma's birthday; thirty-odd relatives are coming. I've arranged it all: our foreign son-in-law will go up and toast Ma's birthday! In Chinese!",
+                  "zh": "后天老太太八十大寿，三十多个亲戚都来。我都安排好了：我们家这个洋女婿，要上台给老太太敬酒祝寿！用中文！",
+                  "en": "The day after tomorrow is Grandma's big birthday; thirty-odd relatives are coming. I've arranged it all: our foreign son-in-law will go up and toast Grandma! In Chinese!",
                   "keyLine": true
                 },
                 {
@@ -3189,6 +3579,63 @@
                   "zh": "（小声）后天？我恐怕来不及准备……",
                   "en": "(quietly) The day after tomorrow? I'm afraid I won't have time to prepare…",
                   "keyLine": true
+                }
+              ]
+            },
+            {
+              "id": "b7c",
+              "type": "choice",
+              "prompt": {
+                "zh": "舅舅一拍你的肩膀：“兄弟，没问题吧？”一屋子的人都在看你。",
+                "en": "舅舅 slaps your shoulder: 'Brother, no problem, right?' The whole room is looking at you."
+              },
+              "options": [
+                {
+                  "id": "bold",
+                  "zh": "没问题！包在我身上。",
+                  "en": "No problem! Leave it to me.",
+                  "effects": {
+                    "meters": {
+                      "jiujiu": 5
+                    },
+                    "flags": {
+                      "toast_promise": "bold"
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "jiujiu",
+                      "zh": "好！痛快！",
+                      "en": "Great! That's the spirit!"
+                    },
+                    {
+                      "speaker": "partner",
+                      "zh": "（小声）你刚才说的……其实还是“好”。",
+                      "en": "(whispering) What you just said… was basically still '好'.",
+                      "emotion": "despairing"
+                    }
+                  ]
+                },
+                {
+                  "id": "modest",
+                  "zh": "舅舅，我尽量。说得不好，大家别笑我。",
+                  "en": "Uncle, I'll do my best. If it comes out badly, don't laugh at me.",
+                  "effects": {
+                    "meters": {
+                      "grandma": 5
+                    },
+                    "flags": {
+                      "toast_promise": "modest"
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "grandma",
+                      "zh": "谁笑你，我打谁。",
+                      "en": "Whoever laughs at you, I'll smack them.",
+                      "emotion": "fierce, smiling"
+                    }
+                  ]
                 }
               ]
             },
@@ -3228,7 +3675,7 @@
           },
           "summary": "With one day to go, {partnerName} and Ajie run a toast boot camp: the birthday formulas, the rules of 敬酒, and how to say no to 舅舅 without saying no. Late at night on the rooftop, {partnerName} admits why this visit matters so much to her.",
           "hook": "7 a.m.: Ajie turns up with a ring light and a phone tripod. 'Rehearsal, bro. I'm recording. If you mess up, it goes on Douyin.'",
-          "cliffhanger": "Ajie bursts onto the rooftop: his dad has changed the seating plan. Ivan is at the main table right next to 舅舅, who has ordered ten bottles of 52-proof baijiu.",
+          "cliffhanger": "Ajie bursts onto the rooftop: his dad has changed the seating plan. Ivan is at the main table right next to 舅舅, who has ordered ten bottles of 52% baijiu.",
           "estMinutes": 8,
           "targets": {
             "patterns": [
@@ -3462,7 +3909,7 @@
                 },
                 {
                   "zh": "“他还订了十瓶五十二度的白酒。”",
-                  "en": "\"And he's ordered ten bottles of fifty-two-proof baijiu.\""
+                  "en": "\"And he's ordered ten bottles of 52% baijiu.\""
                 }
               ]
             }
@@ -3529,6 +3976,38 @@
                 }
               ],
               "illustrationPrompt": "Chinese banquet room decorated in red, golden 寿 character on the wall, pyramid of peach-shaped buns, two large round tables with lazy susans, crowd of relatives of all ages, elderly grandmother in a red jacket at the seat facing the door"
+            },
+            {
+              "id": "b1r",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "first_reaction": "joke"
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "partner",
+                  "zh": "（微信）还想买票回上海吗？来不及了。加油！",
+                  "en": "(WeChat) Still want that ticket back to Shanghai? Too late. You've got this!"
+                }
+              ]
+            },
+            {
+              "id": "b1q",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "first_reaction": "brave"
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "partner",
+                  "zh": "（微信）“人多热闹”，这可是你说的。好好享受吧。",
+                  "en": "(WeChat) 'The more the merrier': your words. Enjoy."
+                }
+              ]
             },
             {
               "id": "b2",
@@ -3661,6 +4140,23 @@
               }
             },
             {
+              "id": "b3g",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "served_grandma": true
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "grandma",
+                  "zh": "（对亲戚们）这孩子，第一天吃饭就知道先给我夹菜。",
+                  "en": "(to the relatives) This boy, on his very first night, knew to serve me first.",
+                  "emotion": "proud"
+                }
+              ]
+            },
+            {
               "id": "b4",
               "type": "dialogue",
               "lines": [
@@ -3671,14 +4167,14 @@
                 },
                 {
                   "speaker": "jiujiu",
-                  "zh": "来！兄弟！今天妈大寿，咱俩先走一个！",
-                  "en": "Come on! Brother! It's Ma's birthday; you and me, let's have one first!",
+                  "zh": "来！兄弟！今天老太太大寿，咱俩先走一个！",
+                  "en": "Come on! Brother! It's Grandma's big day; you and me, let's have one first!",
                   "emotion": "booming"
                 },
                 {
                   "speaker": "narrator",
                   "zh": "他给你倒了满满一杯五十二度的白酒。二两。",
-                  "en": "He fills your glass to the brim with 52-proof baijiu. A hundred millilitres."
+                  "en": "He fills your glass to the brim with 52% baijiu. A hundred millilitres."
                 },
                 {
                   "speaker": "narrator",
@@ -3715,8 +4211,8 @@
               },
               "hints": [
                 {
-                  "zh": "先敬舅舅，再敬叔叔阿姨。可以说：“舅舅，我酒量不行，恐怕……”",
-                  "en": "Toast 舅舅 first, then Uncle and Auntie. Try: 舅舅，我酒量不行，恐怕……"
+                  "zh": "舅舅先敬你，先接住他这一杯；自己敬酒时按辈分来，从奶奶开始。可以说：“舅舅，我酒量不行，恐怕……”",
+                  "en": "舅舅 is toasting you, so answer his glass first; when you toast, go by seniority, starting with Grandma. Try: 舅舅，我酒量不行，恐怕……"
                 },
                 {
                   "zh": "敬叔叔：“叔叔，这几天麻烦您了，我敬您一杯，我干了，您随意。”",
@@ -3789,7 +4285,7 @@
                 },
                 {
                   "id": "sip",
-                  "zh": "舅舅，我酒量真不行，我抿一口，表示心意，您随意。",
+                  "zh": "舅舅，我酒量真不行，我抿一口，意思一下，您别见怪。",
                   "en": "Uncle, I really can't hold my drink. I'll take a sip to show my respect; you drink as you like.",
                   "effects": {
                     "meters": {
@@ -3889,6 +4385,52 @@
               ]
             },
             {
+              "id": "b8n",
+              "type": "choice",
+              "prompt": {
+                "zh": "长寿面端上来了。按规矩，今天第一碗面……",
+                "en": "The longevity noodles arrive. By custom, today the first bowl…"
+              },
+              "options": [
+                {
+                  "id": "serve_noodles",
+                  "zh": "站起来，先给奶奶盛一碗，双手端过去。",
+                  "en": "Stand, serve Grandma the first bowl and hand it over with both hands.",
+                  "effects": {
+                    "meters": {
+                      "grandma": 5,
+                      "mom": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "grandma",
+                      "zh": "好，好。面长，寿也长。",
+                      "en": "Good, good. Long noodles, long life.",
+                      "emotion": "beaming"
+                    }
+                  ]
+                },
+                {
+                  "id": "wait_grandma",
+                  "zh": "先别动筷子，等奶奶先吃。",
+                  "en": "Keep your chopsticks down until Grandma has started.",
+                  "effects": {
+                    "meters": {
+                      "dad": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "mom",
+                      "zh": "看看，懂规矩！",
+                      "en": "See that? He knows the rules!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "b9",
               "type": "cliffhanger",
               "text": [
@@ -3897,8 +4439,8 @@
                   "en": "舅舅 taps his glass with a chopstick and stands up."
                 },
                 {
-                  "zh": "“各位！各位！今天除了妈大寿，还有一件大喜事要宣布！”",
-                  "en": "\"Everyone! Everyone! Besides Ma's birthday, there's one more happy event to announce today!\""
+                  "zh": "“各位！各位！今天除了老太太大寿，还有一件大喜事要宣布！”",
+                  "en": "\"Everyone! Everyone! Besides Grandma's birthday, there's one more happy event to announce today!\""
                 },
                 {
                   "zh": "“我跟我们家这个洋外甥女婿，要合作了！来，兄弟，跟大家说两句！”",
@@ -3966,6 +4508,18 @@
                   "zh": "奶奶坐在主位上，笑眯眯地看着你。爸爸低着头，在转手里的杯子。",
                   "en": "Grandma sits in the seat of honour, smiling at you. Dad's head is down, turning the glass in his hand."
                 }
+              ]
+            },
+            {
+              "id": "b1s",
+              "type": "speak",
+              "prompt": {
+                "zh": "先别急着说“合作”。拿起话筒，先跟满屋子的长辈打个招呼。",
+                "en": "Don't rush into the 'partnership'. Microphone up: greet the room full of elders first."
+              },
+              "modelAnswers": [
+                "各位长辈，各位亲戚，大家好！",
+                "奶奶，叔叔阿姨，各位亲戚，晚上好！我先给大家问个好。"
               ]
             },
             {
@@ -4364,6 +4918,38 @@
               ]
             },
             {
+              "id": "b1t",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "toast_style": "funny"
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "narrator",
+                  "zh": "一个老头儿拿扇子指着你：“听刘阿姨说，你在寿宴上说自己胖了五斤？哈哈哈！”",
+                  "en": "One old man points his fan at you: 'Auntie Liu says you told the whole banquet you'd gained five jin? Hahaha!'"
+                }
+              ]
+            },
+            {
+              "id": "b1u",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "toast_style": "poetic"
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "narrator",
+                  "zh": "一个老头儿拿扇子指着你：“听刘阿姨说，你讲了个‘冷豆腐’，把一桌人都讲哭了？”",
+                  "en": "One old man points his fan at you: 'Auntie Liu says your \"cold tofu\" toast had a whole table in tears?'"
+                }
+              ]
+            },
+            {
               "id": "b2",
               "type": "challenge",
               "game": "tone_sniper",
@@ -4615,7 +5201,7 @@
                   "en": "A sixth-floor window flies open. Mom leans out."
                 },
                 {
-                  "zh": "“老李！别下了！今天去琅琊山！我包了一百个饺子！你弟开车！”",
+                  "zh": "“老李！别下了！今天去琅琊山！我包了一百个饺子！建国开车！”",
                   "en": "\"Old Li! Stop playing! We're going to Langya Mountain today! I've wrapped a hundred dumplings! My brother's driving!\""
                 },
                 {
@@ -4765,6 +5351,22 @@
               ]
             },
             {
+              "id": "b5k",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "knows_jiujiu_story": true
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "narrator",
+                  "zh": "你想起妈妈在菜市场说的话：“他就是太要面子。”",
+                  "en": "You remember what Mom said at the market: 'That man just lives for face.'"
+                }
+              ]
+            },
+            {
               "id": "b6",
               "type": "live_scene",
               "characters": [
@@ -4862,18 +5464,27 @@
                   "speaker": "partner",
                   "zh": "你喜欢我家吗？说实话。",
                   "en": "Do you like my family? Honestly."
-                },
-                {
-                  "speaker": "you",
-                  "zh": "说实话？你家的饭太多，酒太多，亲戚太多。",
-                  "en": "Honestly? Too much food, too much baijiu, too many relatives."
-                },
-                {
-                  "speaker": "you",
-                  "zh": "我挺喜欢的。",
-                  "en": "I really like them.",
-                  "keyLine": true
-                },
+                }
+              ]
+            },
+            {
+              "id": "b8s",
+              "type": "speak",
+              "prompt": {
+                "zh": "她问你喜不喜欢她的家人。先开个玩笑，再说真心话。",
+                "en": "She asks if you like her family. Make a joke first, then say what you really mean."
+              },
+              "modelAnswers": [
+                "说实话？吃的太多，酒太多，亲戚也太多。……不过我真的很喜欢他们。",
+                "老实说，有点儿累。可是你家人对我太好了，我都舍不得走了。",
+                "喜欢。连舅舅我都喜欢。这个你别告诉你爸。"
+              ],
+              "character": "partner"
+            },
+            {
+              "id": "b8b",
+              "type": "dialogue",
+              "lines": [
                 {
                   "speaker": "partner",
                   "zh": "（笑着打了你一下，然后不笑了）我妈昨天问我……我们打算什么时候结婚。我说我不知道。",
@@ -5080,6 +5691,25 @@
               ]
             },
             {
+              "id": "b4s",
+              "type": "speak",
+              "requires": {
+                "meterMin": {
+                  "dad": 60
+                }
+              },
+              "prompt": {
+                "zh": "一块钱硬币就在你面前，爸爸在等你“卖”。接下这笔生意，再开个玩笑。",
+                "en": "The one-yuan coin sits in front of you. Dad is waiting for you to 'sell'. Accept the deal, and make a joke."
+              },
+              "modelAnswers": [
+                "成交！叔叔，这是我做过最便宜的一笔生意。",
+                "一块钱？行，卖给您。不过以后它坏了，修钟也归您。",
+                "叔叔，您是工程师，这个钟跟着您比跟着我强。成交！"
+              ],
+              "character": "dad"
+            },
+            {
               "id": "b5",
               "type": "dialogue",
               "lines": [
@@ -5210,6 +5840,56 @@
               ]
             },
             {
+              "id": "b8l",
+              "type": "choice",
+              "prompt": {
+                "zh": "下楼的时候，刘阿姨的门开了。她穿着睡衣，眼睛特别亮：“哟，这么晚了还不睡呀？”",
+                "en": "On your way down, Auntie Liu's door opens. She's in her pyjamas, eyes very bright: 'Oh my, still up this late?'"
+              },
+              "options": [
+                {
+                  "id": "stars",
+                  "zh": "阿姨，我们在天台看星星。",
+                  "en": "Auntie, we were stargazing on the roof.",
+                  "effects": {
+                    "meters": {
+                      "liu_ayi": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "liu_ayi",
+                      "zh": "看星星好，看星星好。（转身就拿起了手机）",
+                      "en": "Stargazing, lovely, lovely. (She turns and picks up her phone.)"
+                    }
+                  ]
+                },
+                {
+                  "id": "tease_liu",
+                  "zh": "阿姨，您也没睡啊？明天楼里又有新闻了吧？",
+                  "en": "You're still up too, Auntie? The building gets fresh news tomorrow, I take it?",
+                  "effects": {
+                    "meters": {
+                      "liu_ayi": 5
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "liu_ayi",
+                      "zh": "哎呀，这孩子！……那你先给阿姨透露一点儿？",
+                      "en": "Oh, this boy!… So, give Auntie a little hint first?",
+                      "emotion": "caught, delighted"
+                    },
+                    {
+                      "speaker": "partner",
+                      "zh": "阿姨，晚安！",
+                      "en": "Goodnight, Auntie!"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "b9",
               "type": "cliffhanger",
               "text": [
@@ -5299,6 +5979,22 @@
                   "zh": "没有我做的！",
                   "en": "Not the ones I made!",
                   "keyLine": true
+                }
+              ]
+            },
+            {
+              "id": "b1s",
+              "type": "dialogue",
+              "requires": {
+                "flags": {
+                  "ate_stinky_fish": true
+                }
+              },
+              "lines": [
+                {
+                  "speaker": "mom",
+                  "zh": "还有这个！臭鳜鱼，真空包装的！你不是爱吃吗？",
+                  "en": "And this! Stinky mandarin fish, vacuum-packed! You love it, don't you?"
                 }
               ]
             },
@@ -5415,6 +6111,24 @@
               ]
             },
             {
+              "id": "b3s",
+              "type": "speak",
+              "requires": {
+                "meterMin": {
+                  "grandma": 70
+                }
+              },
+              "prompt": {
+                "zh": "奶奶把小本子放进你手里。答应她一件事。",
+                "en": "Grandma puts the little notebook in your hands. Promise her something."
+              },
+              "modelAnswers": [
+                "奶奶，我一定接着写。下次来，我念给您听。",
+                "您放心，每个新词我都写进去。下次我用您的话跟您聊天。"
+              ],
+              "character": "grandma"
+            },
+            {
               "id": "b4",
               "type": "dialogue",
               "requires": {
@@ -5470,6 +6184,52 @@
               ]
             },
             {
+              "id": "b5s",
+              "type": "choice",
+              "prompt": {
+                "zh": "火车快到了。爸爸站在你旁边，什么也没说。你也说一句吧。",
+                "en": "The train is nearly here. Dad stands beside you, saying nothing. Say something to him too."
+              },
+              "options": [
+                {
+                  "id": "rematch",
+                  "zh": "叔叔，下次来，我一定赢您一盘。",
+                  "en": "Uncle, next time, I'm winning a game off you.",
+                  "effects": {
+                    "meters": {
+                      "dad": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "dad",
+                      "zh": "先学会别丢车。",
+                      "en": "First learn not to lose your chariot.",
+                      "emotion": "deadpan"
+                    }
+                  ]
+                },
+                {
+                  "id": "eels",
+                  "zh": "叔叔，下次您教我抓黄鳝吧？",
+                  "en": "Uncle, next time will you teach me to catch eels?",
+                  "effects": {
+                    "meters": {
+                      "dad": 3
+                    }
+                  },
+                  "response": [
+                    {
+                      "speaker": "dad",
+                      "zh": "嗯。带双雨鞋。",
+                      "en": "Mm. Bring rain boots.",
+                      "emotion": "deadpan"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
               "id": "b6",
               "type": "generated",
               "brief": "On the platform, Mom pulls Ivan aside and reacts to what he promised {partnerName} on the rooftop last night (she has obviously already heard, probably via Auntie Liu). flags.promise = spring_festival: Mom starts planning the New Year menu and warns him she will check his dumplings. bring_parents: Mom panics happily about repainting the flat and asks what his parents like to eat; Dad, overhearing, says only '嗯，来吧。' tell_dad: Mom whispers that Dad didn't sleep after they spoke to him this morning, and that he polished his good shoes. Keep it warm and funny; Mom talks fast; end with her pressing one more bag of food into his hands.",
@@ -5483,6 +6243,19 @@
                 "haoburongyi"
               ],
               "maxChars": 260
+            },
+            {
+              "id": "b6g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "站台广播响了，又快又含糊。妈妈还在说话。听清楚：哪趟车？几号车厢？还有几分钟？",
+                "en": "The platform announcement crackles, fast and muffled, while Mom is still talking. Catch it: which train, which carriage, how many minutes left?"
+              },
+              "config": {
+                "topic": "站台广播：车次、车厢、开车时间",
+                "questions": 3
+              }
             },
             {
               "id": "b7",
@@ -5541,6 +6314,23 @@
               ]
             },
             {
+              "id": "b8s",
+              "type": "speak",
+              "requires": {
+                "meterMin": {
+                  "jiujiu": 55
+                }
+              },
+              "prompt": {
+                "zh": "车门快关了。对着舅舅和阿杰喊一句。",
+                "en": "The doors are about to close. Shout something to 舅舅 and Ajie."
+              },
+              "modelAnswers": [
+                "舅舅，放心！阿杰，好好播，我第一个关注你！",
+                "没问题，舅舅！阿杰，等你火了，别忘了洋哥！"
+              ]
+            },
+            {
               "id": "b9",
               "type": "dialogue",
               "lines": [
@@ -5565,6 +6355,19 @@
                   "en": "Good thing you didn't give up. How well you speak matters less than you think. Time shows a person's heart.",
                   "keyLine": true
                 }
+              ]
+            },
+            {
+              "id": "b9s",
+              "type": "speak",
+              "prompt": {
+                "zh": "{partnerName}把手机递给你：“给家族群发条语音吧。”说一段告别的话。",
+                "en": "{partnerName} hands you her phone: 'Send a voice message to the family group chat.' Say your goodbye."
+              },
+              "modelAnswers": [
+                "我们上车了！谢谢大家这几天的照顾。奶奶，您多保重！",
+                "各位，我们上车了。这个星期我会记一辈子。下次见！",
+                "奶奶，叔叔阿姨，舅舅，阿杰，谢谢你们。下次我来包饺子！"
               ]
             },
             {

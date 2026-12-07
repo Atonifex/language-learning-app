@@ -52,6 +52,16 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "排练又乱了。你的想法得一句话说清楚。把词块排好，再说出来。", "en": "Rehearsal's a mess again. Your idea needs to fit in one sentence. Order the chunks, then say it." },
+          "config": {
+            "chunks": ["说白了，", "问题不是", "谁快谁慢，", "是我们", "都不听贝斯。"],
+            "answer": "说白了，问题不是谁快谁慢，是我们都不听贝斯。"
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -126,6 +136,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "speed_decoder", "framing": { "zh": "霓虹野兽的队员在场边飞快地放狠话。他到底说了什么？", "en": "A Neon Beasts player trash-talks fast from the touchline. What did he actually say?" }, "config": { "careful": "今天你们输定了，回去好好练练吧。", "natural": "今儿你们输定了回去好好练练吧" } },
         {
           "id": "b2",
           "type": "speak",
@@ -200,6 +211,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "老骆非要把吉他推大。把你的意见说得更有说服力。", "en": "Lao Luo insists on pushing his guitar up. Make your point more persuasive." }, "config": { "plain": "你的吉他太大声了。", "pattern": "huashuohuilai", "model": "你的吉他是好听，不过话说回来，太大声了，贝斯就听不见了。" } },
         {
           "id": "b2",
           "type": "speak",
@@ -273,6 +285,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "老骆把最后一段歌词念给你听。跟着念，节奏和语气都要对。", "en": "Lao Luo speaks the last verse to you. Shadow him: rhythm and feeling both count." }, "config": { "line": "外滩没有海，可是这里有我们。" } },
         {
           "id": "b2",
           "type": "speak",
@@ -281,7 +294,7 @@
             "en": "Lao Luo asks why you're learning Chinese. Answer him honestly."
           },
           "modelAnswers": [
-            "说实话，一开始是为了{partnerName}，后来是因为我非学会不可，我想真正听懂你们。",
+            "说实话，一开始是为了{partnerName}，后来觉得非学会不可，因为我想真正听懂你们。",
             "毕竟音乐和语言差不多，你得听懂了，才能一起玩。"
           ],
           "targetPattern": "feibuke",
@@ -353,6 +366,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "debate_corner", "framing": { "zh": "两个人吵得不可开交。轮到你了：歌名下面，该不该写小马的名字？一分钟。", "en": "They're at each other's throats. Your turn: should Xiao Ma's name go on the song? One minute." }, "config": { "prompt": "《外滩没有海》的贝斯是小马写的。署名该不该加上他？说出理由。", "seconds": 60 } },
         {
           "id": "b2",
           "type": "speak",

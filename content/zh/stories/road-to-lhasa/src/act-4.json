@@ -52,6 +52,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "医生让你从头讲一遍：老周什么时候不见的，你们是怎么找到他的。", "en": "The doctor asks you to start from the beginning: when Lao Zhou went missing and how you found him." }, "config": { "prompt": "按时间顺序讲讲暴风雪里发生的事，用上“是……的”。", "seconds": 45 } },
         {
           "id": "b2",
           "type": "speak",
@@ -131,6 +132,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "老周请你把信里的一句话慢慢读出来。跟着录音读，读得稳一点儿。", "en": "Lao Zhou asks you to read one line of the letter slowly. Shadow the recording; keep it steady." }, "config": { "line": "你替我去看看纳木错，看看那片蓝。" } },
         {
           "id": "b2",
           "type": "speak",

@@ -53,6 +53,15 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "tone_sniper",
+          "framing": { "zh": "沈三娘的信里全是茶的行话。先把这些词的声调念对，她才把你当行家。", "en": "Shen Sanniang's letter is full of tea jargon. Get the tones right and she'll treat you as an insider." },
+          "config": {
+            "words": ["点茶", "茶汤", "咬盏", "斗茶"]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -128,6 +137,15 @@
           "maxChars": 260
         },
         {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "chengyu_duel",
+          "framing": { "zh": "钟伯讲完故事，考你：这些成语，用在哪儿最合适？", "en": "Story told, Zhong Bo tests you: where does each idiom fit best?" },
+          "config": {
+            "chengyu": ["破釜沉舟", "背水一战", "卧薪尝胆"]
+          }
+        },
+        {
           "id": "b2",
           "type": "speak",
           "prompt": {
@@ -187,7 +205,7 @@
           "Suggest lines of lyrics in Chinese"
         ],
         "culture": [
-          "1930s Shanghai popular music (时代曲) and dance halls on the Bund",
+          "1930s Shanghai popular music (时代曲) and dance halls such as the Paramount (百乐门)",
           "Old Shanghai words (侬, 老灵额)"
         ]
       },
@@ -206,6 +224,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "白梅在信里哼了一句旋律。你跟着把这句歌词念出来，节奏要对。", "en": "Bai Mei hums a melody in her letter. Speak the lyric along with it, on the beat." }, "config": { "line": "外滩的灯，一盏一盏亮了。" } },
         {
           "id": "b2",
           "type": "speak",
@@ -214,7 +233,7 @@
             "en": "Help Bai Mei with a line for the chorus. Say why you wrote it that way."
           },
           "modelAnswers": [
-            "随着雨越下越大，我的心越来越近。这句旋律往上走，正好配。",
+            "随着雨越下越大，我离你越来越近。这句旋律往上走，正好配。",
             "既然你的歌是写上海的雨，那副歌就用'雨'开头吧。"
           ],
           "targetPattern": "suizhe",
@@ -281,6 +300,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "debate_corner", "framing": { "zh": "陈建华的信让你和小雨吵了起来：他该不该辞掉铁饭碗？给你一分钟。", "en": "Chen Jianhua's letter starts an argument with Xiaoyu: should he quit his iron rice bowl? You have one minute." }, "config": { "prompt": "1984年，陈建华该不该辞职去深圳？选一边，说出两个理由。", "seconds": 60 } },
         {
           "id": "b2",
           "type": "speak",
@@ -355,6 +375,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "钟伯放了一段老广播：上海，1937年。听完，回答三个问题。", "en": "Zhong Bo plays an old radio broadcast: Shanghai, 1937. Listen, then answer three questions." }, "config": { "topic": "1937年上海的一段新闻广播（不涉及政治细节，只听时间和地点）", "questions": 3 } },
         {
           "id": "b2",
           "type": "speak",

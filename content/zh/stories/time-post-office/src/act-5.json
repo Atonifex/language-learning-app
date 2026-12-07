@@ -51,6 +51,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "钟伯把钥匙交给你：“走之前，把这些信的故事讲一遍。邮局没了，故事还在。”", "en": "Zhong Bo hands you the key: 'Before you go, tell the story of these letters. The post office goes; the stories stay.'" }, "config": { "prompt": "讲讲这间邮局和四位朋友的故事。", "seconds": 60 } },
         {
           "id": "b2",
           "type": "speak",

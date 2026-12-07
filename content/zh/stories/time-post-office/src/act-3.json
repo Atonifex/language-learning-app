@@ -50,6 +50,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "小雨要你把爷爷和陈建华的故事讲给她听，从1984年讲起。", "en": "Xiaoyu wants you to tell her the story of her grandfather and Chen Jianhua, starting from 1984." }, "config": { "prompt": "从1984年开始，讲讲钟伯和陈建华的故事。", "seconds": 45 } },
         {
           "id": "b2",
           "type": "speak",
@@ -127,6 +128,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "speed_decoder", "framing": { "zh": "灯在闪，四封信同时到了。钟伯飞快地说了一句，你听清了吗？", "en": "The lamp flickers and four letters land at once. Zhong Bo says something fast. Did you catch it?" }, "config": { "careful": "四封信一起来了，你打算先回哪一封？", "natural": "四封信一块儿来了你先回哪封" } },
         {
           "id": "b2",
           "type": "speak",
@@ -201,6 +203,7 @@
           ],
           "maxChars": 260
         },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "信的结尾太平淡了。钟伯说：“信的最后一句，要让人记一辈子。”", "en": "The letter's ending is too flat. Zhong Bo says: 'A letter's last line should be remembered for a lifetime.'" }, "config": { "plain": "我会记得你们。", "pattern": "buguandou", "model": "不管隔着多少年，我都会记得你们。" } },
         {
           "id": "b2",
           "type": "speak",

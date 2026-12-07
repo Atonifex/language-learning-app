@@ -11,6 +11,8 @@ Everything already runs against mocks. This plan turns on one provider at a time
 | `AZURE_SPEECH_KEY` + `AZURE_SPEECH_REGION` | Azure portal → create a **Speech** resource (F0 free tier is fine to start; `eastus`) | Male neural voices, pronunciation scores, family-accent audio |
 | `SUPABASE_SECRET_KEY` | Supabase → project `primer` → Settings → API keys → secret key | Server sync, TTS audio cache, cron writes, Partner Mode |
 | `CRON_SECRET` | Any long random string (`openssl rand -hex 32`) | Protects `/api/cron/news` |
+| `PRIMER_OWNER_EMAILS` | Your sign-in email (comma-separate to add more) | **Required once deployed with keys.** Only these accounts can use the paid AI routes. Ignored in `npm run dev` |
+| `PRIMER_SIGNING_SECRET` | Another `openssl rand -hex 32` | Signs Story Remix / Life Hook chapters and voice-session tickets. Set it once and never rotate it casually: rotating invalidates saved remixes |
 | `GEMINI_API_KEY` (optional) | aistudio.google.com | Scene images, only if `PRIMER_ENABLE_IMAGES=true` |
 
 Leave `DAILY_AI_BUDGET_USD=3` and `MONTHLY_AI_BUDGET_USD=60` as they are for testing. The guard returns HTTP 402 and the app shows "daily budget reached" instead of spending more.
@@ -68,9 +70,10 @@ If evals miss targets, the fix is in the prompts (`server/feedback/engine.ts`, `
 
 ## 8. Deploy to Vercel (20 min)
 1. Import the repo, framework Next.js, Node 22.
-2. Add every key from section 0 in Project → Environment Variables (Production + Preview).
-3. In Supabase → Auth → URL configuration, add the Vercel URL and `https://<domain>/auth/confirm` to redirect URLs.
-4. On the Galaxy: open the site in Chrome → "Add to home screen". It should launch full-screen, open in < 2 s, and the Cards hub should work in airplane mode.
+2. Add every key from section 0 in Project → Environment Variables (Production + Preview), including `PRIMER_OWNER_EMAILS` and `PRIMER_SIGNING_SECRET`.
+3. Check the owner gate: signed out, `curl -X POST https://<domain>/api/feedback/turn` must return **401**. Signed in as you, the app works normally.
+4. In Supabase → Auth → URL configuration, add the Vercel URL and `https://<domain>/auth/confirm` to redirect URLs.
+5. On the Galaxy: open the site in Chrome → "Add to home screen". It should launch full-screen, open in < 2 s, and the Cards hub should work in airplane mode.
 
 ## 9. One real week (the test that matters)
 Do the Daily 15 for 7 days. At the end, check:

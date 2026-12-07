@@ -132,8 +132,29 @@ function InviteCard({ data, loading, onCreated }: { data?: InviteData; loading: 
   }
 
   if (loading) return <Card><p className="text-ink-soft">Loading…</p></Card>;
+  async function revoke() {
+    // Ending Partner Mode removes all her access at once; ask first.
+    if (!window.confirm("Disconnect your partner? She loses access right away. Her past recordings stay with you.")) return;
+    setBusy(true);
+    try {
+      const r = await fetch("/api/partner/revoke", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      if (!r.ok) throw new Error(String(r.status));
+      toast("Partner disconnected", "good");
+      onCreated(); // refetch invites/partner state
+    } catch {
+      toast("Couldn't disconnect. Try again.", "bad");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (data?.partner) {
-    return <Card><p className="text-ink"><strong>{data.partner.display_name || "Your partner"}</strong> is connected. She sees your spoken attempts and her queue of your most-used sentences.</p></Card>;
+    return (
+      <Card className="space-y-3">
+        <p className="text-ink"><strong>{data.partner.display_name || "Your partner"}</strong> is connected. She sees your spoken attempts and her queue of your most-used sentences.</p>
+        <Button variant="ghost" className="w-full" disabled={busy} onClick={() => void revoke()}>{busy ? "Disconnecting…" : "Disconnect partner"}</Button>
+      </Card>
+    );
   }
   return (
     <Card className="space-y-3">

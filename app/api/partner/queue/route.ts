@@ -25,7 +25,7 @@ export async function GET(req: Request) {
     const notes = ((notesRes.data ?? []) as { kind: Note["kind"]; payload: Note["payload"]; created_at: string }[]).map((n) => ({ kind: n.kind, payload: { ...n.payload, sentences: n.payload.sentences ?? [] }, createdAt: n.created_at }));
     const recorded = (recRes.data ?? []) as { id: string; sentence: string; audio_url: string | null; notes: string | null; created_at: string }[];
     const queue = rankSentences(notes, (attemptsRes.data ?? []) as { created_at: string }[], 30, recorded.map((r) => r.sentence));
-    const withUrls = await Promise.all(recorded.slice(0, 50).map(async (r) => ({ id: r.id, sentence: r.sentence, notes: r.notes, createdAt: r.created_at, audioUrl: await signedAudioUrl(admin, r.audio_url) })));
+    const withUrls = await Promise.all(recorded.slice(0, 50).map(async (r) => ({ id: r.id, sentence: r.sentence, notes: r.notes, createdAt: r.created_at, audioUrl: await signedAudioUrl(admin, r.audio_url, learnerId, ["partner"]) })));
     return NextResponse.json({ learnerId, learnerName, queue, recorded: withUrls });
   } catch (err) {
     return errorResponse("partner.queue", err);

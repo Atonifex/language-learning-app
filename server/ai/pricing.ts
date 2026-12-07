@@ -20,8 +20,15 @@ export const PRICES: Record<string, PriceUnit> = {
 
 export type Units = { input?: number; output?: number; minutes?: number; chars?: number; seconds?: number };
 
+/**
+ * Price for a model missing from the table (e.g. a model swapped in via env).
+ * Deliberately pessimistic (security audit L6): an unknown model used to cost $0,
+ * which would let it bypass the budget guard entirely.
+ */
+const UNKNOWN_MODEL: PriceUnit = { inputPerMTok: 5, outputPerMTok: 25, perMinute: 0.2, perMChars: 22, perHour: 1.5 };
+
 export function estimateCost(model: string, units: Units): number {
-  const p = PRICES[model];
+  const p = PRICES[model] ?? (model === "mock" ? undefined : UNKNOWN_MODEL);
   if (!p) return 0;
   let usd = 0;
   if (p.inputPerMTok && units.input) usd += (units.input / 1e6) * p.inputPerMTok;

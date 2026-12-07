@@ -38,9 +38,21 @@ export async function requireLearner() {
   return u;
 }
 
-/** Short-lived (1 h) signed URL for a private audio object, or null. */
-export async function signedAudioUrl(admin: SupabaseClient, path: string | null | undefined): Promise<string | null> {
-  if (!path) return null;
+/**
+ * Is `path` an object inside `owner`'s folder (and, if given, one of its sections)?
+ * Security audit H3: the service-role key can sign ANY path, and rows that hold paths
+ * are written by users, so every path is checked against the data owner before signing.
+ */
+export function audioPathAllowed(path: string, owner: string, sections?: string[]): boolean {
+  const parts = path.split("/");
+  if (parts.length < 2 || parts.some((p) => p === "" || p === "." || p === "..")) return false;
+  if (parts[0] !== owner) return false;
+  return !sections || sections.includes(parts[1]!);
+}
+
+/** Short-lived (1 h) signed URL for a private audio object in `owner`'s folder, or null. */
+export async function signedAudioUrl(admin: SupabaseClient, path: string | null | undefined, owner: string, sections?: string[]): Promise<string | null> {
+  if (!path || !audioPathAllowed(path, owner, sections)) return null;
   const { data } = await admin.storage.from("audio").createSignedUrl(path, 3600);
   return data?.signedUrl ?? null;
 }

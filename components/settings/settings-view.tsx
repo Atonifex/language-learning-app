@@ -23,7 +23,7 @@ import { getReoptimizeRequest, MIN_REVIEWS_FOR_OPTIMIZE, requestReoptimize, type
 type Voices = { male: string[]; female: string[] };
 type Status = {
   providers: Record<string, string>;
-  spend: { today: number; month: number; dailyCap: number; monthlyCap: number };
+  spend?: { today: number; month: number; dailyCap: number; monthlyCap: number }; // owner only
 };
 
 /** "zh-CN-YunxiNeural" → "Yunxi" */
@@ -137,7 +137,8 @@ function SpendCard() {
         {isError && <p className="text-ink-soft">Can&apos;t reach the server right now (offline?).</p>}
         {data && (
           <>
-            {([["Today", data.spend.today, data.spend.dailyCap], ["This month", data.spend.month, data.spend.monthlyCap]] as const).map(([label, spent, cap]) => (
+            {!data.spend && <p className="text-ink">Sign in as the owner to see AI spend.</p>}
+            {data.spend && ([["Today", data.spend.today, data.spend.dailyCap], ["This month", data.spend.month, data.spend.monthlyCap]] as const).map(([label, spent, cap]) => (
               <div key={label} className="space-y-1">
                 <div className="flex justify-between text-base"><span className="font-semibold text-ink">{label}</span><span className="text-ink">${spent.toFixed(2)} of ${cap.toFixed(2)}</span></div>
                 <ProgressBar value={spent} max={cap} label={`${label} AI spend`} />

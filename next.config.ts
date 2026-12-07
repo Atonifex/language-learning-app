@@ -21,6 +21,11 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           // Microphone is needed for speaking; camera and geolocation are not.
           { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=()" },
+          // No framing (clickjacking) and no plugin/base/form hijacks (security audit L4).
+          // A full script-src policy is left for later: Next's inline bootstrap scripts
+          // need nonces, and WebRTC/Supabase origins would have to be listed.
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'" },
         ],
       },
     ];

@@ -60,6 +60,15 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
 }) {
   const [phase, setPhase] = useState<Phase>("intro");
   const [session, setSession] = useState<SessionResponse | null>(null);
+  // Signed usage tickets of live sessions still open (one per mint, reconnects included).
+  // Each is settled once with its own elapsed time so the server can refund the unused
+  // part of the cost it reserved at mint.
+  const tickets = useRef<{ ticket: string; at: number }[]>([]);
+  const settleTickets = () => {
+    for (const t of tickets.current.splice(0)) recordUsage((now() - t.at) / 1000, "live", t.ticket);
+  };
+  // Leaving the page mid-scene still settles, so the reservation gets its refund.
+  useEffect(() => () => settleTickets(), []);
   const [info, setInfo] = useState<SceneInfo | null>(null);
   const [lines, setLines] = useState<Line[]>([]);
   const [hintsUsed, setHintsUsed] = useState(0);
@@ -107,6 +116,8 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
       try {
         const s = await startSession({ ...req, dialRate: dial.rate });
         if (s.mode !== "live" || !rtc.current) break;
+        settleTickets(); // the dropped connection's session is over
+        if (s.usageTicket) tickets.current.push({ ticket: s.usageTicket, at: now() });
         const recap = linesRef.current.filter((l) => l.zh.trim()).slice(-12).map((l) => ({ role: l.speaker === "you" ? "user" as const : "assistant" as const, text: l.zh }));
         await rtc.current.reconnect(s.clientSecret, recap);
         setConn("live");
@@ -148,7 +159,7 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
     stopAudio();
     setPhase("judging");
     const t = transcript();
-    recordUsage(seconds, mode);
+    settleTickets();
     let j: Judgement | null = null;
     try { j = await judgeScene({ ...req, transcript: t.length ? t : [{ speaker: "you", zh: "……" }] }); } catch { j = null; }
     setJudgement(j);
@@ -176,6 +187,11 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
       setLeft(s.sceneSeconds);
       const opening: Line = { id: "open", speaker: s.info.openingLine.speaker, zh: s.info.openingLine.zh, en: s.info.openingLine.en };
       const live = s.mode === "live" && !forceMock && allowLive && webrtcSupported();
+      if (s.mode === "live" && s.usageTicket) {
+        // Minted live; if we fall back to text mode below, settle at 0 s right away.
+        if (live) tickets.current.push({ ticket: s.usageTicket, at: now() });
+        else recordUsage(0, "live", s.usageTicket);
+      }
       if (live && s.mode === "live") {
         const c = new RealtimeConnection({
           onTranscript: (t) => setLines(transcriptLines(t).map((it) => ({ id: it.id, speaker: it.role === "user" ? "you" : s.info.characters[0]!.id, zh: it.text, live: !it.final, fb: fbById.current[it.id], pending: it.role === "user" && it.final && fbById.current[it.id] === undefined }))),

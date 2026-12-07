@@ -8,14 +8,8 @@
  * the server accept "its own" content back and reject anything edited or invented.
  */
 import "server-only";
-import { createHmac, timingSafeEqual } from "node:crypto";
 import type { PlayableStory } from "@/lib/story/types";
-
-function secret(): string {
-  // Any stable server-side secret works; fall back to a constant only in keyless dev,
-  // where there is nothing to protect (every provider is a mock).
-  return process.env.PRIMER_CONTENT_SECRET ?? process.env.CRON_SECRET ?? process.env.SUPABASE_SECRET_KEY ?? process.env.ANTHROPIC_API_KEY ?? "primer-dev-content-secret";
-}
+import { hmac, safeEqual } from "@/server/security/keys";
 
 /** Canonical JSON: object keys sorted, so key order can't change the signature. */
 export function canonical(v: unknown): string {
@@ -26,8 +20,9 @@ export function canonical(v: unknown): string {
   return JSON.stringify(v);
 }
 
+// Key management lives in server/security/keys (purpose-derived key, never a constant).
 function mac(story: Omit<PlayableStory, "sig">): string {
-  return createHmac("sha256", secret()).update(canonical(story)).digest("base64url");
+  return hmac("story", canonical(story));
 }
 
 export function signStory(story: PlayableStory): PlayableStory {
@@ -38,7 +33,5 @@ export function signStory(story: PlayableStory): PlayableStory {
 export function verifyStory(story: PlayableStory): boolean {
   if (!story.sig) return false;
   const { sig, ...rest } = story;
-  const a = Buffer.from(sig);
-  const b = Buffer.from(mac(rest));
-  return a.length === b.length && timingSafeEqual(a, b);
+  return safeEqual(sig, mac(rest));
 }

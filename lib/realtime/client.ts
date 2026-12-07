@@ -10,7 +10,7 @@ import type { LearnerBrief, MemoryContext, PlayableStory, SceneInfo, SceneLine, 
 const Any = z.any();
 
 export type SessionResponse = (
-  | { mode: "live"; clientSecret: string; expiresAt: number; model: string }
+  | { mode: "live"; clientSecret: string; expiresAt: number; model: string; usageTicket?: string }
   | { mode: "mock" }
 ) & { maxSeconds: number; idleSeconds: number; info: SceneInfo; voice: string; sceneSeconds: number };
 
@@ -38,7 +38,12 @@ export async function extractMemory(r: { characterName: string; transcript: Scen
   return (await postJson("/api/memory/extract", { ...r, transcript: r.transcript.slice(-80), existingFacts: r.existingFacts.slice(0, 12) }, Any)) as Extracted;
 }
 
-/** Record minutes at hang-up (best effort; the cost guard lives on the server). */
-export function recordUsage(seconds: number, mode: "live" | "mock", premium?: boolean): void {
-  void postJson("/api/realtime/usage", { seconds: Math.min(3600, Math.max(0, Math.round(seconds))), mode, premium }, Any).catch(() => undefined);
+/**
+ * Settle a live session at hang-up (best effort). The server already reserved the
+ * full session cost at mint; this refunds the unused part using the signed ticket.
+ * Each minted session (including reconnects) has its own ticket.
+ */
+export function recordUsage(seconds: number, mode: "live" | "mock", ticket?: string): void {
+  if (mode !== "live" || !ticket) return;
+  void postJson("/api/realtime/usage", { seconds: Math.min(3600, Math.max(0, Math.round(seconds))), mode, ticket }, Any).catch(() => undefined);
 }

@@ -30,7 +30,7 @@ export async function GET(req: Request) {
     // Newest take wins when she re-recorded a line.
     const seen = new Set<string>();
     const rows = ((data ?? []) as { sentence: string; audio_url: string | null }[]).filter((r) => r.audio_url && !seen.has(r.sentence) && seen.add(r.sentence));
-    const voices = (await Promise.all(rows.map(async (r) => ({ sentence: r.sentence, url: await signedAudioUrl(admin, r.audio_url) }))))
+    const voices = (await Promise.all(rows.map(async (r) => ({ sentence: r.sentence, url: await signedAudioUrl(admin, r.audio_url, userId, ["partner"]) }))))
       .filter((v): v is { sentence: string; url: string } => !!v.url);
     return NextResponse.json({ voices });
   } catch (err) {

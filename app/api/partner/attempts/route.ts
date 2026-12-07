@@ -29,7 +29,7 @@ export async function GET(req: Request) {
       prompt: r.prompt,
       said: r.transcript || r.response_text || r.prompt || "",
       createdAt: r.created_at,
-      audioUrl: await signedAudioUrl(admin, r.audio_url),
+      audioUrl: await signedAudioUrl(admin, r.audio_url, learnerId),
     })));
     items.sort((a, b) => Number(b.kind === "accent_check") - Number(a.kind === "accent_check"));
     return NextResponse.json({ learnerName, items });

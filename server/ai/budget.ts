@@ -42,12 +42,16 @@ function startOfDay(d = new Date()) { const x = new Date(d); x.setUTCHours(0, 0,
 function startOfMonth(d = new Date()) { const x = startOfDay(d); x.setUTCDate(1); return x; }
 
 async function spendSince(since: Date): Promise<number> {
+  // This instance's own calls, including DB inserts that may still be in flight.
+  const local = ledger.filter((r) => new Date(r.createdAt) >= since).reduce((s, r) => s + r.estCostUsd, 0);
   const admin = getAdminClient();
   if (admin) {
-    const { data, error } = await admin.from("ai_calls").select("est_cost_usd").gte("created_at", since.toISOString());
-    if (!error && data) return data.reduce((s: number, r: { est_cost_usd: number | string | null }) => s + Number(r.est_cost_usd ?? 0), 0);
+    // Summed in Postgres (security audit M1: selecting rows capped at 1000 undercounted).
+    const { data, error } = await admin.rpc("ai_spend_since", { since: since.toISOString() });
+    // max(): the DB covers every instance, the ledger covers writes not yet landed.
+    if (!error && data !== null) return Math.max(Number(data), local);
   }
-  return ledger.filter((r) => new Date(r.createdAt) >= since).reduce((s, r) => s + r.estCostUsd, 0);
+  return local;
 }
 
 export async function getSpend() {

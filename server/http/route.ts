@@ -56,10 +56,10 @@ export function jsonRoute<S extends z.ZodType, R>(opts: HandlerOptions<S>, handl
     if (!rateLimit(`${opts.name}:${clientKey(req)}`, opts.perMinute ?? 30)) {
       return NextResponse.json({ error: "rate_limited" }, { status: 429 });
     }
-    const len = Number(req.headers.get("content-length") ?? 0);
-    if (len > (opts.maxBytes ?? 200_000)) return NextResponse.json({ error: "too_large" }, { status: 413 });
+    const bytes = await readBodyLimited(req, opts.maxBytes ?? 200_000);
+    if (!bytes) return NextResponse.json({ error: "too_large" }, { status: 413 });
     let raw: unknown;
-    try { raw = await req.json(); } catch { return NextResponse.json({ error: "invalid_json" }, { status: 400 }); }
+    try { raw = JSON.parse(new TextDecoder().decode(bytes)); } catch { return NextResponse.json({ error: "invalid_json" }, { status: 400 }); }
     const parsed = opts.schema.safeParse(raw);
     if (!parsed.success) {
       return NextResponse.json({ error: "invalid_body", issues: parsed.error.issues.slice(0, 5).map((i) => ({ path: i.path.join("."), message: i.message })) }, { status: 400 });
@@ -71,6 +71,30 @@ export function jsonRoute<S extends z.ZodType, R>(opts: HandlerOptions<S>, handl
       return errorResponse(opts.name, err);
     }
   };
+}
+
+/**
+ * Read a request body, stopping as soon as it passes `max` bytes (security audit L2).
+ * Content-Length alone can't be trusted: a chunked upload has none, and the old check
+ * let any size through. Returns null when the body is too large.
+ */
+export async function readBodyLimited(req: Request, max: number): Promise<Uint8Array | null> {
+  if (Number(req.headers.get("content-length") ?? 0) > max) return null;
+  if (!req.body) return new Uint8Array(0);
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > max) { await reader.cancel().catch(() => undefined); return null; }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let off = 0;
+  for (const c of chunks) { out.set(c, off); off += c.byteLength; }
+  return out;
 }
 
 export function errorResponse(name: string, err: unknown): Response {

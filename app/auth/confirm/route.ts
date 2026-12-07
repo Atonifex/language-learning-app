@@ -6,11 +6,11 @@
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { getServerClient } from "@/server/db/supabase";
+import { safeNext } from "@/server/http/redirect";
 
 export async function GET(request: Request) {
   const sp = new URL(request.url).searchParams;
-  const nextParam = sp.get("next") ?? "/";
-  const next = nextParam.startsWith("/") && !nextParam.startsWith("//") ? nextParam : "/";
+  const next = safeNext(sp.get("next"));
   const sb = await getServerClient();
   if (!sb) redirect("/login");
   const tokenHash = sp.get("token_hash");

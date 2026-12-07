@@ -26,7 +26,7 @@ export async function GET(req: Request) {
     const ids = ratings.map((r) => r.attempt_id).filter((x): x is string => !!x);
     const { data: atts } = ids.length ? await sb.from("attempts").select("id, response_text, transcript, prompt").in("id", ids) : { data: [] };
     const said = new Map(((atts ?? []) as { id: string; response_text: string | null; transcript: string | null; prompt: string | null }[]).map((a) => [a.id, a.transcript || a.response_text || a.prompt || ""]));
-    const sign = (p: string | null) => (admin ? signedAudioUrl(admin, p) : Promise.resolve(null));
+    const sign = (p: string | null) => (admin ? signedAudioUrl(admin, p, userId, ["partner"]) : Promise.resolve(null));
     return NextResponse.json({
       ratings: await Promise.all(ratings.map(async (r) => {
         const c = Array.isArray(r.checklist) ? { items: r.checklist } : r.checklist ?? {};

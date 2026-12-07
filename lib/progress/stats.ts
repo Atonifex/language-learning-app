@@ -7,6 +7,7 @@
  */
 import type { ErrorLogEntry, LearnerModel, SessionPlan, SkillScores } from "@/lib/schemas";
 import type { Attempt, LexiconEntry, StoryRun } from "@/lib/local/db";
+import { localDate } from "./lifehooks";
 
 // ─── Skills radar ────────────────────────────────────────────────────────────
 
@@ -138,7 +139,10 @@ export function describeTrend(points: TrendPoint[]): string {
  * at 60 so a session left open overnight doesn't count), otherwise the planned
  * minutes of the steps completed so far.
  */
-export function sessionMinutes(s: Pick<SessionPlan, "startedAt" | "endedAt" | "steps">): number {
+export function sessionMinutes(s: Pick<SessionPlan, "startedAt" | "endedAt" | "steps"> & { activeMs?: number }): number {
+  // Foreground time is the honest number: a session paused overnight must not count
+  // as 60 minutes of study. The runner records it as activeMs.
+  if (typeof s.activeMs === "number" && s.activeMs > 0) return Math.min(60, Math.round((s.activeMs / 60_000) * 10) / 10);
   if (s.endedAt) {
     const m = (Date.parse(s.endedAt) - Date.parse(s.startedAt)) / 60_000;
     if (Number.isFinite(m) && m > 0) return Math.min(60, Math.round(m * 10) / 10);
@@ -149,12 +153,16 @@ export function sessionMinutes(s: Pick<SessionPlan, "startedAt" | "endedAt" | "s
 export type DayMinutes = { date: string; minutes: number };
 
 /** Minutes per day for the last `days` days (oldest first), zero-filled. */
-export function minutesPerDay(sessions: Pick<SessionPlan, "date" | "startedAt" | "endedAt" | "steps">[], days = 14, now = new Date()): DayMinutes[] {
+export function minutesPerDay(sessions: (Pick<SessionPlan, "date" | "startedAt" | "endedAt" | "steps"> & { activeMs?: number })[], days = 14, now = new Date()): DayMinutes[] {
   const totals = new Map<string, number>();
   for (const s of sessions) totals.set(s.date, (totals.get(s.date) ?? 0) + sessionMinutes(s));
   const out: DayMinutes[] = [];
   for (let i = days - 1; i >= 0; i--) {
-    const d = new Date(now.getTime() - i * 86_400_000).toISOString().slice(0, 10);
+    // session.date is the LOCAL study day, so the axis must be local days too (a UTC
+    // date would shift evening sessions in the Americas onto the next day).
+    const day = new Date(now);
+    day.setDate(day.getDate() - i);
+    const d = localDate(day);
     out.push({ date: d, minutes: Math.round(totals.get(d) ?? 0) });
   }
   return out;

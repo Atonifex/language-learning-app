@@ -106,6 +106,19 @@ export async function rewardAnswer(a: AnswerInput, fire?: (e: Omit<RewardEvent, 
   return result;
 }
 
+/**
+ * Bonus XP outside card answers (finishing a Daily 15, a story chapter...). Counts
+ * toward the daily ring and streak like answer XP. Returns the streak events
+ * ("goal_hit", "freeze_earned") so the caller can celebrate them.
+ */
+export async function rewardBonus(xp: number, now: Date = new Date()): Promise<{ events: string[] }> {
+  const s = await loadRewards();
+  const up = recordPractice(s.streak, dayKey(now), xp);
+  cache = { ...s, streak: up.state, totalXp: s.totalXp + xp };
+  await kvSet(REWARDS_KEY, cache);
+  return { events: [...up.events] };
+}
+
 /** Combo is per session: reset it when a session starts. */
 export async function resetCombo(): Promise<void> {
   const s = await loadRewards();

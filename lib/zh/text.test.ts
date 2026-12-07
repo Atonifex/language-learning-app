@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { knownRatio, normalizeZh, numberedToMarks, segment, surfaceTones, syllables, toPinyin, words } from "./text";
+import { knownRatio, normalizeZh, numberedToMarks, segment, surfaceTones, syllables, toPinyin, words, segmentWithPinyin } from "./text";
 
 describe("segmentation", () => {
   it("splits words and marks punctuation as non-words", () => {
@@ -48,5 +48,18 @@ describe("known ratio", () => {
   });
   it("normalizes punctuation and width", () => {
     expect(normalizeZh("你好，  世界！")).toBe("你好世界");
+  });
+});
+
+describe("segmentWithPinyin", () => {
+  it("reads particles in context", () => {
+    const segs = segmentWithPinyin("结论来了。");
+    expect(segs.find((x) => x.text === "了")?.pinyin).toBe("le");
+    expect(segmentWithPinyin("我了解他").map((x) => x.pinyin).join(" ")).toContain("liǎo jiě");
+  });
+  it("keeps segments aligned around punctuation and Latin text", () => {
+    const segs = segmentWithPinyin("OK，好了！");
+    expect(segs.map((x) => x.text).join("")).toBe("OK，好了！");
+    expect(segs.filter((x) => x.isWord).map((x) => x.pinyin).join(" ")).toBe("hǎo le");
   });
 });

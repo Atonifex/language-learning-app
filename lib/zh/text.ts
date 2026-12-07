@@ -26,6 +26,24 @@ export function segment(text: string): Segment[] {
   return [...segmenter.segment(text)].map((s) => ({ text: s.segment, isWord: Boolean(s.isWordLike) && hasHan(s.segment) }));
 }
 
+/**
+ * Segments plus pinyin read IN CONTEXT. Converting each word on its own loses the
+ * sentence: a standalone 了 becomes "liǎo" (the reading in 了解) instead of the particle
+ * "le", and 一/不 sandhi disappears. So the whole text is converted once, character by
+ * character, and each segment takes its characters' readings.
+ */
+export function segmentWithPinyin(text: string): (Segment & { pinyin: string })[] {
+  const chars = [...text];
+  const read = pinyin(text, { type: "all" }); // one entry per character, aligned with `chars`
+  let i = 0;
+  return segment(text).map((s) => {
+    const n = [...s.text].length;
+    const py = read.slice(i, i + n).filter((r) => r.isZh).map((r) => r.pinyin).join(" ");
+    i += n;
+    return { ...s, pinyin: py || chars.slice(i - n, i).join("") };
+  });
+}
+
 /** Unique Chinese words in a text (for known-word ratios and tap-to-define). */
 export function words(text: string): string[] {
   return segment(text).filter((s) => s.isWord).map((s) => s.text);

@@ -53,6 +53,9 @@ export function StoryLibrary() {
     const known = new Set([...(stories ?? []).map((s) => s.slug), ...remixes.map((r) => r.slug)]);
     return runs.filter((r) => r.outcome !== "complete" && known.has(r.storySlug)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0];
   }, [runs, stories, remixes]);
+  // Life Hook rehearsals live in the same local store (so the player can load them) but
+  // belong to Life Hooks, not to his Story Remix shelf.
+  const shownRemixes = remixes.filter((r) => r.source !== "lifehook");
   const currentStory = current ? stories?.find((s) => s.slug === current.storySlug) ?? remixes.find((r) => r.slug === current.storySlug) : undefined;
   const lastCliff = current && currentStory ? (() => {
     const chs = currentStory.chapters as { id: string; cliffhanger: string; title: { zh: string; en: string }; number: number }[];
@@ -119,9 +122,9 @@ export function StoryLibrary() {
       {lang === "zh" && (
         <section className="space-y-2">
           <SectionTitle action={<Link href="/story/remix" className="inline-flex min-h-11 items-center text-sm font-bold text-accent-ink">New remix +</Link>}>Your stories</SectionTitle>
-          {remixes.length === 0 ? (
+          {shownRemixes.length === 0 ? (
             <Link href="/story/remix" className="block"><Card className="p-4"><p className="text-base">✍️ <b>Remix:</b> write a premise in a sentence and get a 3-chapter story at your level.</p></Card></Link>
-          ) : remixes.map((r) => (
+          ) : shownRemixes.map((r) => (
             <Link key={r.slug} href={`/story/${r.slug}`} className="block"><Card className="p-3"><span className="zh font-bold">{r.title.zh}</span> · {r.title.en}<ProgressBar className="mt-2" value={storyProgress(runOf.get(r.slug), r)} label="Progress" /></Card></Link>
           ))}
         </section>

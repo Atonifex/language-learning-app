@@ -3,16 +3,10 @@
  * bonus for finishing, more for the steps actually done rather than skipped, and the
  * practice counts toward the daily ring and streak even on a day with no cards.
  *
- * The rewards engine (lib/rewards/engine.ts) only exposes per-answer rewards, so this
- * updates its persisted state through `loadRewards()` + `recordPractice()`. Why in
- * place: `loadRewards()` returns the engine's live in-memory cache object, so updating
- * that object keeps the engine's cache and IndexedDB consistent without a reload.
- * TODO(M1): replace with an engine-level `rewardBonus(xp)` when one exists.
+ * XP goes through the rewards engine's `rewardBonus`, so the daily ring, streak and
+ * the engine's cache stay consistent.
  */
-import { kvSet } from "@/lib/local/db";
-import { loadRewards, REWARDS_KEY } from "@/lib/rewards/engine";
-import { recordPractice } from "@/lib/rewards/streak";
-import { dayKey } from "@/lib/srs/fsrs";
+import { rewardBonus } from "@/lib/rewards/engine";
 import type { SessionPlan } from "@/lib/schemas";
 import type { RewardEvent } from "@/lib/store/ui";
 
@@ -28,11 +22,7 @@ export function sessionXp(p: Pick<SessionPlan, "steps" | "stepState">): number {
 export async function grantSessionRewards(p: SessionPlan, fire?: (e: Omit<RewardEvent, "id">) => void, now = new Date()): Promise<{ xp: number; goalHit: boolean }> {
   const xp = sessionXp(p);
   if (xp === 0) return { xp, goalHit: false };
-  const s = await loadRewards();
-  const up = recordPractice(s.streak, dayKey(now), xp);
-  s.streak = up.state;
-  s.totalXp += xp;
-  await kvSet(REWARDS_KEY, s);
+  const up = await rewardBonus(xp, now);
   const goalHit = up.events.includes("goal_hit");
   fire?.({ kind: "confetti", label: "Daily 15 complete" });
   fire?.({ kind: "xp", label: `+${xp} XP`, amount: xp });

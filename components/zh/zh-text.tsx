@@ -8,7 +8,7 @@
  */
 import { useMemo, useState } from "react";
 import { clsx } from "clsx";
-import { segment, toPinyin } from "@/lib/zh/text";
+import { segmentWithPinyin, toPinyin } from "@/lib/zh/text";
 import { useUi } from "@/lib/store/ui";
 import { Sheet, Button, haptic } from "@/components/ui/primitives";
 import { speak } from "@/lib/audio/speak";
@@ -30,7 +30,8 @@ export function ZhText({ text, className, highlight = [], pinyinMode, size = "md
 }) {
   const globalMode = useUi((s) => s.pinyinMode);
   const mode = pinyinMode ?? globalMode;
-  const segs = useMemo(() => segment(text), [text]);
+  // Pinyin is read in sentence context (了 → le, not liǎo), then split per word.
+  const segs = useMemo(() => segmentWithPinyin(text), [text]);
   const [selected, setSelected] = useState<string | null>(null);
 
   return (
@@ -39,7 +40,7 @@ export function ZhText({ text, className, highlight = [], pinyinMode, size = "md
         {segs.map((s, i) => {
           if (!s.isWord) return <span key={i}>{s.text}</span>;
           const hl = highlight.some((h) => h && s.text.includes(h));
-          const inner = mode === "always" ? <ruby>{s.text}<rt>{toPinyin(s.text)}</rt></ruby> : s.text;
+          const inner = mode === "always" ? <ruby>{s.text}<rt>{s.pinyin}</rt></ruby> : s.text;
           return (
             <button
               key={i}

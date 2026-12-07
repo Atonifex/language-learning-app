@@ -75,7 +75,9 @@ type Tpl = (d: { story: string; storyEn: string; chapter: string; chapterEn: str
 const BANK: Record<NarratorMoment, Tpl[]> = {
   session_open: [
     (d) => ({ zh: `又见面了。上次你的${d.weak.zh}还差一点儿火候，今天我们偷偷练一练，别告诉别人。`, en: `Back again. Last time ${d.weak.en} was nearly there; today we'll sneak in some practice. Don't tell anyone.`, mood: "mischievous" }),
-    (d) => ({ zh: d.highlight ? `我还记得上次：${d.highlight}。说书的人最爱这种进步。` : `茶已经泡好了。今天的故事，有人在等你。`, en: d.highlight ? `I still remember last time: ${d.highlight}. Storytellers live for progress like that.` : `The tea's poured. Someone in today's story is waiting for you.`, mood: "proud" }),
+    // Highlights are usually English ("15 cards at 100% first try"); only quote them in
+    // the Chinese line when they are Chinese, so the line never mixes languages.
+    (d) => ({ zh: d.highlight ? (/[A-Za-z]/.test(d.highlight) ? `上次你的进步，我都记下了。说书的人最爱这种进步。` : `我还记得上次：${d.highlight}。说书的人最爱这种进步。`) : `茶已经泡好了。今天的故事，有人在等你。`, en: d.highlight ? `I still remember last time: ${d.highlight}. Storytellers live for progress like that.` : `The tea's poured. Someone in today's story is waiting for you.`, mood: "proud" }),
     (d) => ({ zh: d.streak && d.streak > 1 ? `连续${d.streak}天了。我不说"真棒"，我说：故事越来越好看了。` : `十五分钟，一个故事，一点点进步。开始吧？`, en: d.streak && d.streak > 1 ? `${d.streak} days running. I won't say "great job"; I'll say the story keeps getting better.` : `Fifteen minutes, one story, a little progress. Shall we?`, mood: "warm" }),
     (d) => ({ zh: `${d.story}那边出事了，你一走，大家都乱了。回去看看？`, en: `Things went sideways in ${d.storyEn} the moment you left. Shall we go back?`, mood: "wry" }),
   ],

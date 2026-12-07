@@ -16,7 +16,7 @@
     "content:sync": "tsx scripts/sync-content.ts",
     "eval:feedback": "tsx evals/feedback/run.ts",
     "eval:story": "tsx evals/story/run.ts",
-    "db:types": "tsx scripts/gen-db-types.ts",
+    "db:types": "npx supabase gen types typescript --project-id lvlacmlrlikhguwtjbho > supabase/types.ts",
     "data:lexicon": "tsx scripts/build-lexicon.ts",
     "pleco:analyze": "tsx scripts/pleco-analyze.ts"
   },

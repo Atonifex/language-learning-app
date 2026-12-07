@@ -8,7 +8,8 @@
 import { useEffect, useRef, useState } from "react";
 import { clsx } from "clsx";
 import { ZhText } from "@/components/zh/zh-text";
-import { speak } from "@/lib/audio/speak";
+import { playUrl, speak } from "@/lib/audio/speak";
+import { usePartnerVoices } from "@/lib/story/partner-voices";
 import { useStory } from "./story-context";
 import { Avatar } from "./avatar";
 import { characterEmoji } from "@/lib/story/avatar";
@@ -21,7 +22,14 @@ export function StoryLine({ speaker, zh, en, emotion, keyLine, autoPlay }: { spe
   const cast = story.cast.find((c) => c.id === speaker);
   const isYou = speaker === "you";
   const isNarrator = speaker === "narrator" || (!cast && !isYou);
-  const play = () => void speak(text, { lang: story.lang, ...voiceFor(speaker) });
+  // If his partner voiced this line in Partner Mode, her recording plays instead of TTS.
+  const partnerUrl = usePartnerVoices(story.slug).get(zh);
+  const play = () => {
+    void (async () => {
+      if (partnerUrl && (await playUrl(partnerUrl))) return;
+      await speak(text, { lang: story.lang, ...voiceFor(speaker) });
+    })();
+  };
   // Auto-voice a line once when it first appears (not on every re-render).
   const played = useRef(false);
   useEffect(() => {
@@ -51,6 +59,7 @@ export function StoryLine({ speaker, zh, en, emotion, keyLine, autoPlay }: { spe
           <span className="zh">{name}</span>
           {emotion && <span className="font-normal italic">({emotion})</span>}
           {keyLine && <span className="rounded-full bg-gold-tint px-1.5 text-gold">key line</span>}
+          {partnerUrl && <span className="rounded-full bg-accent-tint px-1.5 text-accent-ink">voiced by {names.partnerName}</span>}
         </div>
         <div className="flex items-start gap-1">
           <div className="flex-1">{story.lang === "zh" ? <ZhText text={text} size="md" pinyinMode={dial.pinyin} /> : <span className="text-xl">{text}</span>}</div>

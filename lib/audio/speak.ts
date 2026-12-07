@@ -38,6 +38,22 @@ async function playBlob(blob: Blob): Promise<void> {
   });
 }
 
+/**
+ * Play a remote audio URL (e.g. the partner's signed recording) on the shared player,
+ * so it stops whatever else is talking. Resolves false if it couldn't play, letting the
+ * caller fall back to TTS.
+ */
+export async function playUrl(src: string): Promise<boolean> {
+  stopAudio();
+  current ??= new Audio();
+  current.src = src;
+  return new Promise<boolean>((resolve) => {
+    current!.onended = () => resolve(true);
+    current!.onerror = () => resolve(false);
+    current!.play().catch(() => resolve(false));
+  });
+}
+
 function browserSpeak(text: string, o: SpeakOptions): Promise<void> {
   if (typeof speechSynthesis === "undefined") return Promise.resolve();
   stopAudio();

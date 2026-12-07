@@ -1,0 +1,16 @@
+/**
+ * Browser Supabase client (publishable key only; RLS protects the data).
+ * Returns null when Supabase isn't configured so callers can stay local-only.
+ */
+import { createBrowserClient } from "@supabase/ssr";
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+let client: SupabaseClient | null | undefined;
+
+export function supabaseBrowser(): SupabaseClient | null {
+  if (client !== undefined) return client;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  client = url && key ? createBrowserClient(url, key) : null;
+  return client;
+}

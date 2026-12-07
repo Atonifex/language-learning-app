@@ -1,0 +1,265 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "签字 · The Signing",
+  "chapters": [
+    {
+      "id": "ch15",
+      "number": 15,
+      "title": { "zh": "头条", "en": "The Headline" },
+      "summary": "The article is live and spreading. 陈总 wants to cancel the signing. Ivan argues it's better to own the correction publicly than to hide, 周敏 reframes 涉嫌造假 versus 主动更正, and the three of them write 陈总's statement, turning a confession into the story of a man with one suitcase. At 2:55 p.m. the hall is full, and 赵总 is in the front row with a reporter.",
+      "hook": "7:00 a.m. The article is live. By 8:00 it has 30,000 reads, with 小刘's chat screenshots in it.",
+      "cliffhanger": "2:55 p.m. Reporters fill the hall. In the front row sits 赵总, smiling, a journalist with a recorder beside him. 陈总's hands tremble on his script.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": ["yuqiburu", "buzhiyu", "zhisuoyishiyinwei", "bijing", "budebu"],
+        "vocab": ["头条", "阅读量", "涉嫌", "造假", "主动更正", "声明", "检讨书", "稿子", "根基", "记者"],
+        "canDo": ["Persuade a senior with 与其…不如… under pressure", "Soften an admission with 不至于", "Help shape a public statement"],
+        "culture": ["Public admission as face-restoring when done 主动 (on your own initiative)", "检讨书 (self-criticism letter) vs a founder's story", "WeChat virality: 10万+ reads"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            { "zh": "早上七点，文章发出来了。标题跟王师傅说的一个字都不差。", "en": "Seven a.m. The article goes live. The headline is exactly what Master Wang said, word for word." },
+            { "zh": "八点，阅读量三万。下面有小刘聊天记录的截图，名字打了码，但谁都看得出来。", "en": "By eight, thirty thousand reads. It includes screenshots of Xiao Liu's chats, name blurred, but obvious to anyone." },
+            { "zh": "九点，「晟云×瑞岭项目群」里，没有一个人说话。", "en": "By nine, nobody has said a word in the 'Shengyun × Ridgeline' group chat." }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "陈总的办公室。他坐在桌子后面，手里拿着一张旧照片：年轻的他和他太太，在那家茶馆门口。", "en": "Mr Chen's office. He sits behind his desk holding an old photo: a young him and his wife outside that tea house." },
+            { "speaker": "chen_zong", "zh": "三十年。一个早上，丢光了。", "en": "Thirty years. Gone in one morning.", "emotion": "flat" },
+            { "speaker": "narrator", "zh": "马克发来消息：「Board is nervous. Do we walk?」", "en": "Mark messages: 'Board is nervous. Do we walk?'" },
+            { "speaker": "chen_zong", "zh": "取消吧。我不能让你们美国人跟我一起丢人。", "en": "Cancel it. I can't let you Americans lose face along with me." }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "speak",
+          "prompt": { "zh": "这是整个故事最重要的一句话。说服陈总：与其取消、躲起来，不如在签约仪式上自己把事情说清楚。", "en": "This is the most important line of the whole story. Persuade Mr Chen: rather than cancel and hide, better to explain it himself at the signing ceremony." },
+          "modelAnswers": [
+            "陈总，与其取消，不如今天下午在仪式上，您自己把事情说清楚。别人说，是丑闻；您自己说，是担当。",
+            "陈总，取消了，大家就会觉得文章说的都是真的。与其让赵总替您讲这个故事，不如您自己讲。毕竟，问题是你们自己先发现、自己更正的。",
+            "我跟您说实话：这件事还不至于毁掉晟云。但是如果今天取消，就说不清了。与其躲，不如站出来。"
+          ],
+          "targetPattern": "yuqiburu",
+          "character": "chen_zong"
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "chen_zong", "zh": "我自己说？对着那么多记者，说我错了？", "en": "Say it myself? In front of all those reporters, say I was wrong?" },
+            { "speaker": "zhou_min", "zh": "陈总，文章说的是「涉嫌造假」。您要说的是「主动更正」。这两个词之间，差的就是四千二百万。", "en": "Mr Chen, the article says 'suspected of faking'. What you'll say is 'voluntarily corrected'. The difference between those two phrases is exactly forty-two million.", "emotion": "quiet, certain", "keyLine": true },
+            { "speaker": "chen_zong", "zh": "……好。好。稿子，你们帮我写。", "en": "...All right. All right. You two write the statement for me.", "emotion": "putting the photo down" },
+            { "speaker": "zhou_min", "zh": "我们一起写。", "en": "We'll write it together." }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "challenge",
+          "game": "upgrade_it",
+          "framing": { "zh": "声明的第一稿里有一句话太软了，像在求人原谅。用「不至于」改得有分量一点。", "en": "One sentence in the first draft is too weak, like begging forgiveness. Give it weight with 不至于." },
+          "config": {
+            "plain": "这件事是我的错，不过晟云还是一家好公司。",
+            "pattern": "buzhiyu",
+            "model": "这件事，责任在我。但是它还不至于动摇晟云三十年的根基。"
+          },
+          "targets": ["buzhiyu", "责任在我", "根基"]
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "中午一点。桌上是冷掉的盒饭和第三稿。", "en": "One p.m. Cold lunch boxes on the desk and the third draft." },
+            { "speaker": "zhou_min", "zh": "陈总说这一稿太像检讨书了。他说他又不是小学生。", "en": "Mr Chen says this draft reads like a self-criticism letter. He says he's not a schoolboy." },
+            { "speaker": "you", "zh": "那就别写成检讨，写成故事。一个箱子，一台借来的电脑，一家茶馆。", "en": "Then don't write a confession. Write a story. One suitcase, one borrowed computer, one tea house." },
+            { "speaker": "zhou_min", "zh": "……你真的是看人的。", "en": "...You really do look at people.", "emotion": "looking at you over the laptop, longer than she needs to" }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "challenge",
+          "game": "shadow_chase",
+          "framing": { "zh": "陈总说：「你先念一遍最重要的那句，我听听像不像人话。」用男声的节奏，稳一点，慢一点。", "en": "Mr Chen says: 'Read the key line aloud first so I can hear if it sounds human.' Use a steady, slower male rhythm." },
+          "config": {
+            "line": "我之所以今天站在这里，先认一个错，是因为做生意，就是做人。",
+            "speeds": [0.8, 0.95, 1.05],
+            "focus": ["之所以 zhī suǒ yǐ: half third tone on 以 before 是", "pause after 做生意", "falling, final 做人"]
+          },
+          "targets": ["zhisuoyishiyinwei", "做生意就是做人"],
+          "onSuccess": { "meters": { "chen_zong": 5 } }
+        },
+        {
+          "id": "b8",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "下午两点五十五。大厅里坐满了人，红色的背景板上写着：晟云科技 × 瑞岭 战略合作签约仪式。", "en": "2:55 p.m. The hall is packed. The red backdrop reads: Shengyun Technology × Ridgeline Strategic Partnership Signing Ceremony." },
+            { "zh": "第一排，赵总跷着腿坐着，笑得很好看。他旁边是一个拿着录音笔的记者。", "en": "In the front row Mr Zhao sits legs crossed, smiling beautifully. Beside him, a journalist with a voice recorder." },
+            { "zh": "陈总走上台。你看见他拿着稿子的手，在轻轻发抖。", "en": "Mr Chen walks onto the stage. You can see the hand holding his script trembling slightly." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch16",
+      "number": 16,
+      "title": { "zh": "做生意就是做人", "en": "Business Is People" },
+      "summary": "陈总 folds the script and speaks from the heart, owning the correction. 赵总 tries one last public question; Ivan answers it calmly and lays out the restructured deal. The contracts are signed, Mark has learned 随意, and Ivan gives the toast. At dinner 陈总 calls Ivan 兄弟 and announces the next step: a Chengdu branch led by 周敏, and he wants Ivan there too.",
+      "hook": "陈总 looks at his script, folds it in half, and puts it in his pocket. Ivan's heart stops.",
+      "cliffhanger": "周敏: 「成都见。这次，不许按喇叭。」 Then 赵总: 「成都？巧了。拓海下个月也去成都。」",
+      "estMinutes": 9,
+      "targets": {
+        "patterns": ["zhisuoyishiyinwei", "yuqiburu", "buzhiyu", "zaiyanjiuyanjiu", "wanyi_numbers", "baifenzhi"],
+        "vocab": ["签约仪式", "战略合作", "致辞", "担当", "合作共赢", "后生可畏", "分公司", "西南", "盖章", "交换文本"],
+        "canDo": ["Answer a hostile public question calmly and with facts", "Deliver a closing toast at a signing dinner", "Use indirect refusal as a joke with a rival"],
+        "culture": ["Signing ceremonies: red backdrop, exchange of folders, photo, toast", "后生可畏: respect from a senior rival", "兄弟 from a founder as the highest compliment"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            { "zh": "陈总站在台上，看了看手里的稿子。", "en": "Mr Chen stands at the podium and looks at the script in his hand." },
+            { "zh": "然后，他把稿子对折，放进了口袋。", "en": "Then he folds it in half and puts it in his pocket." },
+            { "zh": "周敏在你旁边，很轻地吸了一口气。", "en": "Beside you, Zhou Min takes a very small breath." }
+          ],
+          "illustrationPrompt": "Signing ceremony hall with red backdrop, an older Chinese chairman at a podium folding a sheet of paper into his pocket, reporters with cameras, a smooth man in grey in the front row"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "chen_zong", "zh": "九二年，我带着一个箱子、一台借来的电脑来到上海。我太太跟我说：老陈，做生意就是做人。", "en": "In '92 I came to Shanghai with one suitcase and a borrowed computer. My wife told me: Old Chen, doing business is about being a decent person." },
+            { "speaker": "chen_zong", "zh": "前几天，我们自己发现，去年有四千二百万的收入重复确认了。这个错，不在系统，不在年轻人，在我。", "en": "A few days ago we discovered ourselves that 42 million of last year's revenue was recognised twice. This mistake isn't the system's, isn't the young people's. It's mine.", "keyLine": true },
+            { "speaker": "chen_zong", "zh": "我之所以今天先认这个错，是因为与其让别人替我说，不如我自己说。", "en": "The reason I'm admitting it first today is that rather than let others say it for me, I'd rather say it myself.", "keyLine": true },
+            { "speaker": "chen_zong", "zh": "瑞岭的朋友们看到了问题，没有走，而是帮我们一起改。这样的伙伴，我陈国栋，三顾茅庐也要请。", "en": "Our friends at Ridgeline saw the problem and didn't walk away; they helped us fix it. Partners like that, I, Chen Guodong, would visit three times over to win." },
+            { "speaker": "narrator", "zh": "大厅里安静了三秒。最后一排，王师傅第一个拍起了手。然后，所有人都拍了。", "en": "Three seconds of silence. In the back row, Master Wang is the first to clap. Then everyone does." }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "live_scene",
+          "characters": ["zhao_zong", "chen_zong"],
+          "goal": { "zh": "赵总当众提问，想让瑞岭难堪。冷静回答：解释新的交易结构为什么稳健，夸晟云的担当，不攻击赵总。", "en": "Zhao asks a public question to embarrass Ridgeline. Answer calmly: explain why the new structure is sound, praise Shengyun's integrity, don't attack Zhao." },
+          "successCriteria": [
+            "Ivan stays polite to 赵总 (赵总, 您说得对, 谢谢您的关心)",
+            "Ivan names at least two protections: re-based valuation (4.2亿), 10% escrow (共管账户), earn-out (业绩奖励), related-party disclosure",
+            "Ivan uses one number with 亿 or 百分之 correctly",
+            "Ivan reframes the correction as a reason to trust 晟云 more, ideally with 之所以…是因为… or 与其…不如…"
+          ],
+          "openingLine": { "speaker": "zhao_zong", "zh": "陈总勇气可嘉。不过我想请教一下瑞岭的顾问：收入少了四千二百万，你们还敢投，是不是太冒险了？", "en": "Mr Chen's courage is admirable. But may I ask Ridgeline's adviser: with revenue 42 million short, you still dare invest? Isn't that rather reckless?", "emotion": "standing, smiling for the cameras" },
+          "hints": [
+            { "zh": "先谢谢赵总关心，再说：估值已经按真实收入调整到四个亿两千万，还有百分之十放在共管账户。", "en": "Thank Zhao for his concern, then: the valuation is already adjusted to 420 million on real revenue, and ten percent sits in escrow." },
+            { "zh": "Try: 我们之所以更有信心，是因为晟云是自己发现、自己更正的。一家敢认错的公司，比一家数字完美的公司更值得投。", "en": "Try: 'We're more confident precisely because Shengyun found and fixed it themselves. A company that admits mistakes is a better investment than one with perfect numbers.'" }
+          ],
+          "targetPatterns": ["zhisuoyishiyinwei", "yuqiburu", "wanyi_numbers", "baifenzhi"],
+          "maxMinutes": 4,
+          "onSuccess": { "meters": { "zhao_zong": 10, "chen_zong": 5, "mark": 5 }, "flags": { "press_won": true } }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "zhao_zong", "zh": "后生可畏啊。", "en": "The young are to be feared.", "emotion": "a real laugh this time, sitting down" },
+            { "speaker": "narrator", "zh": "仪式结束后，赵总在门口又递给你一张名片。", "en": "After the ceremony, Zhao hands you another business card at the door." },
+            { "speaker": "zhao_zong", "zh": "哪天不想给美国人打工了，给我打电话。", "en": "Whenever you get tired of working for Americans, give me a call." },
+            { "speaker": "you", "zh": "谢谢赵总。这个嘛，我们再研究研究。", "en": "Thank you, Mr Zhao. As for that, let me look into it.", "emotion": "both hands, a perfect smile" },
+            { "speaker": "zhao_zong", "zh": "哈哈哈！研究研究！好，好。", "en": "Hahaha! 'Look into it'! Good, good." }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "签字。陈总和马克交换了红色的文件夹，握手，拍照。马克是早上的飞机到的，眼睛还是红的。", "en": "The signing. Mr Chen and Mark exchange red folders, shake hands, pose for photos. Mark flew in this morning; his eyes are still red." },
+            { "speaker": "mark", "zh": "陈总！谢谢！合作……愉快！", "en": "Mr Chen! Thank you! Happy... cooperation!", "emotion": "proud of every syllable" },
+            { "speaker": "chen_zong", "zh": "哈哈，马克！今天晚上，干杯！", "en": "Haha, Mark! Tonight, bottoms up!" },
+            { "speaker": "mark", "zh": "随意！随意！", "en": "Suí yì! As you like!", "emotion": "holding up both hands, grinning at you" }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "challenge",
+          "game": "toast_master",
+          "framing": { "zh": "晚宴上，陈总把你推起来：「今天的酒，Ivan来敬！」这是你在上海的最后一杯。", "en": "At the dinner, Mr Chen pushes you to your feet: 'Ivan leads today's toast!' Your last glass in Shanghai." },
+          "config": {
+            "occasion": "Signing dinner: toasting both companies, 陈总 and 周敏",
+            "mustInclude": ["感谢陈总和周总", "合作共赢"],
+            "niceToHave": ["之所以…是因为…", "三顾茅庐", "做生意就是做人", "我干了，大家随意"],
+            "model": "陈总，周总，各位朋友。我之所以能站在这里，是因为大家给了我面子，也给了我信任。陈总说，做生意就是做人。今天我真正明白了这句话。祝晟云和瑞岭合作共赢！我干了，大家随意！"
+          },
+          "targets": ["合作共赢", "zhisuoyishiyinwei"],
+          "onSuccess": { "meters": { "chen_zong": 5, "zhou_min": 3, "wang_shifu": 3 } }
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "requires": { "flags": { "liu_second_chance": true } },
+          "lines": [
+            { "speaker": "xiao_liu", "zh": "Ivan哥！新的dashboard！渠道和项目，去重了！三遍！我还加了一个关联交易的提醒！", "en": "Brother Ivan! The new dashboard! Channel and projects, de-duplicated! Three times! I even added a related-party alert!", "emotion": "holding up a laptop like a trophy" },
+            { "speaker": "zhou_min", "zh": "四遍。今天早上我又让他做了一遍。", "en": "Four times. I made him do it again this morning.", "emotion": "dry" }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "chen_zong", "zh": "兄弟，下一步，成都。西南的银行，我们要做。成都分公司，周敏去。", "en": "Brother, next step: Chengdu. The banks in the south-west, we're going after them. The Chengdu branch, Zhou Min will lead it.", "emotion": "arm around you, glass raised", "keyLine": true },
+            { "speaker": "chen_zong", "zh": "你也来吧？", "en": "You'll come too, won't you?" },
+            { "speaker": "narrator", "zh": "周敏在桌子另一边，假装在看手机。", "en": "Across the table, Zhou Min pretends to look at her phone." }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "choice",
+          "prompt": { "zh": "陈总在等你回答。周敏没有抬头，但她手机的屏幕是黑的。", "en": "Mr Chen is waiting for your answer. Zhou Min hasn't looked up, but her phone screen is dark." },
+          "options": [
+            {
+              "id": "yes",
+              "zh": "「成都？行，没问题！陈总叫我，我一定去。」",
+              "en": "'Chengdu? Sure, no problem! When you call, Mr Chen, I come.'",
+              "effects": { "meters": { "chen_zong": 5 }, "flags": { "sequel_chengdu": "yes" } },
+              "response": [
+                { "speaker": "chen_zong", "zh": "好！兄弟！", "en": "Good! Brother!", "emotion": "clinking your glass hard" }
+              ]
+            },
+            {
+              "id": "ask_mark",
+              "zh": "「我得先问问马克。不过……我觉得我能说服他。」",
+              "en": "'I'll have to ask Mark first. But... I think I can talk him into it.'",
+              "effects": { "meters": { "mark": 5 }, "flags": { "sequel_chengdu": "maybe" } },
+              "response": [
+                { "speaker": "mark", "zh": "（英文）成都？熊猫？算我一个！", "en": "Chengdu? Pandas? I'm in.", "emotion": "having understood exactly one word" }
+              ]
+            },
+            {
+              "id": "for_her",
+              "zh": "看着周敏：「周总去，我就去。」",
+              "en": "Look at Zhou Min: 'If Ms Zhou goes, I go.'",
+              "requires": { "meterMin": { "zhou_min": 60 } },
+              "effects": { "meters": { "zhou_min": 5 }, "flags": { "sequel_chengdu": "yes", "zm_affection_chengdu": true } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "成都的宵夜很辣。你请。", "en": "Chengdu's late-night food is spicy. You're buying.", "emotion": "finally looking up" },
+                { "speaker": "wang_shifu", "zh": "哦哟哟哟——", "en": "Oh-ho-ho-ho—", "emotion": "from the end of the table" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b10",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "第二天早上，王师傅送你去浦东机场。他按了两下喇叭，算是告别：「兄弟，下次来，阿拉再去外滩兜一圈。」", "en": "Next morning Master Wang drives you to Pudong. He taps the horn twice by way of goodbye: 'Brother, next time, we'll do another loop of the Bund.'" },
+            { "zh": "登机前，手机亮了。周敏：「成都见。这次，不许按喇叭。」", "en": "Before boarding, your phone lights up. Zhou Min: 'See you in Chengdu. This time, no honking.'" },
+            { "zh": "你还在笑，又来了一条。赵总：「成都？巧了。拓海下个月也去成都。」", "en": "You're still smiling when another arrives. Mr Zhao: 'Chengdu? What a coincidence. Tuohai is heading to Chengdu next month too.'" }
+          ]
+        }
+      ]
+    }
+  ]
+}

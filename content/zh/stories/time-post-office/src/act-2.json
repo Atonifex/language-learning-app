@@ -1,0 +1,385 @@
+{
+  "number": 2,
+  "name": "rising_action",
+  "title": "四个时代 · Four Eras",
+  "chapters": [
+    {
+      "id": "post-ch04",
+      "number": 4,
+      "title": {
+        "zh": "西湖边的茶坊",
+        "en": "The Tea House by West Lake"
+      },
+      "summary": "Song-dynasty tea merchant Shen Sanniang writes that a rival, Wang, is mixing cheap leaves into tea sold under her name, days before the spring tea competition. She asks the 'mysterious adviser' what to do (bp_tea).",
+      "hook": "The letter opens with a riddle: '一两茶，三两银，何也？' — and a warning: 'If you cannot answer, do not bother replying.'",
+      "cliffhanger": "Shen's reply arrives at once, with a pressed tea leaf: '好。我照你说的做。若输了，我便来找你。'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yuqiburu",
+          "ningkeyebu"
+        ],
+        "vocab": [
+          "茶叶",
+          "掌柜",
+          "名声",
+          "斗茶",
+          "假货",
+          "对手"
+        ],
+        "canDo": [
+          "Give balanced advice with reasons",
+          "Understand a business problem described in writing"
+        ],
+        "culture": [
+          "Song-dynasty whipped tea (点茶) and tea competitions judged on froth (咬盏)",
+          "Merchant ethics: 货真价实, 和气生财"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Shen Sanniang's brisk letter. Xiaoyu looks up Song tea culture on her phone. Ivan weighs honest competition against exposing the rival.",
+          "characters": [
+            "shen_sanniang",
+            "xiaoyu",
+            "zhong_bo"
+          ],
+          "targetPatterns": [
+            "yuqiburu",
+            "ningkeyebu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "给沈三娘回信，用“与其……不如……”给她建议。",
+            "en": "Write back to Shen Sanniang and advise her using 与其…不如…."
+          },
+          "modelAnswers": [
+            "与其跟王掌柜吵，不如在斗茶会上让大家亲口尝一尝。",
+            "三娘，与其等他再骗人，不如当着大家的面把真相说出来。"
+          ],
+          "targetPattern": "yuqiburu",
+          "character": "shen_sanniang"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "信里夹着一片茶叶，还有一句话：“若输了，我便来找你。”",
+              "en": "Inside is a pressed tea leaf and one line: 'If I lose, I'll come and find you.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch05",
+      "number": 5,
+      "title": {
+        "zh": "破釜沉舟",
+        "en": "Burning the Boats"
+      },
+      "summary": "Wei Qing writes again: one last chance at the exam, but if he fails his family's money is gone. Zhong Bo tells Ivan the story of Xiang Yu breaking the pots and sinking the boats. Ivan must decide what to tell his friend.",
+      "hook": "Wei Qing's letter is short and shaky: '若再落第，吾无颜回乡。君以为，吾当如何？'",
+      "cliffhanger": "Wei Qing's answer: '吾已沉舟。三日后入考场。' Then nothing. No letter comes for a week.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "zhisuoyishiyinwei",
+          "ningkeyebu"
+        ],
+        "vocab": [
+          "机会",
+          "后路",
+          "决心",
+          "家人",
+          "冒险",
+          "考场"
+        ],
+        "canDo": [
+          "Retell a short legend in simple words",
+          "Discuss the pros and cons of a risky decision"
+        ],
+        "culture": [
+          "The chengyu 破釜沉舟 and its origin with Xiang Yu",
+          "Family expectations and 'face' around exams"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Lamplight. Zhong Bo tells the Primer Tale of Xiang Yu. Ivan and Xiaoyu argue whether 'no way back' is brave or foolish.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu",
+            "wei_qing"
+          ],
+          "targetPatterns": [
+            "zhisuoyishiyinwei",
+            "ningkeyebu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "告诉晓雨你为什么支持（或者不支持）韦青再考一次。用“之所以……是因为……”。",
+            "en": "Tell Xiaoyu why you do (or don't) support Wei Qing trying again. Use 之所以…是因为…."
+          },
+          "modelAnswers": [
+            "我之所以支持他，是因为他是真的爱写诗，不是为了当官。",
+            "我之所以担心，是因为他已经没有后路了。"
+          ],
+          "targetPattern": "zhisuoyishiyinwei",
+          "character": "xiaoyu"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_burn_boats"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“吾已沉舟。”然后，一个星期，没有信来。",
+              "en": "'I have sunk my boats.' Then, for a week, no letter comes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch06",
+      "number": 6,
+      "title": {
+        "zh": "百乐门的歌",
+        "en": "A Song for the Dance Hall"
+      },
+      "summary": "A perfumed envelope from 1934: Bai Mei, a dance-hall singer, writes to mock the 'ghost post office' but admits she has a melody and no words. Ivan the musician hums it back, and they build a chorus together across ninety years.",
+      "hook": "The letter is written in lipstick-red ink: '听说侬这儿能寄信到天上去？那帮我寄一首歌好伐？' Music notation is scribbled on the back.",
+      "cliffhanger": "Bai Mei replies: 'The owner heard me singing it. He says if it's good, I can record it — under HIS name.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "suizhe",
+          "jiranjiu"
+        ],
+        "vocab": [
+          "歌词",
+          "旋律",
+          "副歌",
+          "唱片",
+          "老板",
+          "名字"
+        ],
+        "canDo": [
+          "Discuss a song's melody and lyrics",
+          "Suggest lines of lyrics in Chinese"
+        ],
+        "culture": [
+          "1930s Shanghai popular music (时代曲) and dance halls on the Bund",
+          "Old Shanghai words (侬, 老灵额)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Ivan hums Bai Mei's melody; Xiaoyu finds a 1930s recording style on her phone. They draft a chorus about the rain on the Bund.",
+          "characters": [
+            "bai_mei",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "suizhe",
+            "jiranjiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "帮白玫想一句副歌。说说为什么这样写。",
+            "en": "Help Bai Mei with a line for the chorus. Say why you wrote it that way."
+          },
+          "modelAnswers": [
+            "随着雨越下越大，我的心越来越近。这句旋律往上走，正好配。",
+            "既然你的歌是写上海的雨，那副歌就用'雨'开头吧。"
+          ],
+          "targetPattern": "suizhe",
+          "character": "bai_mei"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“老板说，可以录——但是署他的名字。”",
+              "en": "'The owner says I can record it, but under his name.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch07",
+      "number": 7,
+      "title": {
+        "zh": "深圳速度",
+        "en": "Shenzhen Speed"
+      },
+      "summary": "A 1984 letter on factory notepaper: Chen Jianhua, a radio repairman in Hunan, asks whether to quit his secure state job and go to Shenzhen with his friend 'Old Zhong'. Zhong Bo turns pale when he sees the name (bp_south).",
+      "hook": "Chen Jianhua's letter starts mid-thought: '时间就是金钱！可是我妈说，铁饭碗砸了就没了。你说，我下不下海？'",
+      "cliffhanger": "Zhong Bo's hand trembles on the counter. 'Old Zhong... from Shanghai...' He shuts the counter window and won't say another word tonight.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yuqiburu",
+          "wulundou"
+        ],
+        "vocab": [
+          "铁饭碗",
+          "下海",
+          "辞职",
+          "工资",
+          "风险",
+          "机会"
+        ],
+        "canDo": [
+          "Give advice about a career risk",
+          "Compare two options with reasons"
+        ],
+        "culture": [
+          "1980s reform era: 'iron rice bowl' jobs, 下海, Shekou's 'time is money' slogan",
+          "Parents' views of secure jobs"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Chen's fast, number-filled letter. Xiaoyu notices the friend's name. Zhong Bo freezes. Ivan replies with his advice.",
+          "characters": [
+            "chen_jianhua",
+            "zhong_bo",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "yuqiburu",
+            "wulundou"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "给陈建华回信，告诉他你的建议和理由。",
+            "en": "Write back to Chen Jianhua with your advice and reasons."
+          },
+          "modelAnswers": [
+            "无论你选哪条路，都要先想好最坏的结果。",
+            "与其一辈子后悔，不如去试一试。不过要先存点钱。"
+          ],
+          "targetPattern": "wulundou",
+          "character": "chen_jianhua"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "钟伯看着信上的“老钟”两个字，关上了窗口。",
+              "en": "Zhong Bo stares at the words 'Old Zhong' and shuts the counter window."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch08",
+      "number": 8,
+      "title": {
+        "zh": "查无此人",
+        "en": "No Such Person"
+      },
+      "summary": "Bai Mei writes that she is happy: her song is a hit, she's planning to stay in Shanghai forever. Ivan knows what 1937 will bring. Break the rule and warn her, or keep it (bp_warn)? Either choice has a cost.",
+      "hook": "Bai Mei's letter is all exclamation marks: '我要在上海唱一辈子！侬说好不好？' Ivan's pen stops over the paper.",
+      "cliffhanger": "Whatever he chose, the next morning there is a notice on the door: the building will be sold. Demolition team arrives in seven days.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "ningkeyebu",
+          "bijing"
+        ],
+        "vocab": [
+          "规矩",
+          "警告",
+          "将来",
+          "战争",
+          "后果",
+          "信任"
+        ],
+        "canDo": [
+          "Express a moral dilemma and explain his choice",
+          "Give encouragement without revealing a secret"
+        ],
+        "culture": [
+          "How ordinary Shanghai people lived through 1937 (human scale, no politics)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Ivan and Zhong Bo argue quietly about the rule. Xiaoyu takes Ivan's side, then Zhong Bo's. Ivan writes; if he warns her, the letter returns stamped 查无此人 and the lamp flickers.",
+          "characters": [
+            "bai_mei",
+            "zhong_bo",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "ningkeyebu",
+            "bijing"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "告诉钟伯你的决定和理由。用“宁可……也不……”。",
+            "en": "Tell Zhong Bo your decision and reasons. Use 宁可…也不…."
+          },
+          "modelAnswers": [
+            "我宁可破坏规矩，也不能看着她出事。",
+            "我宁可什么都不说，也不想改变她的人生。但我会给她勇气。"
+          ],
+          "targetPattern": "ningkeyebu",
+          "character": "zhong_bo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "门上贴了一张通知：七天后，这栋楼要拆了。",
+              "en": "A notice on the door: in seven days, this building comes down."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

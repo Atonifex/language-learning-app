@@ -1,0 +1,92 @@
+/**
+ * Daily and monthly AI budget guard. Every provider call goes through `recordCall`,
+ * which logs model, units, estimated cost and latency (to Supabase `ai_calls` when
+ * configured, always to an in-process ledger). `assertBudget` runs before a paid call;
+ * past the cap it throws BudgetExceededError and routes fall back to cached/offline
+ * activities.
+ *
+ * Why an in-process ledger too: on Vercel each lambda instance has its own memory,
+ * so the DB is the source of truth when available; the ledger keeps local dev and
+ * tests working with no database.
+ */
+import "server-only";
+import { env } from "../env";
+import { estimateCost, type Units } from "./pricing";
+import { getAdminClient } from "../db/supabase";
+
+export class BudgetExceededError extends Error {
+  constructor(public scope: "daily" | "monthly", public spent: number, public cap: number) {
+    super(`AI ${scope} budget reached ($${spent.toFixed(2)} of $${cap.toFixed(2)})`);
+    this.name = "BudgetExceededError";
+  }
+}
+
+export type AiProvider = "anthropic" | "openai" | "azure" | "gemini" | "mock";
+
+export type AiCallRecord = {
+  route: string;
+  provider: AiProvider;
+  model: string;
+  inputUnits: number;
+  outputUnits: number;
+  estCostUsd: number;
+  latencyMs: number;
+  ok: boolean;
+  createdAt: string;
+  userId?: string;
+};
+
+const ledger: AiCallRecord[] = [];
+
+function startOfDay(d = new Date()) { const x = new Date(d); x.setUTCHours(0, 0, 0, 0); return x; }
+function startOfMonth(d = new Date()) { const x = startOfDay(d); x.setUTCDate(1); return x; }
+
+async function spendSince(since: Date): Promise<number> {
+  const admin = getAdminClient();
+  if (admin) {
+    const { data, error } = await admin.from("ai_calls").select("est_cost_usd").gte("created_at", since.toISOString());
+    if (!error && data) return data.reduce((s: number, r: { est_cost_usd: number | string | null }) => s + Number(r.est_cost_usd ?? 0), 0);
+  }
+  return ledger.filter((r) => new Date(r.createdAt) >= since).reduce((s, r) => s + r.estCostUsd, 0);
+}
+
+export async function getSpend() {
+  const [today, month] = await Promise.all([spendSince(startOfDay()), spendSince(startOfMonth())]);
+  return { today, month, dailyCap: env.dailyBudgetUsd, monthlyCap: env.monthlyBudgetUsd };
+}
+
+/** Throws if either cap is already reached. Cheap enough to call before every paid request. */
+export async function assertBudget(): Promise<void> {
+  const s = await getSpend();
+  if (s.today >= s.dailyCap) throw new BudgetExceededError("daily", s.today, s.dailyCap);
+  if (s.month >= s.monthlyCap) throw new BudgetExceededError("monthly", s.month, s.monthlyCap);
+}
+
+export type RecordInput = Omit<AiCallRecord, "createdAt" | "estCostUsd"> & { estCostUsd?: number; units?: Units };
+
+export async function recordCall(r: RecordInput): Promise<AiCallRecord> {
+  const { units, ...rest } = r;
+  const rec: AiCallRecord = {
+    ...rest,
+    estCostUsd: r.estCostUsd ?? (units ? estimateCost(r.model, units) : 0),
+    createdAt: new Date().toISOString(),
+  };
+  ledger.push(rec);
+  if (ledger.length > 5000) ledger.splice(0, ledger.length - 5000);
+  const admin = getAdminClient();
+  if (admin && rec.provider !== "mock") {
+    // Fire-and-forget: logging must never slow down or break the learner's request.
+    void admin.from("ai_calls").insert({
+      route: rec.route, provider: rec.provider, model: rec.model,
+      input_units: rec.inputUnits, output_units: rec.outputUnits,
+      est_cost_usd: rec.estCostUsd, latency_ms: rec.latencyMs, ok: rec.ok, user_id: rec.userId ?? null,
+    }).then(() => undefined, () => undefined);
+  }
+  return rec;
+}
+
+/** Recent calls for the Settings spend panel and tests. */
+export function recentCalls(limit = 50): AiCallRecord[] { return ledger.slice(-limit).reverse(); }
+
+/** Test helper. */
+export function _resetLedger() { ledger.length = 0; }

@@ -1,0 +1,669 @@
+{
+  "number": 3,
+  "name": "climax",
+  "title": "第七张脸 · The Seventh Face",
+  "chapters": [
+    {
+      "id": "ch11",
+      "number": 11,
+      "title": {
+        "zh": "后台",
+        "en": "Backstage"
+      },
+      "summary": "Saturday, the closing show. Ivan gets backstage by the route the clue branch opened (林夏's sound-booth contact, or 胖哥's fake late-night food delivery). In the dressing room he finds 小吴 painting his face with a bandaged hand beside the tin mask case. Live scene: persuade a frightened young man to turn on the man who owns his debts. If he flips, he explains everything: 老K pulled the fuse, the card was lifted at the hotpot door, the night-market tape was bait, and the real master is in the case's false bottom. If not, he still lets slip one hint. They lock in a one-sentence plan. Then the smell of sandalwood fills the room.",
+      "hook": "Two hours to curtain, and Ivan is walking into a Sichuan opera theatre's backstage carrying forty boxes of skewers, or a cable drum, depending on whom he trusted.",
+      "cliffhanger": "Sandalwood. 老K is in the doorway: 'Mr Ivan, so you like backstage too.' The lock clicks.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "napaye",
+          "yaobushi",
+          "budebu"
+        ],
+        "vocab": [
+          "后台",
+          "化妆间",
+          "面具箱",
+          "夹层",
+          "高利贷",
+          "作证",
+          "报案",
+          "拉电闸",
+          "诱饵",
+          "计划"
+        ],
+        "canDo": [
+          "Persuade a scared person with empathy and a concrete offer",
+          "State a multi-step plan in one sentence"
+        ],
+        "culture": [
+          "Backstage at a Sichuan opera: greasepaint, layered silk masks, the closing-night (闭幕) show"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "周六晚上，蜀韵剧场，闭幕演出。门口排着长队，电视台的车停在路边。",
+              "en": "Saturday night, the 蜀韵 theatre, closing show. A long queue at the door, a TV van parked outside."
+            },
+            {
+              "zh": "你们的计划很简单：在第七张脸出场以前，找到小吴。",
+              "en": "Your plan is simple: find 小吴 before the seventh face goes on."
+            }
+          ]
+        },
+        {
+          "id": "b2a",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "keyClue": "lin_xia"
+            }
+          },
+          "lines": [
+            {
+              "speaker": "lin_xia",
+              "zh": "我师弟在这儿做音响。你扛着这卷线，低头，跟着我。有人问，你就说你是新来的。",
+              "en": "My junior from the studio runs sound here. Carry this cable drum, head down, follow me. Anyone asks, you're the new guy."
+            },
+            {
+              "speaker": "you",
+              "zh": "新来的老外？谁信啊。",
+              "en": "A new foreign guy? Who'd believe that?"
+            },
+            {
+              "speaker": "lin_xia",
+              "zh": "你话少一点，就像了。我去控制室，你去化妆间。对讲机别关。",
+              "en": "Talk less and you'll pass. I'll go to the control room, you go to the dressing rooms. Keep your radio on."
+            }
+          ]
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "keyClue": "pang_ge"
+            }
+          },
+          "lines": [
+            {
+              "speaker": "pang_ge",
+              "zh": "兄弟，穿上这件外卖服。四十份串串，“剧场后台订的”。哈哈哈，谁会拦一个送夜宵的？",
+              "en": "Bro, put on this delivery jacket. Forty portions of skewers, 'ordered by backstage'. Hahaha, who stops a guy bringing late-night snacks?"
+            },
+            {
+              "speaker": "you",
+              "zh": "这个计划……居然有点靠谱。",
+              "en": "This plan is... actually kind of solid."
+            },
+            {
+              "speaker": "lin_xia",
+              "zh": "我从前门进，音响师是我师弟，我去控制室。对讲机别关。",
+              "en": "I'm going in the front. The sound guy is my junior; I'll take the control room. Keep your radio on."
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "化妆间。小吴坐在镜子前面，正在画脸。他的右手还缠着绷带。旁边放着那个铁皮面具箱，上面刻着：柯。",
+              "en": "The dressing room. 小吴 sits at the mirror painting his face. His right hand is still bandaged. Beside him, the tin mask case engraved with 柯."
+            },
+            {
+              "speaker": "xiao_wu",
+              "zh": "你……你们怎么进来的？我要喊人了！",
+              "en": "You... how did you get in? I'll call someone!",
+              "emotion": "panicked"
+            },
+            {
+              "speaker": "you",
+              "zh": "你喊吧。老K就在楼上包厢。你想让他知道，我们来找过你？",
+              "en": "Go ahead. 老K is in the box upstairs. You want him to know we came looking for you?"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "小吴不说话了。他嘴里很小声地哼：匡、匡、七、匡……跟录音里一模一样。",
+              "en": "小吴 goes quiet. Under his breath he hums: kuang, kuang, qi, kuang... exactly like the recording."
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "live_scene",
+          "characters": [
+            "xiao_wu"
+          ],
+          "goal": {
+            "zh": "说服小吴说出真相，告诉你们真带子在哪儿，并且帮你们揭穿老K。",
+            "en": "Persuade 小吴 to tell the truth, reveal where the real tape is, and help you expose 老K."
+          },
+          "successCriteria": [
+            "Shows you understand he was forced (his debt, his mother in hospital)",
+            "Stays calm and kind; no threats",
+            "Offers a concrete way out (testify to the police, 张老板 won't press charges against him, 胖哥 can help him find work)",
+            "Asks directly where the real tape is",
+            "Uses 哪怕……也…… or 要不是…… at least once"
+          ],
+          "openingLine": {
+            "speaker": "xiao_wu",
+            "zh": "我……我不能说。他晓得我妈住哪个医院。你们走吧，求你们了。",
+            "en": "I... I can't say. He knows which hospital my mum's in. Please, just go."
+          },
+          "hints": [
+            {
+              "zh": "先说你知道他是被逼的。再告诉他：说出来，才能真正摆脱老K。最后问：真带子在哪儿？",
+              "en": "First say you know he was forced. Then: telling the truth is the only real way out. Then ask where the tape is."
+            },
+            {
+              "zh": "Try: 我知道你不是坏人。要不是老K逼你，你不会这么做。哪怕你现在怕，也只有说出来，你才能自由。",
+              "en": "Try: I know you're not a bad guy. If 老K hadn't forced you, you'd never have done this. Even if you're scared, only telling the truth will set you free."
+            }
+          ],
+          "targetPatterns": [
+            "napaye",
+            "yaobushi",
+            "budebu"
+          ],
+          "maxMinutes": 4,
+          "onSuccess": {
+            "meters": {
+              "xiao_wu": 30
+            },
+            "flags": {
+              "wuFlipped": true
+            }
+          },
+          "onFail": {
+            "flags": {
+              "wuFlipped": false
+            }
+          }
+        },
+        {
+          "id": "b5a",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "wuFlipped": true
+            }
+          },
+          "lines": [
+            {
+              "speaker": "xiao_wu",
+              "zh": "……我是不得不听他的。那天晚上，电闸是他拉的。他戴着手套，一点痕迹都没留。门卡，是他在火锅店门口偷的。",
+              "en": "...I had no choice but to do what he said. That night, he pulled the fuse. Gloves on, not a trace. The key card he stole at the hotpot shop door.",
+              "keyLine": true
+            },
+            {
+              "speaker": "xiao_wu",
+              "zh": "我负责拿带子。夜市那盘是假的，是他让我背着去的。他就是想让你们追，好去报警。",
+              "en": "I took the tape. The one at the night market was fake. He made me carry it. He wanted you to chase me so he could call the police."
+            },
+            {
+              "speaker": "xiao_wu",
+              "zh": "真的在这个箱子里，下面有个夹层。我演完第七张脸，他会自己下来拿，送到包厢给那个新加坡人。",
+              "en": "The real one's in this case, in a false bottom. When I finish the seventh face he'll come down for it himself and take it to the Singapore man in the box."
+            },
+            {
+              "speaker": "xiao_wu",
+              "zh": "我……我不想再演了。第七张脸变完，我就把箱子打开。",
+              "en": "I... I don't want to keep acting. After the seventh face, I'll open the case.",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b5b",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "wuFlipped": false
+            }
+          },
+          "lines": [
+            {
+              "speaker": "xiao_wu",
+              "zh": "我不能说！你们走！",
+              "en": "I can't! Get out!"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "你转身要走。小吴突然说话了，声音小得几乎听不见：",
+              "en": "You turn to go. Suddenly 小吴 speaks, so quietly you can barely hear:"
+            },
+            {
+              "speaker": "xiao_wu",
+              "zh": "……别看箱子上面。看下面。",
+              "en": "...Don't look at the top of the case. Look underneath."
+            }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": {
+            "zh": "对讲机里，林夏小声说：“把计划说成一句话，我好告诉胖哥。别说三句，就一句。”",
+            "en": "Over the radio, 林夏 whispers: 'Give me the plan in one sentence so I can tell 胖哥. Not three sentences. One.'"
+          },
+          "config": {
+            "chunks": [
+              "等第七张脸一变完",
+              "林夏就在全场放录音",
+              "我当着所有人的面",
+              "让王警官",
+              "打开面具箱"
+            ],
+            "answer": "等第七张脸一变完，林夏就在全场放录音，我当着所有人的面让王警官打开面具箱。"
+          },
+          "targets": [
+            "等……就……",
+            "当着……的面"
+          ],
+          "onSuccess": {
+            "meters": {
+              "lin_xia": 3
+            }
+          }
+        },
+        {
+          "id": "b7",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "台上锣鼓响起来了。你正要出门，闻到了一股味道。",
+              "en": "Onstage the gongs start up. You're about to leave when you catch a scent."
+            },
+            {
+              "zh": "檀香。",
+              "en": "Sandalwood."
+            },
+            {
+              "zh": "老K站在门口，白手套，手里拿着那把黑扇子。“伊万先生，原来您也喜欢后台。”",
+              "en": "老K stands in the doorway, white gloves, the black fan in his hand. 'Mr Ivan. So you like backstage too.'"
+            },
+            {
+              "zh": "他走进来，关上门。咔哒。门锁上了。",
+              "en": "He steps inside and closes the door. Click. Locked."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch12",
+      "number": 12,
+      "title": {
+        "zh": "当众揭穿",
+        "en": "Unmasked"
+      },
+      "summary": "Locked in a dressing room, 老K offers Ivan a bribe dressed as patronage. Ivan refuses (or stalls). 胖哥 kicks the door in. As the seventh face appears, 林夏 cuts the music and plays the corridor recording across the theatre, followed by 老K's own voice from the soundcheck. Spotlight on the VIP box. Live scene: Ivan lays out the case in front of a full house and 王警官: the limp, the sandalwood, the gloves, the fan, the whisper, the burned hand, the backstage pass. The mask case's false bottom opens on the real master. 老K's polish cracks. He's led away with the same words that took 张老板. In the theatre control room, the real tape plays, beautifully, until the last verse dissolves into hiss: the false bottom's magnetic clasp has wiped the outer turns of the reel.",
+      "hook": "Locked in with the man who stole the tape, while the gongs outside count down to the seventh face.",
+      "cliffhanger": "The real master plays: 何秋云's voice fills the room... and at 3:12 it dissolves into hiss. The false bottom's magnetic clasp has wiped the outer turns of the reel. The last verse is gone.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "liandouye",
+          "juran",
+          "guoran",
+          "zaiye",
+          "yaobushi"
+        ],
+        "vocab": [
+          "揭穿",
+          "污蔑",
+          "证据",
+          "夹层",
+          "包厢",
+          "聚光灯",
+          "全场",
+          "冤枉",
+          "磁铁",
+          "物归原主"
+        ],
+        "canDo": [
+          "Lay out evidence in a logical sequence in front of an audience",
+          "Refuse a bribe firmly",
+          "Answer a taunt with a strong line"
+        ],
+        "culture": [
+          "Face (面子) and public exposure",
+          "物归原主"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "lao_k",
+              "zh": "恕我直言，您是客人。客人，就该有客人的样子。",
+              "en": "If I may be frank: you are a guest. And a guest should behave like one.",
+              "emotion": "smooth, cold"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "啪。扇子打开了。",
+              "en": "Snap. The fan opens."
+            },
+            {
+              "speaker": "lao_k",
+              "zh": "我听过您的歌，很不错。鄙人在新加坡有些朋友。您的专辑，我可以出钱，帮您在整个东南亚发行。条件只有一个：今晚，您什么都没看见。",
+              "en": "I've heard your songs. Very good. I have some friends in Singapore. I could fund your album and release it across Southeast Asia. Only one condition: tonight, you saw nothing."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "choice",
+          "prompt": {
+            "zh": "老K等着你的回答。外面，锣鼓越来越快。",
+            "en": "老K waits for your answer. Outside, the gongs get faster."
+          },
+          "options": [
+            {
+              "id": "refuse_lian",
+              "zh": "您连别人的歌都敢偷，我怎么敢收您的钱？",
+              "en": "You'd even steal someone else's song. How could I dare take your money?",
+              "effects": {
+                "meters": {
+                  "lin_xia": 5
+                },
+                "flags": {
+                  "bribe": "refused"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "lao_k",
+                  "zh": "……可惜。年轻人总是把骨气看得比前途重要。",
+                  "en": "...A pity. Young people always value pride over prospects."
+                },
+                {
+                  "speaker": "lin_xia",
+                  "zh": "（对讲机里）说得好。",
+                  "en": "(over the radio) Well said."
+                }
+              ]
+            },
+            {
+              "id": "refuse_yaobushi",
+              "zh": "要不是您，张老板现在就在家里喝茶。不必了。",
+              "en": "If it weren't for you, 张老板 would be home drinking tea right now. No thanks.",
+              "effects": {
+                "meters": {
+                  "lin_xia": 5
+                },
+                "flags": {
+                  "bribe": "refused"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "lao_k",
+                  "zh": "张老板？他守着一个宝贝，却连好好保存它的本事都没有。",
+                  "en": "张老板? He guards a treasure without even the skill to preserve it properly."
+                }
+              ]
+            },
+            {
+              "id": "stall",
+              "zh": "……您说的专辑，具体怎么发行？",
+              "en": "...This album release you mentioned. How exactly would it work?",
+              "effects": {
+                "meters": {
+                  "lin_xia": 2
+                },
+                "flags": {
+                  "bribe": "stalled"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "lao_k",
+                  "zh": "这就对了。我们演完再谈。",
+                  "en": "That's more like it. We'll talk after the show."
+                },
+                {
+                  "speaker": "lin_xia",
+                  "zh": "（对讲机里）……我希望你是在拖时间。",
+                  "en": "(over the radio) ...I hope you're stalling."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "老K把面具箱递给小吴，带着他走出去，从外面把门锁上了。你推门，推不开。",
+              "en": "老K hands the mask case to 小吴, takes him out and locks the door from outside. You push. It won't budge."
+            },
+            {
+              "speaker": "pang_ge",
+              "zh": "（门外）兄弟！你在里面噻？让开！",
+              "en": "(outside) Bro! You in there? Stand back!"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "砰！门被踢开了。胖哥站在门口，喘着气，外卖服的扣子崩了一颗。",
+              "en": "BANG. The door flies open. 胖哥 stands there panting; a button has popped off his jacket."
+            },
+            {
+              "speaker": "pang_ge",
+              "zh": "瓜娃子，跑啊！第七张脸要出来了！",
+              "en": "Silly kid (瓜娃子), run! The seventh face is coming on!"
+            }
+          ]
+        },
+        {
+          "id": "b4a",
+          "type": "narration",
+          "requires": {
+            "flags": {
+              "policeListening": true
+            }
+          },
+          "text": [
+            {
+              "zh": "第五排，一个穿便衣的男人站了起来。王警官。他到底还是听了你那天的话。",
+              "en": "In the fifth row, a man in plain clothes stands up. 王警官. He listened to you that day after all."
+            }
+          ]
+        },
+        {
+          "id": "b4b",
+          "type": "narration",
+          "requires": {
+            "flags": {
+              "policeListening": false
+            }
+          },
+          "text": [
+            {
+              "zh": "剧场后门，王警官气呼呼地走进来。胖哥在电话里跟他说“剧场里有人打架”。他还穿着拖鞋。",
+              "en": "At the back door, 王警官 storms in, furious. 胖哥 told him on the phone that 'there's a fight at the theatre'. He's still wearing slippers."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "台上，第七张脸：红色，黑眉毛。音乐突然停了。",
+              "en": "Onstage, the seventh face: red, black brows. The music suddenly stops."
+            },
+            {
+              "zh": "全场的音箱里，传出一段录音：轻轻的脚步，皮鞋声，“啪”的一声扇子，然后一句悄悄话：“慢一点，别碰坏了。第七张脸，周六。”",
+              "en": "Every speaker in the house plays a recording: light footsteps, leather soles, the snap of a fan, then a whisper: 'Slowly, don't damage it. The seventh face, Saturday.'"
+            },
+            {
+              "zh": "接着是另一段，很清楚：“第七张脸，最难，也最美。”一模一样的声音。",
+              "en": "Then another clip, crystal clear: 'The seventh face is the hardest, and the most beautiful.' The same voice."
+            },
+            {
+              "zh": "聚光灯一转，照在楼上的包厢。老K手里的扇子，慢慢合上了。",
+              "en": "The spotlight swings up to the VIP box. In 老K's hand, the fan slowly closes."
+            }
+          ],
+          "illustrationPrompt": "Sichuan opera theatre, spotlight swinging onto a VIP box where an elegant man in white gloves holds a closed black fan; a face-changer frozen on stage in a red mask; the audience turning to look; a foreign man stepping onto the stage edge."
+        },
+        {
+          "id": "b6",
+          "type": "live_scene",
+          "characters": [
+            "lao_k",
+            "wang_jingguan",
+            "xiao_wu"
+          ],
+          "goal": {
+            "zh": "当着全场观众和王警官的面，用你们找到的证据揭穿老K，让王警官打开面具箱。",
+            "en": "In front of the whole audience and 王警官, use your evidence to expose 老K and get 王警官 to open the mask case."
+          },
+          "successCriteria": [
+            "Clears 张老板: he limps, but the footsteps on the recording are light and quick, and he was in the control room",
+            "Connects 老K to the theft: sandalwood in the tape room, white gloves and the spotless fuse box, the fan snap on the recording",
+            "Matches the whispered '第七张脸' to 老K's own words",
+            "Names 小吴's burned hand from the chase and the backstage pass and note about the Singapore buyer",
+            "Asks 王警官 to open the mask case and check underneath",
+            "Uses at least one of 连……都, 居然, 果然"
+          ],
+          "openingLine": {
+            "speaker": "lao_k",
+            "zh": "各位，一个外国人，拿着一段噪音，就想污蔑我？笑话。",
+            "en": "Ladies and gentlemen: a foreigner with a recording of some noise, trying to slander me? Absurd."
+          },
+          "hints": [
+            {
+              "zh": "一步一步说：一、不是张老板（脚步）；二、是老K（檀香、手套、扇子、声音）；三、小吴的手；四、打开箱子。",
+              "en": "Step by step: 1. not 张老板 (footsteps); 2. it was 老K (sandalwood, gloves, fan, voice); 3. 小吴's hand; 4. open the case."
+            },
+            {
+              "zh": "Try: 张老板走路一瘸一拐，可是录音里的脚步很轻。带库里居然有檀香的味道。您连说话的习惯都没改：第七张脸。王警官，请您打开那个面具箱，看看下面。",
+              "en": "Try: 张老板 limps, but the steps on the tape are light. The tape room smelled of sandalwood. You didn't even change how you talk: 'the seventh face'. Officer Wang, please open that mask case and look underneath."
+            }
+          ],
+          "targetPatterns": [
+            "liandouye",
+            "juran",
+            "guoran",
+            "napaye"
+          ],
+          "maxMinutes": 4,
+          "onSuccess": {
+            "meters": {
+              "lin_xia": 5,
+              "pang_ge": 5,
+              "zhang_laoban": 10
+            },
+            "flags": {
+              "exposed": "clean"
+            }
+          },
+          "onFail": {
+            "flags": {
+              "exposed": "messy"
+            }
+          }
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "王警官打开面具箱。上面是七张薄薄的丝绸脸谱。下面，有一个夹层。",
+              "en": "王警官 opens the mask case. On top, seven thin silk masks. Underneath, a false bottom."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "夹层里，是一个旧铁盒。手写的标签：何秋云《锦江月》1986.10 母带。",
+              "en": "In it, an old metal box. Handwritten label: 何秋云, Jinjiang Moon, Oct 1986, master."
+            },
+            {
+              "speaker": "pang_ge",
+              "zh": "果然在这儿！",
+              "en": "Knew it! Right there!",
+              "keyLine": true
+            },
+            {
+              "speaker": "xiao_wu",
+              "zh": "柯先生，对不起。我不想再演了。",
+              "en": "Mr Ke, I'm sorry. I don't want to keep acting.",
+              "emotion": "shaking, relieved"
+            },
+            {
+              "speaker": "lao_k",
+              "zh": "你们懂什么！这种东西放在那个破棚里，迟早发霉！只有我……只有我配得上它！",
+              "en": "What do any of you understand! Left in that dump of a studio it would rot sooner or later! Only I... only I deserve it!",
+              "emotion": "polish cracking, shouting"
+            },
+            {
+              "speaker": "wang_jingguan",
+              "zh": "柯先生，请跟我们走一趟。",
+              "en": "Mr Ke, please come with us."
+            },
+            {
+              "speaker": "pang_ge",
+              "zh": "巴适！兄弟，巴适惨了！",
+              "en": "Bashi! Bro, that was bashi to the max!"
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "speak",
+          "prompt": {
+            "zh": "老K被带走的时候，停在你面前，冷冷地说：“您以为您赢了？”回他一句。可以用“再……也……”。",
+            "en": "As he's led past, 老K stops in front of you and says coldly: 'You think you've won?' Answer him. Try 再……也……."
+          },
+          "modelAnswers": [
+            "我没赢。是这首歌回家了。",
+            "您再有钱，也买不走别人的声音。",
+            "您再会说话，也改变不了证据。"
+          ],
+          "targetPattern": "zaiye",
+          "character": "lao_k"
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "剧场的控制室。王警官站在旁边，破例让林夏当场检查一下带子，然后再带回去做证据。",
+              "en": "The theatre's control room. 王警官 stands by and, bending the rules, lets 林夏 check the tape on the spot before it goes off as evidence."
+            },
+            {
+              "zh": "何秋云的声音出来了。又亮又暖，像锦江上的月亮。胖哥哭了，假装是辣的。王警官转过身去，假装在看窗外。",
+              "en": "何秋云's voice comes out, bright and warm, like the moon over the Jinjiang. 胖哥 cries and pretends it's the spice. 王警官 turns away and pretends to look out of the window."
+            },
+            {
+              "zh": "三分十二秒。声音突然变成了沙沙沙。一直到最后。",
+              "en": "Three minutes twelve seconds. The voice suddenly turns to hiss. All the way to the end."
+            },
+            {
+              "zh": "林夏把带子取下来，翻过来看夹层的盖子，脸白了：“磁铁扣。这个夹层是用磁铁扣关的。带子贴着磁铁放了好几天。”",
+              "en": "林夏 takes the reel off, turns over the false bottom's lid and goes pale. 'A magnetic clasp. The compartment closes with a magnet. The tape sat against it for days.'"
+            },
+            {
+              "zh": "“母带都是倒着收的，最后一段在最外面。最外面那几圈……被磁坏了。最后一段，没了。”",
+              "en": "'Masters are stored tails-out: the end of the song is on the outside. Those outer turns... the magnet wiped them. The last verse is gone.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

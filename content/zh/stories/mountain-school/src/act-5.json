@@ -1,0 +1,84 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "下山 · Down the Mountain",
+  "chapters": [
+    {
+      "id": "school-ch14",
+      "number": 14,
+      "title": {
+        "zh": "送客酒",
+        "en": "The Farewell Cup"
+      },
+      "summary": "At the same gate where he arrived, the village sends Ivan off: the kids sing a song they wrote with Teacher Wu, Grandma Yang offers a farewell horn, and the village head gives him a gift. Ivan says his goodbyes and makes a promise.",
+      "hook": "The children line the gate in their school uniforms. Aduo steps forward, takes a deep breath and starts the song, holding up Teacher Wu's phone so her father can watch from Dongguan.",
+      "cliffhanger": "Long Fei's minibus rolls down the newly cleared road. In Ivan's bag: Shitou's chalk fish drawing and the village head's note: '雾坪村，永远是你的寨子。' Seventy-two bends to go.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "buguandou",
+          "zhiyaojiu"
+        ],
+        "vocab": [
+          "送别",
+          "礼物",
+          "答应",
+          "想念",
+          "保重",
+          "再见"
+        ],
+        "canDo": [
+          "Say a heartfelt goodbye and make a promise",
+          "Thank elders formally and children simply"
+        ],
+        "culture": [
+          "Farewell cups at the village gate",
+          "Gifts of embroidery or silver as lasting ties"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The gate in morning sun. The children's song, Grandma Yang's horn (this time Ivan knows the custom), the village head's embroidered gift, Ivan's last words.",
+          "characters": [
+            "aduo",
+            "shitou",
+            "yang_apo",
+            "cunzhang",
+            "wu_laoshi",
+            "long_fei"
+          ],
+          "targetPatterns": [
+            "buguandou",
+            "zhiyaojiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "跟大家告别，说说你会记住什么，答应一件事。",
+            "en": "Say goodbye to everyone: say what you'll remember and make a promise."
+          },
+          "modelAnswers": [
+            "不管我走到哪里，都会记得这条路，记得大家。只要你们叫我，我就回来。",
+            "阿朵，等你看到海那天，给我打电话。我答应你，明年苗年我一定来。"
+          ],
+          "targetPattern": "buguandou"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "村长的纸条上写着：“雾坪村，永远是你的寨子。”",
+              "en": "The village head's note: 'Wuping will always be your village.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

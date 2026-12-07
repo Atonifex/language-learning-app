@@ -1,0 +1,234 @@
+{
+  "number": 1,
+  "name": "exposition",
+  "title": "新来的 · The New Guy",
+  "chapters": [
+    {
+      "id": "band-ch01",
+      "number": 1,
+      "title": {
+        "zh": "试音",
+        "en": "The Audition"
+      },
+      "summary": "Ivan answers an ad for a keyboard player and finds himself in a sweaty basement in Yangpu, being sized up by three strangers. They roast his accent, his shoes and his chords, then ask him to describe the groove he wants for their song.",
+      "hook": "Da Liu twirls a drumstick and looks Ivan up and down: '老外？会打拍子不？别整那些花里胡哨的，先来四个八拍。'",
+      "cliffhanger": "Lao Luo says he's in, on one condition: 'Survive Friday night at Da Liu's barbecue. Nobody's lasted.'",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "jianzhi",
+          "jiangzhen"
+        ],
+        "vocab": [
+          "节奏",
+          "拍子",
+          "和弦",
+          "键盘",
+          "试音",
+          "排练室"
+        ],
+        "canDo": [
+          "Introduce himself casually to a group of guys",
+          "Describe a rhythm or groove in simple words"
+        ],
+        "culture": [
+          "Casual male greetings and nicknames (老X, 小X, 大X)",
+          "Roasting newcomers as a test"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The basement rehearsal room: egg-crate foam on the walls, cables everywhere. The three bandmates roast Ivan; he plays; they argue about whether he's any good.",
+          "characters": [
+            "lao_luo",
+            "da_liu",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "jianzhi",
+            "jiangzhen"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "大刘问你：“你觉得这首歌缺啥？”用很自然的口气回答。",
+            "en": "Da Liu asks: 'What do you think this song's missing?' Answer casually."
+          },
+          "modelAnswers": [
+            "讲真，鼓挺好的，就是副歌前面缺一点东西。我加个和弦试试？",
+            "我跟你说，前奏可以再慢一点，让贝斯先进来。"
+          ],
+          "targetPattern": "jiangzhen",
+          "character": "da_liu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“周五，大刘的烧烤摊。没人活着出来过。”",
+              "en": "'Friday, Da Liu's barbecue stall. Nobody's come out alive.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch02",
+      "number": 2,
+      "title": {
+        "zh": "撸串之夜",
+        "en": "Skewer Night"
+      },
+      "summary": "Friday at Da Liu's barbecue stall: lamb skewers, cold beer, and a non-stop roast session. Ivan learns that being teased is affection, and that the only way to survive is to roast back.",
+      "hook": "Da Liu slaps down a plate of grilled kidneys: '老外兄弟，这个吃了，你就是自己人。不吃，你就是客人。' Everyone watches.",
+      "cliffhanger": "Fang Jie calls Lao Luo mid-roast. He listens, puts the phone down and grins: 'Battle of the bands. Three weeks. We're in.' Xiao Ma: 'We don't even have a name.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "haibieshuo",
+          "jianzhi"
+        ],
+        "vocab": [
+          "撸串",
+          "腰子",
+          "羊肉串",
+          "损",
+          "怼",
+          "自己人"
+        ],
+        "canDo": [
+          "Take a joke without losing face and roast back",
+          "Order and talk about barbecue food"
+        ],
+        "culture": [
+          "Barbecue stalls (烧烤摊) as a place for men to bond",
+          "Roasting as affection; never pushing a joke into real insult"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Smoke, plastic stools, beer. Each bandmate roasts Ivan; Ivan must answer in kind (say_it_like_a_local style). Da Liu laughs hardest when Ivan gets him back.",
+          "characters": [
+            "da_liu",
+            "lao_luo",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "haibieshuo",
+            "jianzhi"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "大刘损你：“你的中文跟你的键盘一样，有点跑调。”怼回去，但要好玩。",
+            "en": "Da Liu roasts you: 'Your Chinese is like your keyboard, a bit out of tune.' Roast him back, but keep it fun."
+          },
+          "modelAnswers": [
+            "还别说，我跑调，你跑拍。咱俩正好一个乐队。",
+            "行啊大刘，你的鼓打得跟你烤串一样，简直太猛了，都糊了。"
+          ],
+          "targetPattern": "haibieshuo",
+          "character": "da_liu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "老骆放下手机：“乐队大赛，三个星期。我们报上了。”小马：“我们连名字都没有。”",
+              "en": "Lao Luo puts down his phone: 'Battle of the bands. Three weeks. We're in.' Xiao Ma: 'We don't even have a name.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch03",
+      "number": 3,
+      "title": {
+        "zh": "铁皮罐子",
+        "en": "The Tin Can"
+      },
+      "summary": "At the livehouse 铁皮罐子 Fang Jie lays down the rules: one original song, fifteen minutes, judges plus audience vote. Then A Zhe walks in, the band's ex-guitarist and frontman of the favourites, Neon Beasts.",
+      "hook": "Fang Jie doesn't look up from her mixing desk: '丑话说在前头：超时一分钟，扣分。吵架，滚蛋。行不行？给句痛快话。'",
+      "cliffhanger": "A Zhe claps Lao Luo on the shoulder: 'Still playing 外滩没有海? Nice. We play it better, though, 的呀.' Lao Luo's jaw tightens.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "fanzheng",
+          "bijing"
+        ],
+        "vocab": [
+          "报名",
+          "规矩",
+          "评委",
+          "投票",
+          "原创",
+          "超时"
+        ],
+        "canDo": [
+          "Understand rules and conditions explained quickly",
+          "Respond to a rival's provocation without escalating"
+        ],
+        "culture": [
+          "Shanghai's livehouse scene; venues in converted factories",
+          "Face and rivalry between former bandmates"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The empty livehouse in daylight. Fang Jie's rapid-fire rules (gist challenge). A Zhe's smooth entrance and the old tension with Lao Luo.",
+          "characters": [
+            "fang_jie",
+            "a_zhe",
+            "lao_luo",
+            "da_liu",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "fanzheng",
+            "bijing"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "阿哲挑衅你们。替乐队回一句，酷一点，不要吵架。",
+            "en": "A Zhe needles the band. Answer for the band: cool, no fighting."
+          },
+          "modelAnswers": [
+            "行啊，反正到时候台上见。",
+            "毕竟是我们的歌，谁唱得好，观众说了算。"
+          ],
+          "targetPattern": "fanzheng",
+          "character": "a_zhe"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "阿哲笑着说：“这首歌，我们唱得比你们好。”老骆的手握成了拳头。",
+              "en": "A Zhe smiles: 'We play this song better than you.' Lao Luo's hand curls into a fist."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "number": 3,
+  "name": "climax",
+  "title": "那根拉山口 · The Nagen La Pass",
+  "chapters": [
+    {
+      "id": "lhasa-ch09",
+      "number": 9,
+      "title": {
+        "zh": "上山",
+        "en": "The Climb"
+      },
+      "summary": "The minibus climbs toward the 5,190-metre Nagen La pass. Snow begins. Tashi wants to wait at the last village; Chen Lu and others want to push on for the sunset over Namtso (bp_pass).",
+      "hook": "Halfway up, the first snowflakes hit the windscreen. Tashi pulls over and says: 'We wait here. One hour.' The bus groans in protest.",
+      "cliffhanger": "They are a kilometre below the pass when the snow becomes a white wall. The driver can't see the road. Then the engine stalls.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "shuobuding",
+          "zhiyaojiu"
+        ],
+        "vocab": [
+          "山口",
+          "下雪",
+          "能见度",
+          "路滑",
+          "等一等",
+          "掉头"
+        ],
+        "canDo": [
+          "Give a reasoned opinion in a group disagreement",
+          "Understand a weather warning"
+        ],
+        "culture": [
+          "Prayer flags and the cry 'lha gyal lo' at mountain passes",
+          "Trusting local guides on mountain weather"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The minibus on switchbacks, prayer flags snapping. Group argument: push on for the sunset or wait. Tashi stays calm but firm.",
+          "characters": [
+            "tashi",
+            "chen_lu",
+            "lao_zhou",
+            "gao_ming"
+          ],
+          "targetPatterns": [
+            "shuobuding",
+            "zhiyaojiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "大家在吵要不要继续开。说出你的意见和理由。",
+            "en": "The group argues about pushing on. Give your opinion and your reason."
+          },
+          "modelAnswers": [
+            "我觉得听扎西的。天气说不定会越来越差，安全第一。",
+            "日落明天也能看，可是出了事就来不及了。我们等一等吧。"
+          ],
+          "targetPattern": "shuobuding"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "发动机熄火了。窗外什么都看不见，只有风。",
+              "en": "The engine dies. Outside the window there's nothing but white, and wind."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch10",
+      "number": 10,
+      "title": {
+        "zh": "暴风雪",
+        "en": "Blizzard"
+      },
+      "summary": "Stranded below the pass, the group huddles in the bus as the temperature drops. Tashi radios for help in Tibetan and Mandarin. When they count heads, Lao Zhou is gone: he went out to the prayer-flag cairn with his wife's photo.",
+      "hook": "Gao Ming counts: '一、二、三、四、五……' He counts again. His voice cracks. 'Lao Zhou?'",
+      "cliffhanger": "Tashi ties a rope around his waist and holds out the other end to Ivan: 'You come. You listen my voice. Only my voice.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "chadianer",
+          "debu"
+        ],
+        "vocab": [
+          "暴风雪",
+          "零下",
+          "对讲机",
+          "绳子",
+          "失踪",
+          "冻"
+        ],
+        "canDo": [
+          "Follow short directions under stress",
+          "Report what he saw clearly and quickly"
+        ],
+        "culture": [
+          "Mani stone cairns and prayer flags at passes",
+          "Teamwork in emergencies"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Inside the snow-buried minibus. Everyone in all their layers. Tashi on the radio. Head count reveals Lao Zhou is missing. Chen Lu remembers seeing him walk toward the cairn. Primer Tale: 老马识途 told by Tashi to calm the group.",
+          "characters": [
+            "tashi",
+            "gao_ming",
+            "chen_lu"
+          ],
+          "targetPatterns": [
+            "chadianer",
+            "debu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "快速告诉扎西你最后一次看见老周是什么时候、在哪儿。",
+            "en": "Quickly tell Tashi when and where you last saw Lao Zhou."
+          },
+          "modelAnswers": [
+            "十分钟前，他拿着照片往经幡那边走了，左边，大概一百米。",
+            "我看见他下车了，往山口那个石头堆走过去了。"
+          ],
+          "targetPattern": "debu",
+          "character": "tashi"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_old_horse"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "扎西把绳子的一头递给你：“跟着我的声音走。”",
+              "en": "Tashi hands you one end of the rope: 'Follow my voice.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch11",
+      "number": 11,
+      "title": {
+        "zh": "听我的声音",
+        "en": "Follow My Voice"
+      },
+      "summary": "Roped together, Ivan and Tashi move through whiteout toward the cairn. Ivan must understand Tashi's clipped, wind-torn second-language instructions, find Lao Zhou half-buried behind the stones, and keep him talking as they carry him back.",
+      "hook": "Wind swallows every second word. Tashi's voice comes in fragments: '……左……三步……停！下面……冰！'",
+      "cliffhanger": "Back in the bus, Lao Zhou opens his eyes, then whispers: 'My letter... where is her letter?' It's gone.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "xingkui",
+          "chadianer"
+        ],
+        "vocab": [
+          "往左",
+          "停下",
+          "冰",
+          "抬",
+          "坚持住",
+          "别睡"
+        ],
+        "canDo": [
+          "Follow fragmented directions in noise",
+          "Keep an injured person calm and awake with simple talk"
+        ],
+        "culture": [
+          "Rescue under whiteout; keeping a cold person awake and talking"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Whiteout. Ivan follows Tashi's voice and the rope. They find Lao Zhou behind the cairn, clutching the photo. Ivan keeps him awake by asking about his wife while they carry him back.",
+          "characters": [
+            "tashi",
+            "lao_zhou"
+          ],
+          "targetPatterns": [
+            "xingkui",
+            "chadianer"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "老周快睡着了。跟他说话，让他保持清醒。问他和妻子的故事。",
+            "en": "Lao Zhou is drifting off. Talk to him to keep him awake. Ask about him and his wife."
+          },
+          "modelAnswers": [
+            "周老师，别睡！您跟阿姨是怎么认识的？",
+            "坚持住！跟我说说，阿姨为什么那么想来纳木错？"
+          ],
+          "character": "lao_zhou"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "幸亏找到了人。可是那封信，被风吹走了。",
+              "en": "Thank goodness they found him. But the letter was taken by the wind."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

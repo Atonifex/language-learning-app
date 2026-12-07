@@ -1,0 +1,158 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "之后 · After",
+  "chapters": [
+    {
+      "id": "band-ch12",
+      "number": 12,
+      "title": {
+        "zh": "结果",
+        "en": "The Result"
+      },
+      "summary": "Neon Beasts win the judges' vote; Ivan's band wins the audience vote by a landslide. Fang Jie calls them into her office and, instead of a trophy, offers a monthly residency, if they can stop fighting. Ivan negotiates the terms.",
+      "hook": "Fang Jie reads the results like a weather report: '评委，霓虹野兽。观众……' She pauses for the first time all night. '……你们。'",
+      "cliffhanger": "Xiao Ma shows his phone: a clip of Ivan's blackout speech has 200,000 views. Top comment: '这个老外比我还会说'.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "jingran",
+          "bijing"
+        ],
+        "vocab": [
+          "驻场",
+          "合同",
+          "条件",
+          "分成",
+          "每个月",
+          "排期"
+        ],
+        "canDo": [
+          "Negotiate simple terms (dates, money, conditions)",
+          "Respond modestly to praise"
+        ],
+        "culture": [
+          "Venue residencies and door-split deals",
+          "Modesty when praised (哪里哪里 vs. natural modern responses)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Fang Jie's cramped office, posters to the ceiling. Business talk in her clipped style; the band elbows Ivan forward to negotiate.",
+          "characters": [
+            "fang_jie",
+            "lao_luo",
+            "da_liu",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "jingran",
+            "bijing"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "跟芳姐谈驻场的条件。礼貌但是要争取。",
+            "en": "Negotiate the residency with Fang Jie. Polite, but push for a good deal."
+          },
+          "modelAnswers": [
+            "芳姐，每个月一场没问题。毕竟我们有四个人，门票分成能不能再多一点？",
+            "行，我们答应不吵架。不过周五的场，能不能给我们？"
+          ],
+          "targetPattern": "bijing",
+          "character": "fang_jie"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "视频二十万播放。热评第一：“这个老外比我还会说。”",
+              "en": "The clip has 200,000 views. Top comment: 'This foreigner talks better than I do.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch13",
+      "number": 13,
+      "title": {
+        "zh": "阿哲来了",
+        "en": "A Zhe Shows Up"
+      },
+      "summary": "A Zhe turns up at Da Liu's stall with beer, to congratulate them and to apologise to Lao Luo for leaving two years ago. The roasting resumes, gentler this time. Ivan keeps the peace and gets roasted by everyone.",
+      "hook": "A Zhe sets two crates of beer on the table: '我来认输的呀。' Da Liu: '认输就认输，带啤酒干啥？显摆？'",
+      "cliffhanger": "Fang Jie texts the group: a festival in Chengdu wants them in August. Three days, two shows. Somebody will have to quit a day job.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "huashuohuilai",
+          "haibieshuo"
+        ],
+        "vocab": [
+          "认输",
+          "当年",
+          "离开",
+          "原谅",
+          "庆祝",
+          "音乐节"
+        ],
+        "canDo": [
+          "Mediate between two people with history",
+          "Join group banter as an equal"
+        ],
+        "culture": [
+          "Making peace over food and drink",
+          "The loyalty-versus-ambition tension in bands"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Late night at the stall. A Zhe and Lao Luo talk about why he left. Ivan steers it away from a fight and into roasting.",
+          "characters": [
+            "a_zhe",
+            "lao_luo",
+            "da_liu",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "huashuohuilai",
+            "haibieshuo"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "阿哲和老骆又快吵起来了。用一个玩笑把气氛缓和下来。",
+            "en": "A Zhe and Lao Luo are about to fight again. Defuse it with a joke."
+          },
+          "modelAnswers": [
+            "行了两位，还别说，你们俩吵架的节奏比排练还整齐。",
+            "话说回来，你们俩当年要是不吵，哪有我什么事？"
+          ],
+          "targetPattern": "haibieshuo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "芳姐发消息：成都音乐节，八月，邀请你们。总得有人辞职了。",
+              "en": "Fang Jie texts: Chengdu festival, August, they're invited. Someone's going to have to quit a job."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

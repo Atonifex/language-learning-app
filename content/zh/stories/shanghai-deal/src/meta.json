@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "slug": "shanghai-deal",
+    "lang": "zh",
+    "title": { "zh": "上海合伙人", "en": "The Shanghai Deal" },
+    "tagline": "A proud founder, a brilliant COO and 4,200万 of revenue that exists twice. Close the deal without anyone losing face, including you.",
+    "level": "B1+",
+    "levelMax": "B2",
+    "themes": ["business", "negotiation", "face and relationships", "romance", "Shanghai culture", "banquet culture"],
+    "status": "complete",
+    "contentRules": "Romance with 周敏 (34) is a slow burn: banter, attraction, one near-kiss interrupted, no kiss in this story; anything further is left for the sequel and fades to black. Drinking is shown with its social pressure and always offers a face-saving way out (以茶代酒). No politics. Business details are realistic but every company, bank and person is fictional."
+  },
+  "setting": {
+    "place": "Shanghai (Pudong airport, Zhangjiang Hi-Tech Park, a Huangpu banquet room, a KTV in Jing'an, the Bund), with video links to the delivery centre in Hefei, Anhui",
+    "time": "Late spring, plum-rain season (梅雨季), present day; about three weeks from arrival to signing",
+    "description": "Ivan is the buy-side M&A adviser for Mark Ellison, the American founder of Ridgeline (瑞岭), a Texas IT services company. Ridgeline wants to buy 30% of 晟云科技, a founder-led Shanghai software and IT services firm with a 300-engineer delivery centre in Hefei, at the founder's asking valuation of 5亿元. 晟云 reports 2.8亿 revenue. Due diligence finds that about 4,200万 of it is counted twice: licence revenue booked when sold into a reseller, 华东数联 (owned by the founder's brother-in-law), and booked again inside a bundled implementation contract with the same end customer, 江淮农商银行. A smooth Shenzhen rival is bidding higher with a trap clause. Ivan has to surface the problem without making a proud man lose face."
+  },
+  "cast": [
+    {
+      "id": "chen_zong",
+      "name": "陈总 陈国栋",
+      "nameEn": "Chen Guodong (Mr Chen)",
+      "age": 58,
+      "role": "Founder and chairman of 晟云科技",
+      "bio": "Born in Hefei, came to Shanghai in 1992 with one suitcase and a borrowed computer. Built 晟云 from a three-person outsourcing shop into a 600-person software firm on relationships, banquets and keeping his word. Widowed; his late wife's younger brother runs the reseller 华东数联, and Chen has never asked hard questions about it.",
+      "personality": "Generous, proud, sentimental, old-school. Measures people by whether they drink honestly and keep promises. Hates being cornered in public; respects anyone who gives him a way to be the hero of his own correction.",
+      "speechStyle": "Slow and loud, in full paragraphs. Calls Ivan 小伙子 then 兄弟 once he likes him. Catchphrases: 我跟你讲, 这个事情嘛…, 做生意就是做人. Uses proverbs and old business sayings, lots of 嘛 and 哈. When offended he goes short and quiet: 嗯。可以。再说吧。",
+      "register": "polite",
+      "voice": { "gender": "male", "azureVoice": "zh-CN-YunzeNeural", "style": "warm, booming, slightly hoarse", "rate": 0.9 },
+      "accentFeatures": ["light Hefei flavour: occasional n/l merge (男 heard as lan)", "-eng heard as -en when tipsy"],
+      "meter": { "kind": "face", "start": 50 },
+      "companionSkill": "culture_chengyu",
+      "relationshipArc": "From host who sizes Ivan up over baijiu, to wounded founder who feels ambushed by numbers, to a man who chooses to own the problem in public and calls Ivan 兄弟 at the signing.",
+      "isRomanceable": false,
+      "portraitPrompt": "58-year-old Chinese man, broad face, short grey crew cut, heavy black-framed glasses, navy suit without tie, white shirt open at the collar, jade bead bracelet on left wrist, big warm grin, slightly flushed cheeks, holding a small baijiu glass, warm restaurant lighting, semi-realistic illustration"
+    },
+    {
+      "id": "zhou_min",
+      "name": "周敏",
+      "nameEn": "Zhou Min",
+      "age": 34,
+      "role": "COO of 晟云科技",
+      "bio": "Grew up in Ningbo, daughter of a factory accountant. Fudan MBA, four years at a Big Four firm, then hired by 陈总, who gave her a chance nobody else would. She found the double-counted revenue three months ago, wrote one careful email, and was told to 先放一放. Loyal to Chen, loyal to the truth, and tired of choosing.",
+      "personality": "Precise, dry, quick. Uses humour as armour. Watches before she speaks. Guarded about herself, generous with other people's mistakes, merciless with her own.",
+      "speechStyle": "Fast, clean sentences with numbers to one decimal place. Teases with deadpan understatement and English loanwords from her Big Four days (deck, deal, KPI). Likes 在我看来…, 说白了…, 怎么说呢. Never says 嗯嗯; when moved she goes quiet and changes the subject to work.",
+      "register": "neutral",
+      "voice": { "gender": "female", "azureVoice": "zh-CN-XiaohanNeural", "style": "cool, precise, amused undertone", "rate": 1.05 },
+      "accentFeatures": [],
+      "meter": { "kind": "trust", "start": 35 },
+      "companionSkill": "business",
+      "relationshipArc": "Rival across the table, then reluctant ally once Ivan shows he will protect 陈总's face, then the person who chooses the truth in front of the board. Romance builds through banter, a KTV duet and a Bund walk that ends one second too early. Affection is tracked with milestone flags (zm_affection_*), trust with the meter.",
+      "isRomanceable": true,
+      "portraitPrompt": "34-year-old Chinese woman, shoulder-length straight black hair tucked behind one ear, thin gold-rimmed glasses, charcoal tailored blazer over a cream silk blouse, small silver watch, sharp intelligent eyes with a hint of a smile, holding a tablet, glass office with Pudong skyline behind, semi-realistic illustration"
+    },
+    {
+      "id": "wang_shifu",
+      "name": "王师傅",
+      "nameEn": "Master Wang (the driver)",
+      "age": 52,
+      "role": "晟云's company driver; Ivan's driver and unofficial guide",
+      "bio": "Born in a 弄堂 off 淮海路, drove a taxi for twenty years before 陈总 hired him. Knows every shortcut, every restaurant owner and every driver in the 张江 car park, which means he knows everything. Loves 三国 storytelling on the radio and 越剧 he pretends not to like.",
+      "personality": "Cheerful, nosy, loyal, a little cynical about bosses. Treats Ivan as a younger brother within ten minutes. Will never lie for anyone but will happily not mention things.",
+      "speechStyle": "Mandarin sprinkled with Shanghainese: 阿拉 (we/I), 侬 (you), 老灵额 (great), 伐 (question particle), 晓得伐, 结棍 (tough). Short jokes, lots of 哎哟 and 我跟侬讲. Calls Ivan 小伙子 then 兄弟. Talks to the traffic.",
+      "register": "casual",
+      "voice": { "gender": "male", "azureVoice": "zh-CN-YunyeNeural", "style": "jovial, raspy, conspiratorial", "rate": 1.05 },
+      "accentFeatures": ["Shanghainese words mixed into Mandarin (阿拉, 侬, 伐, 老灵额)", "no retroflex: 是 sounds like si, 知道 like zidao", "-ng endings soft"],
+      "meter": { "kind": "trust", "start": 60 },
+      "companionSkill": "male_banter",
+      "relationshipArc": "From chatty driver to Ivan's eyes and ears in the city; tells the Primer Tale of 三顾茅庐 and gets him to 陈总's 6 a.m. tea. Ends as a 兄弟 who honks at exactly the wrong moment on the Bund.",
+      "isRomanceable": false,
+      "portraitPrompt": "52-year-old Shanghainese man, round friendly face, thinning hair combed back, white driving gloves, light blue short-sleeved shirt, thermos flask of tea in the cup holder, leaning out of the window of a black Buick GL8 MPV, mischievous grin, semi-realistic illustration"
+    },
+    {
+      "id": "zhao_zong",
+      "name": "赵总 赵启明",
+      "nameEn": "Zhao Qiming (Mr Zhao)",
+      "age": 45,
+      "role": "Vice-president of M&A at 拓海集团, a Shenzhen tech group; the rival bidder",
+      "bio": "Shenzhen self-made deal-maker, ex-investment banker, has bought eleven IT firms in five years and kept their names on the door of none of them. Offers 陈总 5.5亿 for 51% with a performance guarantee (对赌) that would make Chen personally buy back shares if revenue misses, because he already knows the revenue is inflated.",
+      "personality": "Smooth, charming, aggressive, patient as a cat. Never threatens; only 'shares information'. Respects competence, not people.",
+      "speechStyle": "Polished, fast, Cantonese-tinged Shenzhen business Mandarin with English deal jargon (deal, timing, close). Flatters first: 久仰大名, 年轻有为. Favourite moves: 话说回来…, 我们都是聪明人, 时间就是金钱. Laughs before saying something cold.",
+      "register": "formal",
+      "voice": { "gender": "male", "azureVoice": "zh-CN-YunyangNeural", "style": "smooth, measured, faint smile", "rate": 1.05 },
+      "accentFeatures": ["light southern accent: no retroflex (zh→z), -ng → -n in fast speech"],
+      "meter": { "kind": "respect", "start": 40 },
+      "relationshipArc": "From charming outsider to the man whose trap Ivan exposes. If Ivan dines with him, Zhao tries to recruit him and gives away his plan.",
+      "isRomanceable": false,
+      "portraitPrompt": "45-year-old Chinese man, slim, slicked-back black hair, clean-shaven, tailored dark grey suit with no tie, expensive minimalist watch, holding a glass of red wine, confident half smile, rooftop bar with city lights behind, semi-realistic illustration"
+    },
+    {
+      "id": "xiao_liu",
+      "name": "小刘 刘浩",
+      "nameEn": "Liu Hao (Little Liu)",
+      "age": 26,
+      "role": "Junior financial analyst at 晟云; built the revenue dashboard",
+      "bio": "From a county town in Anhui, first in his family to go to university. Merged the channel CRM and the project ERP into one dashboard last year, which is exactly where the double count lives. Terrified, chatty, and being courted by 拓海 with a job offer, so he leaks to 赵总 and, out of guilt, also tips off Ivan.",
+      "personality": "Eager, anxious, kind-hearted, bad at secrets. Wants to be important. Comic but sympathetic.",
+      "speechStyle": "Very fast, swallows syllables (这样→酱, 不知道→bu'r dao), internet slang (绝了, 离谱, 我裂开了), apologises constantly: 不好意思不好意思. Ends sentences with 哈.",
+      "register": "casual",
+      "voice": { "gender": "male", "azureVoice": "zh-CN-YunxiNeural", "style": "nervous, quick, earnest", "rate": 1.2 },
+      "accentFeatures": ["fast-speech reductions", "n/l merge when nervous (Anhui)"],
+      "meter": { "kind": "trust", "start": 40 },
+      "relationshipArc": "Leaker, tipster, then the young man 陈总 chooses to forgive at the signing, because 陈总 was once a kid with one suitcase too.",
+      "isRomanceable": false,
+      "portraitPrompt": "26-year-old Chinese man, skinny, messy black hair, round wire glasses, oversized grey hoodie over a company lanyard, laptop with stickers under his arm, nervous smile, open-plan office, semi-realistic illustration"
+    },
+    {
+      "id": "mark",
+      "name": "马克",
+      "nameEn": "Mark Ellison",
+      "age": 49,
+      "role": "Founder and CEO of Ridgeline (瑞岭), Austin, Texas; Ivan's client",
+      "bio": "Built Ridgeline into a 300-person managed IT and cloud services firm. Wants a China delivery partner for US clients' Asia operations before his private-equity board meeting. Speaks almost no Chinese and communicates with Ivan mostly by text; his messages appear in narration and Ivan relays them in Chinese.",
+      "personality": "Direct, impatient, decent. Thinks in quarters. Learns, slowly, that speed is not the same as progress here.",
+      "speechStyle": "In person he tries proud, mangled Chinese (你好陈总！干杯！谢谢！) and switches to English; his English is rendered in Chinese with emotion '(英文)'. Short sentences, sports metaphors, 'let's get it done'.",
+      "register": "neutral",
+      "voice": { "gender": "male", "azureVoice": "zh-CN-YunjianNeural", "style": "hearty, American", "rate": 1.0 },
+      "accentFeatures": ["strong American accent in the little Chinese he speaks"],
+      "meter": { "kind": "trust", "start": 70 },
+      "relationshipArc": "From client pushing for speed to a founder who thanks Ivan for slowing him down.",
+      "isRomanceable": false,
+      "portraitPrompt": "49-year-old white American man, tall, sandy hair going grey, tanned, light blue button-down shirt with sleeves rolled up, no tie, cowboy-boot-style leather shoes, big friendly grin, phone in hand, semi-realistic illustration"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "zhisuoyishiyinwei", "yifangmianlingyifangmian", "yuqiburu", "zaikanlai", "buzhiyu",
+      "bijing", "kongpa", "nanguai", "jiranjiu", "huashuohuilai", "shuobaile", "duilaishuo",
+      "guoran", "budebu", "shuobuding", "zhiyaojiu", "chufeifouze", "yaobushi", "liandouye",
+      "zaiyanjiuyanjiu", "buhaoyisimafan", "geimianzi", "wanyi_numbers", "baifenzhi", "weiwan_hedge"
+    ],
+    "vocabDomains": [
+      "deal terms (股权, 估值, 尽职调查, 对赌, 回购, 共管账户, 关联交易, 收入确认, 口径, 发票, 应收账款, 渠道, 经销商)",
+      "big numbers and percentages (万, 亿, 百分之, 打折, 溢价)",
+      "office and tech (数据室, 交付中心, 系统迁移, 报表, 客户, 项目)",
+      "banquet and drinking (敬酒, 干杯, 随意, 以茶代酒, 主位, 主宾, 先干为敬)",
+      "Shanghai food (本帮菜, 红烧肉, 腌笃鲜, 响油鳝丝, 草头圈子, 糖醋小排)",
+      "WeChat and contacts (扫码, 加微信, 名片, 群聊)",
+      "Shanghainese to recognise (阿拉, 侬, 伐, 老灵额, 晓得, 结棍)"
+    ],
+    "registerGoals": [
+      "Formal business register with founders: 您, 陈总, 贵公司, 不好意思麻烦您",
+      "Indirect refusal and delay: 我们再研究研究, 这个可能有点难度, 我回去跟团队商量一下",
+      "Face-saving criticism: hedge with 可能, 一些, 是不是, 我们这边理解; credit the other side first",
+      "Natural male banter with 王师傅: 行, 搞定, 靠谱, 兄弟, 没毛病, 得了",
+      "Dry, witty flirting with 周敏 that stays professional on the surface"
+    ],
+    "cultureNotes": [
+      "WeChat etiquette: who scans whom (the junior or the guest usually scans), adding to a group chat",
+      "Business cards: give and receive with both hands, read the card, keep it on the table, never in a back pocket",
+      "Banquet seating: host faces the door, guest of honour on the host's right; toasts flow from the host; glass rim lower than the senior's",
+      "Baijiu: 干杯 means empty it; 随意 lets you sip; 以茶代酒 is a legitimate face-saving way out",
+      "Face (面子): correct a senior in private, let him announce the fix himself; 给面子 / 留面子 / 丢面子",
+      "Indirect no: 研究研究, 考虑考虑, 有点难度 usually mean no",
+      "Chinese deal practice: 对赌协议 (valuation adjustment with buy-back), 关联交易 disclosure, VAT invoice (发票) cross-checks in diligence",
+      "KTV as relationship building; singing for the boss gives face",
+      "Shanghai: 本帮菜 sweetness, plum-rain season, the Bund and 外白渡桥, 弄堂 life",
+      "三顾茅庐: sincerity and patience when courting someone you need"
+    ]
+  },
+  "branchPoints": [
+    { "id": "bp_zhao_dinner", "chapterId": "ch09", "description": "Accept 赵总's dinner invitation (learn his 对赌 trap and that 小刘 leaked, but risk 陈总 hearing about it) or decline politely with 我们再研究研究 (keep 陈总's trust, learn less)." },
+    { "id": "bp_raise_private", "chapterId": "ch10", "description": "Raise the double-counted revenue with 陈总 in private over early-morning tea (he keeps face and can announce the fix himself) or hold it for the negotiation table (more leverage, real risk of humiliating him in front of his team)." },
+    { "id": "bp_trust_zhou", "chapterId": "ch11", "description": "Give 周敏 the evidence file the night before the negotiation (she can present the correction as an internal finding and chooses Ivan's side) or keep it to yourself (she stays loyal to 陈总 at the table and Ivan must carry the moment alone)." }
+  ],
+  "primerTales": [
+    {
+      "id": "sangu_maolu",
+      "title": { "zh": "三顾茅庐", "en": "Three Visits to the Thatched Cottage" },
+      "source": "三顾茅庐 (Three Kingdoms period, 207 CE; 三国志 and 三国演义)",
+      "parallel": "陈总 has stopped taking Ivan's calls after 赵总's higher offer. Like 刘备 visiting 诸葛亮, Ivan must go back a third time, with patience and sincerity rather than pressure, and listen before he asks. 王师傅 tells it in radio-storyteller style while they wait outside 陈总's tea house at dawn.",
+      "lines": [
+        { "zh": "话说东汉末年，天下大乱。刘备有两个好兄弟，关羽和张飞，可是他身边少一个会出主意的人。", "en": "At the end of the Eastern Han, the land was in chaos. Liu Bei had two sworn brothers, Guan Yu and Zhang Fei, but he lacked someone who could plan." },
+        { "zh": "有人告诉他：隆中有个年轻人，叫诸葛亮，住在一间茅草屋里，天下的事，他什么都看得清楚。", "en": "Someone told him: in Longzhong there is a young man called Zhuge Liang who lives in a thatched cottage and sees everything under heaven clearly." },
+        { "zh": "刘备那年四十多岁，诸葛亮才二十七。可刘备说：有本事的人，不分年纪。", "en": "Liu Bei was in his forties; Zhuge Liang was only twenty-seven. But Liu Bei said: talent has no age." },
+        { "zh": "第一次，他们骑马走了很远的路。到了门口，一个小书童说：先生出门了，不知道什么时候回来。", "en": "The first time they rode a long way. At the gate a young servant said: the master is out, nobody knows when he'll be back." },
+        { "zh": "张飞脾气急，说：一个种地的书生，架子这么大！大哥，咱们回去吧。", "en": "Zhang Fei was hot-tempered: a farming scholar putting on such airs! Big brother, let's go home." },
+        { "zh": "刘备只是留了一句话，说改天再来。", "en": "Liu Bei just left a message saying he would come again another day." },
+        { "zh": "第二次是冬天，下着大雪，风吹得脸都疼。他们又到了茅庐。", "en": "The second time it was winter, heavy snow, the wind stinging their faces. They reached the cottage again." },
+        { "zh": "这回出来的是诸葛亮的弟弟。他说：不好意思，我哥哥又出去了。", "en": "This time it was Zhuge Liang's younger brother who came out: sorry, my brother is out again." },
+        { "zh": "关羽也不高兴了：大哥，他是不是故意躲着我们？", "en": "Now even Guan Yu was unhappy: big brother, is he avoiding us on purpose?" },
+        { "zh": "刘备说：之所以要来三次，是因为我要的不是一顿饭，是一个能一起走很远的人。", "en": "Liu Bei said: the reason I'll come three times is that I'm not after one meal, I'm after someone to walk a long road with." },
+        { "zh": "第二年春天，刘备第三次来了。这次，诸葛亮在家，可是正在睡午觉。", "en": "The next spring Liu Bei came a third time. Zhuge Liang was home, but taking a nap." },
+        { "zh": "张飞气坏了，说要去后面放一把火，看他起不起来！", "en": "Zhang Fei was furious and said he'd set a fire out back and see if that woke him!" },
+        { "zh": "刘备拦住他，自己站在台阶下面，一站就是好几个小时。", "en": "Liu Bei stopped him and stood below the steps himself, for hours." },
+        { "zh": "诸葛亮醒来，看见刘备还站在那儿，心里很感动。", "en": "When Zhuge Liang woke and saw Liu Bei still standing there, he was deeply moved." },
+        { "zh": "两个人坐下来，刘备没有急着要他答应，而是先问：在先生看来，天下以后会怎么样？", "en": "They sat down. Liu Bei didn't press for a yes. He asked first: in your view, sir, where is the world heading?" },
+        { "zh": "诸葛亮拿出一张地图，说：与其跟曹操硬拼，不如先拿下荆州和益州，三分天下。", "en": "Zhuge Liang brought out a map: rather than fight Cao Cao head on, better take Jingzhou and Yizhou first, and split the realm in three." },
+        { "zh": "这就是有名的《隆中对》。那天以后，诸葛亮跟着刘备，帮他打下了蜀国。", "en": "That was the famous Longzhong Plan. From that day Zhuge Liang followed Liu Bei and helped him win the kingdom of Shu." },
+        { "zh": "刘备后来说：我有了孔明，就像鱼有了水一样。", "en": "Liu Bei later said: having Kongming is like a fish finding water." },
+        { "zh": "所以呢，后来的人说一个人很真诚地一次又一次去请别人，就叫三顾茅庐。", "en": "So ever since, when someone sincerely goes back again and again to win someone over, we call it 'three visits to the thatched cottage'." },
+        { "zh": "王师傅喝了一口茶：兄弟，侬今天是第三次了。记牢：先听，再讲。", "en": "Master Wang sips his tea: brother, today is your third time. Remember: listen first, then talk." }
+      ],
+      "chengyu": ["三顾茅庐", "如鱼得水", "求贤若渴"]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Boardroom Mandarin: 60 phrases for face-saving criticism, indirect refusals, deal terms (股权, 估值, 对赌), big numbers and banquet toasts",
+    "postcard": "周敏 at night on the Bund by 外白渡桥, wind in her hair, holding two paper cups of coffee, Pudong lights behind her; on the back, in her neat handwriting: 成都见。这次，不许按喇叭。",
+    "companionUnlock": "王师傅 joins Free Talk as the male-banter Companion: Shanghai street smarts, driver gossip, Shanghainese words to recognise and 三国 stories"
+  }
+}

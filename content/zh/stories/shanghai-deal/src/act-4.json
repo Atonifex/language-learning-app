@@ -1,0 +1,279 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "重新谈 · A Better Deal",
+  "chapters": [
+    {
+      "id": "ch13",
+      "number": 13,
+      "title": { "zh": "四亿八", "en": "Four-Point-Eight" },
+      "summary": "On the rooftop, 陈总 admits why he never looked at 华东数联. Ivan proposes a restructured deal: valuation re-based to 4.2亿 on real revenue, an earn-out that pays 陈总 more if he hits 2.8亿 for real, 10% in escrow, the reseller contract disclosed and re-priced. 陈总 haggles over the unlucky 4, then has to decide what to do about 小刘. 周敏 asks Ivan to the Bund. 赵总 sends one more message.",
+      "hook": "陈总, cigarette in hand on the rooftop: 「我太太走之前跟我说，照顾好她弟弟。我照顾得太好了。」",
+      "cliffhanger": "Mark: board approved. Then a message from 赵总: 「恭喜。不过，账还没算完。」",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": ["yifangmianlingyifangmian", "yuqiburu", "wanyi_numbers", "baifenzhi", "zhiyaojiu"],
+        "vocab": ["重组", "估值调整", "业绩对赌", "补偿", "共管账户", "董事会席位", "总经理", "关联交易", "按市场价", "吉利"],
+        "canDo": ["Propose a deal structure with two balancing parts", "Negotiate a number while respecting number superstitions", "Argue for a second chance"],
+        "culture": ["8 (发) is lucky, 4 (死) is unlucky: numbers in deals matter", "A founder-friendly earn-out vs a punitive 对赌", "Forgiving a junior's mistake can build loyalty and face"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "天台上风很大。陈总靠着栏杆抽烟，看着远处的东方明珠。", "en": "It's windy on the rooftop. Mr Chen leans on the railing, smoking, looking at the Oriental Pearl Tower in the distance." },
+            { "speaker": "chen_zong", "zh": "我太太走之前，跟我说：照顾好她弟弟。", "en": "Before my wife died, she told me: look after her brother." },
+            { "speaker": "chen_zong", "zh": "我照顾得太好了。好到不敢看他的账。", "en": "I looked after him too well. So well I didn't dare look at his books.", "emotion": "a short, tired laugh", "keyLine": true },
+            { "speaker": "chen_zong", "zh": "小伙子，你说实话。这个deal，还有没有救？", "en": "Young man, tell me honestly. Can this deal still be saved?" }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": { "zh": "提出新的结构。用「一方面……另一方面……」：一方面按真实收入重新算估值；另一方面加一个对陈总有利的业绩奖励，做到了，瑞岭补钱。", "en": "Propose the new structure with 一方面…另一方面…: on one hand re-base the valuation on real revenue; on the other, add an earn-out in Mr Chen's favour, so if he hits the target, Ridgeline pays more." },
+          "modelAnswers": [
+            "陈总，有救。一方面，估值按调整后的收入重新算，大家心里都踏实；另一方面，我们加一个业绩奖励，只要明年真实收入做到两个亿八千万，瑞岭再补一笔钱给您。",
+            "我的想法是这样：一方面，价格要建立在真实的数字上；另一方面，风险不应该全在您一个人身上。赵总的对赌是罚您，我们的是奖励您。",
+            "当然有救。一方面我们把基础估值降下来，另一方面把上限留给您。做得好，钱照样拿得到，而且是干干净净的钱。"
+          ],
+          "targetPattern": "yifangmianlingyifangmian",
+          "character": "chen_zong"
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "回到会议室。周敏在白板上写，马克在屏幕上点头。新的结构一条一条出来了：", "en": "Back in the boardroom. Zhou Min writes on the whiteboard, Mark nods on screen. The new structure emerges line by line:" },
+            { "speaker": "zhou_min", "zh": "第一，基础估值四个亿两千万，百分之三十，就是一个亿两千六百万。", "en": "One: base valuation 420 million. Thirty percent of that is 126 million." },
+            { "speaker": "zhou_min", "zh": "第二，业绩奖励：明年经审计的收入达到两个亿八千万，瑞岭再付一千八百万。", "en": "Two: earn-out. If next year's audited revenue reaches 280 million, Ridgeline pays another 18 million." },
+            { "speaker": "zhou_min", "zh": "第三，百分之十的款放进共管账户，十二个月。第四，华东数联的合同按市场价重新签，作为关联交易披露。", "en": "Three: ten percent of the payment goes into escrow for twelve months. Four: 华东数联's contract is re-signed at market price and disclosed as a related-party transaction." },
+            { "speaker": "zhou_min", "zh": "第五，瑞岭要一个董事会席位。", "en": "Five: Ridgeline gets a board seat.", "emotion": "pen pausing" }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "challenge",
+          "game": "haggle",
+          "framing": { "zh": "陈总皱着眉头：「四个亿两千万？四开头，不吉利！」马克给你的上限是四点五。帮马克守住价格，也帮陈总找个吉利的说法。", "en": "Mr Chen frowns: 'Four-twenty? Starting with a four, that's unlucky!' Mark's ceiling is 4.5. Hold the price for Mark, and find Mr Chen a lucky way to say it." },
+          "config": {
+            "item": "晟云百分之三十股权的基础估值（亿元）",
+            "startPrice": 4.8,
+            "targetPrice": 4.2,
+            "ceiling": 4.5,
+            "unit": "亿元",
+            "winningMove": "Keep the base at 4.2亿 but point out that with the earn-out the total can reach 4.8亿 (最高能到四亿八), so the headline number carries an 8.",
+            "politenessMatters": true
+          },
+          "targets": ["估值", "上限", "最高能到", "吉利"],
+          "onSuccess": { "meters": { "chen_zong": 8, "mark": 8 }, "flags": { "lucky_eight": true } }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "chen_zong", "zh": "最高能到四亿八？……八，发！好！就这么定了！", "en": "Up to four-point-eight?... Eight, prosperity! Good! Deal!", "emotion": "slapping the table" },
+            { "speaker": "zhou_min", "zh": "陈总，估值不是车牌号。", "en": "Mr Chen, a valuation is not a licence plate.", "emotion": "deadpan" },
+            { "speaker": "chen_zong", "zh": "你懂什么！车牌号也很重要！", "en": "What do you know! Licence plates matter too!" },
+            { "speaker": "chen_zong", "zh": "还有一件事。赵总早上给我发了截图：小刘跟他们的聊天记录。Ivan，你说，小刘怎么处理？", "en": "One more thing. Zhao sent me screenshots this morning: Xiao Liu's chats with his people. Ivan, you tell me: what do we do with Xiao Liu?", "emotion": "turning serious" }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "choice",
+          "prompt": { "zh": "小刘站在门口，脸色发白。全屋的人都在看你。", "en": "Xiao Liu stands in the doorway, white-faced. Everyone in the room is looking at you." },
+          "options": [
+            {
+              "id": "fire",
+              "zh": "「陈总，这是您公司的事。不过泄露信息是大事，按规矩办吧。」",
+              "en": "'Mr Chen, that's your company's call. But leaking is serious. Follow the rules.'",
+              "effects": { "meters": { "chen_zong": 3, "xiao_liu": -20 }, "flags": { "liu_fired": true } },
+              "response": [
+                { "speaker": "chen_zong", "zh": "嗯。周敏，下午跟人事谈。", "en": "Mm. Zhou Min, talk to HR this afternoon." },
+                { "speaker": "xiao_liu", "zh": "……我知道了。谢谢陈总这两年。", "en": "...I understand. Thank you for these two years, Mr Chen.", "emotion": "bowing his head" }
+              ]
+            },
+            {
+              "id": "second_chance",
+              "zh": "「他之所以犯错，是因为没人教他。与其开除他，不如让他负责把系统改好。」",
+              "en": "'He made the mistake because nobody taught him. Rather than fire him, let him be the one to fix the system.'",
+              "effects": { "meters": { "xiao_liu": 15, "zhou_min": 5, "chen_zong": 3 }, "flags": { "liu_second_chance": true } },
+              "response": [
+                { "speaker": "chen_zong", "zh": "……九二年，也有人给过我一次机会。好。小刘，系统你来改。改不好，你自己走。", "en": "...In '92, someone gave me a chance too. Fine. Xiao Liu, you fix the system. If you can't, you leave on your own.", "emotion": "after a pause" },
+                { "speaker": "xiao_liu", "zh": "改得好！一定改得好！去重！三遍！", "en": "I'll fix it! I'll definitely fix it! De-duplicate! Three times over!", "emotion": "near tears" }
+              ]
+            },
+            {
+              "id": "zhou_decides",
+              "zh": "「这个应该周总来决定。她最了解小刘。」",
+              "en": "'This should be Ms Zhou's decision. She knows Xiao Liu best.'",
+              "effects": { "meters": { "zhou_min": 8 }, "flags": { "liu_second_chance": true } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "留下。扣三个月奖金，每天跟我对一遍数。小刘，你会后悔没被开除的。", "en": "He stays. Three months' bonus docked, and he reconciles numbers with me every day. Xiao Liu, you'll wish you'd been fired.", "emotion": "crisp" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "会散了。周敏走到你身边，看着手里的平板，好像在说工作：", "en": "The meeting breaks up. Zhou Min stops beside you, eyes on her tablet, as if discussing work:" },
+            { "speaker": "zhou_min", "zh": "今天晚上，有空吗？", "en": "Are you free tonight?" },
+            { "speaker": "you", "zh": "这是邀请，还是尽调？", "en": "Is this an invitation, or due diligence?" },
+            { "speaker": "zhou_min", "zh": "看你表现。外滩，八点。不谈工作。", "en": "Depends how you perform. The Bund, eight o'clock. No work talk.", "emotion": "walking off before you can answer" }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "马克发来消息：「Board approved. 4.2 plus earn-out. You did it.」", "en": "Mark messages: 'Board approved. 4.2 plus earn-out. You did it.'" },
+            { "zh": "你还没来得及回，又一条消息进来。是赵总。", "en": "Before you can reply, another message arrives. Mr Zhao." },
+            { "zh": "「恭喜，年轻人。不过，账还没算完。」", "en": "'Congratulations, young man. But the books aren't closed yet.'" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "number": 14,
+      "title": { "zh": "外白渡桥", "en": "Garden Bridge" },
+      "summary": "周敏 off duty: no blazer, sneakers, and a rule that whoever mentions work buys late-night snacks. They walk the Bund past the Garden Bridge, talk about music, Ningbo and why Ivan stayed in the data room till nine. At the railing, a moment. Then 王师傅's horn: 赵总 has fed the story to a financial WeChat account, and the article goes live at 7 a.m., hours before the signing.",
+      "hook": "周敏 arrives without the blazer, in sneakers, and sets the rule: 「今晚谁提工作，谁请宵夜。」",
+      "cliffhanger": "陈总 calls 周敏: 「明天的签约仪式……要不，取消吧。」",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": ["zhisuoyishiyinwei", "zaikanlai", "shuobuding", "huashuohuilai"],
+        "vocab": ["外滩", "外白渡桥", "宵夜", "下班", "江风", "弹琴", "公众号", "爆料", "10万+", "涉嫌"],
+        "canDo": ["Hold a personal conversation that isn't about work", "Flirt with understatement in a natural male register", "Say something sincere with 之所以…"],
+        "culture": ["The Bund: 1920s buildings on one side, Pudong towers on the other", "宵夜 culture", "WeChat 公众号 articles as a channel for rumours and leaks"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "晚上八点，外滩。江风很凉。周敏没穿西装，一件简单的裙子，一双白球鞋。", "en": "Eight p.m., the Bund. A cool wind off the river. Zhou Min isn't in a suit: a simple dress, white sneakers." },
+            { "speaker": "zhou_min", "zh": "周总今天请假了。规定：今晚谁提工作，谁请宵夜。", "en": "Ms Zhou has the night off. Rule: whoever mentions work tonight buys the late-night snacks." },
+            { "speaker": "you", "zh": "那我得小心点。我的宵夜预算，还没过董事会。", "en": "Then I'll be careful. My snack budget hasn't been approved by the board." },
+            { "speaker": "zhou_min", "zh": "董事会。工作。你请。", "en": "Board. Work. You're buying.", "emotion": "pointing at you, triumphant" }
+          ],
+          "illustrationPrompt": "Night on the Bund, Shanghai, Garden Bridge lit up, Pudong towers glowing across the river, a woman in a simple dress and white sneakers laughing, wind in her hair, a man beside her holding two paper cups"
+        },
+        {
+          "id": "b2",
+          "type": "generated",
+          "brief": "They walk north along the Bund toward 外白渡桥. 周敏 points out an old bank building and says a hundred years ago people here were also doing deals and drinking too much. Light teasing about Ivan's 本帮菜 sugar tolerance. She asks where he learned Chinese; he answers briefly. Keep it warm, short sentences, no work talk.",
+          "characters": ["zhou_min"],
+          "targetPatterns": ["zaikanlai"],
+          "maxChars": 240
+        },
+        {
+          "id": "b3",
+          "type": "live_scene",
+          "characters": ["zhou_min"],
+          "goal": { "zh": "让周敏聊聊她自己，不是工作。分享一点你自己的事（比如音乐）。轻松地调情，但别太油。", "en": "Get Zhou Min talking about herself, not work. Share something of yours (music, say). Flirt lightly without being greasy." },
+          "successCriteria": [
+            "Ivan asks at least two personal questions (Ningbo, family, what she'd do if not COO)",
+            "Ivan shares something about himself, such as his music",
+            "Ivan avoids mentioning the deal (or pays for snacks with good humour if he slips)",
+            "Ivan's register stays natural and male (no 人家, no dragged 啦~)"
+          ],
+          "openingLine": { "speaker": "zhou_min", "zh": "听说你是搞音乐的。你弹什么？还是说，你只会在KTV当麦霸？", "en": "I hear you're a musician. What do you play? Or are you only a KTV mic hog?", "emotion": "teasing, walking backwards to face you" },
+          "hints": [
+            { "zh": "先回答音乐的问题，然后反问她：你小时候想做什么？", "en": "Answer the music question, then turn it round: what did you want to be as a kid?" },
+            { "zh": "Try: 说不定你不当COO的话，会是一个很好的歌手。KTV那天我就发现了。", "en": "Try: 'Maybe if you weren't a COO you'd be a great singer. I noticed at the KTV.'" }
+          ],
+          "targetPatterns": ["shuobuding", "zaikanlai"],
+          "maxMinutes": 4,
+          "onSuccess": { "meters": { "zhou_min": 8 }, "flags": { "zm_affection_bund": true } }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "zhou_min", "zh": "在我看来，你跟别的顾问不一样。他们看数字，你看人。", "en": "To me, you're not like other advisers. They look at numbers. You look at people.", "keyLine": true },
+            { "speaker": "zhou_min", "zh": "那天在数据室，你为什么待到九点？别说是为了工作。说了你请宵夜。", "en": "That night in the data room, why did you stay till nine? Don't say work. If you do, you're buying.", "emotion": "stopping at the railing" }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "speak",
+          "prompt": { "zh": "说实话，但别说得太满。用「之所以……是因为……」。", "en": "Tell the truth, but don't overdo it. Use 之所以…是因为…." },
+          "modelAnswers": [
+            "我之所以待到九点，一半是因为数据。另一半，是因为有人说要请我喝咖啡。",
+            "说实话，我之所以没走，是因为我想知道，那个把一百二十七项清单摔在桌上的人，到底是什么样的人。",
+            "之所以待那么晚，是因为……行吧，宵夜我请。值。"
+          ],
+          "targetPattern": "zhisuoyishiyinwei",
+          "character": "zhou_min"
+        },
+        {
+          "id": "b6",
+          "type": "choice",
+          "prompt": { "zh": "她没有说话，只是看着你。江风把她的头发吹到了脸上。", "en": "She says nothing, just looks at you. The river wind blows her hair across her face." },
+          "options": [
+            {
+              "id": "lean_in",
+              "zh": "轻轻把她的头发别到耳后，慢慢靠近。",
+              "en": "Gently tuck her hair behind her ear and lean in slowly.",
+              "requires": { "meterMin": { "zhou_min": 55 } },
+              "effects": { "meters": { "zhou_min": 5 }, "flags": { "near_kiss": true } },
+              "response": [
+                { "speaker": "narrator", "zh": "她没有躲。她闭上了眼睛。你们之间，只剩下一口气的距离——", "en": "She doesn't pull away. She closes her eyes. Between you, only a breath of space—" }
+              ]
+            },
+            {
+              "id": "joke",
+              "zh": "开个玩笑：「你再这样看我，我要按小时收顾问费了。」",
+              "en": "Make a joke: 'Keep looking at me like that and I'll start billing by the hour.'",
+              "effects": { "meters": { "zhou_min": 3 } },
+              "response": [
+                { "speaker": "zhou_min", "zh": "顾问费。工作。宵夜你请两次。", "en": "Adviser fees. Work. You're buying twice.", "emotion": "laughing, stepping closer anyway" }
+              ]
+            },
+            {
+              "id": "honest",
+              "zh": "什么都不说，就站在她旁边，一起看江。",
+              "en": "Say nothing. Just stand beside her and watch the river.",
+              "effects": { "meters": { "zhou_min": 4 }, "flags": { "zm_affection_quiet": true } },
+              "response": [
+                { "speaker": "narrator", "zh": "过了一会儿，她的肩膀轻轻靠在了你的手臂上。", "en": "After a while, her shoulder rests lightly against your arm." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "叭——叭——！", "en": "HONK—HONK—!" },
+            { "speaker": "narrator", "zh": "一辆黑色别克停在路边。车窗摇下来，是王师傅。", "en": "A black Buick pulls up at the curb. The window rolls down: Master Wang." },
+            { "speaker": "wang_shifu", "zh": "兄弟！上车！出事体了！……哎哟，阿拉是不是来得不是时候？", "en": "Brother! Get in! Something's happened!... Oh dear, is this bad timing?", "emotion": "urgent, then sheepish" },
+            { "speaker": "zhou_min", "zh": "你的司机，比我的KPI还准时。", "en": "Your driver is more punctual than my KPIs.", "emotion": "stepping back, laughing, cheeks red" }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "wang_shifu", "zh": "赵总的司机讲的：他老板把小刘的聊天记录给了一个财经公众号。文章明天早上七点发，标题都起好了。", "en": "Zhao's driver says his boss gave Xiao Liu's chat logs to a finance WeChat account. The article goes out at seven tomorrow morning; the headline's already written." },
+            { "speaker": "you", "zh": "什么标题？", "en": "What headline?" },
+            { "speaker": "wang_shifu", "zh": "《晟云科技收入涉嫌造假：四千二百万去哪了？》", "en": "'Shengyun Tech Suspected of Faking Revenue: Where Did the 42 Million Go?'", "keyLine": true },
+            { "speaker": "zhou_min", "zh": "签约仪式是明天下午三点。", "en": "The signing ceremony is tomorrow at three p.m.", "emotion": "already on her phone, COO again" }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "周敏的手机响了。陈总。她按了免提。", "en": "Zhou Min's phone rings. Mr Chen. She puts it on speaker." },
+            { "zh": "电话那头，陈总的声音很老，很累：「我都知道了。」", "en": "On the other end, Mr Chen's voice sounds old and tired: 'I've heard.'" },
+            { "zh": "「明天的签约仪式……要不，取消吧。」", "en": "'Tomorrow's signing ceremony... maybe we should cancel it.'" }
+          ]
+        }
+      ]
+    }
+  ]
+}

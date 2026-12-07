@@ -1,0 +1,689 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "改口 · Next Time",
+  "chapters": [
+    {
+      "id": "ch-5-1",
+      "number": 14,
+      "title": {
+        "zh": "最后一晚",
+        "en": "The Last Night"
+      },
+      "summary": "The last evening: dumpling-making with Mom and Grandma, the fate of the forbidden clock, and on the rooftop Ivan finally answers {partnerName}'s question from the mountain.",
+      "hook": "Your dumplings look like crushed paper cranes. Mom is horrified. Grandma says ugly dumplings bring the most luck.",
+      "cliffhanger": "Grandma's door is open a crack. 'Young man… come in. Grandma has something for you.' She is holding a red envelope in one hand and an old notebook in the other.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "buguandou",
+          "jiranjiu",
+          "haoburongyi"
+        ],
+        "vocab": [
+          "包饺子",
+          "饺子皮",
+          "馅儿",
+          "捏",
+          "一块钱",
+          "娶",
+          "承诺",
+          "春节"
+        ],
+        "canDo": [
+          "Retell a day's events in sequence",
+          "Express long-term commitment in a sincere, natural way"
+        ],
+        "culture": [
+          "Family dumpling-making",
+          "Paying a token sum to neutralise an unlucky gift",
+          "Spring Festival as the time to visit family"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "mom",
+              "zh": "褶子要捏紧！捏紧！不然一煮就破了！哎呀，你这个……这是饺子还是包子啊？",
+              "en": "Pinch the pleats tight! Tight! Or they'll burst when they boil! Oh dear, this one… is it a dumpling or a bun?",
+              "emotion": "horrified, laughing"
+            },
+            {
+              "speaker": "grandma",
+              "zh": "别说他。丑饺子，福气大。",
+              "en": "Leave him be. Ugly dumplings, big luck.",
+              "keyLine": true
+            },
+            {
+              "speaker": "mom",
+              "zh": "妈，你就护着他！",
+              "en": "Ma, you always take his side!"
+            },
+            {
+              "speaker": "grandma",
+              "zh": "跟我讲讲，li 们今天在山上，干什么了？",
+              "en": "Tell me, what did you all (你们) do on the mountain today?"
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "challenge",
+          "game": "retell",
+          "framing": {
+            "zh": "一边包饺子，一边给奶奶讲今天在琅琊山的事。说清楚先后顺序，别让奶奶听糊涂了。",
+            "en": "While you fold dumplings, tell Grandma about the day on Langya Mountain. Keep the order clear so she doesn't lose track."
+          },
+          "config": {
+            "prompt": "给奶奶讲讲今天在琅琊山发生的事：怎么去的、看见了什么、舅舅说了什么、后来怎么样了。",
+            "seconds": 45
+          },
+          "targets": [
+            "先……然后……最后",
+            "醉翁亭",
+            "下雨"
+          ],
+          "onSuccess": {
+            "meters": {
+              "grandma": 5
+            }
+          }
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "clock": "given"
+            },
+            "meterMin": {
+              "dad": 60
+            }
+          },
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "爸爸走进厨房，手里拿着那个钟。就是那个，在柜子顶上脸朝墙放了一个星期的钟。",
+              "en": "Dad walks into the kitchen holding the clock. That one: the one that spent a week face to the wall on top of the cabinet."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "他把一块钱硬币放在桌上，推到你面前。",
+              "en": "He puts a one-yuan coin on the table and slides it toward you."
+            },
+            {
+              "speaker": "dad",
+              "zh": "钟不能白拿。我买。一块钱。",
+              "en": "A clock can't be taken as a gift. I'm buying it. One yuan.",
+              "keyLine": true
+            },
+            {
+              "speaker": "mom",
+              "zh": "（小声）给了钱，就是买的，不是送的。就不算“送终”了。",
+              "en": "(quietly) If he pays, it's a purchase, not a gift. Then it doesn't count as 送终."
+            },
+            {
+              "speaker": "dad",
+              "zh": "工程师，喜欢钟。",
+              "en": "Engineers like clocks."
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "clock": "hidden"
+            },
+            "meterMin": {
+              "dad": 60
+            }
+          },
+          "lines": [
+            {
+              "speaker": "dad",
+              "zh": "{partnerName}说，你背包里有个钟。",
+              "en": "{partnerName} says there's a clock in your backpack.",
+              "emotion": "deadpan"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "你僵住了。{partnerName}在后面捂着嘴笑。",
+              "en": "You freeze. Behind him, {partnerName} is laughing into her hand."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "爸爸把一块钱硬币放在桌上，推到你面前。",
+              "en": "Dad puts a one-yuan coin on the table and slides it toward you."
+            },
+            {
+              "speaker": "dad",
+              "zh": "拿来。我买。一块钱。工程师，喜欢钟。",
+              "en": "Hand it over. I'm buying it. One yuan. Engineers like clocks.",
+              "keyLine": true
+            },
+            {
+              "speaker": "mom",
+              "zh": "（小声）给了钱就是买的，不算送。你叔叔这是……喜欢你。",
+              "en": "(quietly) If he pays, it's bought, not given. Your uncle is… telling you he likes you."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "夜里，楼顶。雨停了，空气里都是稻田的味道。",
+              "en": "Night, on the roof. The rain has stopped; the air smells of rice paddies."
+            },
+            {
+              "speaker": "partner",
+              "zh": "山上那个问题。你想好了吗？",
+              "en": "That question on the mountain. Have you thought it through?",
+              "emotion": "trying to sound casual, failing"
+            }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "speak",
+          "prompt": {
+            "zh": "回答她。真心的，男人的方式：不用太多漂亮话。试试“不管……都……”。",
+            "en": "Answer her. Sincerely, plainly, without a lot of flowery words. Try 不管…都…."
+          },
+          "modelAnswers": [
+            "我想好了。不管在美国还是在中国，我都想跟你在一起。日子你定，我负责准备。",
+            "说实话，我不知道具体哪天。但是我知道，不管哪天，都是你。",
+            "既然你问了，我就直说：我想娶你。不过，得先过你爸那一关。"
+          ],
+          "targetPattern": "buguandou",
+          "character": "partner"
+        },
+        {
+          "id": "b7",
+          "type": "choice",
+          "prompt": {
+            "zh": "{partnerName}很久没说话，眼睛亮亮的。然后她问：“那……下一步呢？”",
+            "en": "{partnerName} is silent for a long time, eyes shining. Then she asks: \"So… what's the next step?\""
+          },
+          "options": [
+            {
+              "id": "spring_festival",
+              "zh": "“明年春节，我再来。这次我自己包饺子。”",
+              "en": "\"Next Spring Festival, I'm coming back. And this time I'm making the dumplings.\"",
+              "effects": {
+                "meters": {
+                  "mom": 5
+                },
+                "flags": {
+                  "promise": "spring_festival"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "partner",
+                  "zh": "就你那饺子？我妈会哭的。……好，说定了。",
+                  "en": "With your dumplings? My mum will cry. …OK. It's a deal.",
+                  "emotion": "laughing"
+                }
+              ]
+            },
+            {
+              "id": "bring_parents",
+              "zh": "“下次来，我带我爸妈一起来，让两家人见个面。”",
+              "en": "\"Next time, I'll bring my parents, so the two families can meet.\"",
+              "effects": {
+                "meters": {
+                  "mom": 10,
+                  "dad": 5
+                },
+                "flags": {
+                  "promise": "bring_parents"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "partner",
+                  "zh": "……你知道这句话在中国是什么意思吗？",
+                  "en": "…Do you know what that means in China?",
+                  "emotion": "stunned"
+                },
+                {
+                  "speaker": "you",
+                  "zh": "知道。所以我才说的。",
+                  "en": "I know. That's why I said it.",
+                  "keyLine": true
+                }
+              ]
+            },
+            {
+              "id": "tell_dad_together",
+              "zh": "“明天走之前，我们一起去跟你爸说。”",
+              "en": "\"Before we leave tomorrow, let's tell your dad together.\"",
+              "effects": {
+                "meters": {
+                  "dad": 10
+                },
+                "flags": {
+                  "promise": "tell_dad"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "partner",
+                  "zh": "跟我爸说？你胆子真大。……我喜欢。",
+                  "en": "Tell my dad? You've got guts. …I like that.",
+                  "emotion": "grinning"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "她靠过来，吻了你。很轻，很久。",
+              "en": "She leans in and kisses you. Softly, for a long time."
+            },
+            {
+              "zh": "楼下，刘阿姨的窗帘动了一下。明天早上，整栋楼都会知道。",
+              "en": "Downstairs, Auntie Liu's curtain twitches. By tomorrow morning the whole building will know."
+            },
+            {
+              "zh": "小城的灯，一盏一盏地灭了。",
+              "en": "One by one, the town's lights go out."
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "下楼的时候，你发现奶奶的门开着一条缝。",
+              "en": "On your way down you notice Grandma's door is open a crack."
+            },
+            {
+              "zh": "“小伙子……你进来。奶奶有东西给你。”",
+              "en": "\"Young man… come in. Grandma has something for you.\""
+            },
+            {
+              "zh": "她一只手拿着一个红包，另一只手，拿着一个很旧很旧的小本子。",
+              "en": "In one hand she holds a red envelope. In the other, a very, very old little notebook."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-5-2",
+      "number": 15,
+      "title": {
+        "zh": "站台",
+        "en": "The Platform"
+      },
+      "summary": "Departure day. Mom's food bag bursts its zip, Grandma's red envelope must be refused and accepted the right way, and everyone Ivan won over this week shows it in their own way. The Narrator looks back on the week, and a note from Grandma points to what comes next.",
+      "hook": "Mom has packed so many local specialties that the zip on your suitcase explodes in the middle of the station.",
+      "cliffhanger": "On the train Ivan opens Grandma's red envelope: 1001 yuan, 'one in a thousand', and a note in her shaky hand: 'Next time, 改口.' Next time, call them Mum and Dad.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "buguandou",
+          "jiranjiu",
+          "haoburongyi",
+          "xingkui"
+        ],
+        "vocab": [
+          "特产",
+          "滁菊",
+          "咸鸭蛋",
+          "红包",
+          "千里挑一",
+          "保重",
+          "常回来",
+          "改口"
+        ],
+        "canDo": [
+          "Accept a gift with the correct refusal ritual",
+          "Say a warm, appropriate goodbye to a partner's family"
+        ],
+        "culture": [
+          "特产 for departing guests",
+          "Red envelope etiquette: refuse, then accept with both hands; don't open in front of the giver",
+          "1001 = 千里挑一",
+          "改口 after marriage"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "车站。妈妈塞进行李箱的特产：滁菊、咸鸭蛋、酥糖、两斤茶叶、一只腊鸭……",
+              "en": "The station. The specialties Mom has crammed into your suitcase: Chuzhou chrysanthemum tea, salted duck eggs, sesame candy, a kilo of tea, a whole cured duck…"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "“啪”的一声，拉链炸开了。咸鸭蛋滚了一地。",
+              "en": "With a snap, the zip bursts. Salted duck eggs roll across the floor."
+            },
+            {
+              "speaker": "mom",
+              "zh": "哎呀没事没事！再拿个袋子！带着带着，美国没有的！",
+              "en": "Oh, never mind, never mind! Grab another bag! Take it, take it, you can't get this in America!",
+              "emotion": "unstoppable"
+            },
+            {
+              "speaker": "partner",
+              "zh": "妈，他们有……",
+              "en": "Mum, they do have…"
+            },
+            {
+              "speaker": "mom",
+              "zh": "没有我做的！",
+              "en": "Not the ones I made!",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "choice",
+          "prompt": {
+            "zh": "奶奶把那个红包塞进你手里，握得很紧。",
+            "en": "Grandma presses the red envelope into your hand and holds on tight."
+          },
+          "options": [
+            {
+              "id": "refuse_then_accept",
+              "zh": "“奶奶，这个我不能要。”推回去两次，然后双手接过来：“谢谢奶奶。”",
+              "en": "\"Grandma, I can't take this.\" Push it back twice, then accept it with both hands: \"Thank you, Grandma.\"",
+              "effects": {
+                "meters": {
+                  "grandma": 10,
+                  "mom": 5
+                },
+                "flags": {
+                  "envelope": "proper"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "grandma",
+                  "zh": "这就对了。收好，回去再看。",
+                  "en": "That's right. Keep it safe. Look at it later.",
+                  "emotion": "satisfied"
+                }
+              ]
+            },
+            {
+              "id": "open_now",
+              "zh": "“谢谢奶奶！”马上打开，数一数。",
+              "en": "\"Thanks, Grandma!\" Open it on the spot and count it.",
+              "effects": {
+                "meters": {
+                  "grandma": -5
+                },
+                "flags": {
+                  "envelope": "opened"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "partner",
+                  "zh": "（抓住你的手）别当面拆！回去再看！",
+                  "en": "(grabbing your hand) Don't open it in front of her! Later!",
+                  "emotion": "mortified"
+                },
+                {
+                  "speaker": "grandma",
+                  "zh": "哈哈，洋孩子，不懂。不怪，不怪。",
+                  "en": "Haha, foreign boy, he doesn't know. Doesn't count, doesn't count."
+                }
+              ]
+            },
+            {
+              "id": "refuse_firmly",
+              "zh": "“奶奶，真的不用，您留着自己花。”坚决不要。",
+              "en": "\"Grandma, really, there's no need. Keep it for yourself.\" Refuse firmly.",
+              "effects": {
+                "meters": {
+                  "grandma": -5
+                },
+                "flags": {
+                  "envelope": "forced"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "grandma",
+                  "zh": "li 不要，就是看不起奶奶！拿着！",
+                  "en": "If you (你) won't take it, you're looking down on Grandma! Take it!",
+                  "emotion": "fierce"
+                },
+                {
+                  "speaker": "narrator",
+                  "zh": "八十二岁的手，力气大得惊人。你还是拿着了。",
+                  "en": "An eighty-two-year-old hand, astonishingly strong. You take it anyway."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "requires": {
+            "meterMin": {
+              "grandma": 70
+            }
+          },
+          "lines": [
+            {
+              "speaker": "grandma",
+              "zh": "还有这个。他的本子。",
+              "en": "And this. His notebook.",
+              "emotion": "tender"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "发黄的纸，钢笔字：“lai = 奶”“liu = 牛”“len 豆腐 = 嫩豆腐”。最后一页是空的。",
+              "en": "Yellowed pages, fountain-pen ink: 'lai = 奶', 'liu = 牛', 'len tofu = 嫩豆腐'. The last page is blank."
+            },
+            {
+              "speaker": "grandma",
+              "zh": "li 接着记。",
+              "en": "You (你) keep writing it.",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "requires": {
+            "meterMin": {
+              "dad": 70
+            }
+          },
+          "lines": [
+            {
+              "speaker": "dad",
+              "zh": "这副棋，你拿着。回去练。",
+              "en": "Take this chess set. Practise at home.",
+              "emotion": "gruff"
+            },
+            {
+              "speaker": "dad",
+              "zh": "下次来，我不让你。",
+              "en": "Next time, I won't go easy on you.",
+              "keyLine": true
+            },
+            {
+              "speaker": "narrator",
+              "zh": "他握了握你的手，又拍了一下你的肩膀。就一下。妈妈在旁边，眼泪一下子就下来了。",
+              "en": "He shakes your hand, then pats your shoulder. Just once. Beside him, Mom bursts into tears."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "requires": {
+            "meterMax": {
+              "dad": 69
+            }
+          },
+          "lines": [
+            {
+              "speaker": "dad",
+              "zh": "路上慢点儿。",
+              "en": "Travel safe.",
+              "emotion": "brief"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "他没多说。可是他一个人提着最重的那个袋子，一直送到车门口。",
+              "en": "That's all he says. But he carries the heaviest bag himself, all the way to the carriage door."
+            },
+            {
+              "speaker": "partner",
+              "zh": "（小声）他从来不帮别人提东西。你懂了吧？",
+              "en": "(whispering) He never carries anyone's bags. You get it now?"
+            }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "generated",
+          "brief": "On the platform, Mom pulls Ivan aside and reacts to what he promised {partnerName} on the rooftop last night (she has obviously already heard, probably via Auntie Liu). flags.promise = spring_festival: Mom starts planning the New Year menu and warns him she will check his dumplings. bring_parents: Mom panics happily about repainting the flat and asks what his parents like to eat; Dad, overhearing, says only '嗯，来吧。' tell_dad: Mom whispers that Dad didn't sleep after they spoke to him this morning, and that he polished his good shoes. Keep it warm and funny; Mom talks fast; end with her pressing one more bag of food into his hands.",
+          "characters": [
+            "mom",
+            "dad",
+            "partner"
+          ],
+          "targetPatterns": [
+            "jiranjiu",
+            "haoburongyi"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b7",
+          "type": "speak",
+          "prompt": {
+            "zh": "广播在催上车了。跟一家人告别：谢谢他们，再答应他们一件事。",
+            "en": "The announcement is calling passengers to board. Say goodbye to the family: thank them and promise them one thing."
+          },
+          "modelAnswers": [
+            "叔叔阿姨，奶奶，这几天麻烦你们了。不管多远，我都会回来看你们。",
+            "既然奶奶让我接着记，下次来，我一定用本地话跟您聊天。",
+            "谢谢你们把我当自己家人。好不容易认识了你们，我一定常回来。大家保重！"
+          ],
+          "targetPattern": "buguandou",
+          "character": "grandma"
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "requires": {
+            "meterMin": {
+              "jiujiu": 55
+            }
+          },
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "车门快关了。站台那头，舅舅一路小跑过来，后面跟着阿杰。",
+              "en": "The doors are about to close. At the far end of the platform 舅舅 comes jogging up, Ajie right behind him."
+            },
+            {
+              "speaker": "jiujiu",
+              "zh": "兄弟！合作的事儿，不急！咱们先从小事做起，你回去帮我问问，啊！",
+              "en": "Brother! The partnership, no rush! We'll start small; you ask around for me when you get back, eh!",
+              "emotion": "loud again, lighter"
+            },
+            {
+              "speaker": "jiujiu",
+              "zh": "还有……那天，谢谢你给我留面子。",
+              "en": "And… that day. Thanks for letting me keep my face.",
+              "keyLine": true,
+              "emotion": "quiet, quick"
+            },
+            {
+              "speaker": "ajie",
+              "zh": "哥，我爸同意我先试一年主播了。要不是你，我恐怕到现在都不敢说。",
+              "en": "Bro, my dad agreed to let me try streaming for a year. If it weren't for you, I'm afraid I'd still be too scared to tell him.",
+              "keyLine": true
+            },
+            {
+              "speaker": "ajie",
+              "zh": "线上见。洋哥，别掉线。",
+              "en": "See you online. Foreign Bro, don't disconnect.",
+              "emotion": "fist bump"
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "高铁开了。窗外，妈妈还在挥手，刘阿姨在拍视频。",
+              "en": "The train pulls out. Outside, Mom is still waving, and Auntie Liu is filming."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "一个星期以前，你听不懂奶奶的一句话，差点儿给叔叔“送终”，还以为舅舅只是爱聊天。",
+              "en": "A week ago you couldn't understand a word Grandma said, nearly gave Uncle Li a 'death clock', and thought 舅舅 just liked to chat."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "这一个星期，你钓了鱼，砍了价，撸了串，在三十个亲戚面前敬了酒，还给舅舅留了面子。",
+              "en": "This week you went fishing, haggled, ate skewers at midnight, toasted in front of thirty relatives and let 舅舅 keep his face."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "幸亏你没放弃。说话说得好不好不要紧，日久见人心。",
+              "en": "Good thing you didn't give up. How well you speak matters less than you think. Time shows a person's heart.",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b10",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "你打开奶奶的红包。一千零一块：千里挑一。",
+              "en": "You open Grandma's red envelope. One thousand and one yuan: one in a thousand."
+            },
+            {
+              "zh": "里面还有一张小纸条，字歪歪扭扭的：“下回来，改口。”",
+              "en": "Inside there's also a little note, in wobbly characters: \"Next time, 改口.\""
+            },
+            {
+              "zh": "{partnerName}看了一眼，脸一下子红了：“……我奶奶这是在催婚。”",
+              "en": "{partnerName} glances at it and goes bright red: \"…My grandma is telling us to hurry up and get married.\""
+            },
+            {
+              "zh": "见家长，结束了。可是“改口”那一天……是另一个故事。",
+              "en": "Meeting the family is over. But the day you call them Mum and Dad… that's another story."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

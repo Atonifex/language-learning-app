@@ -1,0 +1,310 @@
+{
+  "number": 3,
+  "name": "climax",
+  "title": "移山 · Moving the Mountain",
+  "chapters": [
+    {
+      "id": "school-ch08",
+      "number": 8,
+      "title": {
+        "zh": "塌方",
+        "en": "The Landslide"
+      },
+      "summary": "Dawn shows two hundred metres of road buried under red earth and boulders. Phone signal comes and goes. Shitou's fever hits 39.5 and the village clinic is out of children's medicine (bp_carry).",
+      "hook": "From the ridge, Ivan sees the road simply stop, swallowed by a slope of red mud and rocks the size of minibuses. The village head says nothing for a long time.",
+      "cliffhanger": "The county finally gets through: there are slides all over the county. Machinery can reach Wuping in five days, maybe more.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "xingkui",
+          "laidejilaibuji"
+        ],
+        "vocab": [
+          "塌方",
+          "石头",
+          "信号",
+          "发烧",
+          "退烧药",
+          "卫生院"
+        ],
+        "canDo": [
+          "Report a situation clearly by phone",
+          "Weigh two risky options out loud"
+        ],
+        "culture": [
+          "Township clinics (卫生院) and rural healthcare"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The buried road; the village head on a crackling phone; Grandma Yang holding Shitou; the choice to carry him or relay medicine.",
+          "characters": [
+            "cunzhang",
+            "long_fei",
+            "yang_apo",
+            "shitou"
+          ],
+          "targetPatterns": [
+            "xingkui",
+            "laidejilaibuji"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "给县里打电话，说清楚塌方的情况和孩子发烧的事。",
+            "en": "Call the county and clearly explain the landslide and the sick child."
+          },
+          "modelAnswers": [
+            "您好，我们是雾坪村。路塌了大概两百米，有个八岁的孩子发高烧，三十九度五。",
+            "幸亏没人受伤，但是车出不去，孩子需要退烧药。"
+          ],
+          "targetPattern": "xingkui"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "县里说：“到处都塌方了。机器五天以后才能来。”",
+              "en": "The county says: 'Slides everywhere. Machinery in five days at the earliest.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-ch09",
+      "number": 9,
+      "title": {
+        "zh": "愚公移山",
+        "en": "The Foolish Old Man"
+      },
+      "summary": "Ivan tells the kids the story of Yugong to keep them calm, and that night they retell it to their parents. At the village meeting on the lusheng ground, people argue: wait for the county or dig? Ivan has to speak (bp_meeting).",
+      "hook": "In class, Shitou, still pale, raises his hand: '老师，我们能不能像愚公那样，把山挖走？' Twenty-two kids turn to look at Ivan.",
+      "cliffhanger": "The village head clears his throat: 'Tomorrow, six o'clock. Every family sends one person. 就这么定了.' Grandma Yang: 'And the old ones cook.'",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "buguandou",
+          "liandouye"
+        ],
+        "vocab": [
+          "开会",
+          "意见",
+          "同意",
+          "反对",
+          "一起",
+          "坚持"
+        ],
+        "canDo": [
+          "Retell a story to children",
+          "Make a short persuasive speech at a meeting"
+        ],
+        "culture": [
+          "Village meetings and the role of elders",
+          "愚公移山 as a cultural touchstone for perseverance"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Primer Tale 愚公移山 in the classroom. Evening meeting on the lusheng ground under a bare bulb: elders, young men, mothers; Long Fei's livestream idea; Ivan's speech.",
+          "characters": [
+            "cunzhang",
+            "long_fei",
+            "yang_apo",
+            "wu_laoshi",
+            "shitou"
+          ],
+          "targetPatterns": [
+            "buguandou",
+            "liandouye"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "在村民大会上说几句，说服大家一起挖路。",
+            "en": "Speak at the village meeting and persuade everyone to dig the road together."
+          },
+          "modelAnswers": [
+            "不管等五天还是十天，石头的药都等不了。我们一起挖，连孩子都能帮忙送水。",
+            "愚公一家能挖山，我们一个寨子，挖两百米路，没问题！"
+          ],
+          "targetPattern": "buguandou"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_yugong"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "村长说：“明天六点，每家出一个人。”杨阿婆说：“老的做饭。”",
+              "en": "The village head: 'Tomorrow, six, one person per family.' Grandma Yang: 'And the old ones cook.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-ch10",
+      "number": 10,
+      "title": {
+        "zh": "挖路",
+        "en": "Digging"
+      },
+      "summary": "Sixty villagers with hoes, shovels and baskets attack the slide. The village head gives Ivan a team of young men; Teacher Wu organises the kids to carry water and tea; Long Fei streams it all. Then a crack opens on the slope above.",
+      "hook": "6 a.m., mist, sixty people in a line. The village head hands Ivan a shovel and points at five young men: '这几个，归你管。'",
+      "cliffhanger": "A rock bounces down the slope, then a trickle of mud. A dark crack is spreading above Ivan's team. Somebody screams: '上面！'",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "debu",
+          "zhiyaojiu"
+        ],
+        "vocab": [
+          "锄头",
+          "铁锹",
+          "箩筐",
+          "小心",
+          "轮流",
+          "休息"
+        ],
+        "canDo": [
+          "Give clear instructions to a team",
+          "Warn people of danger quickly"
+        ],
+        "culture": [
+          "Collective village labour; the old cooking for the young"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The slide face. Ivan organising his team (who digs, who carries, rotating breaks), kids with kettles, Long Fei's stream going viral in the county.",
+          "characters": [
+            "cunzhang",
+            "long_fei",
+            "wu_laoshi",
+            "yang_apo"
+          ],
+          "targetPatterns": [
+            "debu",
+            "zhiyaojiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "给你的小组分工：谁挖，谁搬，什么时候休息。",
+            "en": "Organise your team: who digs, who carries, when to rest."
+          },
+          "modelAnswers": [
+            "你们两个挖，三个搬，半个小时换一次。只要累了，就喊一声休息。",
+            "大家注意上面，听到石头的声音就往后跑。"
+          ],
+          "targetPattern": "zhiyaojiu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "一块石头滚了下来。上面的裂缝越来越大。有人大喊：“上面！”",
+              "en": "A rock tumbles down. The crack above is widening. Someone screams: 'Above you!'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-ch11",
+      "number": 11,
+      "title": {
+        "zh": "路通了",
+        "en": "The Road Opens"
+      },
+      "summary": "Ivan gets his team clear just before a slab of mud slides. On the third day only one boulder remains, too big to move, until headlights appear on the far side: a county crew, alerted by Long Fei's livestream, digging toward them.",
+      "hook": "Ivan's team scrambles back as a slab of mud crashes where they stood. In the silence, the village head grips his shoulder and says only: '好。'",
+      "cliffhanger": "The last boulder rolls aside. Through the gap, the county crew's headlights. Shitou is the first to run across. The road is open.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "xingkui",
+          "haoburongyi"
+        ],
+        "vocab": [
+          "石头",
+          "推",
+          "一二三",
+          "通了",
+          "挖掘机",
+          "欢呼"
+        ],
+        "canDo": [
+          "Coordinate a group effort with counting and commands",
+          "Express relief and joy"
+        ],
+        "culture": [
+          "Calling the rhythm of collective work (一、二、三！加油！)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Three days compressed: blisters, rain clearing, Grandma Yang's rice balls. The boulder; the headlights; meeting in the middle.",
+          "characters": [
+            "cunzhang",
+            "long_fei",
+            "shitou",
+            "yang_apo"
+          ],
+          "targetPatterns": [
+            "xingkui",
+            "haoburongyi"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "最后一块大石头，喊口令让大家一起推。",
+            "en": "The last boulder: call out the count so everyone pushes together."
+          },
+          "modelAnswers": [
+            "大家准备！听我的：一、二、三，推！",
+            "好不容易到最后一块了！一起来，加油！"
+          ],
+          "targetPattern": "haoburongyi"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "最后一块石头滚开了。小石头第一个跑了过去。路通了。",
+              "en": "The last boulder rolls away. Shitou is first across. The road is open."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

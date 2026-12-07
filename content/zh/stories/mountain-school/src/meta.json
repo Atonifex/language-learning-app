@@ -1,0 +1,314 @@
+{
+  "meta": {
+    "slug": "mountain-school",
+    "lang": "zh",
+    "title": {
+      "zh": "山里的学校",
+      "en": "The Mountain School"
+    },
+    "tagline": "Twenty-three kids, one teacher, one road down the mountain, and then the mountain takes the road. Ivan has to talk a whole village into moving it.",
+    "level": "B1",
+    "levelMax": "B1+",
+    "themes": [
+      "rural life",
+      "culture",
+      "purpose",
+      "community",
+      "teaching"
+    ],
+    "status": "skeleton",
+    "contentRules": "Miao culture is shown with specificity and respect (customs, songs, silver, food) and never as a costume show. Rural poverty and left-behind children are portrayed at human scale, with dignity, not pity. No politics."
+  },
+  "setting": {
+    "place": "Wuping (雾坪村), a fictional Miao village in the mountains of Qiandongnan, Guizhou; the county town below; the single mountain road between them",
+    "time": "Late August to early October, present day: the end of the rainy season, rice harvest and the 吃新节 'tasting the new rice' festival",
+    "description": "Wooden stilt houses climb a mountainside above terraced rice paddies where carp swim between the stalks. The village school has twenty-three children in four grades and one teacher. The only road is a 30-kilometre ribbon of concrete with seventy-two bends, built partly by the villagers' own hands. Ivan arrives as a six-week volunteer at the start of the autumn term."
+  },
+  "cast": [
+    {
+      "id": "cunzhang",
+      "name": "龙村长",
+      "nameEn": "Village Head Long (Long Guoping)",
+      "age": 56,
+      "role": "Village head of Wuping",
+      "bio": "Has led the village for twelve years. As a young man he helped carve the road up the mountain by hand in 2005, and he knows every stone of it. Proud of the school, worried about young people leaving.",
+      "personality": "Gruff, proud, practical, slow to trust outsiders, unshakeable in a crisis.",
+      "speechStyle": "Heavy Guizhou Mandarin, slow and loud like he's speaking across a field: '要得' (OK), '搞哪样' (what are you doing), '晓得了' (got it), '莫得事' (no problem). Ends decisions with '就这么定了'. Clears his throat before every speech.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "gruff, deliberate",
+        "rate": 0.9
+      },
+      "accentFeatures": [
+        "Guizhou Mandarin: n/l merger (男 → 蓝)",
+        "no retroflex (是 → sì, 吃 → cī)",
+        "-in/-ing merger",
+        "'要得', '搞哪样', '莫得'"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 35
+      },
+      "relationshipArc": "Treats Ivan as a polite guest who won't last; during the landslide he hands Ivan a team to lead, and at the end calls him '我们寨子的人'.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao man, 56, stocky, sun-darkened face, deep forehead lines, short grey hair, faded navy work jacket over a white vest, rubber boots caked in red mud, hand-rolled cigarette behind his ear, standing on a stone path with terraced fields behind"
+    },
+    {
+      "id": "wu_laoshi",
+      "name": "吴老师",
+      "nameEn": "Teacher Wu (Wu Meiling)",
+      "age": 41,
+      "role": "The school's only full-time teacher",
+      "bio": "Grew up in the next village, went to teacher's college in Kaili and came back. For nine years she has taught every subject to twenty-three children across four grades. Tired, funny and fierce about her students' futures.",
+      "personality": "Warm, strict, tireless, hides worry behind jokes.",
+      "speechStyle": "Clear teacher's Mandarin with a soft southwestern lilt. Asks questions back instead of giving answers ('你说呢？'), praises with '对头！' (spot on), and says '慢慢来，不急' to children and '赶紧的' to adults.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "warm, brisk",
+        "rate": 1.0
+      },
+      "accentFeatures": [
+        "southwestern Mandarin lilt",
+        "'对头' for 'correct'",
+        "light n/l merger"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 45
+      },
+      "companionSkill": "family",
+      "relationshipArc": "Wary of 'volunteers who come for photos'; when Ivan pushes the kids too hard she corrects him, and by the end trusts him with her class.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao woman, 41, hair in a practical low bun, thin gold-rimmed glasses, chalk dust on a dark green cardigan, embroidered Miao-pattern cuffs, holding a stack of exercise books in a small classroom with a hand-drawn map of China on the wall"
+    },
+    {
+      "id": "long_fei",
+      "name": "龙飞",
+      "nameEn": "Long Fei",
+      "age": 27,
+      "role": "Village head's son; minibus driver and livestream seller",
+      "bio": "Spent six years on a Shenzhen electronics assembly line, then came home and started selling the village's rice, honey and sour-soup base through livestreams. Drives the only minibus up the mountain. The road is his lifeline.",
+      "personality": "Upbeat, hustling, funny, impatient with old ways but loves home.",
+      "speechStyle": "Fast, mixing Guizhou dialect with Shenzhen-factory and livestream slang: '家人们', '上链接', '冲冲冲', '老铁', '搞快点' (hurry). Talks to his phone camera as much as to people.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "energetic",
+        "rate": 1.12
+      },
+      "accentFeatures": [
+        "Guizhou flavour: '搞快点', '要得'",
+        "livestream sales slang"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 50
+      },
+      "companionSkill": "male_banter",
+      "relationshipArc": "Ivan's guy from the first bend of the road; the landslide threatens his business and his father's pride, and together they turn the road-clearing into a livestream the whole county watches.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao man, 27, lean, spiky dyed-brown hair, bright red windbreaker, phone on a selfie stick, cheap sunglasses pushed up on his head, leaning on a dusty white minibus with a cracked windscreen"
+    },
+    {
+      "id": "yang_apo",
+      "name": "杨阿婆",
+      "nameEn": "Grandma Yang",
+      "age": 74,
+      "role": "Village elder, embroiderer and singer",
+      "bio": "The best singer and embroiderer in the village; leads the women's songs at every welcome and festival. Raised her grandson Shitou since his parents went to work in Zhejiang. Speaks Miao first, Mandarin with effort.",
+      "personality": "Mischievous, wise, proud, quick to laugh.",
+      "speechStyle": "Short, simple Mandarin sentences with a strong accent and Miao words mixed in; repeats key words ('喝，喝！'), laughs mid-sentence, sings when she runs out of Mandarin. Reads the weather from the mountains.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoruiNeural",
+        "style": "lively, elderly",
+        "rate": 0.85
+      },
+      "accentFeatures": [
+        "strong local accent: n/l merger, no retroflex, flat tones",
+        "Miao words mixed in",
+        "very simple Mandarin grammar"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 40
+      },
+      "companionSkill": "accent_rhythm",
+      "relationshipArc": "The 'listening boss' of the story: she tests Ivan with songs at the gate, warns of the rain, and feeds the whole road crew.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao grandmother, 74, small and wiry, hair in a high top-knot wrapped with a dark cloth and a silver comb, heavy silver neck rings, indigo-dyed jacket with bright embroidered sleeves, holding a buffalo-horn cup of rice wine, wide laughing smile"
+    },
+    {
+      "id": "aduo",
+      "name": "阿朵",
+      "nameEn": "Aduo",
+      "age": 10,
+      "role": "A curious fourth-grader",
+      "bio": "The sharpest kid in school. Her father works at a factory in Dongguan and calls on Sundays when he can. She has never seen the sea and has a hundred questions about everything.",
+      "personality": "Curious, brave, stubborn, sensitive about her father.",
+      "speechStyle": "Rapid-fire questions, one after another: '为什么？', '那……那外国也有山吗？', '你骗人！'. Clear child's Mandarin with a light local accent. Corrects Ivan's tones without mercy.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoyiNeural",
+        "style": "childlike, bright",
+        "rate": 1.1
+      },
+      "accentFeatures": [
+        "light local accent: n/l merger"
+      ],
+      "meter": {
+        "kind": "affection",
+        "start": 50
+      },
+      "relationshipArc": "Starts by interrogating the foreigner, becomes his toughest student and best defender, and finally gets her father home.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao girl, 10, two braids with red hair ties, big curious eyes, a slightly too-big blue school tracksuit, a red scarf, holding a pencil and a notebook full of questions"
+    },
+    {
+      "id": "shitou",
+      "name": "小石头",
+      "nameEn": "Little Stone (Yang Shitou)",
+      "age": 8,
+      "role": "Grandma Yang's grandson, a mischievous second-grader",
+      "bio": "Lives with his grandmother; his parents work in Zhejiang. Skips class to catch fish in the rice paddies, climbs everything, and is secretly the kindest kid in school.",
+      "personality": "Mischievous, energetic, shy about feelings.",
+      "speechStyle": "Short, loud, mostly dialect: '莫得！' (no!), '我晓得！' (I know!), '好耍' (fun). Mumbles when embarrassed. Laughs at Ivan's accent and imitates it.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "childlike, cheeky",
+        "rate": 1.15
+      },
+      "accentFeatures": [
+        "strong local dialect: 莫得, 晓得, 好耍",
+        "n/l merger"
+      ],
+      "meter": {
+        "kind": "affection",
+        "start": 40
+      },
+      "relationshipArc": "The kid who tests every rule; his fever during the landslide makes the road a matter of life and health, not just convenience.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao boy, 8, buzz cut, scraped knees, muddy shorts and a faded cartoon T-shirt, barefoot in a rice paddy holding up a small wriggling carp, gap-toothed grin"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "debu",
+      "laidejilaibuji",
+      "zhiyoucai",
+      "zhiyaojiu",
+      "liandouye",
+      "budebu",
+      "haoburongyi",
+      "xingkui",
+      "buguandou",
+      "yueyue"
+    ],
+    "vocabDomains": [
+      "farming and rice (稻田, 收割, 插秧, 鱼, 鸭, 梯田)",
+      "weather and disaster (暴雨, 塌方, 落石, 泥石流, 雨季)",
+      "teaching and explaining (上课, 作业, 举手, 解释, 例子)",
+      "tools and work (锄头, 铁锹, 箩筐, 绳子, 挖)",
+      "toasts and songs (敬酒, 唱歌, 干杯, 祝福)",
+      "village life (寨子, 吊脚楼, 赶场, 村民大会)"
+    ],
+    "registerGoals": [
+      "Explaining simply to children (short sentences, examples, checking understanding)",
+      "Respectful speech to elders and the village head",
+      "Listening to accented rural Mandarin (n/l, no retroflex, -in/-ing)",
+      "Clear instructions for group work and safety",
+      "Simple, heartfelt toasts"
+    ],
+    "cultureNotes": [
+      "拦门酒: Miao women block the village gate and offer rice wine in buffalo horns; a guest who takes the horn in his hands is expected to drain it",
+      "吃新节: offering the first new rice to ancestors; lusheng (芦笙) music and dancing",
+      "长桌宴: the long-table feast, with toast songs (敬酒歌)",
+      "Rice-fish-duck farming (稻鱼鸭) in Qiandongnan's terraces",
+      "Silver ornaments and embroidery as family heritage",
+      "Left-behind children (留守儿童) raised by grandparents while parents work in coastal cities",
+      "Market days (赶场) in southwestern China"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_horn",
+      "chapterId": "school-ch02",
+      "description": "At the gate, Grandma Yang holds a horn of rice wine to Ivan's lips. Take the horn in his hands (must drain it: big laugh, Grandma warmth up, a wobbly first evening) or keep his hands behind his back and sip (village head respect up for knowing the custom)."
+    },
+    {
+      "id": "bp_carry",
+      "chapterId": "school-ch08",
+      "description": "Shitou's fever is rising and the road is buried. Carry him on foot across the slide path to the township clinic with Long Fei (risky, Grandma Yang's warmth way up) or set up a relay to bring medicine over the slide (safer, slower; village head respect up). Converges: Shitou recovers either way, but it shapes who stands with Ivan at the meeting."
+    },
+    {
+      "id": "bp_meeting",
+      "chapterId": "school-ch09",
+      "description": "At the village meeting: argue to clear the road themselves now, back the elders who want to wait for county machinery, or back Long Fei's plan to livestream the slide for help. Converges into the road-clearing, but sets who leads which team and whether the county arrives a day early."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_yugong",
+      "title": {
+        "zh": "愚公移山",
+        "en": "The Foolish Old Man Moves the Mountains"
+      },
+      "source": "《列子·汤问》 (Warring States period)",
+      "parallel": "With machinery days away, the village argues that clearing the slide by hand is impossible. Ivan tells the kids the story of Yugong, the kids retell it to their parents, and the village head turns it into the rallying cry for the road.",
+      "lines": [
+        {
+          "zh": "很久很久以前，有一个老人，叫愚公。他家门前有两座大山。",
+          "en": "Long, long ago there was an old man called Yugong. In front of his house stood two great mountains."
+        },
+        {
+          "zh": "出门要绕很远的路，愚公说：“我们把山挖走吧！”",
+          "en": "Going anywhere meant a long detour, so Yugong said: 'Let's dig the mountains away!'"
+        },
+        {
+          "zh": "有人笑他：“你都九十岁了，连山上的一棵草都挖不动！”",
+          "en": "Someone laughed at him: 'You're ninety! You can't even dig up a blade of grass on that mountain!'"
+        },
+        {
+          "zh": "愚公说：“我死了，有儿子；儿子死了，有孙子。山不会长高，总有一天能挖完。”",
+          "en": "Yugong said: 'When I die, my sons will dig; when they die, my grandsons. The mountain won't grow. One day it will be gone.'"
+        },
+        {
+          "zh": "天帝被他感动了，派人把两座山背走了。",
+          "en": "The Emperor of Heaven was so moved that he sent giants to carry the two mountains away."
+        }
+      ],
+      "chengyu": [
+        "愚公移山",
+        "持之以恒"
+      ]
+    },
+    {
+      "id": "tale_seedlings",
+      "title": {
+        "zh": "揠苗助长",
+        "en": "Pulling Up the Seedlings to Help Them Grow"
+      },
+      "source": "《孟子·公孙丑上》 (Warring States period): a farmer from Song",
+      "parallel": "Ivan drills the kids too hard for a county speech contest and Aduo breaks down; Teacher Wu tells him the story of the farmer who pulled up his rice to make it grow faster.",
+      "lines": [],
+      "chengyu": [
+        "揠苗助长",
+        "欲速则不达"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Village Life Pack (farming, weather, teaching kids, toasts, organising work)",
+    "postcard": "Wuping at dawn: stilt houses above terraces, kids waving from the newly cleared road",
+    "companionUnlock": "long_fei"
+  }
+}

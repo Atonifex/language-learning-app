@@ -1,0 +1,1405 @@
+{
+  "meta": {
+    "slug": "mountain-school",
+    "lang": "zh",
+    "title": {
+      "zh": "山里的学校",
+      "en": "The Mountain School"
+    },
+    "tagline": "Twenty-three kids, one teacher, one road down the mountain, and then the mountain takes the road. Ivan has to talk a whole village into moving it.",
+    "level": "B1",
+    "levelMax": "B1+",
+    "themes": [
+      "rural life",
+      "culture",
+      "purpose",
+      "community",
+      "teaching"
+    ],
+    "status": "skeleton",
+    "contentRules": "Miao culture is shown with specificity and respect (customs, songs, silver, food) and never as a costume show. Rural poverty and left-behind children are portrayed at human scale, with dignity, not pity. No politics."
+  },
+  "setting": {
+    "place": "Wuping (雾坪村), a fictional Miao village in the mountains of Qiandongnan, Guizhou; the county town below; the single mountain road between them",
+    "time": "Late August to early October, present day: the end of the rainy season, rice harvest and the 吃新节 'tasting the new rice' festival",
+    "description": "Wooden stilt houses climb a mountainside above terraced rice paddies where carp swim between the stalks. The village school has twenty-three children in four grades and one teacher. The only road is a 30-kilometre ribbon of concrete with seventy-two bends, built partly by the villagers' own hands. Ivan arrives as a six-week volunteer at the start of the autumn term."
+  },
+  "cast": [
+    {
+      "id": "cunzhang",
+      "name": "龙村长",
+      "nameEn": "Village Head Long (Long Guoping)",
+      "age": 56,
+      "role": "Village head of Wuping",
+      "bio": "Has led the village for twelve years. As a young man he helped carve the road up the mountain by hand in 2005, and he knows every stone of it. Proud of the school, worried about young people leaving.",
+      "personality": "Gruff, proud, practical, slow to trust outsiders, unshakeable in a crisis.",
+      "speechStyle": "Heavy Guizhou Mandarin, slow and loud like he's speaking across a field: '要得' (OK), '搞哪样' (what are you doing), '晓得了' (got it), '莫得事' (no problem). Ends decisions with '就这么定了'. Clears his throat before every speech.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "gruff, deliberate",
+        "rate": 0.9
+      },
+      "accentFeatures": [
+        "Guizhou Mandarin: n/l merger (男 → 蓝)",
+        "no retroflex (是 → sì, 吃 → cī)",
+        "-in/-ing merger",
+        "'要得', '搞哪样', '莫得'"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 35
+      },
+      "relationshipArc": "Treats Ivan as a polite guest who won't last; during the landslide he hands Ivan a team to lead, and at the end calls him '我们寨子的人'.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao man, 56, stocky, sun-darkened face, deep forehead lines, short grey hair, faded navy work jacket over a white vest, rubber boots caked in red mud, hand-rolled cigarette behind his ear, standing on a stone path with terraced fields behind"
+    },
+    {
+      "id": "wu_laoshi",
+      "name": "吴老师",
+      "nameEn": "Teacher Wu (Wu Meiling)",
+      "age": 41,
+      "role": "The school's only full-time teacher",
+      "bio": "Grew up in the next village, went to teacher's college in Kaili and came back. For nine years she has taught every subject to twenty-three children across four grades. Tired, funny and fierce about her students' futures.",
+      "personality": "Warm, strict, tireless, hides worry behind jokes.",
+      "speechStyle": "Clear teacher's Mandarin with a soft southwestern lilt. Asks questions back instead of giving answers ('你说呢？'), praises with '对头！' (spot on), and says '慢慢来，不急' to children and '赶紧的' to adults.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "warm, brisk",
+        "rate": 1
+      },
+      "accentFeatures": [
+        "southwestern Mandarin lilt",
+        "'对头' for 'correct'",
+        "light n/l merger"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 45
+      },
+      "companionSkill": "family",
+      "relationshipArc": "Wary of 'volunteers who come for photos'; when Ivan pushes the kids too hard she corrects him, and by the end trusts him with her class.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao woman, 41, hair in a practical low bun, thin gold-rimmed glasses, chalk dust on a dark green cardigan, embroidered Miao-pattern cuffs, holding a stack of exercise books in a small classroom with a hand-drawn map of China on the wall"
+    },
+    {
+      "id": "long_fei",
+      "name": "龙飞",
+      "nameEn": "Long Fei",
+      "age": 27,
+      "role": "Village head's son; minibus driver and livestream seller",
+      "bio": "Spent six years on a Shenzhen electronics assembly line, then came home and started selling the village's rice, honey and sour-soup base through livestreams. Drives the only minibus up the mountain. The road is his lifeline.",
+      "personality": "Upbeat, hustling, funny, impatient with old ways but loves home.",
+      "speechStyle": "Fast, mixing Guizhou dialect with Shenzhen-factory and livestream slang: '家人们', '上链接', '冲冲冲', '老铁', '搞快点' (hurry). Talks to his phone camera as much as to people.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "energetic",
+        "rate": 1.12
+      },
+      "accentFeatures": [
+        "Guizhou flavour: '搞快点', '要得'",
+        "livestream sales slang"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 50
+      },
+      "companionSkill": "male_banter",
+      "relationshipArc": "Ivan's guy from the first bend of the road; the landslide threatens his business and his father's pride, and together they turn the road-clearing into a livestream the whole county watches.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao man, 27, lean, spiky dyed-brown hair, bright red windbreaker, phone on a selfie stick, cheap sunglasses pushed up on his head, leaning on a dusty white minibus with a cracked windscreen"
+    },
+    {
+      "id": "yang_apo",
+      "name": "杨阿婆",
+      "nameEn": "Grandma Yang",
+      "age": 74,
+      "role": "Village elder, embroiderer and singer",
+      "bio": "The best singer and embroiderer in the village; leads the women's songs at every welcome and festival. Raised her grandson Shitou since his parents went to work in Zhejiang. Speaks Miao first, Mandarin with effort.",
+      "personality": "Mischievous, wise, proud, quick to laugh.",
+      "speechStyle": "Short, simple Mandarin sentences with a strong accent and Miao words mixed in; repeats key words ('喝，喝！'), laughs mid-sentence, sings when she runs out of Mandarin. Reads the weather from the mountains.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoruiNeural",
+        "style": "lively, elderly",
+        "rate": 0.85
+      },
+      "accentFeatures": [
+        "strong local accent: n/l merger, no retroflex, flat tones",
+        "Miao words mixed in",
+        "very simple Mandarin grammar"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 40
+      },
+      "companionSkill": "accent_rhythm",
+      "relationshipArc": "The 'listening boss' of the story: she tests Ivan with songs at the gate, warns of the rain, and feeds the whole road crew.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao grandmother, 74, small and wiry, hair in a high top-knot wrapped with a dark cloth and a silver comb, heavy silver neck rings, indigo-dyed jacket with bright embroidered sleeves, holding a buffalo-horn cup of rice wine, wide laughing smile"
+    },
+    {
+      "id": "aduo",
+      "name": "阿朵",
+      "nameEn": "Aduo",
+      "age": 10,
+      "role": "A curious fourth-grader",
+      "bio": "The sharpest kid in school. Her father works at a factory in Dongguan and calls on Sundays when he can. She has never seen the sea and has a hundred questions about everything.",
+      "personality": "Curious, brave, stubborn, sensitive about her father.",
+      "speechStyle": "Rapid-fire questions, one after another: '为什么？', '那……那外国也有山吗？', '你骗人！'. Clear child's Mandarin with a light local accent. Corrects Ivan's tones without mercy.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoyiNeural",
+        "style": "childlike, bright",
+        "rate": 1.1
+      },
+      "accentFeatures": [
+        "light local accent: n/l merger"
+      ],
+      "meter": {
+        "kind": "affection",
+        "start": 50
+      },
+      "relationshipArc": "Starts by interrogating the foreigner, becomes his toughest student and best defender, and finally gets her father home.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao girl, 10, two braids with red hair ties, big curious eyes, a slightly too-big blue school tracksuit, a red scarf, holding a pencil and a notebook full of questions"
+    },
+    {
+      "id": "shitou",
+      "name": "小石头",
+      "nameEn": "Little Stone (Yang Shitou)",
+      "age": 8,
+      "role": "Grandma Yang's grandson, a mischievous second-grader",
+      "bio": "Lives with his grandmother; his parents work in Zhejiang. Skips class to catch fish in the rice paddies, climbs everything, and is secretly the kindest kid in school.",
+      "personality": "Mischievous, energetic, shy about feelings.",
+      "speechStyle": "Short, loud, mostly dialect: '莫得！' (no!), '我晓得！' (I know!), '好耍' (fun). Mumbles when embarrassed. Laughs at Ivan's accent and imitates it.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "childlike, cheeky",
+        "rate": 1.15
+      },
+      "accentFeatures": [
+        "strong local dialect: 莫得, 晓得, 好耍",
+        "n/l merger"
+      ],
+      "meter": {
+        "kind": "affection",
+        "start": 40
+      },
+      "relationshipArc": "The kid who tests every rule; his fever during the landslide makes the road a matter of life and health, not just convenience.",
+      "isRomanceable": false,
+      "portraitPrompt": "Miao boy, 8, buzz cut, scraped knees, muddy shorts and a faded cartoon T-shirt, barefoot in a rice paddy holding up a small wriggling carp, gap-toothed grin"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "debu",
+      "laidejilaibuji",
+      "zhiyoucai",
+      "zhiyaojiu",
+      "liandouye",
+      "budebu",
+      "haoburongyi",
+      "xingkui",
+      "buguandou",
+      "yueyue"
+    ],
+    "vocabDomains": [
+      "farming and rice (稻田, 收割, 插秧, 鱼, 鸭, 梯田)",
+      "weather and disaster (暴雨, 塌方, 落石, 泥石流, 雨季)",
+      "teaching and explaining (上课, 作业, 举手, 解释, 例子)",
+      "tools and work (锄头, 铁锹, 箩筐, 绳子, 挖)",
+      "toasts and songs (敬酒, 唱歌, 干杯, 祝福)",
+      "village life (寨子, 吊脚楼, 赶场, 村民大会)"
+    ],
+    "registerGoals": [
+      "Explaining simply to children (short sentences, examples, checking understanding)",
+      "Respectful speech to elders and the village head",
+      "Listening to accented rural Mandarin (n/l, no retroflex, -in/-ing)",
+      "Clear instructions for group work and safety",
+      "Simple, heartfelt toasts"
+    ],
+    "cultureNotes": [
+      "拦门酒: Miao women block the village gate and offer rice wine in buffalo horns; a guest who takes the horn in his hands is expected to drain it",
+      "吃新节: offering the first new rice to ancestors; lusheng (芦笙) music and dancing",
+      "长桌宴: the long-table feast, with toast songs (敬酒歌)",
+      "Rice-fish-duck farming (稻鱼鸭) in Qiandongnan's terraces",
+      "Silver ornaments and embroidery as family heritage",
+      "Left-behind children (留守儿童) raised by grandparents while parents work in coastal cities",
+      "Market days (赶场) in southwestern China"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_horn",
+      "chapterId": "school-ch02",
+      "description": "At the gate, Grandma Yang holds a horn of rice wine to Ivan's lips. Take the horn in his hands (must drain it: big laugh, Grandma warmth up, a wobbly first evening) or keep his hands behind his back and sip (village head respect up for knowing the custom)."
+    },
+    {
+      "id": "bp_carry",
+      "chapterId": "school-ch08",
+      "description": "Shitou's fever is rising and the road is buried. Carry him on foot across the slide path to the township clinic with Long Fei (risky, Grandma Yang's warmth way up) or set up a relay to bring medicine over the slide (safer, slower; village head respect up). Converges: Shitou recovers either way, but it shapes who stands with Ivan at the meeting."
+    },
+    {
+      "id": "bp_meeting",
+      "chapterId": "school-ch09",
+      "description": "At the village meeting: argue to clear the road themselves now, back the elders who want to wait for county machinery, or back Long Fei's plan to livestream the slide for help. Converges into the road-clearing, but sets who leads which team and whether the county arrives a day early."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_yugong",
+      "title": {
+        "zh": "愚公移山",
+        "en": "The Foolish Old Man Moves the Mountains"
+      },
+      "source": "《列子·汤问》 (Warring States period)",
+      "parallel": "With machinery days away, the village argues that clearing the slide by hand is impossible. Ivan tells the kids the story of Yugong, the kids retell it to their parents, and the village head turns it into the rallying cry for the road.",
+      "lines": [
+        {
+          "zh": "很久很久以前，有一个老人，叫愚公。他家门前有两座大山。",
+          "en": "Long, long ago there was an old man called Yugong. In front of his house stood two great mountains."
+        },
+        {
+          "zh": "出门要绕很远的路，愚公说：“我们把山挖走吧！”",
+          "en": "Going anywhere meant a long detour, so Yugong said: 'Let's dig the mountains away!'"
+        },
+        {
+          "zh": "有人笑他：“你都九十岁了，连山上的一棵草都挖不动！”",
+          "en": "Someone laughed at him: 'You're ninety! You can't even dig up a blade of grass on that mountain!'"
+        },
+        {
+          "zh": "愚公说：“我死了，有儿子；儿子死了，有孙子。山不会长高，总有一天能挖完。”",
+          "en": "Yugong said: 'When I die, my sons will dig; when they die, my grandsons. The mountain won't grow. One day it will be gone.'"
+        },
+        {
+          "zh": "天帝被他感动了，派人把两座山背走了。",
+          "en": "The Emperor of Heaven was so moved that he sent giants to carry the two mountains away."
+        }
+      ],
+      "chengyu": [
+        "愚公移山",
+        "持之以恒"
+      ]
+    },
+    {
+      "id": "tale_seedlings",
+      "title": {
+        "zh": "揠苗助长",
+        "en": "Pulling Up the Seedlings to Help Them Grow"
+      },
+      "source": "《孟子·公孙丑上》 (Warring States period): a farmer from Song",
+      "parallel": "Ivan drills the kids too hard for a county speech contest and Aduo breaks down; Teacher Wu tells him the story of the farmer who pulled up his rice to make it grow faster.",
+      "lines": [],
+      "chengyu": [
+        "揠苗助长",
+        "欲速则不达"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Village Life Pack (farming, weather, teaching kids, toasts, organising work)",
+    "postcard": "Wuping at dawn: stilt houses above terraces, kids waving from the newly cleared road",
+    "companionUnlock": "long_fei"
+  },
+  "acts": [
+    {
+      "number": 1,
+      "name": "exposition",
+      "title": "进山 · Into the Mountains",
+      "chapters": [
+        {
+          "id": "school-ch01",
+          "number": 1,
+          "title": {
+            "zh": "七十二道弯",
+            "en": "Seventy-Two Bends"
+          },
+          "summary": "Ivan takes the bus to the county town, then squeezes into Long Fei's minibus with sacks of fertiliser, two chickens and a grandmother for the climb up the mountain. Long Fei livestreams the whole ride and makes Ivan say hello to his 'family'.",
+          "hook": "Long Fei swings the minibus around a hairpin bend one-handed, phone in the other: '家人们！今天车上有个老外！来，跟家人们打个招呼！' Ivan is on the edge of carsick.",
+          "cliffhanger": "At the top of the last bend the road is blocked: a row of women in shining silver, singing, holding buffalo horns of rice wine.",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "yueyue",
+              "zhiyaojiu"
+            ],
+            "vocab": [
+              "山路",
+              "弯",
+              "晕车",
+              "落石",
+              "寨子",
+              "直播"
+            ],
+            "canDo": [
+              "Greet an online audience casually",
+              "Say he feels unwell and ask to stop"
+            ],
+            "culture": [
+              "Mountain roads and 注意落石 signs",
+              "Livestream selling (直播带货) in rural China"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The minibus grinding up seventy-two bends, terraces falling away below, 注意落石 signs, Long Fei's livestream patter. Ivan glimpses the village through mist.",
+              "characters": [
+                "long_fei"
+              ],
+              "targetPatterns": [
+                "yueyue",
+                "zhiyaojiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "你晕车了。跟龙飞说，请他开慢点或者停一下。",
+                "en": "You're carsick. Ask Long Fei to slow down or stop for a moment."
+              },
+              "modelAnswers": [
+                "龙飞，兄弟，能不能开慢点？我有点晕。",
+                "越往上开我越晕，停一下行吗？我下去透透气。"
+              ],
+              "targetPattern": "yueyue",
+              "character": "long_fei"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "最后一个弯上，一排穿银饰的女人拦住了路，手里端着牛角酒。",
+                  "en": "On the last bend, a row of women in silver blocks the road, holding horns of rice wine."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch02",
+          "number": 2,
+          "title": {
+            "zh": "拦门酒",
+            "en": "Wine at the Gate"
+          },
+          "summary": "Women of the village sing and block the gate with buffalo-horn cups of rice wine. Grandma Yang holds a horn to Ivan's lips and the whole village watches what he does with his hands (bp_horn). Then he must answer their song.",
+          "hook": "Grandma Yang steps forward, silver ringing, and sings a line Ivan doesn't understand. Long Fei whispers: '手！别用手接！用手接就得喝完！'",
+          "cliffhanger": "The village head finally speaks: 'Tomorrow, school. Twenty-three children, one teacher. Now two. 就这么定了.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "buguandou",
+              "debu"
+            ],
+            "vocab": [
+              "拦门酒",
+              "牛角",
+              "银饰",
+              "唱歌",
+              "欢迎",
+              "客人"
+            ],
+            "canDo": [
+              "Respond politely to a welcome ritual",
+              "Thank hosts and say something in return"
+            ],
+            "culture": [
+              "拦门酒 and the hands-behind-the-back custom",
+              "Answering a welcome song; silver as family heritage"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The village gate, silver flashing, lusheng pipes. Grandma Yang's song; the horn; Ivan's choice; laughter. The village head watches without smiling.",
+              "characters": [
+                "yang_apo",
+                "cunzhang",
+                "long_fei"
+              ],
+              "targetPatterns": [
+                "buguandou",
+                "debu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "喝完酒，大家要你说两句。感谢大家的欢迎。",
+                "en": "After the wine, everyone wants a few words. Thank them for the welcome."
+              },
+              "modelAnswers": [
+                "谢谢大家！你们的酒太好喝了，不管多远，我都觉得值了。",
+                "我是来学习的，也是来帮忙的。请大家多多关照！"
+              ],
+              "targetPattern": "buguandou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "村长说：“明天上课。二十三个娃娃，一个老师。现在两个了。”",
+                  "en": "The village head: 'Tomorrow, school. Twenty-three kids, one teacher. Now two.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch03",
+          "number": 3,
+          "title": {
+            "zh": "一百个为什么",
+            "en": "A Hundred Questions"
+          },
+          "summary": "First day in the one-room school: four grades, twenty-three kids and Teacher Wu, who is not impressed by volunteers. Aduo fires questions at Ivan faster than he can answer, and Shitou's seat is empty.",
+          "hook": "Before Ivan says a word, Aduo's hand shoots up: '老师，外国也有山吗？你们吃米饭吗？你为什么鼻子那么高？'",
+          "cliffhanger": "Aduo, at the end of the day, quietly: 'Teacher, have you seen the sea? My dad works by the sea.' Then she runs off before he can answer.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "zhiyoucai",
+              "debu"
+            ],
+            "vocab": [
+              "上课",
+              "举手",
+              "年级",
+              "问题",
+              "解释",
+              "黑板"
+            ],
+            "canDo": [
+              "Answer children's questions simply",
+              "Explain a word using an example"
+            ],
+            "culture": [
+              "Multi-grade rural classrooms",
+              "Teacher's authority and how volunteers fit in"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The classroom: a hand-drawn map of China, a leaking corner, kids of different ages. Aduo's barrage; Teacher Wu watching with folded arms.",
+              "characters": [
+                "wu_laoshi",
+                "aduo"
+              ],
+              "targetPatterns": [
+                "zhiyoucai",
+                "debu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "阿朵问：“海是什么样的？”用简单的话给她解释。",
+                "en": "Aduo asks: 'What is the sea like?' Explain it in simple words."
+              },
+              "modelAnswers": [
+                "海就像一个特别特别大的湖，你看不到对面，水是咸的。",
+                "只有亲眼看到，你才知道它有多大。比我们的山还要大。"
+              ],
+              "targetPattern": "zhiyoucai",
+              "character": "aduo"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "阿朵小声说：“我爸爸在海边打工。”然后跑走了。",
+                  "en": "Aduo, quietly: 'My dad works by the sea.' Then she runs away."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "rising_action",
+      "title": "稻田和雨 · Rice and Rain",
+      "chapters": [
+        {
+          "id": "school-ch04",
+          "number": 4,
+          "title": {
+            "zh": "稻田里的鱼",
+            "en": "Fish in the Rice"
+          },
+          "summary": "Saturday harvest: Long Fei and the villagers drain the terraced paddies and catch the carp raised among the rice. Ivan finds Shitou, who skipped school all week to help, and learns rice-fish farming from an eight-year-old.",
+          "hook": "Shitou bursts out of the mud holding a flapping carp: '老师！你看！你会抓不？你肯定抓不到！'",
+          "cliffhanger": "Grandma Yang invites Ivan to the 吃新节 feast tomorrow, with a warning: 'Guests must sing.' Ivan can't sing in Chinese.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "liandouye",
+              "budebu"
+            ],
+            "vocab": [
+              "稻田",
+              "收割",
+              "鲤鱼",
+              "鸭子",
+              "梯田",
+              "泥"
+            ],
+            "canDo": [
+              "Understand and ask about farming steps",
+              "Talk to a child about skipping school without lecturing"
+            ],
+            "culture": [
+              "Rice-fish-duck farming (稻鱼鸭) in Qiandongnan",
+              "Children helping at harvest"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Golden terraces, mud to the knees, ducks scattering. Long Fei livestreams the fish; Shitou teaches Ivan to catch one.",
+              "characters": [
+                "shitou",
+                "long_fei",
+                "yang_apo"
+              ],
+              "targetPatterns": [
+                "liandouye",
+                "budebu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "问小石头为什么不来上学，语气要轻松。",
+                "en": "Ask Shitou why he hasn't come to school. Keep it light."
+              },
+              "modelAnswers": [
+                "石头，你抓鱼这么厉害，连我都比不过你。不过，你这几天怎么没来上课？",
+                "阿婆一个人收稻子，你是不是不得不来帮忙？"
+              ],
+              "targetPattern": "liandouye",
+              "character": "shitou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "杨阿婆说：“明天吃新节，客人要唱歌。”",
+                  "en": "Grandma Yang: 'Tomorrow is the new-rice festival. Guests must sing.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch05",
+          "number": 5,
+          "title": {
+            "zh": "吃新节",
+            "en": "Tasting the New Rice"
+          },
+          "summary": "At the 吃新节 festival, families offer the first new rice to their ancestors, the lusheng pipes play and the long table fills with sour-soup fish. Grandma Yang sings a toast song to Ivan, and he has to sing one back.",
+          "hook": "Grandma Yang raises her cup and sings straight at Ivan. Forty people turn to look. Long Fei, grinning: '兄弟，该你了。唱不出来就喝三杯！'",
+          "cliffhanger": "As the lusheng fades, Grandma Yang stares at the mountain: '山在哭。大雨要来了。' Nobody laughs.",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "haoburongyi",
+              "zhiyaojiu"
+            ],
+            "vocab": [
+              "新米",
+              "祖先",
+              "芦笙",
+              "酸汤鱼",
+              "敬酒歌",
+              "长桌"
+            ],
+            "canDo": [
+              "Give a short toast with good wishes",
+              "Join in a song or chant"
+            ],
+            "culture": [
+              "吃新节: honouring ancestors with the first rice",
+              "Toast songs and responding to them",
+              "Sour-soup fish (酸汤鱼)"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Festival evening: rice offered at the family altar, lusheng dancing, long table. Grandma Yang's toast song; Ivan's reply (toast_master).",
+              "characters": [
+                "yang_apo",
+                "long_fei",
+                "cunzhang"
+              ],
+              "targetPatterns": [
+                "haoburongyi",
+                "zhiyaojiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "给全村人敬一杯，祝大家丰收。",
+                "en": "Raise a cup to the whole village and wish everyone a good harvest."
+              },
+              "modelAnswers": [
+                "我好不容易来到这儿，敬大家一杯！祝大家年年丰收，身体健康！",
+                "只要大家不嫌弃，我以后每年都来吃新米！干杯！"
+              ],
+              "targetPattern": "haoburongyi"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "杨阿婆看着山：“山在哭。大雨要来了。”",
+                  "en": "Grandma Yang looks at the mountain: 'The mountain is crying. Big rain is coming.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch06",
+          "number": 6,
+          "title": {
+            "zh": "揠苗助长",
+            "en": "Pulling Up Seedlings"
+          },
+          "summary": "Ivan pushes the kids hard for the county speech contest, drilling Aduo until she breaks down in tears. Teacher Wu tells him the story of the farmer from Song who pulled up his rice to help it grow.",
+          "hook": "Aduo throws her paper on the floor: '我不说了！我说不好！我爸爸也不会来听！'",
+          "cliffhanger": "On Sunday the phone in Teacher Wu's office rings. Aduo runs to it. It's not her father, just the county office: 'Heavy rain warning. Next five days.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "budebu",
+              "zhiyoucai"
+            ],
+            "vocab": [
+              "比赛",
+              "练习",
+              "压力",
+              "鼓励",
+              "进步",
+              "耐心"
+            ],
+            "canDo": [
+              "Apologise to a child and encourage her",
+              "Talk about teaching methods with a colleague"
+            ],
+            "culture": [
+              "揠苗助长 and patience in teaching",
+              "Left-behind children and the weekly phone call"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "After class, the empty classroom. Teacher Wu, gently, tells the Primer Tale. Ivan goes to find Aduo on the school steps.",
+              "characters": [
+                "wu_laoshi",
+                "aduo"
+              ],
+              "targetPatterns": [
+                "budebu",
+                "zhiyoucai"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "去跟阿朵道歉，鼓励她。",
+                "en": "Go apologise to Aduo and encourage her."
+              },
+              "modelAnswers": [
+                "阿朵，对不起，是老师太着急了。你已经进步很多了。",
+                "我们慢慢来。只有你自己想说，才说得好。"
+              ],
+              "targetPattern": "zhiyoucai",
+              "character": "aduo"
+            },
+            {
+              "id": "b2t",
+              "type": "primer_tale",
+              "taleId": "tale_seedlings"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "电话响了。不是阿朵的爸爸，是县里：“暴雨预警，未来五天。”",
+                  "en": "The phone rings. Not Aduo's dad: the county. 'Heavy rain warning, next five days.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch07",
+          "number": 7,
+          "title": {
+            "zh": "下了五天的雨",
+            "en": "Five Days of Rain"
+          },
+          "summary": "It rains for five days. The classroom roof leaks, Long Fei's honey shipment is stuck, and the village head walks the road every morning looking at the slopes. Shitou starts coughing. On the fifth night a roar like thunder comes from the valley.",
+          "hook": "Water drips onto Aduo's desk, then another, then a dozen. Teacher Wu hands Ivan every bowl in the kitchen: '赶紧的！别让本子湿了！'",
+          "cliffhanger": "At 2 a.m. a deep roar rolls up from the valley, longer than thunder. Dogs bark across the village. Long Fei bangs on Ivan's door: '路……路没了！'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "kongpa",
+              "laidejilaibuji"
+            ],
+            "vocab": [
+              "暴雨",
+              "漏水",
+              "山坡",
+              "裂缝",
+              "预警",
+              "发烧"
+            ],
+            "canDo": [
+              "Describe weather and damage",
+              "Make quick practical suggestions in a small emergency"
+            ],
+            "culture": [
+              "Rainy season risks in mountain villages; reading the slopes"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Rain on tin and wood. Rescuing exercise books, the village head's grim walks, Long Fei's cancelled orders, Shitou's cough.",
+              "characters": [
+                "wu_laoshi",
+                "cunzhang",
+                "long_fei",
+                "shitou"
+              ],
+              "targetPatterns": [
+                "kongpa",
+                "laidejilaibuji"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "教室漏水了。赶快告诉孩子们怎么做。",
+                "en": "The classroom is leaking. Quickly tell the kids what to do."
+              },
+              "modelAnswers": [
+                "大家快把本子放到书包里！石头，帮我把桌子搬过来！",
+                "来不及了，先把书拿到那边去，那边不漏水。"
+              ],
+              "targetPattern": "laidejilaibuji"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "凌晨两点，龙飞拍你的门：“路……路没了！”",
+                  "en": "2 a.m. Long Fei pounds on your door: 'The road... the road is gone!'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "climax",
+      "title": "移山 · Moving the Mountain",
+      "chapters": [
+        {
+          "id": "school-ch08",
+          "number": 8,
+          "title": {
+            "zh": "塌方",
+            "en": "The Landslide"
+          },
+          "summary": "Dawn shows two hundred metres of road buried under red earth and boulders. Phone signal comes and goes. Shitou's fever hits 39.5 and the village clinic is out of children's medicine (bp_carry).",
+          "hook": "From the ridge, Ivan sees the road simply stop, swallowed by a slope of red mud and rocks the size of minibuses. The village head says nothing for a long time.",
+          "cliffhanger": "The county finally gets through: there are slides all over the county. Machinery can reach Wuping in five days, maybe more.",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "xingkui",
+              "laidejilaibuji"
+            ],
+            "vocab": [
+              "塌方",
+              "石头",
+              "信号",
+              "发烧",
+              "退烧药",
+              "卫生院"
+            ],
+            "canDo": [
+              "Report a situation clearly by phone",
+              "Weigh two risky options out loud"
+            ],
+            "culture": [
+              "Township clinics (卫生院) and rural healthcare"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The buried road; the village head on a crackling phone; Grandma Yang holding Shitou; the choice to carry him or relay medicine.",
+              "characters": [
+                "cunzhang",
+                "long_fei",
+                "yang_apo",
+                "shitou"
+              ],
+              "targetPatterns": [
+                "xingkui",
+                "laidejilaibuji"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "给县里打电话，说清楚塌方的情况和孩子发烧的事。",
+                "en": "Call the county and clearly explain the landslide and the sick child."
+              },
+              "modelAnswers": [
+                "您好，我们是雾坪村。路塌了大概两百米，有个八岁的孩子发高烧，三十九度五。",
+                "幸亏没人受伤，但是车出不去，孩子需要退烧药。"
+              ],
+              "targetPattern": "xingkui"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "县里说：“到处都塌方了。机器五天以后才能来。”",
+                  "en": "The county says: 'Slides everywhere. Machinery in five days at the earliest.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch09",
+          "number": 9,
+          "title": {
+            "zh": "愚公移山",
+            "en": "The Foolish Old Man"
+          },
+          "summary": "Ivan tells the kids the story of Yugong to keep them calm, and that night they retell it to their parents. At the village meeting on the lusheng ground, people argue: wait for the county or dig? Ivan has to speak (bp_meeting).",
+          "hook": "In class, Shitou, still pale, raises his hand: '老师，我们能不能像愚公那样，把山挖走？' Twenty-two kids turn to look at Ivan.",
+          "cliffhanger": "The village head clears his throat: 'Tomorrow, six o'clock. Every family sends one person. 就这么定了.' Grandma Yang: 'And the old ones cook.'",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "buguandou",
+              "liandouye"
+            ],
+            "vocab": [
+              "开会",
+              "意见",
+              "同意",
+              "反对",
+              "一起",
+              "坚持"
+            ],
+            "canDo": [
+              "Retell a story to children",
+              "Make a short persuasive speech at a meeting"
+            ],
+            "culture": [
+              "Village meetings and the role of elders",
+              "愚公移山 as a cultural touchstone for perseverance"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Primer Tale 愚公移山 in the classroom. Evening meeting on the lusheng ground under a bare bulb: elders, young men, mothers; Long Fei's livestream idea; Ivan's speech.",
+              "characters": [
+                "cunzhang",
+                "long_fei",
+                "yang_apo",
+                "wu_laoshi",
+                "shitou"
+              ],
+              "targetPatterns": [
+                "buguandou",
+                "liandouye"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "在村民大会上说几句，说服大家一起挖路。",
+                "en": "Speak at the village meeting and persuade everyone to dig the road together."
+              },
+              "modelAnswers": [
+                "不管等五天还是十天，石头的药都等不了。我们一起挖，连孩子都能帮忙送水。",
+                "愚公一家能挖山，我们一个寨子，挖两百米路，没问题！"
+              ],
+              "targetPattern": "buguandou"
+            },
+            {
+              "id": "b2t",
+              "type": "primer_tale",
+              "taleId": "tale_yugong"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "村长说：“明天六点，每家出一个人。”杨阿婆说：“老的做饭。”",
+                  "en": "The village head: 'Tomorrow, six, one person per family.' Grandma Yang: 'And the old ones cook.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch10",
+          "number": 10,
+          "title": {
+            "zh": "挖路",
+            "en": "Digging"
+          },
+          "summary": "Sixty villagers with hoes, shovels and baskets attack the slide. The village head gives Ivan a team of young men; Teacher Wu organises the kids to carry water and tea; Long Fei streams it all. Then a crack opens on the slope above.",
+          "hook": "6 a.m., mist, sixty people in a line. The village head hands Ivan a shovel and points at five young men: '这几个，归你管。'",
+          "cliffhanger": "A rock bounces down the slope, then a trickle of mud. A dark crack is spreading above Ivan's team. Somebody screams: '上面！'",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "debu",
+              "zhiyaojiu"
+            ],
+            "vocab": [
+              "锄头",
+              "铁锹",
+              "箩筐",
+              "小心",
+              "轮流",
+              "休息"
+            ],
+            "canDo": [
+              "Give clear instructions to a team",
+              "Warn people of danger quickly"
+            ],
+            "culture": [
+              "Collective village labour; the old cooking for the young"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The slide face. Ivan organising his team (who digs, who carries, rotating breaks), kids with kettles, Long Fei's stream going viral in the county.",
+              "characters": [
+                "cunzhang",
+                "long_fei",
+                "wu_laoshi",
+                "yang_apo"
+              ],
+              "targetPatterns": [
+                "debu",
+                "zhiyaojiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "给你的小组分工：谁挖，谁搬，什么时候休息。",
+                "en": "Organise your team: who digs, who carries, when to rest."
+              },
+              "modelAnswers": [
+                "你们两个挖，三个搬，半个小时换一次。只要累了，就喊一声休息。",
+                "大家注意上面，听到石头的声音就往后跑。"
+              ],
+              "targetPattern": "zhiyaojiu"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "一块石头滚了下来。上面的裂缝越来越大。有人大喊：“上面！”",
+                  "en": "A rock tumbles down. The crack above is widening. Someone screams: 'Above you!'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch11",
+          "number": 11,
+          "title": {
+            "zh": "路通了",
+            "en": "The Road Opens"
+          },
+          "summary": "Ivan gets his team clear just before a slab of mud slides. On the third day only one boulder remains, too big to move, until headlights appear on the far side: a county crew, alerted by Long Fei's livestream, digging toward them.",
+          "hook": "Ivan's team scrambles back as a slab of mud crashes where they stood. In the silence, the village head grips his shoulder and says only: '好。'",
+          "cliffhanger": "The last boulder rolls aside. Through the gap, the county crew's headlights. Shitou is the first to run across. The road is open.",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "xingkui",
+              "haoburongyi"
+            ],
+            "vocab": [
+              "石头",
+              "推",
+              "一二三",
+              "通了",
+              "挖掘机",
+              "欢呼"
+            ],
+            "canDo": [
+              "Coordinate a group effort with counting and commands",
+              "Express relief and joy"
+            ],
+            "culture": [
+              "Calling the rhythm of collective work (一、二、三！加油！)"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Three days compressed: blisters, rain clearing, Grandma Yang's rice balls. The boulder; the headlights; meeting in the middle.",
+              "characters": [
+                "cunzhang",
+                "long_fei",
+                "shitou",
+                "yang_apo"
+              ],
+              "targetPatterns": [
+                "xingkui",
+                "haoburongyi"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "最后一块大石头，喊口令让大家一起推。",
+                "en": "The last boulder: call out the count so everyone pushes together."
+              },
+              "modelAnswers": [
+                "大家准备！听我的：一、二、三，推！",
+                "好不容易到最后一块了！一起来，加油！"
+              ],
+              "targetPattern": "haoburongyi"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "最后一块石头滚开了。小石头第一个跑了过去。路通了。",
+                  "en": "The last boulder rolls away. Shitou is first across. The road is open."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "falling_action",
+      "title": "长桌宴 · The Long Table",
+      "chapters": [
+        {
+          "id": "school-ch12",
+          "number": 12,
+          "title": {
+            "zh": "长桌宴",
+            "en": "The Long-Table Feast"
+          },
+          "summary": "The village celebrates with a long-table feast stretching down the main path. The county crew is invited, toasts fly, and the village head asks Ivan to give the toast for the whole village. Long Fei's stream has brought orders and a promise of a retaining wall.",
+          "hook": "The village head stands, clears his throat, and for once smiles: '今天这杯酒，让我们的老外老师来敬。' Two hundred faces turn.",
+          "cliffhanger": "Long Fei shows Aduo a comment on the livestream replay, from an account in Dongguan: '我是阿朵的爸爸。我看到了。我回来过苗年。'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "xingkui",
+              "yueyue"
+            ],
+            "vocab": [
+              "长桌宴",
+              "敬酒",
+              "感谢",
+              "辛苦",
+              "团结",
+              "订单"
+            ],
+            "canDo": [
+              "Give a toast on behalf of a group",
+              "Thank different people for specific help"
+            ],
+            "culture": [
+              "长桌宴 etiquette: toasts down the table, songs, feeding guests by hand",
+              "Thanking guests from outside the village"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "A table a hundred metres long, sour-soup fish and new rice. Ivan's toast (toast_master). Grandma Yang's song. Long Fei's phone.",
+              "characters": [
+                "cunzhang",
+                "long_fei",
+                "yang_apo",
+                "aduo"
+              ],
+              "targetPatterns": [
+                "xingkui",
+                "yueyue"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "代表全村，给县里来帮忙的人敬酒。",
+                "en": "On behalf of the village, toast the county crew who came to help."
+              },
+              "modelAnswers": [
+                "这杯酒敬大家！幸亏你们来了，路才这么快通。大家辛苦了！",
+                "我们挖了三天，越挖越有劲儿，因为知道你们在那边。干杯！"
+              ],
+              "targetPattern": "xingkui"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "直播评论里，一个东莞的号说：“我是阿朵的爸爸。我回来过苗年。”",
+                  "en": "A livestream comment from Dongguan: 'I'm Aduo's dad. I'm coming home for Miao New Year.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "school-ch13",
+          "number": 13,
+          "title": {
+            "zh": "最后一课",
+            "en": "The Last Lesson"
+          },
+          "summary": "Ivan's six weeks are ending. He teaches his last lesson, and the kids teach him instead: Shitou leads a lesson on rice fish, Aduo gives the speech she wouldn't give before, to Ivan and to her father on a video call. Teacher Wu gives Ivan her verdict.",
+          "hook": "Ivan walks in to find the kids at the front and Shitou at the blackboard with a chalk fish: '今天我当老师！你坐下！'",
+          "cliffhanger": "Teacher Wu, closing the classroom door: 'Tomorrow at the gate, they have something planned. Don't cry in front of the kids. 我是说真的.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "debu",
+              "liandouye"
+            ],
+            "vocab": [
+              "最后",
+              "毕业",
+              "演讲",
+              "视频",
+              "舍不得",
+              "回来"
+            ],
+            "canDo": [
+              "Give feedback and praise to learners",
+              "Express mixed feelings about leaving"
+            ],
+            "culture": [
+              "Respect for teachers (尊师)",
+              "Video calls as the link for left-behind families"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Role reversal: Shitou teaches, Aduo speaks to her father on Teacher Wu's phone. Teacher Wu's quiet verdict.",
+              "characters": [
+                "aduo",
+                "shitou",
+                "wu_laoshi"
+              ],
+              "targetPatterns": [
+                "debu",
+                "liandouye"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "阿朵讲完了。给她一点具体的表扬。",
+                "en": "Aduo has finished her speech. Give her some specific praise."
+              },
+              "modelAnswers": [
+                "阿朵，你讲得太好了，连你爸爸都哭了！",
+                "你的声音很清楚，故事也讲得很有意思。我为你骄傲。"
+              ],
+              "targetPattern": "liandouye",
+              "character": "aduo"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "吴老师说：“明天在寨门，孩子们准备了东西。别在他们面前哭。”",
+                  "en": "Teacher Wu: 'Tomorrow at the gate, the kids have something ready. Don't cry in front of them.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "resolution",
+      "title": "下山 · Down the Mountain",
+      "chapters": [
+        {
+          "id": "school-ch14",
+          "number": 14,
+          "title": {
+            "zh": "送客酒",
+            "en": "The Farewell Cup"
+          },
+          "summary": "At the same gate where he arrived, the village sends Ivan off: the kids sing a song they wrote with Teacher Wu, Grandma Yang offers a farewell horn, and the village head gives him a gift. Ivan says his goodbyes and makes a promise.",
+          "hook": "The children line the gate in their school uniforms. Aduo steps forward, takes a deep breath and starts the song, holding up Teacher Wu's phone so her father can watch from Dongguan.",
+          "cliffhanger": "Long Fei's minibus rolls down the newly cleared road. In Ivan's bag: Shitou's chalk fish drawing and the village head's note: '雾坪村，永远是你的寨子。' Seventy-two bends to go.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "buguandou",
+              "zhiyaojiu"
+            ],
+            "vocab": [
+              "送别",
+              "礼物",
+              "答应",
+              "想念",
+              "保重",
+              "再见"
+            ],
+            "canDo": [
+              "Say a heartfelt goodbye and make a promise",
+              "Thank elders formally and children simply"
+            ],
+            "culture": [
+              "Farewell cups at the village gate",
+              "Gifts of embroidery or silver as lasting ties"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The gate in morning sun. The children's song, Grandma Yang's horn (this time Ivan knows the custom), the village head's embroidered gift, Ivan's last words.",
+              "characters": [
+                "aduo",
+                "shitou",
+                "yang_apo",
+                "cunzhang",
+                "wu_laoshi",
+                "long_fei"
+              ],
+              "targetPatterns": [
+                "buguandou",
+                "zhiyaojiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "跟大家告别，说说你会记住什么，答应一件事。",
+                "en": "Say goodbye to everyone: say what you'll remember and make a promise."
+              },
+              "modelAnswers": [
+                "不管我走到哪里，都会记得这条路，记得大家。只要你们叫我，我就回来。",
+                "阿朵，等你看到海那天，给我打电话。我答应你，明年苗年我一定来。"
+              ],
+              "targetPattern": "buguandou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "村长的纸条上写着：“雾坪村，永远是你的寨子。”",
+                  "en": "The village head's note: 'Wuping will always be your village.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

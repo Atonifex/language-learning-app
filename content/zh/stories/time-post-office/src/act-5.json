@@ -1,0 +1,80 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "给未来的信 · A Letter to the Future",
+  "chapters": [
+    {
+      "id": "post-ch14",
+      "number": 14,
+      "title": {
+        "zh": "给未来的信",
+        "en": "A Letter to the Future"
+      },
+      "summary": "On the empty counter Ivan finds one final envelope, in his own handwriting, dated a year from now, in better Chinese than he can write today. He writes back to his future self, and Zhong Bo locks the post office for the last time.",
+      "hook": "The last envelope's handwriting stops Ivan cold: it's his own. The date is next year. The first line: '伊万：见字如面。你现在的中文，还不错吧？'",
+      "cliffhanger": "Zhong Bo hands Ivan the brass key: 'The building is gone tomorrow. But a post office is wherever someone answers a letter.' Somewhere, a slot rattles.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "suizhe",
+          "wulundou"
+        ],
+        "vocab": [
+          "将来",
+          "自己",
+          "进步",
+          "坚持",
+          "希望",
+          "钥匙"
+        ],
+        "canDo": [
+          "Write a letter to his future self about his goals",
+          "Say a meaningful goodbye"
+        ],
+        "culture": [
+          "Writing letters to one's future self (给未来的自己写信)",
+          "Keys and parting gifts"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Ivan reads the letter from his future self, then writes his reply with his goals for Chinese and for the visit to {partnerName}'s family. Zhong Bo and Xiaoyu lock up.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "suizhe",
+            "wulundou"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "给一年以后的自己写几句话。用“随着……”。",
+            "en": "Write a few lines to yourself a year from now. Use 随着…."
+          },
+          "modelAnswers": [
+            "随着我的中文越来越好，我希望能跟{partnerName}的家人聊得更深。",
+            "一年后的我：无论多忙，都别忘了每天说中文。"
+          ],
+          "targetPattern": "suizhe"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "钟伯把铜钥匙放在你手里：“有人回信的地方，就是邮局。”",
+              "en": "Zhong Bo puts the brass key in your hand: 'Wherever someone answers a letter, that's a post office.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "number": 3,
+  "name": "climax",
+  "title": "最后七天 · The Last Seven Days",
+  "chapters": [
+    {
+      "id": "post-ch09",
+      "number": 9,
+      "title": {
+        "zh": "钟伯的抽屉",
+        "en": "Zhong Bo's Drawer"
+      },
+      "summary": "Packing the archive, Xiaoyu finds a locked drawer of letters her grandfather wrote in 1984 and never sent, all addressed to 'Chen Jianhua, Shenzhen'. Zhong Bo admits he was the friend who stayed behind.",
+      "hook": "Xiaoyu's scanner light passes over an envelope, and she freezes: the handwriting is her grandfather's, the address is 'Shenzhen, Chen Jianhua'.",
+      "cliffhanger": "Zhong Bo says: 'These letters can't be sent. The slot only takes letters in, never out.' The slot rattles in reply, as if to argue.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "youyu",
+          "shide"
+        ],
+        "vocab": [
+          "抽屉",
+          "后悔",
+          "朋友",
+          "照顾",
+          "当年",
+          "没寄出去"
+        ],
+        "canDo": [
+          "Ask sensitive questions gently",
+          "Understand someone narrating their past"
+        ],
+        "culture": [
+          "Filial duty (孝顺) and the choices of the 1980s generation"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Dusty drawer, Xiaoyu's shock, Zhong Bo's halting story of 1984: his mother fell ill, he stayed, and was too ashamed to write to Chen.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "youyu",
+            "shide"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "温和地问钟伯，当年为什么没去深圳。",
+            "en": "Gently ask Zhong Bo why he didn't go to Shenzhen back then."
+          },
+          "modelAnswers": [
+            "钟伯，如果您不想说也没关系。当年是怎么回事？",
+            "您是不是由于家里的事，才没去深圳的？"
+          ],
+          "targetPattern": "youyu",
+          "character": "zhong_bo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "投信口“当啷”一声，好像在说：不对。",
+              "en": "The slot clangs, as if to say: that's not true."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch10",
+      "number": 10,
+      "title": {
+        "zh": "四封信同时到",
+        "en": "Four Letters in One Night"
+      },
+      "summary": "On the second-to-last night all four correspondents write at once, each at a crisis: Wei Qing's results, Shen's competition, Bai Mei's contract, Chen's failing stall. Zhong Bo warns there is ink for only one long reply tonight.",
+      "hook": "Four envelopes fall at once: a red wax seal, a tea leaf, a lipstick kiss, a factory stamp. The lamp flickers four times.",
+      "cliffhanger": "Ivan's pen runs dry halfway through his reply. Zhong Bo opens the locked drawer and takes out his own old ink bottle: 'Use mine. It's been waiting forty years.'",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "bijing",
+          "yuqiburu"
+        ],
+        "vocab": [
+          "选择",
+          "优先",
+          "危机",
+          "回信",
+          "墨水",
+          "来不及"
+        ],
+        "canDo": [
+          "Summarise several situations briefly",
+          "Prioritise and justify a decision"
+        ],
+        "culture": [
+          "Ink, brush and fountain pen; handwriting as character (字如其人)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Four crises read aloud in quick succession (gist challenge). Ivan must choose whom to answer first and explain why to Xiaoyu and Zhong Bo.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu",
+            "wei_qing",
+            "shen_sanniang",
+            "bai_mei",
+            "chen_jianhua"
+          ],
+          "targetPatterns": [
+            "bijing",
+            "yuqiburu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "告诉晓雨你先回谁的信，为什么。用“毕竟”。",
+            "en": "Tell Xiaoyu whose letter you'll answer first and why. Use 毕竟."
+          },
+          "modelAnswers": [
+            "我先回陈建华的。毕竟，他跟钟伯有关系。",
+            "先回韦青吧，毕竟他是第一个给我写信的人。"
+          ],
+          "targetPattern": "bijing",
+          "character": "xiaoyu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "钟伯拿出一瓶旧墨水：“用我的吧。它等了四十年。”",
+              "en": "Zhong Bo brings out an old bottle of ink: 'Use mine. It's waited forty years.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch11",
+      "number": 11,
+      "title": {
+        "zh": "最后一夜",
+        "en": "The Last Night"
+      },
+      "summary": "On the final night Ivan writes the hardest letter of his life: one reply that answers all four friends and carries Zhong Bo's unsent words to Chen Jianhua, in his best written Chinese. Zhong Bo tells the tale of the wild goose that carried Su Wu's letter.",
+      "hook": "The demolition crew's floodlights glare through the window. Zhong Bo lights the lamp one last time: 'Tonight the slot will take one letter out. Only one.'",
+      "cliffhanger": "Ivan drops the letter into the slot. The lamp goes out. In the dark, the sound of wings.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "wulundou",
+          "zhisuoyishiyinwei"
+        ],
+        "vocab": [
+          "书面语",
+          "盼复",
+          "珍重",
+          "转达",
+          "此致",
+          "敬礼"
+        ],
+        "canDo": [
+          "Write a longer letter in written register with formal opening and closing",
+          "Pass on someone else's message faithfully"
+        ],
+        "culture": [
+          "鸿雁传书: the wild goose as a symbol of letters",
+          "Formal closings: 珍重, 盼复, 顺颂时祺"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Floodlights outside, lamplight inside. Primer Tale 鸿雁传书. Ivan writes and reads aloud his letter to everyone, including Zhong Bo's message to Chen.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "wulundou",
+            "zhisuoyishiyinwei"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "用书面语写信的结尾，替钟伯转达他的话。",
+            "en": "In written register, write the letter's ending, passing on Zhong Bo's words."
+          },
+          "modelAnswers": [
+            "建华兄：钟伟民托我转达，当年之所以没去，是因为母亲病重。他一直很想你。望珍重，盼复。",
+            "无论相隔多远，信总会到。此致，敬礼。"
+          ],
+          "targetPattern": "zhisuoyishiyinwei"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_goose_letter"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "灯灭了。黑暗里，传来翅膀的声音。",
+              "en": "The lamp goes out. In the dark, the sound of wings."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

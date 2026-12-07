@@ -1,0 +1,230 @@
+{
+  "number": 1,
+  "name": "exposition",
+  "title": "出发 · Departure",
+  "chapters": [
+    {
+      "id": "lhasa-ch01",
+      "number": 1,
+      "title": {
+        "zh": "成都站",
+        "en": "Chengdu Station"
+      },
+      "summary": "Ivan meets his tour group in the crowded waiting hall of Chengdu station. Coordinator Gao Ming checks documents twice, vlogger Chen Lu films Ivan for her channel, and retired teacher Lao Zhou lectures everyone about the plateau.",
+      "hook": "Chen Lu shoves a phone in Ivan's face: '家人们，外国小哥要去西藏！小哥，你怕不怕高反？' He has to answer live, on camera, in Chinese.",
+      "cliffhanger": "Gao Ming counts heads: six. There should be seven. Someone's ticket is under a name that doesn't match any passport.",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "kanqilai",
+          "zhiyaojiu"
+        ],
+        "vocab": [
+          "候车室",
+          "检票",
+          "集合",
+          "护照",
+          "高反",
+          "行程"
+        ],
+        "canDo": [
+          "Introduce himself to a group and say why he is travelling",
+          "Confirm a meeting time and place"
+        ],
+        "culture": [
+          "Group tours and agency coordinators",
+          "Snacks for the train: 冷吃兔 and other Chengdu favourites"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Waiting hall at Chengdu station. Gao Ming checks passports and permits, Lao Zhou explains altitude to anyone listening, Chen Lu films Ivan for her channel.",
+          "characters": [
+            "gao_ming",
+            "chen_lu",
+            "lao_zhou"
+          ],
+          "targetPatterns": [
+            "kanqilai",
+            "zhiyaojiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "陈露在直播，问你为什么要去西藏。用“只要……就……”回答。",
+            "en": "Chen Lu is livestreaming and asks why you're going to Tibet. Answer with 只要…就…."
+          },
+          "modelAnswers": [
+            "我一直想去看看。只要身体没问题，我就想走到纳木错。",
+            "其实吧，只要能看到真正的高原，我就觉得值了。"
+          ],
+          "targetPattern": "zhiyaojiu",
+          "character": "chen_lu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“七个人……怎么只有六个？”高明的脸一下子白了。",
+              "en": "'Seven people... why are there only six?' Gao Ming's face goes white."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch02",
+      "number": 2,
+      "title": {
+        "zh": "天上的火车",
+        "en": "The Train in the Sky"
+      },
+      "summary": "Two days on the train across the plateau: oxygen hissing from vents, yaks on the grasslands, the Tanggula pass at 5,072 metres. Lao Zhou shares the compartment and his sunflower seeds, and Ivan feels the first throb of a headache.",
+      "hook": "Ivan wakes in the night: the carriage hums, his chest is tight, and a white plume of breath fogs the window as the train crosses the Tanggula pass.",
+      "cliffhanger": "Lao Zhou slips a pill bottle into his bag when he thinks no one sees, and coughs until his eyes water.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yueyue",
+          "kanqilai"
+        ],
+        "vocab": [
+          "海拔",
+          "供氧",
+          "缺氧",
+          "牦牛",
+          "草原",
+          "胸闷"
+        ],
+        "canDo": [
+          "Describe how he feels physically",
+          "Make small talk with an older stranger about where they're from"
+        ],
+        "culture": [
+          "The Qinghai-Tibet railway: oxygenated carriages and the Tanggula pass",
+          "Sharing food with compartment mates"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Overnight in the hard-sleeper compartment. Lao Zhou explains permafrost with sunflower seeds as props. Ivan notices the higher they climb, the worse his head feels.",
+          "characters": [
+            "lao_zhou",
+            "chen_lu"
+          ],
+          "targetPatterns": [
+            "yueyue",
+            "kanqilai"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "老周问你感觉怎么样。用“越……越……”说说你的身体。",
+            "en": "Lao Zhou asks how you feel. Use 越…越… to describe your body."
+          },
+          "modelAnswers": [
+            "越往上走，我的头越疼。",
+            "说实话，海拔越高，我越喘不过气来。"
+          ],
+          "targetPattern": "yueyue",
+          "character": "lao_zhou"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "老周咳得满脸通红，却说：“冇得事，冇得事。”",
+              "en": "Lao Zhou coughs until his face is red, but says, 'It's nothing, nothing.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch03",
+      "number": 3,
+      "title": {
+        "zh": "扎西德勒",
+        "en": "Tashi Delek"
+      },
+      "summary": "At Lhasa station the guide Tashi welcomes the group with white khata scarves and three rules for the first night. Ivan struggles at first with Tashi's second-language Mandarin, then starts to hear its rhythm.",
+      "hook": "Tashi drapes a khata around Ivan's neck and says something that sounds like '今天你不要洗早' — Ivan has no idea why he can't wash his 'early'.",
+      "cliffhanger": "Tashi takes Ivan aside: 'Your face very white. Tonight, if head very pain, you call me. Any time.' At 2 a.m. Ivan's phone is in his hand.",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "budebu",
+          "debu"
+        ],
+        "vocab": [
+          "哈达",
+          "洗澡",
+          "慢慢走",
+          "喝水",
+          "规矩",
+          "吸氧"
+        ],
+        "canDo": [
+          "Understand instructions given in second-language Mandarin",
+          "Ask someone to repeat or slow down politely"
+        ],
+        "culture": [
+          "Receiving a khata with both hands and a slight bow",
+          "First-night altitude habits: no shower, no alcohol, walk slowly"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Lhasa station, bright thin air. Tashi gives khatas and explains three rules in his slow, slightly unusual Mandarin. Ivan must decode 'wash early' (洗澡).",
+          "characters": [
+            "tashi",
+            "gao_ming"
+          ],
+          "targetPatterns": [
+            "budebu",
+            "debu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "你没听懂扎西的话。礼貌地请他再说一遍，并确认你听到的意思。",
+            "en": "You didn't catch what Tashi said. Politely ask him to repeat and confirm what you heard."
+          },
+          "modelAnswers": [
+            "不好意思，扎西，我没听清楚。您是说今天晚上不能洗澡，对吗？",
+            "麻烦您再说一遍，慢一点。今天不能洗澡，是吧？"
+          ],
+          "targetPattern": "debu",
+          "character": "tashi"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "凌晨两点，你的头像被锤子敲。手机上，扎西的号码就在眼前。",
+              "en": "2 a.m. Your head pounds like a hammer. Tashi's number is right there on your screen."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

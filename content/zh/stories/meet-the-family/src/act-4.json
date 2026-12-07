@@ -1,0 +1,619 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "心里话 · What Was Never Said",
+  "chapters": [
+    {
+      "id": "ch-4-1",
+      "number": 12,
+      "title": {
+        "zh": "楼下的棋局",
+        "en": "Chess Under the Streetlamp"
+      },
+      "summary": "At dawn Dad sets up a Chinese chess board downstairs while retired neighbours gather to watch. Over the game he finally talks: if Ivan offended him, there is a reckoning (and the tale of 负荆请罪); either way, Dad tells the story of how he met Mom.",
+      "hook": "5:30 a.m. Dad has set up the board on a stool under the streetlamp, and four old men with fans and opinions are already waiting to watch you lose.",
+      "cliffhanger": "Mom leans out of the sixth-floor window: they're going to Langya Mountain today, she has wrapped a hundred dumplings, and 舅舅 is driving.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "yaobushi",
+          "nanguai",
+          "guaibude",
+          "huashuohuilai"
+        ],
+        "vocab": [
+          "象棋",
+          "车",
+          "马",
+          "炮",
+          "将军",
+          "让棋",
+          "食堂",
+          "自行车",
+          "赔不是"
+        ],
+        "canDo": [
+          "Apologise sincerely to an elder",
+          "Ask an elder about his past and respond with empathy"
+        ],
+        "culture": [
+          "Street-side chess culture",
+          "车 read jū in chess",
+          "Apologising by admitting fault plainly (认错)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "五点半，路灯还亮着。爸爸已经摆好了棋盘。旁边站着四个拿扇子的老头。",
+              "en": "5:30, the streetlamp still on. Dad has already set up the board. Four old men with fans stand around it."
+            },
+            {
+              "speaker": "dad",
+              "zh": "坐。会下吗？",
+              "en": "Sit. Can you play?"
+            },
+            {
+              "speaker": "you",
+              "zh": "会一点儿。车、马、炮……",
+              "en": "A bit. Chariot (chē), horse, cannon…"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "四个老头一起笑了。",
+              "en": "All four old men burst out laughing."
+            },
+            {
+              "speaker": "dad",
+              "zh": "下棋的时候，不念 chē，念 jū。",
+              "pinyin": "xià qí de shíhou, bù niàn chē, niàn jū",
+              "en": "In chess it's not chē. It's jū.",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "challenge",
+          "game": "tone_sniper",
+          "framing": {
+            "zh": "围观的老头们不停地喊：“出车！跳马！”听准每个棋子的读音和声调，别让他们再笑你。",
+            "en": "The old men keep shouting moves: 'Chariot out! Jump the horse!' Catch the reading and tones of each piece so they can't laugh at you again."
+          },
+          "config": {
+            "words": [
+              "车",
+              "马",
+              "炮",
+              "象",
+              "士",
+              "将",
+              "帅",
+              "卒"
+            ],
+            "readings": {
+              "车": "jū"
+            }
+          },
+          "targets": [
+            "车",
+            "将军",
+            "炮"
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "choice",
+          "prompt": {
+            "zh": "下到一半，你发现能吃掉爸爸的车。你怎么下？",
+            "en": "Halfway through, you spot a chance to take Dad's chariot. How do you play it?"
+          },
+          "options": [
+            {
+              "id": "play_hard",
+              "zh": "认真下，吃！一步都不让。",
+              "en": "Play for real: take it! Not an inch given.",
+              "effects": {
+                "meters": {
+                  "dad": 10
+                },
+                "flags": {
+                  "chess": "hard"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "dad",
+                  "zh": "嗯。有点儿意思。",
+                  "en": "Mm. Not bad.",
+                  "emotion": "interested"
+                },
+                {
+                  "speaker": "narrator",
+                  "zh": "十步以后，你还是输了。可是老头们不笑了。",
+                  "en": "Ten moves later you still lose. But the old men have stopped laughing."
+                }
+              ]
+            },
+            {
+              "id": "let_him_win",
+              "zh": "故意走错一步，让叔叔赢。",
+              "en": "Make a deliberate mistake and let him win.",
+              "effects": {
+                "meters": {
+                  "dad": -5
+                },
+                "flags": {
+                  "chess": "threw"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "dad",
+                  "zh": "你让我？",
+                  "en": "You're letting me win?",
+                  "emotion": "frowning"
+                },
+                {
+                  "speaker": "dad",
+                  "zh": "下棋不让。做人也一样。",
+                  "en": "In chess, you don't hold back. Same with life.",
+                  "keyLine": true
+                }
+              ]
+            },
+            {
+              "id": "ask_to_learn",
+              "zh": "“叔叔，这步我看不明白。您教教我？”",
+              "en": "\"Uncle, I don't understand this position. Will you teach me?\"",
+              "effects": {
+                "meters": {
+                  "dad": 5
+                },
+                "flags": {
+                  "chess": "learned"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "dad",
+                  "zh": "马走日，象走田。别光看自己的，看我的。",
+                  "en": "Horse moves like 日, elephant like 田. Don't just watch your pieces. Watch mine.",
+                  "emotion": "teaching"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "offended_dad": true
+            }
+          },
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "老头们走了。爸爸把棋子一个一个放回盒子里，很慢。",
+              "en": "The old men drift off. Dad puts the pieces back in the box one by one, slowly."
+            },
+            {
+              "speaker": "dad",
+              "zh": "有些话，说出去了，就收不回来。",
+              "en": "Some words, once spoken, can't be taken back.",
+              "keyLine": true,
+              "emotion": "quiet"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "他没说是哪句。他也不用说。",
+              "en": "He doesn't say which words. He doesn't need to."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "primer_tale",
+          "requires": {
+            "flags": {
+              "offended_dad": true
+            }
+          },
+          "taleId": "fujing-qingzui"
+        },
+        {
+          "id": "b6",
+          "type": "speak",
+          "requires": {
+            "flags": {
+              "offended_dad": true
+            }
+          },
+          "prompt": {
+            "zh": "像廉颇一样：直接认错。跟爸爸道歉，说清楚你错在哪儿。试试“要不是……”。",
+            "en": "Like Lian Po: own it directly. Apologise to Dad and say exactly what you did wrong. Try 要不是…."
+          },
+          "modelAnswers": [
+            "叔叔，那天是我不对。要不是我没听清楚就乱答应，也不会让您为难。",
+            "叔叔，那天晚上我喝多了，说话没大没小。我跟您赔个不是。",
+            "叔叔，我想跟您道个歉。要不是我太想让大家高兴，也不会说错话。以后我会注意。"
+          ],
+          "targetPattern": "yaobushi",
+          "character": "dad"
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "dad",
+              "zh": "……她妈，以前在厂里食堂打饭。",
+              "en": "…Her mum used to serve food in the factory canteen.",
+              "emotion": "looking at the board, not at you"
+            },
+            {
+              "speaker": "dad",
+              "zh": "每次轮到我，她都多给我一勺肉。一给就是一年。",
+              "en": "Every time it was my turn, she gave me an extra spoon of meat. For a whole year."
+            },
+            {
+              "speaker": "dad",
+              "zh": "后来我天天去帮她修自行车。修了一年。",
+              "en": "Later I went to fix her bicycle every day. Fixed it for a year."
+            },
+            {
+              "speaker": "dad",
+              "zh": "其实那车，没坏。",
+              "en": "The bike wasn't actually broken.",
+              "keyLine": true,
+              "emotion": "the ghost of a smile"
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "speak",
+          "prompt": {
+            "zh": "你突然明白了什么。回应爸爸的故事，把它和奶奶讲的“冷豆腐”联系起来。",
+            "en": "Something clicks. Respond to Dad's story and connect it to Grandma's 'cold tofu' tale."
+          },
+          "modelAnswers": [
+            "难怪奶奶说您像爷爷。爷爷买了一年“冷豆腐”，您修了一年没坏的车。",
+            "怪不得阿姨那么爱给人夹菜。原来是从食堂开始的！",
+            "话说回来，叔叔，阿姨知道那车没坏吗？"
+          ],
+          "targetPattern": "nanguai",
+          "character": "dad"
+        },
+        {
+          "id": "b9",
+          "type": "dialogue",
+          "requires": {
+            "meterMin": {
+              "dad": 60
+            }
+          },
+          "lines": [
+            {
+              "speaker": "dad",
+              "zh": "那车没坏，她第三天就知道了。",
+              "en": "That the bike wasn't broken? She figured it out by the third day.",
+              "emotion": "dry"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "然后，爸爸笑了。你第一次看见他笑出声。",
+              "en": "And then Dad laughs. The first time you've heard him laugh out loud."
+            },
+            {
+              "speaker": "dad",
+              "zh": "下次来，教你钓黄鳝。",
+              "en": "Next time you come, I'll teach you to catch eels.",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b10",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "六楼的窗户“哗”地打开了。妈妈探出头来。",
+              "en": "A sixth-floor window flies open. Mom leans out."
+            },
+            {
+              "zh": "“老李！别下了！今天去琅琊山！我包了一百个饺子！你弟开车！”",
+              "en": "\"Old Li! Stop playing! We're going to Langya Mountain today! I've wrapped a hundred dumplings! My brother's driving!\""
+            },
+            {
+              "zh": "你和爸爸对看了一眼。舅舅开车。昨天晚上以后。",
+              "en": "You and Dad exchange a look. 舅舅, driving. After last night."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-4-2",
+      "number": 13,
+      "title": {
+        "zh": "醉翁亭",
+        "en": "The Old Drunkard's Pavilion"
+      },
+      "summary": "A day trip to Langya Mountain near Chuzhou. On the trail 舅舅 asks Ivan to walk with him, and at Ouyang Xiu's pavilion the old saying 醉翁之意不在酒 unlocks what he really wanted all along. Then, alone at the pavilion's edge, {partnerName} asks the question her mother has been asking her.",
+      "hook": "Two hours in 舅舅's car and he hasn't said a word, for the first time in living memory. Mom fills the silence with tea eggs.",
+      "cliffhanger": "{partnerName}: 'My mum asked me when we're getting married. I said I didn't know. Do you?' Then the rain starts, and everyone is shouting for them to come back to the car.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "budebu",
+          "shuobuding",
+          "huashuohuilai",
+          "kongpa"
+        ],
+        "vocab": [
+          "琅琊山",
+          "亭子",
+          "山路",
+          "往左拐",
+          "面子",
+          "翻身",
+          "主播",
+          "心里话"
+        ],
+        "canDo": [
+          "Follow spoken directions on a trail",
+          "Respond with empathy to an older man's confession and offer practical help"
+        ],
+        "culture": [
+          "醉翁亭 and Ouyang Xiu in Chuzhou",
+          "Packed food for day trips",
+          "Men expressing vulnerability indirectly"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "舅舅开了两个小时的车，一句话都没说。这在历史上还是第一次。",
+              "en": "舅舅 drives for two hours without saying a word. A historic first."
+            },
+            {
+              "speaker": "mom",
+              "zh": "吃，吃！茶叶蛋！饺子还热着呢！黄瓜也吃一根！建国，你也吃！",
+              "en": "Eat, eat! Tea eggs! The dumplings are still warm! Have a cucumber too! Jianguo, you eat too!",
+              "emotion": "filling the silence"
+            },
+            {
+              "speaker": "jiujiu",
+              "zh": "……嗯，吃。",
+              "en": "…Mm. I'll eat.",
+              "emotion": "subdued"
+            },
+            {
+              "speaker": "ajie",
+              "zh": "（小声）哥，我爸今天话这么少，我有点儿害怕。",
+              "en": "(whispering) Bro, my dad's so quiet today it's kind of scaring me."
+            }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "challenge",
+          "game": "directions_dash",
+          "framing": {
+            "zh": "到了山门，大家分开走。舅舅说：“兄弟，你跟我走。”一个景区大爷飞快地给你们指路。听清楚，别带舅舅走丢。",
+            "en": "At the mountain gate the group splits up. 舅舅 says: \"Brother, you walk with me.\" A park attendant rattles off directions. Listen carefully and don't get 舅舅 lost."
+          },
+          "config": {
+            "start": "山门",
+            "goal": "醉翁亭",
+            "instructions": [
+              "从山门进去，一直往前走",
+              "过了石桥，往左拐",
+              "看见“让泉”两个字，再往上走两百米",
+              "亭子就在右手边"
+            ]
+          },
+          "targets": [
+            "往左拐",
+            "一直往前走",
+            "右手边"
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "醉翁亭不大，在树林里，旁边有一股清清的泉水。",
+              "en": "The Old Drunkard's Pavilion is small, tucked in the trees beside a clear spring."
+            },
+            {
+              "zh": "舅舅站在亭子前，看着牌子上的字，看了很久。",
+              "en": "舅舅 stands in front of it, reading the inscription for a long time."
+            },
+            {
+              "zh": "“醉翁之意不在酒。”他念出来，笑了一下，笑得有点儿苦。",
+              "en": "\"The old drunkard's heart is not in the wine.\" He reads it aloud and laughs a little. A bitter laugh."
+            }
+          ],
+          "illustrationPrompt": "Small traditional Chinese pavilion with upturned eaves in a green forest on Langya Mountain, a clear spring, a stocky middle-aged man reading an inscription while a younger foreign man stands beside him"
+        },
+        {
+          "id": "b4",
+          "type": "primer_tale",
+          "taleId": "zuiweng-ting"
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "jiujiu",
+              "zh": "兄弟，我跟你说实话。那个项目……其实没那么大。",
+              "en": "Brother, I'll be straight with you. That project… it's not really that big.",
+              "emotion": "low, for once slow"
+            },
+            {
+              "speaker": "jiujiu",
+              "zh": "上次那个店赔了，你叔叔借我的钱，我到现在还没还上。",
+              "en": "When my last shop went under, your Uncle Li lent me money. I still haven't paid it back."
+            },
+            {
+              "speaker": "jiujiu",
+              "zh": "我不得不承认，我这个人，太要面子了。我就是想……在阿杰面前，再像个爸。",
+              "en": "I have to admit it: I care way too much about face. I just wanted… to be a proper dad in front of Ajie again.",
+              "keyLine": true
+            }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "live_scene",
+          "characters": [
+            "jiujiu"
+          ],
+          "goal": {
+            "zh": "回应舅舅的心里话：不要可怜他，要尊重他。给他一个实际的建议或帮助（不涉及投钱），让他重新抬起头。",
+            "en": "Respond to 舅舅's confession: respect, not pity. Offer a practical suggestion or help (no money involved) so he can hold his head up again."
+          },
+          "successCriteria": [
+            "Acknowledges what 舅舅 said without pity or lecturing",
+            "Says something genuinely respectful about him (generosity, the banquet, how he loves Ajie)",
+            "Offers concrete non-financial help (introduce a contact, help with a simple website, talk again after research)",
+            "Encourages him to talk honestly with Ajie, without betraying Ajie's secret if it was kept",
+            "Uses 其实, 毕竟 or 说不定 in at least one longer sentence"
+          ],
+          "openingLine": {
+            "speaker": "jiujiu",
+            "zh": "你说，我是不是挺可笑的？五十岁了，还跟个小孩儿似的，要面子。",
+            "en": "Tell me, am I ridiculous? Fifty years old and still chasing face like a kid.",
+            "emotion": "self-mocking"
+          },
+          "hints": [
+            {
+              "zh": "先说他不可笑：“舅舅，其实……”",
+              "en": "Start by saying he isn't ridiculous: 舅舅，其实……"
+            },
+            {
+              "zh": "给一个小的、实际的帮助：“我回去帮您问问做物流的朋友，说不定……”",
+              "en": "Offer small, practical help: 我回去帮您问问做物流的朋友，说不定……"
+            },
+            {
+              "zh": "提一下阿杰：他最想要的，恐怕不是一个成功的老板，而是一个肯听他说话的爸。",
+              "en": "Mention Ajie: what he wants most is probably not a successful boss but a dad who listens."
+            }
+          ],
+          "targetPatterns": [
+            "shuobuding",
+            "bijing"
+          ],
+          "maxMinutes": 4,
+          "onSuccess": {
+            "meters": {
+              "jiujiu": 15,
+              "ajie": 5
+            },
+            "flags": {
+              "jiujiu_reconciled": true
+            }
+          },
+          "onFail": {
+            "meters": {
+              "jiujiu": 5
+            }
+          }
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "promised_backup": true
+            }
+          },
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "阿杰从山路上走过来。他看了你一眼，你点点头，站到了他旁边。",
+              "en": "Ajie comes up the path. He glances at you; you nod and step up beside him."
+            },
+            {
+              "speaker": "ajie",
+              "zh": "爸，我有个事儿，想跟你说。",
+              "en": "Dad, there's something I want to tell you."
+            },
+            {
+              "speaker": "jiujiu",
+              "zh": "……说吧。爸听着。",
+              "en": "…Go on. I'm listening.",
+              "keyLine": true,
+              "emotion": "steadying himself"
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "narrator",
+              "zh": "后来，亭子边只剩下你和{partnerName}。山下的城很小，像一张旧照片。",
+              "en": "Later only you and {partnerName} are left by the pavilion. The town below looks tiny, like an old photo."
+            },
+            {
+              "speaker": "partner",
+              "zh": "你喜欢我家吗？说实话。",
+              "en": "Do you like my family? Honestly."
+            },
+            {
+              "speaker": "you",
+              "zh": "说实话？你家的饭太多，酒太多，亲戚太多。",
+              "en": "Honestly? Too much food, too much baijiu, too many relatives."
+            },
+            {
+              "speaker": "you",
+              "zh": "我挺喜欢的。",
+              "en": "I really like them.",
+              "keyLine": true
+            },
+            {
+              "speaker": "partner",
+              "zh": "（笑着打了你一下，然后不笑了）我妈昨天问我……我们打算什么时候结婚。我说我不知道。",
+              "en": "(laughs and smacks your arm, then the smile fades) Yesterday my mum asked me… when we're planning to get married. I said I didn't know.",
+              "emotion": "careful"
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "她转过来看着你：“你知道吗？”",
+              "en": "She turns to look at you: \"Do you?\""
+            },
+            {
+              "zh": "你还没开口，天上就下起了雨。山下传来妈妈的声音：“下雨啦！快回车上！”",
+              "en": "Before you can speak, rain starts falling. Mom's voice floats up the mountain: \"It's raining! Back to the car, quick!\""
+            },
+            {
+              "zh": "{partnerName}拉起你的手往下跑，小声说：“回去再回答我。想好了再说。”",
+              "en": "{partnerName} grabs your hand and runs, whispering: \"Answer me later. Think it through first.\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "告别 · Farewell",
+  "chapters": [
+    {
+      "id": "lhasa-ch14",
+      "number": 14,
+      "title": {
+        "zh": "扎西的歌",
+        "en": "Tashi's Song"
+      },
+      "summary": "A farewell dinner in Drolma's courtyard. Gao Ming apologises and thanks everyone, Chen Lu shows a video with no rescue footage in it, and Ivan gives a short toast to Tashi. Tashi answers with a song and a khata of his own.",
+      "hook": "Drolma pours the first cup and pushes Ivan to his feet: '孩子，你先说！' Seven faces turn toward him.",
+      "cliffhanger": "Tashi gives Ivan a crayon drawing from his daughter: a train, a lake, and a stick figure labelled 'Ivan'. On the back, in a child's handwriting: '叔叔，明年再来。'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "buguandou",
+          "xingkui"
+        ],
+        "vocab": [
+          "感谢",
+          "照顾",
+          "敬",
+          "再来",
+          "唱歌",
+          "祝福"
+        ],
+        "canDo": [
+          "Give a short, sincere thank-you toast",
+          "Say goodbye warmly and make a promise to return"
+        ],
+        "culture": [
+          "Exchanging khatas at farewells",
+          "Toasting with highland barley wine or tea (not forcing alcohol on anyone)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Drolma's courtyard under strings of lights. Speeches around the table. Ivan's toast, then Tashi sings a Tibetan song and translates one line into simple Mandarin.",
+          "characters": [
+            "tashi",
+            "drolma",
+            "lao_zhou",
+            "chen_lu",
+            "gao_ming"
+          ],
+          "targetPatterns": [
+            "buguandou",
+            "xingkui"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "给扎西敬一杯，说说这次旅行对你的意义。",
+            "en": "Raise a cup to Tashi and say what this trip has meant to you."
+          },
+          "modelAnswers": [
+            "扎西，这杯敬你。幸亏有你，我们大家才平平安安的。",
+            "不管以后我走到哪儿，我都会记得你的声音：“跟着我走。”"
+          ],
+          "targetPattern": "xingkui",
+          "character": "tashi"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "火车开了。你口袋里，有一张小女孩画的画：“叔叔，明年再来。”",
+              "en": "The train pulls out. In your pocket is a little girl's drawing: 'Uncle, come back next year.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

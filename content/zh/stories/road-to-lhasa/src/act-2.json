@@ -1,0 +1,375 @@
+{
+  "number": 2,
+  "name": "rising_action",
+  "title": "高原上的日子 · Days on the Plateau",
+  "chapters": [
+    {
+      "id": "lhasa-ch04",
+      "number": 4,
+      "title": {
+        "zh": "高反之夜",
+        "en": "Altitude Night"
+      },
+      "summary": "Ivan's headache turns into nausea. Tashi takes him to a small clinic where a doctor asks rapid questions, and Ivan must describe his symptoms precisely enough to get oxygen instead of a hospital referral.",
+      "hook": "Tashi knocks at 2:15 a.m. with a portable oxygen can: '你吸，慢慢的。如果还是不行，我们去诊所。' It's not enough.",
+      "cliffhanger": "Walking back at dawn, Ivan sees Lao Zhou's light still on, and hears him on the phone: '别告诉导游，我能坚持。'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "kongpa",
+          "chadianer"
+        ],
+        "vocab": [
+          "头疼",
+          "恶心",
+          "呼吸",
+          "血氧",
+          "诊所",
+          "吸氧"
+        ],
+        "canDo": [
+          "Describe symptoms, their timing and severity to a doctor",
+          "Understand simple medical instructions"
+        ],
+        "culture": [
+          "Altitude sickness basics: rest, oxygen, hydration; descend if severe",
+          "Small clinics near hotels in Lhasa"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "A small clinic at night. The doctor clips a pulse oximeter on Ivan's finger and fires questions. Tashi translates by slowing everything down.",
+          "characters": [
+            "tashi"
+          ],
+          "targetPatterns": [
+            "kongpa",
+            "chadianer"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "医生问你哪里不舒服。说清楚症状，用上“恐怕”。",
+            "en": "The doctor asks what's wrong. Describe your symptoms clearly, using 恐怕."
+          },
+          "modelAnswers": [
+            "我头很疼，有点恶心，晚上睡不着。恐怕是高反了。",
+            "从昨天晚上开始头疼，现在呼吸也有点困难，恐怕得吸氧。"
+          ],
+          "targetPattern": "kongpa",
+          "character": "tashi"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "老周的门缝里传出低低的声音：“千万别告诉导游。”",
+              "en": "Through Lao Zhou's door, a low voice: 'Whatever you do, don't tell the guide.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch05",
+      "number": 5,
+      "title": {
+        "zh": "边防证上的一个数字",
+        "en": "One Digit on the Permit"
+      },
+      "summary": "Gao Ming discovers that Ivan's passport number on the group permit for Namtso has one wrong digit. Fixing it properly means a trip to the office and half a day lost; Gao suggests he could 'just handle it'.",
+      "hook": "Gao Ming holds up two documents side by side, hands shaking: '你看……这个数字，是8还是3？'",
+      "cliffhanger": "The office clerk stamps the form, then looks up: 'Weather report for the Nagen La pass just changed. You might want to leave tomorrow, not the day after.'",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "xingkui",
+          "budebu"
+        ],
+        "vocab": [
+          "边防证",
+          "护照号",
+          "盖章",
+          "办事处",
+          "改",
+          "核对"
+        ],
+        "canDo": [
+          "Explain a document mistake and ask for it to be corrected",
+          "Make a respectful request to an official"
+        ],
+        "culture": [
+          "Permits for foreigners on group tours; why agencies handle paperwork",
+          "Office etiquette: patience, 麻烦您 and 谢谢您"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The agency's back office. Gao Ming compares Ivan's passport with the permit. One digit is wrong. Ivan chooses how to handle it (bp_permit).",
+          "characters": [
+            "gao_ming",
+            "tashi"
+          ],
+          "targetPatterns": [
+            "xingkui",
+            "budebu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "在办事处，礼貌地向工作人员解释问题，请他们帮忙改。",
+            "en": "At the office, politely explain the problem to the clerk and ask them to correct it."
+          },
+          "modelAnswers": [
+            "您好，麻烦您看一下，我护照号这里写错了一个数字，能不能帮我改一下？",
+            "不好意思，是我们这边弄错了。我们不得不改一下，麻烦您了。"
+          ],
+          "targetPattern": "budebu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“明天就得出发。”高明抬起头，“不然，恐怕就走不了了。”",
+              "en": "'We have to leave tomorrow,' Gao Ming says, looking up. 'Otherwise, we might not make it at all.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch06",
+      "number": 6,
+      "title": {
+        "zh": "转经",
+        "en": "Walking the Kora"
+      },
+      "summary": "On the Barkhor circuit around the Jokhang, Ivan starts walking the wrong way until an elderly pilgrim, Ama Lhamo, gently turns him around. He learns why the circuit goes clockwise and how to ask before taking photos.",
+      "hook": "A tap on Ivan's elbow. A grandmother with a prayer wheel smiles and points the other way: '这边，这边走。' Everyone around him is walking the opposite direction.",
+      "cliffhanger": "Chen Lu is nowhere to be seen — then Ivan spots her on the edge of a rooftop, filming over a railing far too low.",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "guoran",
+          "buguandou"
+        ],
+        "vocab": [
+          "顺时针",
+          "转经筒",
+          "朝圣",
+          "拍照",
+          "寺庙",
+          "磕头"
+        ],
+        "canDo": [
+          "Ask permission politely before photographing someone",
+          "Understand and follow a simple instruction about custom"
+        ],
+        "culture": [
+          "Walking clockwise around the Jokhang and other sacred sites",
+          "Asking before photographing pilgrims; not stepping over or touching prayer items"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Morning on the Barkhor. Pilgrims, juniper smoke, prayer wheels. Ama Lhamo turns Ivan around; Tashi explains clockwise circuits in simple words.",
+          "characters": [
+            "ama_lhamo",
+            "tashi",
+            "chen_lu"
+          ],
+          "targetPatterns": [
+            "guoran",
+            "buguandou"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "陈露想拍拉姆阿妈。你先替她问一下阿妈可不可以。",
+            "en": "Chen Lu wants to film Ama Lhamo. Ask Ama first whether that's OK."
+          },
+          "modelAnswers": [
+            "阿妈，不好意思，我朋友想给您拍张照片，可以吗？",
+            "阿妈您好，我们能不能给您拍一张照片？不行也没关系。"
+          ],
+          "character": "ama_lhamo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "陈露站在屋顶边上，往后退了一步，又一步。",
+              "en": "Chen Lu stands at the edge of the roof and steps back, and back again."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch07",
+      "number": 7,
+      "title": {
+        "zh": "酥油茶",
+        "en": "Butter Tea"
+      },
+      "summary": "At her courtyard guesthouse, Tashi's cousin Drolma teaches Ivan to churn butter tea and roll tsampa. Over the third bowl, Tashi talks about his daughter Pema and why he guides.",
+      "hook": "Drolma hands Ivan the wooden churn: '你来！用力，用力！' Tea splashes everywhere and the whole courtyard laughs.",
+      "cliffhanger": "Tashi checks the weather app and goes quiet. 'Namtso road... snow maybe come early this year.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yueyue",
+          "jiranjiu"
+        ],
+        "vocab": [
+          "酥油茶",
+          "糌粑",
+          "添茶",
+          "碗",
+          "咸",
+          "习惯"
+        ],
+        "canDo": [
+          "Accept and politely decline food and drink",
+          "Ask about someone's family and work"
+        ],
+        "culture": [
+          "Butter tea etiquette: the host keeps refilling; leaving some tea means 'enough'",
+          "Tsampa (roasted barley flour) as a staple"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Drolma's courtyard, potted flowers, afternoon sun. Butter-tea lesson, then Tashi's story about his daughter's crayon drawings.",
+          "characters": [
+            "drolma",
+            "tashi"
+          ],
+          "targetPatterns": [
+            "yueyue",
+            "jiranjiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "卓玛又要给你添茶。你已经喝了三碗了，用礼貌的方式表达。",
+            "en": "Drolma wants to refill your bowl again. You've had three. Say so politely."
+          },
+          "modelAnswers": [
+            "太好喝了！不过我真的喝不下了，谢谢卓玛姐。",
+            "既然您这么热情，那我再喝半碗，最后一碗啊。"
+          ],
+          "targetPattern": "jiranjiu",
+          "character": "drolma"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "扎西看着手机，轻声说：“雪……今年来得早。”",
+              "en": "Tashi looks at his phone and says quietly, 'The snow... it's coming early this year.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch08",
+      "number": 8,
+      "title": {
+        "zh": "老周的秘密",
+        "en": "Lao Zhou's Secret"
+      },
+      "summary": "Ivan finds Lao Zhou short of breath on the guesthouse stairs. Lao Zhou confesses he came to Namtso for his late wife, and begs Ivan not to tell Tashi. Ivan must decide (bp_secret).",
+      "hook": "On the stairs Lao Zhou's lips are faintly blue. He grabs Ivan's sleeve: '小伙子，我求你一件事。'",
+      "cliffhanger": "Whatever Ivan chose, Tashi announces: 'Tomorrow, five o'clock, we go. If weather bad, we stop. My decide.' Nobody argues — yet.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yaobushi",
+          "buguandou"
+        ],
+        "vocab": [
+          "坚持",
+          "嘴唇",
+          "发紫",
+          "遗憾",
+          "答应",
+          "秘密"
+        ],
+        "canDo": [
+          "Express concern for someone's health tactfully",
+          "Persuade someone to accept help"
+        ],
+        "culture": [
+          "Respect for elders versus speaking up for their safety",
+          "Mourning and keeping a promise to the dead"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Night on the guesthouse stairs. Lao Zhou shows his wife's photo and her unread letter, meant to be opened at Namtso. Ivan chooses whether to tell Tashi.",
+          "characters": [
+            "lao_zhou",
+            "tashi"
+          ],
+          "targetPatterns": [
+            "yaobushi",
+            "buguandou"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "劝老周告诉扎西他身体不舒服，用“不管……都……”。",
+            "en": "Persuade Lao Zhou to tell Tashi he's unwell, using 不管…都…."
+          },
+          "modelAnswers": [
+            "周老师，不管您多想去纳木错，身体都是第一位的。",
+            "不管怎么样，我们都得让扎西知道。他有氧气，也有经验。"
+          ],
+          "targetPattern": "buguandou",
+          "character": "lao_zhou"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "老周把信放回口袋：“她等了一辈子，我不能让她再等了。”",
+              "en": "Lao Zhou puts the letter back in his pocket: 'She waited her whole life. I can't make her wait again.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

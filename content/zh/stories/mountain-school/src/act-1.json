@@ -1,0 +1,228 @@
+{
+  "number": 1,
+  "name": "exposition",
+  "title": "进山 · Into the Mountains",
+  "chapters": [
+    {
+      "id": "school-ch01",
+      "number": 1,
+      "title": {
+        "zh": "七十二道弯",
+        "en": "Seventy-Two Bends"
+      },
+      "summary": "Ivan takes the bus to the county town, then squeezes into Long Fei's minibus with sacks of fertiliser, two chickens and a grandmother for the climb up the mountain. Long Fei livestreams the whole ride and makes Ivan say hello to his 'family'.",
+      "hook": "Long Fei swings the minibus around a hairpin bend one-handed, phone in the other: '家人们！今天车上有个老外！来，跟家人们打个招呼！' Ivan is on the edge of carsick.",
+      "cliffhanger": "At the top of the last bend the road is blocked: a row of women in shining silver, singing, holding buffalo horns of rice wine.",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "yueyue",
+          "zhiyaojiu"
+        ],
+        "vocab": [
+          "山路",
+          "弯",
+          "晕车",
+          "落石",
+          "寨子",
+          "直播"
+        ],
+        "canDo": [
+          "Greet an online audience casually",
+          "Say he feels unwell and ask to stop"
+        ],
+        "culture": [
+          "Mountain roads and 注意落石 signs",
+          "Livestream selling (直播带货) in rural China"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The minibus grinding up seventy-two bends, terraces falling away below, 注意落石 signs, Long Fei's livestream patter. Ivan glimpses the village through mist.",
+          "characters": [
+            "long_fei"
+          ],
+          "targetPatterns": [
+            "yueyue",
+            "zhiyaojiu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "你晕车了。跟龙飞说，请他开慢点或者停一下。",
+            "en": "You're carsick. Ask Long Fei to slow down or stop for a moment."
+          },
+          "modelAnswers": [
+            "龙飞，兄弟，能不能开慢点？我有点晕。",
+            "越往上开我越晕，停一下行吗？我下去透透气。"
+          ],
+          "targetPattern": "yueyue",
+          "character": "long_fei"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "最后一个弯上，一排穿银饰的女人拦住了路，手里端着牛角酒。",
+              "en": "On the last bend, a row of women in silver blocks the road, holding horns of rice wine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-ch02",
+      "number": 2,
+      "title": {
+        "zh": "拦门酒",
+        "en": "Wine at the Gate"
+      },
+      "summary": "Women of the village sing and block the gate with buffalo-horn cups of rice wine. Grandma Yang holds a horn to Ivan's lips and the whole village watches what he does with his hands (bp_horn). Then he must answer their song.",
+      "hook": "Grandma Yang steps forward, silver ringing, and sings a line Ivan doesn't understand. Long Fei whispers: '手！别用手接！用手接就得喝完！'",
+      "cliffhanger": "The village head finally speaks: 'Tomorrow, school. Twenty-three children, one teacher. Now two. 就这么定了.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "buguandou",
+          "debu"
+        ],
+        "vocab": [
+          "拦门酒",
+          "牛角",
+          "银饰",
+          "唱歌",
+          "欢迎",
+          "客人"
+        ],
+        "canDo": [
+          "Respond politely to a welcome ritual",
+          "Thank hosts and say something in return"
+        ],
+        "culture": [
+          "拦门酒 and the hands-behind-the-back custom",
+          "Answering a welcome song; silver as family heritage"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The village gate, silver flashing, lusheng pipes. Grandma Yang's song; the horn; Ivan's choice; laughter. The village head watches without smiling.",
+          "characters": [
+            "yang_apo",
+            "cunzhang",
+            "long_fei"
+          ],
+          "targetPatterns": [
+            "buguandou",
+            "debu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "喝完酒，大家要你说两句。感谢大家的欢迎。",
+            "en": "After the wine, everyone wants a few words. Thank them for the welcome."
+          },
+          "modelAnswers": [
+            "谢谢大家！你们的酒太好喝了，不管多远，我都觉得值了。",
+            "我是来学习的，也是来帮忙的。请大家多多关照！"
+          ],
+          "targetPattern": "buguandou"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "村长说：“明天上课。二十三个娃娃，一个老师。现在两个了。”",
+              "en": "The village head: 'Tomorrow, school. Twenty-three kids, one teacher. Now two.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-ch03",
+      "number": 3,
+      "title": {
+        "zh": "一百个为什么",
+        "en": "A Hundred Questions"
+      },
+      "summary": "First day in the one-room school: four grades, twenty-three kids and Teacher Wu, who is not impressed by volunteers. Aduo fires questions at Ivan faster than he can answer, and Shitou's seat is empty.",
+      "hook": "Before Ivan says a word, Aduo's hand shoots up: '老师，外国也有山吗？你们吃米饭吗？你为什么鼻子那么高？'",
+      "cliffhanger": "Aduo, at the end of the day, quietly: 'Teacher, have you seen the sea? My dad works by the sea.' Then she runs off before he can answer.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "zhiyoucai",
+          "debu"
+        ],
+        "vocab": [
+          "上课",
+          "举手",
+          "年级",
+          "问题",
+          "解释",
+          "黑板"
+        ],
+        "canDo": [
+          "Answer children's questions simply",
+          "Explain a word using an example"
+        ],
+        "culture": [
+          "Multi-grade rural classrooms",
+          "Teacher's authority and how volunteers fit in"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The classroom: a hand-drawn map of China, a leaking corner, kids of different ages. Aduo's barrage; Teacher Wu watching with folded arms.",
+          "characters": [
+            "wu_laoshi",
+            "aduo"
+          ],
+          "targetPatterns": [
+            "zhiyoucai",
+            "debu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "阿朵问：“海是什么样的？”用简单的话给她解释。",
+            "en": "Aduo asks: 'What is the sea like?' Explain it in simple words."
+          },
+          "modelAnswers": [
+            "海就像一个特别特别大的湖，你看不到对面，水是咸的。",
+            "只有亲眼看到，你才知道它有多大。比我们的山还要大。"
+          ],
+          "targetPattern": "zhiyoucai",
+          "character": "aduo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "阿朵小声说：“我爸爸在海边打工。”然后跑走了。",
+              "en": "Aduo, quietly: 'My dad works by the sea.' Then she runs away."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

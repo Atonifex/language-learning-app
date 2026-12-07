@@ -1,0 +1,236 @@
+{
+  "number": 3,
+  "name": "climax",
+  "title": "演出 · The Gig",
+  "chapters": [
+    {
+      "id": "band-ch09",
+      "number": 9,
+      "title": {
+        "zh": "散了？",
+        "en": "Is It Over?"
+      },
+      "summary": "Nobody shows up to rehearsal. A Zhe calls with an offer: Neon Beasts need a keyboard player (bp_azhe). Ivan goes to find Xiao Ma at his office in Zhangjiang and listens to what's really wrong.",
+      "hook": "Ivan's phone lights up: 阿哲. 'Hey bro, I heard. 你们那边……还好吧？我这边有个位置，keyboard。来不来？'",
+      "cliffhanger": "Xiao Ma, at last: 'I don't need my name on it. I need him to say it to my face.' Now Ivan has to get Lao Luo to do the one thing he never does.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yaobushi",
+          "fanzheng"
+        ],
+        "vocab": [
+          "散伙",
+          "邀请",
+          "拒绝",
+          "委屈",
+          "当面",
+          "道歉"
+        ],
+        "canDo": [
+          "Turn down an offer tactfully",
+          "Listen and reflect someone's feelings back"
+        ],
+        "culture": [
+          "Saving face for both sides: apologies in person (当面)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "A Zhe's call, then a convenience-store bench outside Xiao Ma's tech park at lunch. Xiao Ma talks more than he has all story.",
+          "characters": [
+            "a_zhe",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "yaobushi",
+            "fanzheng"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "拒绝阿哲（或者先问清楚），但别得罪他。",
+            "en": "Turn A Zhe down (or ask questions first) without offending him."
+          },
+          "modelAnswers": [
+            "谢了兄弟，不过我们还没散呢。台上见。",
+            "反正我先不答应。你先跟我说说，你当年为什么走？"
+          ],
+          "targetPattern": "fanzheng",
+          "character": "a_zhe"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "小马说：“我不要名字。我要他当面说一句。”",
+              "en": "Xiao Ma: 'I don't need my name. I need him to say it to my face.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch10",
+      "number": 10,
+      "title": {
+        "zh": "负荆请罪",
+        "en": "Carrying Thorns"
+      },
+      "summary": "Ivan tells Lao Luo the story of Lian Po carrying thorns to apologise. That night Lao Luo turns up at Da Liu's stall with a bundle of raw skewers on his back, to apologise to Xiao Ma in front of everyone. The band is back, but Da Liu's wrist is worse than he admits.",
+      "hook": "Lao Luo walks up to the barbecue stall with fifty raw lamb skewers tied across his back like a bundle of thorns. Da Liu drops his tongs: '你这是嘎哈呢？！'",
+      "cliffhanger": "As they toast, Da Liu winces lifting the bottle. Ivan sees it. Da Liu shakes his head: 'Don't say a word. I'm playing.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "huashuohuilai",
+          "jianzhi"
+        ],
+        "vocab": [
+          "道歉",
+          "原谅",
+          "兄弟",
+          "和好",
+          "干杯",
+          "署名"
+        ],
+        "canDo": [
+          "Help someone frame an apology",
+          "Accept an apology and move on graciously"
+        ],
+        "culture": [
+          "负荆请罪 and the culture of public apology among friends",
+          "Toasting to reconciliation"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Primer Tale 负荆请罪, told by Ivan to Lao Luo. Then the stall: the 'skewers of thorns', Lao Luo's apology, Xiao Ma's one-word reply, laughter.",
+          "characters": [
+            "lao_luo",
+            "xiao_ma",
+            "da_liu"
+          ],
+          "targetPatterns": [
+            "huashuohuilai",
+            "jianzhi"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "帮老骆想一句道歉的话，自然一点，男人之间那种。",
+            "en": "Help Lao Luo come up with an apology line: natural, the way guys say it."
+          },
+          "modelAnswers": [
+            "小马，我错了。那段贝斯是你的，歌是我们大家的。",
+            "兄弟，我这人好面子，话说回来，错了就是错了。对不住。"
+          ],
+          "targetPattern": "huashuohuilai",
+          "character": "lao_luo"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_thorns"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "大刘举杯的时候，手抖了一下。“别说出去，我能打。”",
+              "en": "Da Liu's hand shakes as he raises his glass. 'Don't tell anyone. I'm playing.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch11",
+      "number": 11,
+      "title": {
+        "zh": "外滩没有海",
+        "en": "The Bund Has No Sea"
+      },
+      "summary": "Gig night at 铁皮罐子. Neon Beasts are brilliant. The band starts strong until, mid-song, the power cuts and the room goes black. Ivan grabs the dead mic and has to hold three hundred people with nothing but his Chinese (bp_mic).",
+      "hook": "Backstage, Lao Luo grips Ivan's shoulder: '一会儿不管发生什么，都别停。' Ten minutes later, the stage goes black.",
+      "cliffhanger": "The lights slam back on. Da Liu counts in with a wrist he shouldn't be using, and the whole room is already singing the chorus.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "feibuke",
+          "renbuzhu"
+        ],
+        "vocab": [
+          "停电",
+          "观众",
+          "一起唱",
+          "坚持",
+          "舞台",
+          "安可"
+        ],
+        "canDo": [
+          "Speak spontaneously to a crowd",
+          "Lead a group in a call-and-response"
+        ],
+        "culture": [
+          "Livehouse audiences and call-and-response",
+          "Stage banter in Chinese gigs"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Packed livehouse, heat, neon. The set, the blackout, Ivan's improvised moment (live scene with the crowd), the return of the lights.",
+          "characters": [
+            "lao_luo",
+            "da_liu",
+            "xiao_ma",
+            "fang_jie",
+            "partner"
+          ],
+          "targetPatterns": [
+            "feibuke",
+            "renbuzhu"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "停电了！对着三百个观众，说几句话，让大家别走。",
+            "en": "Power's out! Say something to three hundred people so they stay."
+          },
+          "modelAnswers": [
+            "大家别走！今天这首歌，非唱完不可！跟我一起唱副歌！",
+            "没电也没事，鼓手的手比电还硬。大家给大刘鼓个掌！"
+          ],
+          "targetPattern": "feibuke"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "灯亮了。大刘数拍子，全场已经在唱副歌了。",
+              "en": "The lights come back. Da Liu counts in, and the whole room is already singing the chorus."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

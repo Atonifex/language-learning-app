@@ -48,11 +48,11 @@ tests/                unit setup, e2e (Playwright)
 | # | Milestone | Status |
 |---|---|---|
 | M0 | Foundation: deps, schemas, providers + mocks, Supabase, PWA shell | done |
-| M1 | Flashcards: FSRS, 7 card types, Rip Through, Pleco import + triage, rewards | |
-| M2 | Feedback core: engine, Upgrade Report, error log, pronunciation, evals | |
-| M3 | Story Engine v2: narrator, player, challenges, live scenes, memory | |
-| M4 | Content: curriculum + 3 full + 4 skeleton stories, audited | drafted, audits pending |
-| M5 | Accent Lab: tuner, drills, shadowing, fast speech, family accent | |
-| M6 | Daily 15 + Today screen | |
-| M7 | News Desk, Partner Mode, Progress, Life Hooks, Settings | |
+| M1 | Flashcards: FSRS, 8 card types, Rip Through, Pleco import + triage, rewards | done |
+| M2 | Feedback core: engine, Upgrade Report, error log, pronunciation, evals | done (live eval pending keys) |
+| M3 | Story Engine v2: narrator, player, challenges, live scenes, memory | done (WebRTC untested without key) |
+| M4 | Content: curriculum + 3 full + 4 skeleton stories, audited | done |
+| M5 | Accent Lab: tuner, drills, shadowing, fast speech, family accent | done |
+| M6 | Daily 15 + Today screen, onboarding (Narrator + placement) | in progress |
+| M7 | News Desk, Partner Mode, Progress, Life Hooks, Settings | done |
 | M8 | Hardening: tests, e2e, audits, docs, PR | |

@@ -1,0 +1,46 @@
+/**
+ * Shared auth helpers for Partner Mode routes. Every route resolves the signed-in
+ * user from the Supabase session cookie (getClaims, never getSession: API_NOTES §6)
+ * and their profile role. Reads the partner is entitled to that RLS doesn't expose
+ * (the learner's notes, signed audio URLs) use the admin client, but only AFTER this
+ * module has proven the caller is that learner's accepted partner.
+ */
+import "server-only";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { getAdminClient, getServerClient } from "@/server/db/supabase";
+import { HttpError } from "@/server/http/route";
+
+export type Profile = { id: string; role: "learner" | "partner"; learner_id: string | null; display_name: string; partner_name: string };
+
+export async function requireUser(): Promise<{ sb: SupabaseClient; userId: string; profile: Profile }> {
+  const sb = await getServerClient();
+  if (!sb) throw new HttpError(503, "cloud_not_configured");
+  const { data } = await sb.auth.getClaims();
+  const userId = typeof data?.claims?.sub === "string" ? data.claims.sub : null;
+  if (!userId) throw new HttpError(401, "sign_in_required");
+  const { data: profile } = await sb.from("profiles").select("id, role, learner_id, display_name, partner_name").eq("id", userId).maybeSingle();
+  return { sb, userId, profile: (profile as Profile | null) ?? { id: userId, role: "learner", learner_id: null, display_name: "", partner_name: "" } };
+}
+
+export async function requirePartner() {
+  const u = await requireUser();
+  if (u.profile.role !== "partner" || !u.profile.learner_id) throw new HttpError(403, "not_a_partner");
+  const admin = getAdminClient();
+  if (!admin) throw new HttpError(503, "cloud_not_configured");
+  // RLS policy "partner reads learner profile" lets her read his display name.
+  const { data: learner } = await u.sb.from("profiles").select("display_name, partner_name").eq("id", u.profile.learner_id).maybeSingle();
+  return { ...u, admin, learnerId: u.profile.learner_id, learnerName: (learner as { display_name?: string } | null)?.display_name ?? "Ivan" };
+}
+
+export async function requireLearner() {
+  const u = await requireUser();
+  if (u.profile.role === "partner") throw new HttpError(403, "partners_cannot_do_this");
+  return u;
+}
+
+/** Short-lived (1 h) signed URL for a private audio object, or null. */
+export async function signedAudioUrl(admin: SupabaseClient, path: string | null | undefined): Promise<string | null> {
+  if (!path) return null;
+  const { data } = await admin.storage.from("audio").createSignedUrl(path, 3600);
+  return data?.signedUrl ?? null;
+}

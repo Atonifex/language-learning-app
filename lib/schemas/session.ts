@@ -31,5 +31,9 @@ export const SessionPlan = z.object({
   stepState: z.record(z.string(), z.unknown()).default({}), // per-step resume state
   startedAt: z.string(),
   endedAt: z.string().optional(),
+  // Foreground time actually spent in the session (ms). A session paused at 8 am and
+  // finished at 6 pm has a wall-clock span of 10 hours but maybe 14 active minutes;
+  // Progress should prefer this when it is present.
+  activeMs: z.number().int().min(0).optional(),
 });
 export type SessionPlan = z.infer<typeof SessionPlan>;

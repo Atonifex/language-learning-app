@@ -79,8 +79,10 @@ export function wordCounts(lexicon: Pick<LexiconEntry, "status" | "hsk">[]): Wor
 export function structuresUsed(learner: Pick<LearnerModel, "structuresUsed">, errorLog: Pick<ErrorLogEntry, "key" | "status" | "hitsSinceLastError" | "errorType">[], knownPatternIds?: ReadonlySet<string>): string[] {
   const out = new Set(learner.structuresUsed);
   for (const e of errorLog) {
-    const isPattern = knownPatternIds ? knownPatternIds.has(e.key) : e.errorType === "grammar" || e.errorType === "complexity";
-    if (isPattern && e.status !== "active" && e.hitsSinceLastError > 0) out.add(e.key);
+    // Error-log keys for curriculum patterns are namespaced "pattern:<id>" (lib/feedback/signature).
+    const id = e.key.startsWith("pattern:") ? e.key.slice("pattern:".length) : e.key;
+    const isPattern = knownPatternIds ? knownPatternIds.has(id) : e.key.startsWith("pattern:") || e.errorType === "grammar" || e.errorType === "complexity";
+    if (isPattern && e.status !== "active" && e.hitsSinceLastError > 0) out.add(id);
   }
   return [...out].sort();
 }

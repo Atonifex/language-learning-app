@@ -21,6 +21,7 @@ import { DIALS, defaultDial, voiceRate } from "@/lib/story/difficulty";
 import { fetchStory, generatePassages } from "@/lib/story/client";
 import { fillNames } from "@/lib/story/playable";
 import { getTurns, newRun, nextChapterId, nextPlayableIndex, playedIndices, reduceRun, type RunAction } from "@/lib/story/run";
+import { refreshLearnerModelSoon } from "@/lib/progress/learner-update";
 import { getDial, grantStoryRewards, loadRun, saveRun, setDial as saveDial, type StoryRewards } from "@/lib/story/run-store";
 import type { DialLevel, PlayableStory } from "@/lib/story/types";
 import { StoryContext, type StoryCtx } from "./story-context";
@@ -149,12 +150,15 @@ export function StoryPlayer({ slug }: { slug: string }) {
   const turns = getTurns(run, chapter.id);
   const nextId = nextChapterId(story, chapter.id);
   const finished = run.outcome === "complete";
+  const phraseCards = rewards?.phrasePacks.find((p) => p.slug === story.slug)?.cards ?? 0;
 
   const changeDial = (l: DialLevel) => { setDialLevel(l); void saveDial(slug, l); };
   const toNextChapter = async () => {
     dispatch({ type: "complete_chapter", story });
     window.scrollTo({ top: 0, behavior: "smooth" });
-    if (!nextId) setRewards(await grantStoryRewards(story));
+    // A finished chapter is a session: move the learner model (Progress radar).
+    refreshLearnerModelSoon();
+    if (!nextId) setRewards(await grantStoryRewards(story, names));
   };
 
   return (
@@ -218,7 +222,7 @@ export function StoryPlayer({ slug }: { slug: string }) {
               <p className="text-base">{story.status === "complete" ? "Rewards unlocked:" : "The next chapters are still being written. Your place is saved."}</p>
               {rewards && story.status === "complete" && (
                 <ul className="mt-2 space-y-1 text-base">
-                  {story.rewards.phrasePack && <li>📦 Phrase pack: {story.rewards.phrasePack}</li>}
+                  {story.rewards.phrasePack && <li>📦 Phrase pack: {story.rewards.phrasePack}{phraseCards ? ` · ${phraseCards} phrases added to your cards` : ""}</li>}
                   {story.rewards.postcard && <li>💌 Postcard: {story.rewards.postcard}</li>}
                   {story.rewards.companionUnlock && <li>🤝 New companion in Talk: {story.rewards.companionUnlock}</li>}
                 </ul>

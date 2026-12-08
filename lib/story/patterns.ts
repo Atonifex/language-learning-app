@@ -31,9 +31,20 @@ export function patternParts(pattern: string): string[][] {
     .filter((alts) => alts.length > 0);
 }
 
+/**
+ * A few patterns list two whole frames: "占…的百分之… / 比…增长了百分之…" means either
+ * frame, not both in a row. Split on a slash with spaces around it (an alternative
+ * inside a frame, 而且/还, has no spaces) and accept any frame.
+ */
+export function patternFrames(pattern: string): string[] {
+  return pattern.split(/\s+\/\s+/).map((f) => f.trim()).filter(Boolean);
+}
+
 export function hasPattern(text: string, p: PatternLike): boolean {
   const override = OVERRIDES[p.id];
   if (override) return override.test(text);
+  const frames = patternFrames(p.pattern);
+  if (frames.length > 1) return frames.some((f) => hasPattern(text, { id: `${p.id}#frame`, pattern: f }));
   const parts = patternParts(p.pattern);
   if (parts.length === 0) return false;
   let from = 0;

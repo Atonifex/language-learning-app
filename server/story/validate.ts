@@ -1,7 +1,8 @@
 /**
  * Validator for every generated story passage (spec 6.4 "hybrid authoring"):
  *  1. comprehensibility: 85-95% known words (knownRatio over the learner's known set),
- *  2. target structures present (pattern matcher, lib/story/patterns.ts),
+ *  2. target structures present (pattern matcher, lib/story/patterns.ts), and any
+ *     target words (leech words placed in the story) present,
  *  3. length within the beat's cap (and not trivially short),
  *  4. persona consistency: every speaker is a real cast member, narrator or "you",
  *     and "you" lines stay in a natural male register,
@@ -26,6 +27,8 @@ export type ValidationInput = {
   /** Words the passage may use without penalty: cast names, the chapter's taught vocab. */
   extraKnown?: readonly string[];
   targetPatterns: readonly string[];
+  /** Words that must appear (leech words placed in the story). */
+  targetWords?: readonly string[];
   patterns: ReadonlyMap<string, PatternLike>;
   maxChars: number;
   castIds: readonly string[];
@@ -79,6 +82,11 @@ export function validatePassage(input: ValidationInput): ValidationResult {
     if (!p) continue; // ids not in patterns.json (e.g. story-specific slugs) can't be checked
     if (hasPattern(text, p)) patternsFound.push(id);
     else issues.push({ code: "missing_pattern", severity: "error", message: `Target structure ${p.pattern} (${id}) is missing. Use it once, naturally.` });
+  }
+
+  // 2b. Target words (leeches flagged for a story placement).
+  for (const w of input.targetWords ?? []) {
+    if (w && !text.includes(w)) issues.push({ code: "missing_word", severity: "error", message: `The word ${w} is missing. Work it in once, naturally.` });
   }
 
   // 3. Length.

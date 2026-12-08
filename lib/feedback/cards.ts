@@ -14,13 +14,18 @@ import type { NoteItem } from "@/lib/srs/factory";
 import { createNotesFromItems } from "@/lib/srs/factory";
 import type { UpgradePriority } from "@/lib/schemas";
 import { PATTERN_LABELS } from "./pattern-labels";
+import { ERR_TAG } from "./card-success";
+import { errorSignature } from "./signature";
 
 export function prioritiesToNoteItems(priorities: UpgradePriority[], lang: "zh" | "es" = "zh"): NoteItem[] {
   const items: NoteItem[] = [];
   for (const p of priorities) {
     const target = (p.natural || p.corrected).trim();
     if (!target) continue;
-    const tags = ["upgrade", p.category, ...(p.pattern_id ? [p.pattern_id] : [])];
+    // `err:<key>` lets a correct review of this card count as a correct use of the
+    // habit it fixes (lib/feedback/card-success.ts), with the same key the error log uses.
+    const key = errorSignature({ category: p.category, original: p.said, corrected: p.corrected, pattern_id: p.pattern_id });
+    const tags = ["upgrade", p.category, ...(p.pattern_id ? [p.pattern_id] : []), `${ERR_TAG}${key}`];
     items.push({
       kind: "sentence",
       zh: target,

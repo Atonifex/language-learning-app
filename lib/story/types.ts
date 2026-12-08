@@ -142,6 +142,20 @@ export const LearnerBrief = z.object({
 });
 export type LearnerBrief = z.infer<typeof LearnerBrief>;
 
+/**
+ * A leech word (failed 8 times, flagged "use it in a story") to work into the next
+ * generated passage (spec 6.3: leeches get a story placement, because an emotionally
+ * salient moment is the classic rescue for a word that won't stick).
+ */
+export const LeechWord = z.object({
+  zh: z.string().min(1).max(12),
+  en: z.string().max(80).optional(),
+  /** An example sentence from the note (the leech kit's fresh example), if any. */
+  example: z.string().max(120).optional(),
+});
+export type LeechWord = z.infer<typeof LeechWord>;
+export const MAX_LEECH_WORDS = 3;
+
 /** Run state routes may see (flags and meters only). */
 export const RunBrief = z.object({
   flags: z.record(z.string().max(60), z.union([z.boolean(), z.string().max(80), z.number()])).default({}),

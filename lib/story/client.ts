@@ -9,6 +9,7 @@ import { knownWordSet, getLearnerModel, getProfile } from "@/lib/local/profile";
 import type { StoryRun } from "@/lib/local/db";
 import { GeneratedPassage, SideQuest, type LearnerBrief, type PlayableStory, type StorySummary } from "./types";
 import { getRemix } from "./run-store";
+import { storyLeechWords } from "@/lib/srs/leech";
 
 const Any = z.any();
 
@@ -65,9 +66,11 @@ const GenerateResponse = z.object({ passages: z.record(z.string(), GeneratedPass
 export async function generatePassages(story: PlayableStory, chapterId: string, run?: Pick<StoryRun, "flags" | "meters">): Promise<Record<string, GeneratedPassage>> {
   const chapter = story.chapters.find((c) => c.id === chapterId);
   if (!chapter || !chapter.beats.some((b) => b.type === "generated")) return {};
-  const [learner, known, name] = await Promise.all([learnerBrief(), knownList(), partnerName()]);
+  const [learner, known, name, leech] = await Promise.all([learnerBrief(), knownList(), partnerName(), storyLeechWords().catch(() => [])]);
   const res = await postJson("/api/story/generate", {
     slug: story.slug, story: signedOf(story), chapterId, run: run ? { flags: run.flags, meters: run.meters } : undefined, learner, known, partnerName: name,
+    // Leech cards flagged for a story placement: the writer works up to 3 into the scene.
+    leechWords: leech.length ? leech : undefined,
   }, GenerateResponse);
   return res.passages;
 }

@@ -35,6 +35,10 @@ describe("words and structures", () => {
     ]);
     expect(out).toEqual(["jiranjiu", "suiran_danshi"]);
   });
+  it("reads namespaced pattern keys from the error log", () => {
+    const out = structuresUsed({ structuresUsed: [] }, [{ key: "pattern:shide", status: "improving", hitsSinceLastError: 3, errorType: "grammar" }], new Set(["shide"]));
+    expect(out).toEqual(["shide"]);
+  });
 });
 
 describe("accent trend", () => {

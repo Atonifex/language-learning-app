@@ -6,6 +6,7 @@
  * One shared <audio> element means a new clip always stops the previous one.
  */
 import { db } from "@/lib/local/db";
+import { noteSignIn } from "@/lib/client/api";
 
 export type SpeakOptions = { voice?: string; rate?: number; style?: string; lang?: "zh" | "es"; ssmlInner?: string };
 
@@ -75,6 +76,7 @@ export async function speak(text: string, o: SpeakOptions = {}): Promise<void> {
     const cached = await db().audio.get(url);
     if (cached) return playBlob(cached.blob);
     const res = await fetch(url);
+    void noteSignIn(res); // owner gate after deploy: show the sign-in banner
     if (res.status === 200 && (res.headers.get("content-type") ?? "").startsWith("audio/")) {
       const blob = await res.blob();
       void db().audio.put({ key: url, blob, mime: blob.type, createdAt: new Date().toISOString() });

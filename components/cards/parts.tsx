@@ -176,7 +176,7 @@ function sourceLink(note: StoredNote): { href?: string; label: string } {
   if (note.source === "pleco") return { label: `From your Pleco deck${ref.startsWith("pleco:") ? ` · ${ref.slice(6)}` : ""}` };
   if (note.source === "curriculum") return { label: "From the Primer curriculum" };
   if (note.source === "upgrade_report") return { label: "From an Upgrade Report" };
-  if (note.source === "news") return { href: "/more/news", label: "From the News Desk" };
+  if (note.source === "news") return { href: "/news", label: "From the News Desk" };
   return { label: `Source: ${note.source.replace("_", " ")}` };
 }
 

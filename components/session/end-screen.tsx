@@ -17,11 +17,20 @@ import { patternLabel } from "@/lib/feedback/pattern-labels";
 import { useUi } from "@/lib/store/ui";
 import { grantSessionRewards } from "@/lib/session/rewards";
 import { END_KEY, getStepState, minutesPractised } from "@/lib/session/store";
-import { highlightOf, loadBetter, pickPartnerSentence, type Better, type PartnerLine } from "@/lib/session/summary";
+import { highlightOf, loadBetter, pickPartnerSentence, recentTonightSentences, type Better, type PartnerLine } from "@/lib/session/summary";
+import { refreshLearnerModelSoon } from "@/lib/progress/learner-update";
 import { refreshStoryCard, type EndFacts, type StoryCard } from "@/lib/session/today";
 import { StoryPayload } from "@/lib/session/types";
 
-export type EndSummary = EndFacts & { better: Better; xp: number };
+export type EndSummary = EndFacts & { better: Better; xp: number; tonight?: string; tonightSource?: PartnerLine["source"] };
+
+/** Say where tonight's sentence came from, honestly: only his own lines are "your own sentence". */
+const TONIGHT_LABEL: Record<PartnerLine["source"], string> = {
+  upgrade: "Your own sentence from today, upgraded.",
+  speak: "A line from your part in today's scene.",
+  story: "A line from today's scene.",
+  model: "A native-style model line for today's fix.",
+};
 
 const STATUS_LABEL = { improving: "improving (3 right in a row)", fixed: "fixed (stuck for a week)" } as const;
 
@@ -47,14 +56,26 @@ export function EndScreen({ plan, onSummary }: { plan: SessionPlan; onSummary: (
     granted.current = true;
     void (async () => {
       const better = await loadBetter(plan, drill.total && !drill.skipped ? { clean: drill.clean ?? 0, scored: drill.scored ?? 0, total: drill.total, title: drill.title ?? "Accent" } : undefined);
+      // After "what got better" is read (it compares with the model as it was), move the
+      // learner model so the Progress radar reflects today's session.
+      refreshLearnerModelSoon();
       const { xp } = await grantSessionRewards(plan, fire);
-      const s: EndSummary = { better, xp, minutes: minutesPractised(plan), ...highlightOf(better, patternLabel) };
+      // Pick tonight's sentence once, avoiding the last week's picks, and keep it with the
+      // summary so a reload shows the same one.
+      const recent = await recentTonightSentences(plan.id).catch(() => []);
+      const pick = pickPartnerSentence(report, story.lines ?? [], recent);
+      const s: EndSummary = { better, xp, minutes: minutesPractised(plan), ...highlightOf(better, patternLabel), tonight: pick?.zh, tonightSource: pick?.source };
       setSummary(s);
       onSummary(s);
     })();
   }, []); // eslint-disable-line react-hooks/exhaustive-deps -- once per finished session
 
-  const tonight = pickPartnerSentence(report, story.lines ?? []);
+  // The saved pick (stable across reloads, varied across days). Summaries saved before
+  // the pick was stored fall back to the plain pick; nothing shows until the summary is
+  // ready, so the sentence never flickers from one line to another.
+  const tonight: PartnerLine | null = !summary ? null
+    : summary.tonight ? { zh: summary.tonight, source: summary.tonightSource ?? "story", en: (story.lines ?? []).find((l) => l.zh === summary.tonight)?.en }
+    : pickPartnerSentence(report, story.lines ?? []);
   const slug = storyStep ? StoryPayload.safeParse(storyStep.payload).data?.slug : undefined;
   const b = summary?.better;
 
@@ -104,7 +125,7 @@ export function EndScreen({ plan, onSummary }: { plan: SessionPlan; onSummary: (
               <AudioButton text={personalize(tonight.zh, names)} label="Hear the sentence" />
             </div>
             {tonight.en && <p className="text-base text-ink-soft">{personalize(tonight.en, names)}</p>}
-            <p className="text-sm text-ink-soft">{tonight.source === "upgrade" ? "Your own sentence from today, upgraded." : "A line from today's scene."}</p>
+            <p className="text-sm text-ink-soft">{TONIGHT_LABEL[tonight.source]}</p>
           </Card>
         </>
       )}

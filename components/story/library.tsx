@@ -154,8 +154,8 @@ export function StoryLibrary() {
           <SectionTitle>Collected</SectionTitle>
           <Card className="space-y-1 p-4 text-base">
             {rewards.tales.length > 0 && <div>📖 Primer Tales: {rewards.tales.map((t) => <span key={t.id} className="zh mr-2">{t.title.zh}</span>)}</div>}
-            {rewards.phrasePacks.length > 0 && <div>📦 Phrase packs: {rewards.phrasePacks.join(", ")}</div>}
-            {rewards.postcards.length > 0 && <div>💌 Postcards: {rewards.postcards.join(", ")}</div>}
+            {rewards.phrasePacks.length > 0 && <div>📦 Phrase packs: {rewards.phrasePacks.map((p) => <span key={p.slug} className="block">{p.text}{p.cards ? ` · ${p.cards} card${p.cards === 1 ? "" : "s"}` : ""}</span>)}</div>}
+            {rewards.postcards.length > 0 && <div>💌 Postcards: {rewards.postcards.map((p) => <span key={p.slug} className="block">{p.text}</span>)}</div>}
             {rewards.companions.length > 0 && <div>🤝 Companions unlocked: {rewards.companions.length}</div>}
           </Card>
         </section>

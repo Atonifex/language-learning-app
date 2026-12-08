@@ -1,8 +1,10 @@
 // Story engine end to end in mock mode: content loading, generation + validation,
 // narrator, scenes, judging, memory extraction, remix, life hooks and signing.
 import { describe, expect, it } from "vitest";
-import { getPlayable, listSummaries, loadBible, getSideQuests, resolveStory } from "./content";
-import { generateBeat, generateChapter } from "./generate";
+import { getPatterns, getPlayable, listSummaries, loadBible, getSideQuests, resolveStory } from "./content";
+import { generateBeat, generateChapter, mockPassage, writerBrief } from "./generate";
+import { validatePassage } from "./validate";
+import { hasPattern } from "@/lib/story/patterns";
 import { mockNarratorLine, narratorLine } from "./narrator";
 import { buildInstructions, detectIntent, mockSceneTurn, resolveScene, sceneTurn } from "./scene";
 import { judgeScene, mockJudge } from "./judge";
@@ -42,6 +44,37 @@ describe("generation", () => {
     expect(out.lines.length).toBeGreaterThan(1);
     expect(out.note).toContain("Mom");
     expect(out.lines.map((l) => l.zh).join("")).not.toContain("{partnerName}");
+  });
+  it("works leech words into the brief, the validator targets and the passage", async () => {
+    const story = await getPlayable("meet-the-family");
+    const ch = story.chapters.find((c) => c.beats.some((b) => b.type === "generated"))!;
+    const index = ch.beats.findIndex((b) => b.type === "generated");
+    const beat = ch.beats[index] as Extract<(typeof ch.beats)[number], { type: "generated" }>;
+    const leech = [{ zh: "犹豫", en: "to hesitate" }, { zh: "尴尬", en: "awkward", example: "气氛有点儿尴尬。" }];
+    const brief = writerBrief({ chapter: ch, index, beat, names: { partnerName: "小雨" }, knownCount: 3000, patternText: "", leechWords: leech });
+    expect(brief).toContain("WORK THESE WORDS IN NATURALLY");
+    expect(brief).toContain("犹豫 (to hesitate)、尴尬 (awkward)");
+    expect(writerBrief({ chapter: ch, index, beat, names: {}, knownCount: 3000, patternText: "" })).not.toContain("WORK THESE WORDS");
+
+    const out = await generateBeat({ story, chapterId: ch.id, beatId: beat.id, partnerName: "小雨", leechWords: leech });
+    const text = out.lines.map((l) => l.zh).join("");
+    expect(text).toContain("犹豫");
+    expect(text).toContain("气氛有点儿尴尬。");
+    expect(out.fallback).toBe(false);
+  });
+  it("the validator rejects a passage missing a target word", async () => {
+    const v = validatePassage({ lines: [{ speaker: "narrator", zh: "大家都安静了一会儿，你深吸一口气，告诉自己慢慢来。", en: "x" }], known: new Set(), targetPatterns: [], targetWords: ["犹豫"], patterns: new Map(), maxChars: 200, castIds: [] });
+    expect(v.issues.map((i) => i.code)).toContain("missing_word");
+  });
+  it("the mock writer picks the most readable example that contains the structure", async () => {
+    const story = await getPlayable("chengdu-after-dark");
+    const ch = story.chapters[1]!;
+    const beat = { id: "g", type: "generated" as const, brief: "b", characters: [], targetPatterns: ["napaye"], maxChars: 220 };
+    const known = new Set([..."哪怕再忙每周也得给家里打个电话我们只有一成的希望争取一下住晚想去看"]);
+    const m = await mockPassage({ ...story, chapters: [{ ...ch, beats: [...ch.beats, beat] }] }, beat, {}, known);
+    const line = m.lines.find((l) => l.zh.includes("哪怕"))!.zh;
+    expect(line).not.toContain("稻城亚丁");
+    expect(hasPattern(line, (await getPatterns()).get("napaye")!)).toBe(true);
   });
   it("pre-generates every generated beat of a chapter", async () => {
     const story = await getPlayable("shanghai-deal");

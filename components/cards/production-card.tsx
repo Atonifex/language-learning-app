@@ -14,6 +14,7 @@ import { useMemo, useState } from "react";
 import { Chip } from "@/components/ui/primitives";
 import { hashString } from "@/lib/srs/answers";
 import { judgeCardAnswer, localFallback } from "@/lib/srs/judge";
+import { logSpokenLine } from "@/lib/progress/practice";
 import type { CardType } from "@/lib/schemas";
 import { AnswerInput, AudioButton } from "./parts";
 import type { FrontProps } from "./types";
@@ -68,6 +69,10 @@ export function ProductionCard({ item, startedAt, answered, onAnswer, type }: Fr
       ? localFallback(text, pr.accepted)
       : await judgeCardAnswer({ context: "card", prompt: pr.prompt.slice(0, 500), answer: text, accepted: pr.accepted.filter(Boolean).slice(0, 10), targetPattern: pr.targetPattern, lang: "zh", responseMs, patternText: pr.patternText });
     setBusy(false);
+    // Say It, pattern and register answers are spoken production: save the attempt
+    // (Partner Mode can rate it) and credit the structures he used correctly. The
+    // card's own pattern was prompted, so it isn't counted as "on his own".
+    if (type !== "fast_speech") logSpokenLine({ context: "card", prompt: pr.prompt, text, score: j.score, accepted: j.correct, feedback: j.feedback, prompted: [pr.targetPattern], alreadyCredited: [pr.targetPattern], spoken, ref: `card:${item.card.id}` });
     onAnswer({
       correct: j.correct,
       score: j.score,

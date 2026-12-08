@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 import { jsonRoute } from "@/server/http/route";
-import { LearnerBrief, RunBrief, SafeName } from "@/lib/story/types";
+import { LearnerBrief, LeechWord, MAX_LEECH_WORDS, RunBrief, SafeName } from "@/lib/story/types";
 import { resolveStory } from "@/server/story/content";
 import { generateChapter } from "@/server/story/generate";
 
@@ -20,11 +20,12 @@ const Body = z.object({
   learner: LearnerBrief.optional(),
   known: z.array(z.string().max(8)).max(15000).optional(),
   partnerName: SafeName.optional(),
+  leechWords: z.array(LeechWord).max(MAX_LEECH_WORDS).optional(), // words flagged "use it in a story"
 });
 
 export const POST = jsonRoute({ name: "story.generate", schema: Body, perMinute: 20, maxBytes: 400_000 }, async (b) => {
   const story = await resolveStory(b.slug, b.story);
-  const passages = await generateChapter({ story, chapterId: b.chapterId, beatIds: b.beatIds, run: b.run, learner: b.learner, known: b.known, partnerName: b.partnerName });
+  const passages = await generateChapter({ story, chapterId: b.chapterId, beatIds: b.beatIds, run: b.run, learner: b.learner, known: b.known, partnerName: b.partnerName, leechWords: b.leechWords });
   // Validation issues are for the eval, not the phone.
   return { passages: Object.fromEntries(Object.entries(passages).map(([id, { issues: _issues, ...p }]) => [id, p])) };
 });

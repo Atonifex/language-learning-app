@@ -5,7 +5,7 @@
  * pipeline (server/story/generate.ts: Claude writer → validator → up to 2 rewrites →
  * fallback), with live Claude when ANTHROPIC_API_KEY is set and the deterministic mock
  * otherwise. Reports the numbers the spec cares about:
- *  - first-try pass rate (validator happy on attempt 1),
+ *  - first-try pass rate (validator happy on attempt 1; spec target ≥ 90%),
  *  - final pass rate (no fallback needed),
  *  - known-word share (target 85-95 %: comprehensible but not trivial),
  *  - which validator rules fail most,
@@ -30,6 +30,9 @@ if (!hasCondition) {
 } else {
   void main().catch((e) => { console.error(e); process.exit(1); });
 }
+
+/** Spec target (BUILD_SPEC testing section): ≥ 90% of generated passages pass the validator on the first try. */
+const FIRST_TRY_TARGET = 90;
 
 type Row = { synthetic: boolean; story: string; chapter: number; beatId: string; attempts: number; fallback: boolean; knownShare?: number; chars: number; issues: string[]; firstLine: string };
 
@@ -100,7 +103,7 @@ async function main() {
     mode === "mock" ? "\n> Mock mode: the writer is the deterministic offline mock, so these numbers test the pipeline (validator, retries, fallback), not Claude's prose. Set ANTHROPIC_API_KEY and re-run for the real numbers.\n" : "",
     "| Metric | Value | Target |",
     "| --- | --- | --- |",
-    `| First-try pass rate | ${pct(first, rows.length)} (${first}/${rows.length}) | ≥ 70% |`,
+    `| First-try pass rate | ${pct(first, rows.length)} (${first}/${rows.length}) | ≥ ${FIRST_TRY_TARGET}% |`,
     `| Final pass rate (no fallback) | ${pct(final, rows.length)} (${final}/${rows.length}) | ≥ 95% |`,
     `| Mean known-word share | ${Math.round(meanShare * 100)}% | 85–95% |`,
     `| Beats inside the 85–95% band | ${pct(inBand, shares.length)} | most |`,
@@ -120,5 +123,6 @@ async function main() {
   ].join("\n");
   const out = path.join(import.meta.dirname, "report.md");
   fs.writeFileSync(out, md);
-  console.log(`\nFirst-try ${pct(first, rows.length)}, final ${pct(final, rows.length)}, mean known ${Math.round(meanShare * 100)}%. Wrote ${path.relative(process.cwd(), out)}`);
+  const met = rows.length > 0 && (first / rows.length) * 100 >= FIRST_TRY_TARGET;
+  console.log(`\nFirst-try ${pct(first, rows.length)} (target ≥ ${FIRST_TRY_TARGET}%: ${met ? "met" : "MISSED"}), final ${pct(final, rows.length)}, mean known ${Math.round(meanShare * 100)}%. Wrote ${path.relative(process.cwd(), out)}`);
 }

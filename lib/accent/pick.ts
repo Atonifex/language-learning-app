@@ -6,8 +6,9 @@
  * Inputs can be the learner model's weakPoints (["half_third", "n_ng", …], most
  * important first) and/or error-log entries (keys like "sound:half_third"). Error-log
  * evidence outranks the static weak-point list: active errors count most, "improving"
- * ones less, "fixed" ones barely (a little upkeep so fixes stick). We skip the set
- * done most recently when there is an alternative, so it doesn't get monotonous.
+ * ones less, "fixed" ones barely (a little upkeep so fixes stick). We skip the sets
+ * of the last two sessions when there is an alternative and break exact ties by date,
+ * so it doesn't get monotonous.
  */
 import type { ErrorLogEntry } from "@/lib/schemas";
 import { DRILLS, type DrillTarget } from "./drills";
@@ -52,6 +53,9 @@ function dayIndex(d: Date): number {
   return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86_400_000);
 }
 
+/** How many recent sessions' drills to avoid repeating. */
+export const RECENT_WINDOW = 2;
+
 export function pickAccentDrill(
   weakPoints: ReadonlyArray<string | ErrorLogEntry>,
   opts: { recentDrillIds?: string[]; now?: Date; items?: number } = {},
@@ -68,12 +72,22 @@ export function pickAccentDrill(
   if (weights.size === 0) weights.set("half_third", 1);
 
   const ranked = [...weights.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const recent = new Set(opts.recentDrillIds?.slice(0, 1) ?? []);
-  const choice = ranked.find(([t]) => !recent.has(DRILLS.find((d) => d.target === t)?.id ?? "")) ?? ranked[0]!;
+  // Skip the drills of the last RECENT_WINDOW sessions while there is an alternative, so
+  // the focus sounds rotate (half thirds, then neutral tone, then -n/-ng…) instead of
+  // the top one every single day. Recent history includes drills that were planned but
+  // not recorded (no mic), so a silent week still varies.
+  const day = dayIndex(opts.now ?? new Date());
+  const recent = new Set(opts.recentDrillIds?.slice(0, RECENT_WINDOW) ?? []);
+  const idOf = (t: DrillTarget) => DRILLS.find((d) => d.target === t)?.id ?? "";
+  const fresh = ranked.filter(([t]) => !recent.has(idOf(t)));
+  const pool = fresh.length ? fresh : ranked;
+  // Exact ties rotate by date (deterministic: same pick all day, a different one tomorrow).
+  const ties = pool.filter(([, w]) => w === pool[0]![1]);
+  const choice = ties[day % ties.length]!;
   const drill = DRILLS.find((d) => d.target === choice[0]) ?? DRILLS[0]!;
 
   const n = Math.min(opts.items ?? 4, drill.items.length);
-  const start = (dayIndex(opts.now ?? new Date()) * n) % drill.items.length;
+  const start = (day * n) % drill.items.length;
   const items = Array.from({ length: n }, (_, k) => (start + k) % drill.items.length);
   const fromLog = weakPoints.some((w) => isEntry(w) && toTarget(w.key) === drill.target);
   return {

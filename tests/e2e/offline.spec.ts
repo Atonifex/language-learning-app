@@ -1,6 +1,7 @@
 /**
  * Offline: after one online visit to /cards (service worker installed, deck in
- * IndexedDB), go offline, reload /cards and do a review from IndexedDB. Reconnect.
+ * IndexedDB), go offline, reload /cards and do a review from IndexedDB, then open
+ * Rip Through and the Daily 15, which were never visited online. Reconnect.
  */
 import { expect, test } from "@playwright/test";
 import { cardStep, seedStarterDeck, watchErrors } from "./helpers";
@@ -39,6 +40,12 @@ test("cards hub and a review work offline from IndexedDB", async ({ page, contex
       r.onsuccess = () => { const q = r.result.transaction("reviewLogs").objectStore("reviewLogs").count(); q.onsuccess = () => resolve(q.result); };
     }));
     expect(logs).toBeGreaterThan(0);
+    // Pages this test never opened online were warmed by the service worker at install,
+    // so the core loop (Rip Through, the Daily 15) opens offline too.
+    await page.goto("/cards/rip");
+    await expect(page.getByRole("heading", { name: /Rip Through/ })).toBeVisible({ timeout: 30_000 });
+    await page.goto("/session");
+    await expect(page.getByRole("heading", { name: "How's your energy?" })).toBeVisible({ timeout: 30_000 });
   } finally {
     await context.setOffline(false);
   }

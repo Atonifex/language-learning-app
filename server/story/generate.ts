@@ -13,9 +13,10 @@
 import "server-only";
 import { z } from "zod";
 import type { Beat, DialogueLine } from "@/lib/schemas";
-import { words } from "@/lib/zh/text";
+import { knownRatio, words } from "@/lib/zh/text";
+import { hasPattern } from "@/lib/story/patterns";
 import { fillNames, findBeat } from "@/lib/story/playable";
-import type { GeneratedPassage, LearnerBrief, PlayableStory, RunBrief } from "@/lib/story/types";
+import { MAX_LEECH_WORDS, type GeneratedPassage, type LearnerBrief, type LeechWord, type PlayableStory, type PlayableChapter, type RunBrief } from "@/lib/story/types";
 import { generateJson } from "@/server/ai/text";
 import { HttpError } from "@/server/http/route";
 import { describePatterns, getPatterns } from "./content";
@@ -40,6 +41,8 @@ export type GenerateArgs = {
   learner?: LearnerBrief;
   known?: string[];
   partnerName?: string;
+  /** Up to 3 leech words to work into the passage (they also become validator targets). */
+  leechWords?: LeechWord[];
 };
 
 /** Static, cacheable bible context: cast voices, setting, content rules. */
@@ -94,21 +97,82 @@ function pick<T>(list: readonly T[], seed: string): T {
 /**
  * Deterministic passage for mock mode and the final fallback: an opener, one authored
  * example per target structure voiced by the beat's characters, and a reply from Ivan.
+ *
+ * It follows the same brief a real writer gets: for each structure it uses the
+ * authored example that actually contains the structure (as the validator detects it)
+ * and that Ivan can read best (highest known-word share), within the length cap. It
+ * used to take examples[0] blindly, which put proper nouns like 稻城亚丁 in front of a
+ * B1 reader (70% known) and failed the validator for reasons a writer would avoid.
  */
-export async function mockPassage(story: PlayableStory, beat: GeneratedBeat, names: { partnerName?: string }): Promise<PassageDraft & { note: string }> {
+export async function mockPassage(story: PlayableStory, beat: GeneratedBeat, names: { partnerName?: string }, known?: ReadonlySet<string>, leechWords: readonly LeechWord[] = []): Promise<PassageDraft & { note: string }> {
   const patterns = await getPatterns();
   const castIds = new Set(story.cast.map((c) => c.id));
   const speakers = beat.characters.filter((c) => castIds.has(c));
   const lines: DialogueLine[] = [pick(MOCK_OPENERS, beat.id + story.slug)];
   let budget = beat.maxChars - 30;
   beat.targetPatterns.forEach((id, i) => {
-    const ex = patterns.get(id)?.examples[0];
-    if (!ex || ex.zh.length > budget) return;
+    const p = patterns.get(id);
+    if (!p) return;
+    const fits = p.examples.filter((ex) => ex.zh.length <= budget);
+    const ranked = fits
+      .map((ex, k) => ({ ex, k, has: hasPattern(ex.zh, p), share: known ? knownRatio(ex.zh, known) : 1 }))
+      // Contains the structure first, then most readable, then authored order (stable).
+      .sort((a, b) => Number(b.has) - Number(a.has) || b.share - a.share || a.k - b.k);
+    const ex = ranked[0]?.ex;
+    if (!ex) return;
     budget -= ex.zh.length;
     lines.push({ speaker: speakers[i % Math.max(1, speakers.length)] ?? "narrator", zh: ex.zh, en: ex.en });
   });
+  // Leech words: the note's own example sentence when it has one that fits, else Ivan
+  // naming the word he keeps losing (an honest, simple line that puts it in the scene).
+  for (const w of leechWords.slice(0, MAX_LEECH_WORDS)) {
+    if (lines.some((l) => l.zh.includes(w.zh))) continue;
+    const ex = w.example && w.example.includes(w.zh) && w.example.length <= budget ? w.example : undefined;
+    const zh = ex ?? `「${w.zh}」……这个词我老是忘，今天一定记住。`;
+    budget -= zh.length;
+    lines.push({ speaker: ex ? speakers[0] ?? "narrator" : "you", zh, en: ex ? (w.en ? `(${w.en})` : "(example)") : `"${w.zh}"${w.en ? ` (${w.en})` : ""}... I keep forgetting this word. Today it sticks.` });
+  }
   lines.push(pick(MOCK_REPLIES, beat.id));
   return { lines: lines.map((l) => ({ ...l, zh: fillNames(l.zh, names) })), note: fillNames(beat.brief, names) };
+}
+
+/** Leech words that are real Chinese words, deduped, at most 3 (the route already bounds them). */
+export function cleanLeechWords(list: readonly LeechWord[] | undefined): LeechWord[] {
+  const seen = new Set<string>();
+  return (list ?? []).filter((w) => /\p{Script=Han}/u.test(w.zh) && !seen.has(w.zh) && !!seen.add(w.zh)).slice(0, MAX_LEECH_WORDS);
+}
+
+/**
+ * The per-passage brief the writer gets (the cacheable bible context goes separately).
+ * Exported so tests can check what Claude is asked for, e.g. that leech words are in it.
+ */
+export function writerBrief(o: {
+  chapter: PlayableChapter;
+  index: number;
+  beat: GeneratedBeat;
+  names: { partnerName?: string };
+  run?: RunBrief;
+  learner?: LearnerBrief;
+  knownCount: number;
+  patternText: string;
+  leechWords?: readonly LeechWord[];
+}): string {
+  const { chapter, beat, names } = o;
+  const flags = Object.entries(o.run?.flags ?? {}).map(([k, v]) => `${k}=${String(v)}`).join(", ") || "none";
+  const meters = Object.entries(o.run?.meters ?? {}).map(([k, v]) => `${k}:${v}`).join(", ") || "none";
+  const learner = o.learner ? `Level ${o.learner.estLevel}, HSK band ${o.learner.hskBand}. Weak points: ${o.learner.weakPoints.join(", ") || "none"}.` : "Level B1, HSK band 4.";
+  const leech = (o.leechWords ?? []).map((w) => `${w.zh}${w.en ? ` (${w.en})` : ""}`);
+  return [
+    `CHAPTER ${chapter.number}: ${chapter.title.zh} (${chapter.title.en}). ${fillNames(chapter.summary, names)}`,
+    `WHAT CAME JUST BEFORE:\n${priorContext(chapter.beats, o.index, names) || "(chapter start)"}`,
+    `BRIEF FOR THIS PASSAGE (what must happen): ${fillNames(beat.brief, names)}`,
+    `CHARACTERS PRESENT: ${beat.characters.join(", ") || "any"}`,
+    `RUN STATE: flags ${flags}; relationship meters ${meters}. Let these colour tone and reactions; follow branch instructions in the brief.`,
+    `LEARNER: ${learner} Known vocabulary: about ${o.knownCount} words. Words the chapter teaches (OK to use): ${chapter.targets.vocab.join("、") || "none"}.`,
+    `TARGET STRUCTURES (use each once):\n${o.patternText || "none"}`,
+    ...(leech.length ? [`WORK THESE WORDS IN NATURALLY (each once; words he keeps forgetting, so give them a vivid, memorable moment): ${leech.join("、")}`] : []),
+    `LENGTH: at most ${beat.maxChars} Chinese characters in total, 3-10 lines.`,
+  ].join("\n\n");
 }
 
 function draftToLines(d: PassageDraft): DialogueLine[] {
@@ -126,25 +190,18 @@ export async function generateBeat(a: GenerateArgs): Promise<GenerateOutcome> {
   const [patterns, known, patternText] = await Promise.all([getPatterns(), knownSetFor(a.known, a.learner?.hskBand ?? 4), describePatterns(beat.targetPatterns)]);
 
   const castNames = Object.fromEntries(a.story.cast.map((c) => [c.id, fillNames(c.name, names)]));
-  const extraKnown = [...chapter.targets.vocab, ...Object.values(castNames).flatMap((n) => [n, ...words(n)])];
+  const leechWords = cleanLeechWords(a.leechWords);
+  // Leech words are words he is studying: like the chapter's taught vocab, they never
+  // count against comprehensibility.
+  const extraKnown = [...chapter.targets.vocab, ...leechWords.map((w) => w.zh), ...Object.values(castNames).flatMap((n) => [n, ...words(n)])];
+  // What the reader knows, as the validator counts it (the mock writer aims for it too).
+  const readable = new Set([...known, ...extraKnown, ...Object.values(castNames)]);
   const check = (lines: DialogueLine[]) => validatePassage({
-    lines, lang: a.story.lang, known, extraKnown, targetPatterns: beat.targetPatterns, patterns,
+    lines, lang: a.story.lang, known, extraKnown, targetPatterns: beat.targetPatterns, targetWords: leechWords.map((w) => w.zh), patterns,
     maxChars: beat.maxChars, castIds: a.story.cast.map((c) => c.id), expectedCharacters: beat.characters, castNames,
   });
 
-  const flags = Object.entries(a.run?.flags ?? {}).map(([k, v]) => `${k}=${String(v)}`).join(", ") || "none";
-  const meters = Object.entries(a.run?.meters ?? {}).map(([k, v]) => `${k}:${v}`).join(", ") || "none";
-  const learner = a.learner ? `Level ${a.learner.estLevel}, HSK band ${a.learner.hskBand}. Weak points: ${a.learner.weakPoints.join(", ") || "none"}.` : "Level B1, HSK band 4.";
-  const basePrompt = [
-    `CHAPTER ${chapter.number}: ${chapter.title.zh} (${chapter.title.en}). ${fillNames(chapter.summary, names)}`,
-    `WHAT CAME JUST BEFORE:\n${priorContext(chapter.beats, index, names) || "(chapter start)"}`,
-    `BRIEF FOR THIS PASSAGE (what must happen): ${fillNames(beat.brief, names)}`,
-    `CHARACTERS PRESENT: ${beat.characters.join(", ") || "any"}`,
-    `RUN STATE: flags ${flags}; relationship meters ${meters}. Let these colour tone and reactions; follow branch instructions in the brief.`,
-    `LEARNER: ${learner} Known vocabulary: about ${known.size} words. Words the chapter teaches (OK to use): ${chapter.targets.vocab.join("、") || "none"}.`,
-    `TARGET STRUCTURES (use each once):\n${patternText || "none"}`,
-    `LENGTH: at most ${beat.maxChars} Chinese characters in total, 3-10 lines.`,
-  ].join("\n\n");
+  const basePrompt = writerBrief({ chapter, index, beat, names, run: a.run, learner: a.learner, knownCount: known.size, patternText, leechWords });
 
   let attempts = 0;
   let lastIssues: Issue[] = [];
@@ -163,7 +220,7 @@ export async function generateBeat(a: GenerateArgs): Promise<GenerateOutcome> {
         tier: "strong",
         maxTokens: 1800,
         mock: async () => {
-          const m = await mockPassage(a.story, beat, names);
+          const m = await mockPassage(a.story, beat, names, readable, leechWords);
           return { lines: m.lines };
         },
       });
@@ -185,7 +242,7 @@ export async function generateBeat(a: GenerateArgs): Promise<GenerateOutcome> {
     if (mocked) break; // the mock is deterministic; retrying would return the same text
   }
 
-  const fb = await mockPassage(a.story, beat, names);
+  const fb = await mockPassage(a.story, beat, names, readable, leechWords);
   const v = check(fb.lines);
   return { lines: fb.lines, note: fb.note, knownShare: v.knownShare, attempts, fallback: true, mock: mocked, issues: lastIssues };
 }

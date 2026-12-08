@@ -8,6 +8,7 @@
 import { postJson } from "@/lib/client/api";
 import { db, localWrite, type LocalCard } from "@/lib/local/db";
 import type { BilingualLine } from "@/lib/schemas";
+import { MAX_LEECH_WORDS, type LeechWord } from "@/lib/story/types";
 import { LeechResponse } from "./api-schemas";
 import type { StoredNote } from "./factory";
 
@@ -50,4 +51,18 @@ export async function flagForStory(note: StoredNote, on = true): Promise<StoredN
 /** Back into rotation: unsuspend; the leech flag stays so we can see if the rescue worked. */
 export async function reviveLeech(card: LocalCard): Promise<void> {
   await localWrite("cards", { ...card, suspended: false, due: new Date().toISOString(), fsrs: { ...card.fsrs, due: new Date().toISOString() } });
+}
+
+/**
+ * Leech words flagged for a story placement, for the next generated passage (most
+ * recently flagged first is not tracked, so newest notes first). Words only: the
+ * writer can weave a word into a scene, not a whole sentence card.
+ */
+export async function storyLeechWords(limit = MAX_LEECH_WORDS): Promise<LeechWord[]> {
+  const notes = await db().notes.filter((n) => n.tags.includes(STORY_TAG) && n.lang === "zh").toArray();
+  return notes
+    .filter((n) => [...n.payload.zh].length <= 12 && n.kind !== "sentence")
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .slice(0, limit)
+    .map((n) => ({ zh: n.payload.zh, en: n.payload.en.slice(0, 80) || undefined, example: n.payload.sentences.find((x) => x.zh.includes(n.payload.zh) && x.zh.length <= 120)?.zh }));
 }

@@ -18,6 +18,7 @@ import type { Rating } from "@/lib/schemas";
 import { intervalLabel, previewDue } from "@/lib/srs/fsrs";
 import { distractorPool, type Distractor, type SessionItem } from "@/lib/srs/queue";
 import { recordReview } from "@/lib/srs/review";
+import { recordCardSuccess } from "@/lib/feedback/card-success";
 import { ReviewSession } from "@/lib/srs/session";
 import { suggestRating } from "@/lib/srs/suggest";
 import { useUi } from "@/lib/store/ui";
@@ -83,6 +84,9 @@ export function ReviewSessionView({ items, onDone, doneHref = "/cards" }: { item
     setSaving(true);
     try {
       const out = await recordReview({ card: current.card, rating, suggestedRating: suggested, responseMs: answer.responseMs, answer: { given: answer.given, correct: answer.correct } });
+      // A judged-correct answer on a card that fixes a habit (pattern cards, Upgrade
+      // Report and game-miss cards) is a correct use of it: count it toward "fixed".
+      if (answer.correct && rating >= 3) void recordCardSuccess(current.note);
       // Keep the in-memory copy fresh so a returning card shows its new intervals.
       current.card = out.card;
       session.answer(rating, new Date(out.card.due).getTime());

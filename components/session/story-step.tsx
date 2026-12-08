@@ -21,7 +21,7 @@ import { DIALS, defaultDial, voiceRate } from "@/lib/story/difficulty";
 import { fetchStory } from "@/lib/story/client";
 import { fillNames } from "@/lib/story/playable";
 import { newRun, nextPlayableIndex, playedIndices, reduceRun, type RunAction } from "@/lib/story/run";
-import { getDial, loadRun, saveRun } from "@/lib/story/run-store";
+import { getDial, grantStoryRewards, loadRun, saveRun } from "@/lib/story/run-store";
 import type { DialLevel, PlayableStory, Turn } from "@/lib/story/types";
 import { partnerLinesFrom, prepareRun, resolveRef, resolveSegment, type ResolvedSegment } from "@/lib/session/story-step";
 import { StoryPayload, type BeatRef } from "@/lib/session/types";
@@ -142,6 +142,9 @@ export function StoryStep({ step, state, save, done }: StepProps<StoryStepState>
       dispatch({ type: "complete_chapter", story }); // tomorrow starts the next chapter
       const n = story.chapters[story.chapters.indexOf(chapter) + 1];
       if (n) next = `第${n.number}章 ${fillNames(n.title.zh, names)} · ${fillNames(n.title.en, names)}`;
+      // The story's last chapter ended inside the Daily 15: grant the finishing rewards
+      // here too (postcard, companion, phrase-pack cards), as the chapter player does.
+      else if (story.status === "complete") void grantStoryRewards(story, names).catch(() => undefined);
     }
     save({ phase: extras.length ? "extras" : "end", lines, chapterEnded: ended, cliffhanger: cliff, nextChapter: next });
   };

@@ -21,6 +21,7 @@ import { speak } from "@/lib/audio/speak";
 import { safeJudge } from "@/lib/story/feedback";
 import { addTale } from "@/lib/story/run-store";
 import { generatePassages } from "@/lib/story/client";
+import { logSpokenLine } from "@/lib/progress/practice";
 import type { JudgeResult } from "@/lib/feedback/client";
 import { GameHost, GAMES } from "@/components/games/registry";
 import type { GameResult } from "@/components/games/kit";
@@ -152,7 +153,7 @@ export function ChoiceView({ beat, active, run, dispatch, onNext }: BeatProps<"c
 }
 
 // ---- speak ---------------------------------------------------------------------------
-export function SpeakView({ beat, active, run, dispatch, onNext }: BeatProps<"speak">) {
+export function SpeakView({ beat, active, run, chapterId, dispatch, onNext }: BeatProps<"speak">) {
   const { fill, story, dial } = useStory();
   const [tries, setTries] = useState<{ text: string; judge: JudgeResult }[]>([]);
   const [busy, setBusy] = useState(false);
@@ -160,11 +161,14 @@ export function SpeakView({ beat, active, run, dispatch, onNext }: BeatProps<"sp
   const models = beat.modelAnswers.map(fill);
   const last = tries[tries.length - 1];
   const done = !!last && (last.judge.correct || tries.length >= 2);
-  const submit = async (text: string) => {
+  const submit = async (text: string, via: "voice" | "text") => {
     setBusy(true);
     const judge = await safeJudge({ context: "scene", prompt: fill(beat.prompt.en).slice(0, 500), answer: text.slice(0, 500), accepted: models.slice(0, 10), targetPattern: beat.targetPattern, lang: story.lang });
     setTries((t) => [...t, { text, judge }]);
     dispatch({ type: "turn", turn: { text, situation: fill(beat.prompt.en).slice(0, 300), beatId: beat.id, at: at() } });
+    // Attempt row (Partner Mode rates it) + structure credit for fix tracking. The
+    // beat's target pattern was prompted, so it moves the fix but isn't "on his own".
+    if (story.lang === "zh") logSpokenLine({ context: "scene", prompt: fill(beat.prompt.en), text, score: judge.score, accepted: judge.correct, feedback: judge.feedback, prompted: [beat.targetPattern], spoken: via === "voice", ref: `beat:${story.slug}/${chapterId}/${beat.id}` });
     setBusy(false);
   };
   const said = getTurns(run).filter((t) => t.beatId === beat.id).slice(-1)[0];
@@ -186,7 +190,7 @@ export function SpeakView({ beat, active, run, dispatch, onNext }: BeatProps<"sp
       {active && !done && (
         <>
           {last && <p className="mt-2 text-base font-semibold">Try once more, closer to the natural version:</p>}
-          <SpeakInput lang={story.lang} disabled={busy} onSubmit={(t) => void submit(t)} submitLabel={busy ? "…" : "Say it"} />
+          <SpeakInput lang={story.lang} disabled={busy} onSubmit={(t, via) => void submit(t, via)} submitLabel={busy ? "…" : "Say it"} />
           {busy && <TurnChips pending />}
         </>
       )}

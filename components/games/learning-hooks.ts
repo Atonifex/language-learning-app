@@ -12,6 +12,9 @@ import type { FeedbackCategory, FeedbackItem, GameId } from "@/lib/schemas";
 import { createNotesFromItems, type NoteItem } from "@/lib/srs/factory";
 import { recordFeedback } from "@/lib/feedback/error-log";
 import { hasHan } from "@/lib/zh/text";
+import { ERR_TAG } from "@/lib/feedback/card-success";
+import { errorSignature } from "@/lib/feedback/signature";
+import { recordSpokenLine } from "@/lib/progress/practice";
 import type { GameResult, MissedItem } from "./kit";
 
 const CATEGORY: Partial<Record<GameId, FeedbackCategory>> = {
@@ -25,7 +28,11 @@ function noteFor(m: MissedItem, game: GameId): NoteItem | null {
   const zh = (m.answer ?? m.zh).trim();
   if (!zh || !hasHan(zh)) return null;
   const isSentence = [...zh].length > 8;
-  return { kind: isSentence ? "sentence" : "word", zh, en: m.en ?? m.why ?? "", pinyin: m.pinyin, tags: ["game", game], sourceRef: `game:${game}` };
+  // Tag the error-log key of this miss, so getting the card right later counts as a
+  // correct use (lib/feedback/card-success.ts).
+  const fb = feedbackFor(m, game);
+  const tags = ["game", game, ...(fb ? [`${ERR_TAG}${errorSignature(fb)}`] : [])];
+  return { kind: isSentence ? "sentence" : "word", zh, en: m.en ?? m.why ?? "", pinyin: m.pinyin, tags, sourceRef: `game:${game}` };
 }
 
 function feedbackFor(m: MissedItem, game: GameId): FeedbackItem | null {
@@ -42,6 +49,11 @@ function feedbackFor(m: MissedItem, game: GameId): FeedbackItem | null {
 /** Called once per finished game (from finish() in kit.tsx). */
 export async function recordGameOutcome(r: GameResult): Promise<void> {
   try {
+    // Speaking games (Upgrade It, Sentence Forge, Timed Talk…): each line is an attempt,
+    // and in a passed game its correct structures count toward fixes (drill successes).
+    for (const t of (r.turns ?? []).slice(0, 12)) {
+      if (hasHan(t)) await recordSpokenLine({ context: "game", prompt: r.game.replace(/_/g, " "), text: t, accepted: r.passed, ref: `game:${r.game}` });
+    }
     const notes = r.missed.map((m) => noteFor(m, r.game)).filter((n): n is NoteItem => n !== null);
     if (notes.length) await createNotesFromItems(notes.slice(0, 8), "story");
     const items = r.missed.map((m) => feedbackFor(m, r.game)).filter((f): f is FeedbackItem => f !== null);

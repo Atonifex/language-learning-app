@@ -78,9 +78,23 @@ describe("pickPartnerSentence", () => {
   });
   it("skips an 'upgrade' identical to what he said, preferring the B2 version", () => {
     const same = { priorities: [{ said: "叔叔好，很高兴认识你们", corrected: "叔叔好，很高兴认识你们", natural: "叔叔好，很高兴认识你们。", advanced: "叔叔好，早就听小雨说起您了", why: "fine", category: "complexity" as const }] };
-    expect(pickPartnerSentence(same, [])?.zh).toBe("叔叔好，早就听小雨说起您了");
+    // A different sentence on the same theme: a model line, not "your own sentence".
+    expect(pickPartnerSentence(same, [])).toMatchObject({ zh: "叔叔好，早就听小雨说起您了", source: "model" });
+    const close = { priorities: [{ said: "我是坐火车来的", corrected: "我是坐火车来的", natural: "我是坐火车来的", advanced: "我是坐高铁来的，挺快的", why: "x", category: "complexity" as const }] };
+    expect(pickPartnerSentence(close, [])).toMatchObject({ source: "upgrade" });
     const noUp = { priorities: [{ ...same.priorities[0]!, advanced: undefined }] };
     expect(pickPartnerSentence(noUp, [{ zh: "我来帮您吧", source: "speak" }])?.zh).toBe("我来帮您吧");
+  });
+  it("labels an unrelated B2 sample as a model line, after today's story lines", () => {
+    const sample = { priorities: [{ said: "好的", corrected: "好的", natural: "好的", advanced: "既然合同已经签了，我们就按计划来吧。", why: "try 既然…就…", category: "complexity" as const }] };
+    expect(pickPartnerSentence(sample, [])).toMatchObject({ source: "model" });
+    expect(pickPartnerSentence(sample, [{ zh: "阿姨您辛苦了", source: "story" }])).toMatchObject({ zh: "阿姨您辛苦了", source: "story" });
+  });
+  it("skips sentences used on recent end screens while there is an alternative", () => {
+    const lines = [{ zh: "我来帮您吧", source: "speak" as const }, { zh: "阿姨您辛苦了", source: "story" as const }];
+    expect(pickPartnerSentence(report, lines, ["这个真的挺好吃的。"])?.zh).toBe("我来帮您吧");
+    expect(pickPartnerSentence(report, lines, ["这个真的挺好吃的", "我来帮您吧"])?.zh).toBe("阿姨您辛苦了");
+    expect(pickPartnerSentence(report, [], ["这个真的挺好吃的"])?.zh).toBe("这个真的挺好吃的");
   });
   it("then a line he said in the story, then any story line", () => {
     expect(pickPartnerSentence(null, [{ zh: "阿姨您辛苦了", source: "story" }, { zh: "我来帮您吧", source: "speak" }])?.zh).toBe("我来帮您吧");

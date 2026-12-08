@@ -29,6 +29,8 @@ import type { DialSettings } from "@/lib/story/difficulty";
 import type { PlayableStory, SceneInfo, SceneLine, SceneRef } from "@/lib/story/types";
 import { learnerBrief } from "@/lib/story/client";
 import { safeTurn } from "@/lib/story/feedback";
+import { logSpokenLine } from "@/lib/progress/practice";
+import { refreshLearnerModelSoon } from "@/lib/progress/learner-update";
 import { getMemory, memoryContext, recordInteraction } from "@/lib/memory/store";
 import { extractMemory, judgeScene, recordUsage, sceneTurn, startSession, type Judgement, type SessionResponse } from "@/lib/realtime/client";
 import { RealtimeConnection, webrtcSupported, type CloseReason } from "@/lib/realtime/webrtc";
@@ -45,6 +47,11 @@ let seq = 0;
 const uid = (p: string) => `${p}${++seq}`;
 
 const WRAP_LEAD = 30; // seconds before the cap when the character starts wrapping up
+
+/** Attempt ref for a scene line, so Partner Mode and Progress can group lines by scene. */
+function sceneRefKey(r: SceneRef): string {
+  return r.kind === "beat" ? `beat:${r.slug}/${r.chapterId}/${r.beatId}` : r.kind === "companion" ? `companion:${r.slug}:${r.characterId}` : `side_quest:${r.id}`;
+}
 
 export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, showReport = false, onDone, allowLive = true }: {
   sceneRef: SceneRef;
@@ -103,11 +110,18 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
   // Clean up audio and the peer connection if he leaves mid-scene.
   useEffect(() => () => { rtc.current?.close("user"); stopAudio(); }, []);
 
-  const feedbackFor = (id: string, text: string) => {
+  const feedbackFor = (id: string, text: string, spoken = false) => {
     setLines((ls) => ls.map((l) => (l.id === id ? { ...l, pending: true } : l)));
-    void safeTurn({ context: "scene", text: text.slice(0, 500), situation: situation().slice(0, 600), character: lead?.name, targetPatterns: info?.targetPatterns.slice(0, 8) ?? [], lang: info?.lang ?? "zh" })
-      .then((fb) => { fbById.current[id] = fb; setLines((ls) => ls.map((l) => (l.id === id ? { ...l, fb, pending: false } : l))); })
-      .catch(() => setLines((ls) => ls.map((l) => (l.id === id ? { ...l, pending: false } : l))));
+    const sit = situation();
+    // Every line he says is an attempt (Partner Mode rates it) and its correct
+    // structures count toward fixes; nothing in a free scene is prompted, so they also
+    // count as "on his own". Free Talk is its own context so Progress can tell them apart.
+    const log = (fb: TurnFeedback | null) => {
+      if ((info?.lang ?? "zh") === "zh") logSpokenLine({ context: sceneRef.kind === "companion" ? "free_talk" : "scene", prompt: sit, text, feedback: fb, spoken, ref: sceneRefKey(sceneRef) });
+    };
+    void safeTurn({ context: "scene", text: text.slice(0, 500), situation: sit.slice(0, 600), character: lead?.name, targetPatterns: info?.targetPatterns.slice(0, 8) ?? [], lang: info?.lang ?? "zh" })
+      .then((fb) => { fbById.current[id] = fb; setLines((ls) => ls.map((l) => (l.id === id ? { ...l, fb, pending: false } : l))); log(fb); })
+      .catch(() => { setLines((ls) => ls.map((l) => (l.id === id ? { ...l, pending: false } : l))); log(null); });
   };
 
   const reconnect = async () => {
@@ -129,13 +143,13 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
     void finish("dropped");
   };
 
-  const sendText = async (text: string) => {
+  const sendText = async (text: string, spoken = false) => {
     if (!info) return;
     const id = uid("u");
     const mine: Line = { id, speaker: "you", zh: text };
     const history = transcript();
     setLines((ls) => [...ls, mine]);
-    feedbackFor(id, text);
+    feedbackFor(id, text, spoken);
     setBusy(true);
     try {
       const mem = memoryFor ? memoryContext(await getMemory(memoryFor.slug, memoryFor.characterId)) : undefined;
@@ -172,6 +186,8 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
       } catch { /* memory is a bonus; never block the scene end */ }
     }
     haptic(j?.success ? "good" : "bad");
+    // A finished scene or Free Talk is a session: move the learner model (radar, structures).
+    refreshLearnerModelSoon();
     if (reason === "idle") setError("The line went quiet for 90 seconds, so the scene closed.");
     setPhase("done");
   };
@@ -195,7 +211,7 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
       if (live && s.mode === "live") {
         const c = new RealtimeConnection({
           onTranscript: (t) => setLines(transcriptLines(t).map((it) => ({ id: it.id, speaker: it.role === "user" ? "you" : s.info.characters[0]!.id, zh: it.text, live: !it.final, fb: fbById.current[it.id], pending: it.role === "user" && it.final && fbById.current[it.id] === undefined }))),
-          onEmitted: (e) => { if (e.type === "user_final") feedbackFor(e.id, e.text); },
+          onEmitted: (e) => { if (e.type === "user_final") feedbackFor(e.id, e.text, true); },
           onSpeaking: setSpeaking,
           onState: (st) => { if (st === "dropped") void reconnect(); },
           onClosed: (reason) => { if (reason !== "user") void finish(reason); },
@@ -313,7 +329,7 @@ export function LiveScene({ sceneRef, story, dial, names, memoryFor, title, show
           ))}
           {wrapped && <p className="rounded-2xl bg-warn-tint p-2 text-base text-ink">The scene is wrapping up. Say goodbye, or end it when you’re ready.</p>}
           {isMock ? (
-            <SpeakInput lang={info?.lang ?? "zh"} disabled={busy} onSubmit={(t) => void sendText(t)} />
+            <SpeakInput lang={info?.lang ?? "zh"} disabled={busy} onSubmit={(t, via) => void sendText(t, via === "voice")} />
           ) : (
             <div className="flex items-center gap-2">
               {ptt ? (

@@ -85,14 +85,30 @@ function within<T>(p: Promise<T>, ms: number): Promise<T | undefined> {
   return Promise.race([p.catch(() => undefined), new Promise<undefined>((r) => setTimeout(() => r(undefined), ms))]);
 }
 
-/** Recent accent drill ids from attempt refs ("accent:<drill>:<item>"), newest first. */
-async function recentDrills(): Promise<string[]> {
-  const rows = await db().attempts.where("context").equals("drill").reverse().sortBy("createdAt");
-  const ids: string[] = [];
+/**
+ * Recent accent drill ids, newest first: drills he recorded (attempt refs
+ * "accent:<drill>:<item>") and drills the Daily 15 planned (accent_drill step payloads).
+ * Planned ones count too, so a week without a mic still rotates the drill instead of
+ * repeating the same one every day.
+ */
+export async function recentDrills(): Promise<string[]> {
+  const [rows, sessions] = await Promise.all([
+    db().attempts.where("context").equals("drill").reverse().sortBy("createdAt"),
+    db().sessions.orderBy("startedAt").reverse().limit(10).toArray(),
+  ]);
+  const seen: { id: string; at: string }[] = [];
   for (const a of rows.slice(0, 30)) {
     const m = /^accent:([^:]+):/.exec(a.ref ?? "");
-    if (m && !ids.includes(m[1]!)) ids.push(m[1]!);
+    if (m) seen.push({ id: m[1]!, at: a.createdAt });
   }
+  for (const s of sessions) {
+    for (const step of s.steps ?? []) {
+      const id = step.kind === "accent_drill" ? (step.payload as { drillId?: unknown } | undefined)?.drillId : undefined;
+      if (typeof id === "string") seen.push({ id, at: s.startedAt });
+    }
+  }
+  const ids: string[] = [];
+  for (const x of seen.sort((a, b) => b.at.localeCompare(a.at))) if (!ids.includes(x.id)) ids.push(x.id);
   return ids;
 }
 

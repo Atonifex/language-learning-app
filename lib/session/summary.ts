@@ -11,6 +11,8 @@ import { getLearnerModel } from "@/lib/local/profile";
 import { statusEvents, type StatusEvent } from "@/lib/feedback/error-log";
 import type { ErrorLogEntry, ReviewLog, SessionPlan, UpgradeReport } from "@/lib/schemas";
 import { normalizeZh } from "@/lib/zh/text";
+import { similarity } from "@/lib/story/feedback";
+import { structureUses } from "@/lib/progress/practice";
 
 export type Improvement = { key: string; to: "improving" | "fixed"; example: string; correction?: string };
 
@@ -93,21 +95,42 @@ export function highlightOf(b: Better, labels: (id: string) => string = (x) => x
   return { highlight: highlight?.slice(0, 140), struggled: struggled?.slice(0, 140) };
 }
 
-export type PartnerLine = { zh: string; en?: string; source: "upgrade" | "speak" | "story" };
+export type PartnerLine = { zh: string; en?: string; source: "upgrade" | "model" | "speak" | "story" };
 
 /**
- * The sentence to try on his partner tonight: his own idea, upgraded, beats a line
- * from the story; a story line he said himself beats one a character said.
+ * The sentence to try on his partner tonight, in order of preference:
+ *  1. his own sentence from today, upgraded (the report's natural version of a line he
+ *     actually said, when it differs from what he said);
+ *  2. a line he said himself in today's scene;
+ *  3. a line from today's scene;
+ *  4. the report's B2 model line. That one is a sample built on the fix (in mock mode
+ *     a curriculum example, possibly from another story), so it is labelled "model",
+ *     never "your own sentence", unless it really is close to what he said.
+ * Sentences used on recent end screens (`recent`) are skipped while an alternative
+ * exists, so the same line doesn't come back night after night.
  */
-export function pickPartnerSentence(report: Pick<UpgradeReport, "priorities"> | null | undefined, storyLines: PartnerLine[]): PartnerLine | null {
-  // The upgrade must actually differ from what he said ("correct as is" isn't news).
+export function pickPartnerSentence(report: Pick<UpgradeReport, "priorities"> | null | undefined, storyLines: PartnerLine[], recent: readonly string[] = []): PartnerLine | null {
+  const own: PartnerLine[] = [];
+  const model: PartnerLine[] = [];
   for (const p of report?.priorities ?? []) {
     const said = normalizeZh(p.said);
-    const up = [p.natural, p.advanced].find((t): t is string => !!t && t.length >= 4 && normalizeZh(t) !== said);
-    if (up) return { zh: up, source: "upgrade" };
+    const differs = (t: string | undefined): t is string => !!t && t.length >= 4 && normalizeZh(t) !== said;
+    // The upgrade must actually differ from what he said ("correct as is" isn't news).
+    if (differs(p.natural)) own.push({ zh: p.natural, source: "upgrade" });
+    if (differs(p.advanced)) (similarity(p.said, p.advanced) >= OWN_SIMILARITY ? own : model).push({ zh: p.advanced, source: similarity(p.said, p.advanced) >= OWN_SIMILARITY ? "upgrade" : "model" });
   }
-  return storyLines.find((l) => l.source === "speak") ?? storyLines.find((l) => l.zh.length >= 4) ?? null;
+  const ordered = [
+    ...own,
+    ...storyLines.filter((l) => l.source === "speak"),
+    ...storyLines.filter((l) => l.source !== "speak" && l.zh.length >= 4),
+    ...model,
+  ];
+  const seen = new Set(recent.map(normalizeZh));
+  return ordered.find((l) => !seen.has(normalizeZh(l.zh))) ?? ordered[0] ?? null;
 }
+
+/** Bigram overlap above which a B2 line is still recognisably his own sentence. */
+const OWN_SIMILARITY = 0.25;
 
 // ---- loader ----------------------------------------------------------------------
 
@@ -118,14 +141,45 @@ function structuresOf(data: unknown): string[] {
 
 export async function loadBetter(plan: Pick<SessionPlan, "startedAt" | "endedAt">, drill?: Better["drill"]): Promise<Better> {
   const d = db();
-  const [events, errorLog, reviewLogs, reports, learner] = await Promise.all([
+  const [events, errorLog, reviewLogs, reports, learner, uses] = await Promise.all([
     statusEvents(),
     d.errorLog.toArray(),
     d.reviewLogs.where("reviewedAt").aboveOrEqual(plan.startedAt).toArray(),
     d.feedback.filter((f) => f.level === "report").toArray(),
     getLearnerModel(),
+    structureUses(),
   ]);
-  const today = reports.filter((r) => r.shownAt >= plan.startedAt).map((r) => structuresOf(r.data));
-  const before = [...reports.filter((r) => r.shownAt < plan.startedAt).flatMap((r) => structuresOf(r.data)), ...learner.structuresUsed];
+  // Structures come from two places: Upgrade Reports, and the lines he said on his own
+  // in scenes, Free Talk and games (lib/progress/practice.ts). The learner model is
+  // refreshed only after this runs, so today's uses are not yet in it.
+  const end = plan.endedAt ?? "\uffff";
+  const today = [
+    ...reports.filter((r) => r.shownAt >= plan.startedAt).map((r) => structuresOf(r.data)),
+    uses.filter((u) => u.at >= plan.startedAt && u.at <= end).map((u) => u.id),
+  ];
+  // A live scene mid-session already refreshed the learner model, so its structures may
+  // be in learner.structuresUsed; a structure first logged during this session is new.
+  const firstUse = new Map<string, string>();
+  for (const u of uses) if (!firstUse.has(u.id) || u.at < firstUse.get(u.id)!) firstUse.set(u.id, u.at);
+  const before = [
+    ...reports.filter((r) => r.shownAt < plan.startedAt).flatMap((r) => structuresOf(r.data)),
+    ...uses.filter((u) => u.at < plan.startedAt).map((u) => u.id),
+    ...learner.structuresUsed.filter((id) => { const f = firstUse.get(id); return !(f && f >= plan.startedAt); }),
+  ];
   return computeBetter({ startedAt: plan.startedAt, endedAt: plan.endedAt, events, errorLog, reviewLogs, structuresToday: today, structuresBefore: before, drill });
+}
+
+/**
+ * The "tonight" sentences shown on the last `n` end screens before this session, so
+ * the pick can avoid repeating them (stored in each plan's end summary).
+ */
+export async function recentTonightSentences(excludeId: string, n = 7): Promise<string[]> {
+  const rows = await db().sessions.orderBy("startedAt").reverse().limit(40).toArray();
+  const out: string[] = [];
+  for (const r of rows) {
+    if (r.id === excludeId || out.length >= n) continue;
+    const t = (r.stepState?.["_end"] as { tonight?: unknown } | undefined)?.tonight;
+    if (typeof t === "string" && t) out.push(t);
+  }
+  return out;
 }

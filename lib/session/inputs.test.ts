@@ -137,3 +137,15 @@ describe("reportTurns", () => {
     expect(t[1]!.situation).toContain("我爱吃面条");
   });
 });
+
+describe("recentDrills", () => {
+  it("merges recorded and planned drills, newest first", async () => {
+    const { _useTestDb, db } = await import("@/lib/local/db");
+    const { recentDrills } = await import("./inputs");
+    _useTestDb(`inputs-drills-${Math.random()}`);
+    const plan = (id: string, at: string, drillId: string) => ({ id, date: at.slice(0, 10), startedAt: at, minutes: 15, mood: "ok", currentStep: 0, steps: [{ id: "accent_drill-1", kind: "accent_drill", minutes: 2, title: "t", payload: { drillId }, done: false }], stepState: {} });
+    await db().sessions.bulkPut([plan("s1", "2026-12-05T08:00:00.000Z", "ad-half-third"), plan("s2", "2026-12-06T08:00:00.000Z", "ad-neutral-tone")] as never);
+    await db().attempts.put({ id: "a", context: "drill", prompt: "x", responseText: "", ref: "accent:ad-n-ng:1", createdAt: "2026-12-07T08:00:00.000Z" });
+    expect(await recentDrills()).toEqual(["ad-n-ng", "ad-neutral-tone", "ad-half-third"]);
+  });
+});

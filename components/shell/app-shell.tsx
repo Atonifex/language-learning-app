@@ -2,13 +2,14 @@
 /**
  * App chrome: a slim top bar (language toggle, mock-mode badge) and a bottom tab bar
  * within thumb reach (spec: one-thumb reachable controls). Five tabs max, labels
- * always visible, 56 px tall targets.
+ * always visible at 14 px (fits five tabs on a 360 px phone), 56 px tall targets.
  */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import { useQuery } from "@tanstack/react-query";
 import { useUi } from "@/lib/store/ui";
+import { useSignInPrompt } from "@/lib/client/api";
 import { saveProfile } from "@/lib/local/profile";
 
 const TABS = [
@@ -42,7 +43,7 @@ export function TopBar() {
         {mocked && (
           // The pill stays small; the link around it is a full 44 px tap target.
           <Link href="/more/settings" className="inline-flex min-h-11 items-center" title="Some AI services are running on mocks until keys are added" aria-label="Mock mode: some AI services use sample answers. Open settings">
-            <span className="rounded-full border border-warn/30 bg-warn-tint px-2.5 py-1 text-xs font-bold text-warn">MOCK</span>
+            <span className="rounded-full border border-warn/30 bg-warn-tint px-2 py-0.5 text-sm font-bold text-warn">MOCK</span>
           </Link>
         )}
         <div role="radiogroup" aria-label="Language" className="flex rounded-full border border-line bg-canvas p-0.5">
@@ -72,7 +73,7 @@ export function BottomNav() {
           const active = t.href === "/" ? path === "/" : path.startsWith(t.href);
           return (
             <li key={t.href} className="flex-1">
-              <Link href={t.href} aria-current={active ? "page" : undefined} className={clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 text-xs font-semibold", active ? "text-accent-ink" : "text-ink-soft")}>
+              <Link href={t.href} aria-current={active ? "page" : undefined} className={clsx("flex min-h-14 flex-col items-center justify-center gap-0.5 whitespace-nowrap text-sm font-semibold", active ? "text-accent-ink" : "text-ink-soft")}>
                 <span aria-hidden className={clsx("text-xl transition", active && "scale-110")}>{t.icon}</span>
                 {t.label}
               </Link>
@@ -81,5 +82,25 @@ export function BottomNav() {
         })}
       </ul>
     </nav>
+  );
+}
+
+/**
+ * One app-wide prompt when the owner gate answers 401 sign_in (lib/client/api.ts):
+ * "Sign in to use the AI features" → /login, coming back to the current page.
+ * Dismissible; cached practice keeps working underneath it.
+ */
+export function SignInBanner({ belowBar = true }: { belowBar?: boolean }) {
+  const path = usePathname();
+  const needed = useSignInPrompt((s) => s.needed && !s.dismissed);
+  const dismiss = useSignInPrompt((s) => s.dismiss);
+  if (!needed) return null;
+  const next = typeof window !== "undefined" ? `${window.location.pathname}${window.location.search}` : path;
+  return (
+    <div role="status" data-testid="sign-in-banner" className={clsx("sticky z-30 mx-auto", belowBar ? "top-[61px]" : "top-0", "flex max-w-lg items-center gap-2 border-b border-warn/30 bg-warn-tint px-4 py-2 text-ink")}>
+      <p className="flex-1 text-base font-semibold">Sign in to use the AI features</p>
+      <Link href={`/login?next=${encodeURIComponent(next || "/")}`} className="inline-flex min-h-11 items-center rounded-xl bg-accent px-3 text-base font-bold text-white">Sign in</Link>
+      <button type="button" onClick={dismiss} aria-label="Dismiss the sign-in prompt" className="grid min-h-11 min-w-11 place-items-center rounded-xl text-xl text-ink">×</button>
+    </div>
   );
 }

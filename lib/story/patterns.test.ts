@@ -17,6 +17,14 @@ describe("pattern matcher", () => {
     expect(hasPattern("就这样吧，既然你说了。", p)).toBe(false);
     expect(hasPattern("毕竟他是长辈。", { id: "bijing", pattern: "毕竟" })).toBe(true);
   });
+  it("reads ' / ' as two alternative frames, either of which counts", () => {
+    const p = { id: "baifenzhi", pattern: "占…的百分之… / 比…增长了百分之…" };
+    expect(hasPattern("银行客户占我们收入的百分之六十。", p)).toBe(true);
+    expect(hasPattern("去年营收比前年增长了百分之十八。", p)).toBe(true);
+    // Still needs a whole frame, in order.
+    expect(hasPattern("的百分之六十都占了。", p)).toBe(false);
+    expect(hasPattern("今年增长了。", p)).toBe(false);
+  });
   it("uses regex overrides for slot patterns", () => {
     expect(hasPattern("我听不懂他说的话。", { id: "debu", pattern: "V得/不+complement(说不清楚)" })).toBe(true);
     expect(hasPattern("我不喜欢。", { id: "debu", pattern: "V得/不+complement(说不清楚)" })).toBe(false);

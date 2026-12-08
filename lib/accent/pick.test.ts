@@ -36,6 +36,18 @@ describe("pickAccentDrill", () => {
     expect(p.target).toBe("neutral_tone");
     expect(pickAccentDrill(["half_third"], { recentDrillIds: ["ad-half-third"] }).target).toBe("half_third");
   });
+  it("rotates through focus sounds across days with planned-drill history", () => {
+    const weak = ["half_third", "neutral_tone", "n_ng"];
+    const seq: string[] = [];
+    for (let d = 0; d < 4; d++) seq.unshift(pickAccentDrill(weak, { recentDrillIds: [...seq], now: new Date(2026, 11, 1 + d) }).drillId);
+    // newest first: day 4 comes back to the top sound after the other two had a turn
+    expect(seq.reverse()).toEqual(["ad-half-third", "ad-neutral-tone", "ad-n-ng", "ad-half-third"]);
+  });
+  it("breaks exact ties by date, deterministically", () => {
+    const a = pickAccentDrill(["half_third"], { now: new Date(2026, 11, 7, 8) });
+    const b = pickAccentDrill(["half_third"], { now: new Date(2026, 11, 7, 21) });
+    expect(a.drillId).toBe(b.drillId);
+  });
   it("rotates items by day but is stable within a day", () => {
     const a = pickAccentDrill(["half_third"], { now: new Date(2026, 11, 7, 8) });
     const b = pickAccentDrill(["half_third"], { now: new Date(2026, 11, 7, 22) });

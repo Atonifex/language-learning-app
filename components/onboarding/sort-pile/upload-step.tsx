@@ -44,7 +44,7 @@ export function UploadStep({ onImport, busy }: { onImport: (r: ParseResult, file
       </Card>
       {parsed && s && (
         <Card className="space-y-3">
-          <div className="text-lg font-bold">{s.cards.toLocaleString()} words in {parsed.name}</div>
+          <div className="text-lg font-bold">{s.cards.toLocaleString()} {s.cards === 1 ? "word" : "words"} in {parsed.name}</div>
           <div className="flex flex-wrap gap-2">
             {hsk.map(([lvl, n]) => <Chip key={lvl} tone="blue">HSK {lvl === "7" ? "7-9" : lvl}: {n}</Chip>)}
             {s.hskLevels.none ? <Chip tone="gold">Personal decks: {s.hskLevels.none}</Chip> : null}

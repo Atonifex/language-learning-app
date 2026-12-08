@@ -9,6 +9,7 @@ import type { CardType } from "@/lib/schemas";
 import type { StoredNote } from "./factory";
 import { fitToMinutes, interleave, mixNew, selectForToday } from "./select";
 import { todayStats } from "./review";
+import { prefetchAudio } from "@/lib/audio/speak";
 
 export type SessionItem = { card: LocalCard; note: StoredNote };
 
@@ -57,7 +58,23 @@ export async function buildReviewQueue(o: QueueOptions = {}): Promise<SessionIte
   items = interleave(items);
   if (o.minutes) items = fitToMinutes(items, o.minutes);
   if (o.limit !== undefined) items = items.slice(0, o.limit);
+  prefetchQueueAudio(items);
   return items;
+}
+
+/** How many of the queue's clips to warm (a 15-minute session rarely gets past 30). */
+const PREFETCH_CARDS = 30;
+
+/**
+ * Best effort: download today's card audio while online, so listening cards and the
+ * card backs play on the subway too (lib/audio/speak caches clips in IndexedDB). Uses
+ * the same text and default voice as the cards' AudioButton, so the cache keys match.
+ * Never blocks the queue, never throws, does nothing offline or outside a browser.
+ */
+export function prefetchQueueAudio(items: readonly SessionItem[]): void {
+  if (typeof window === "undefined" || typeof navigator === "undefined" || !navigator.onLine) return;
+  const texts = [...new Set(items.slice(0, PREFETCH_CARDS).filter((it) => it.note.lang !== "es").map((it) => it.note.payload.fastSpeech?.careful ?? it.note.payload.zh).filter(Boolean))];
+  if (texts.length) void prefetchAudio(texts).catch(() => undefined);
 }
 
 /** Number of reviews due now (respecting the daily soft cap) plus new cards available today. */

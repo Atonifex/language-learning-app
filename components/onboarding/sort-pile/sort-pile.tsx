@@ -15,6 +15,7 @@ import type { ParseResult } from "@/lib/pleco/parse";
 import type { Swipe } from "@/lib/pleco/triage";
 import { prefetchAudio } from "@/lib/audio/speak";
 import { useUi } from "@/lib/store/ui";
+import { plural } from "@/lib/format/plural";
 import { DoneStep } from "./done-step";
 import { EstimateStep } from "./estimate-step";
 import { TriageStep } from "./triage-step";
@@ -85,7 +86,7 @@ export function SortPile() {
       {state.phase === "triage" && (
         <>
           <p className="rounded-2xl bg-accent-tint p-3 text-base text-accent-ink">
-            Estimated: about {(state.estimatedKnown + state.alreadyKnown).toLocaleString()} words known. {state.autoKnown.toLocaleString()} marked known, {state.later.toLocaleString()} parked for later. {state.queue.length.toLocaleString()} left to sort, most useful first.
+            Estimated: about {plural(state.estimatedKnown + state.alreadyKnown, "word")} known. {state.autoKnown.toLocaleString()} marked known, {state.later.toLocaleString()} parked for later. {state.queue.length.toLocaleString()} left to sort, most useful first.
           </p>
           <TriageStep entry={next[0]} pos={state.pos} total={state.queue.length} kept={state.counts.up + state.counts.left} onSwipe={(d) => void onSwipe(d)} onStop={stop} />
           <Button variant="secondary" className="w-full" onClick={() => void finishTriage(state).then(setState)}>I&apos;m done sorting</Button>

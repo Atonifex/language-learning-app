@@ -66,8 +66,18 @@ export default function CardsHub() {
           </div>
           <div className="text-right text-sm text-ink-soft">{data ? `${data.stats.reviewsDone + data.stats.newIntroduced} reviewed today` : ""}</div>
         </div>
-        <Link href="/cards/review" className="block"><Button size="lg" className="w-full" disabled={!data || data.notes === 0}>{total > 0 ? "Start review" : "Practice ahead"}</Button></Link>
-        <Link href="/cards/rip" className="block"><Button size="lg" variant="secondary" className="w-full" disabled={!data || data.notes === 0}>⚡ Rip Through</Button></Link>
+        {data && data.notes === 0 ? (
+          // Empty deck: the one useful next step is the primary button, not a disabled review.
+          <>
+            <p className="text-base text-ink">No cards yet. The starter deck gets you reviewing in one tap; your Pleco words can follow.</p>
+            <Button size="lg" className="w-full" disabled={seeding} onClick={() => void seed()} data-testid="seed-starter">{seeding ? "Adding…" : "✨ Add the starter deck"}</Button>
+          </>
+        ) : (
+          <>
+            <Link href="/cards/review" className="block"><Button size="lg" className="w-full" disabled={!data}>{total > 0 ? "Start review" : "Practice ahead"}</Button></Link>
+            <Link href="/cards/rip" className="block"><Button size="lg" variant="secondary" className="w-full" disabled={!data}>⚡ Rip Through</Button></Link>
+          </>
+        )}
       </Card>
 
       {data && data.notes > 0 && (
@@ -88,12 +98,12 @@ export default function CardsHub() {
         <Link href="/onboarding/sort" className="block">
           <Button variant="secondary" className="w-full">📥 {data?.plecoPhase === "triage" ? "Continue sorting your Pleco pile" : "Import from Pleco (Sort the Pile)"}</Button>
         </Link>
-        {data && data.notes < 30 && <Button variant="secondary" className="w-full" disabled={seeding} onClick={() => void seed()}>{seeding ? "Adding…" : "✨ Add the starter deck (family, male register, fast speech, patterns)"}</Button>}
+        {data && data.notes > 0 && data.notes < 30 && <Button variant="secondary" className="w-full" disabled={seeding} onClick={() => void seed()}>{seeding ? "Adding…" : "✨ Add the starter deck (family, male register, fast speech, patterns)"}</Button>}
         <p className="text-sm text-ink-soft">Cards also appear automatically from stories (⭐ a word), Upgrade Reports and your error log.</p>
       </Card>
 
-      <SectionTitle action={<Link href="/cards/browse" className="text-sm font-semibold text-accent-ink underline">Browse all</Link>}>Your notes</SectionTitle>
-      <Card><p className="text-base text-ink">{data ? `${data.notes} notes` : "…"} · <Link href="/cards/browse" className="font-semibold text-accent-ink underline">search and manage</Link></p></Card>
+      <SectionTitle action={<Link href="/cards/browse" className="-mr-2 inline-flex min-h-11 items-center px-2 text-sm font-semibold text-accent-ink underline">Browse all</Link>}>Your notes</SectionTitle>
+      <Card><p className="text-base text-ink">{data ? `${data.notes} notes` : "…"} · <Link href="/cards/browse" className="inline-flex min-h-11 items-center font-semibold text-accent-ink underline">search and manage</Link></p></Card>
 
       <SectionTitle>Leeches</SectionTitle>
       {data && <LeechPanel items={data.leeches} onChange={refresh} />}

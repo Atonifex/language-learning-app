@@ -8,8 +8,12 @@ import { useState } from "react";
 import { speak } from "@/lib/audio/speak";
 import { ZhText } from "@/components/zh/zh-text";
 
-export function NarratorLine({ line }: { line: { zh: string; en: string } | null }) {
+/** Shown when no line could be fetched or cached (first run, offline). */
+const FALLBACK = { zh: "今天也练一点儿吧。", en: "Let's do a little practice today too." };
+
+export function NarratorLine({ line: given, settled = false }: { line: { zh: string; en: string } | null; settled?: boolean }) {
   const [en, setEn] = useState(false);
+  const line = given ?? (settled ? FALLBACK : null);
   if (!line) {
     return <div className="h-24 animate-pulse rounded-3xl border border-gold/30 bg-gold-tint" aria-busy="true" aria-label="The Narrator is thinking" />;
   }

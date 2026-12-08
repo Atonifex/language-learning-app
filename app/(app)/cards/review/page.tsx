@@ -32,7 +32,7 @@ function Review() {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-extrabold">{type ? `${TYPE_LABEL[type]} drill` : "Review"}</h1>
-        <Link href="/cards" className="min-h-11 content-center text-base font-semibold text-accent-ink">Done</Link>
+        <Link href="/cards" className="-mr-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2 text-base font-semibold text-accent-ink">Done</Link>
       </div>
       {isLoading && <p className="text-base text-ink-soft">Building your queue…</p>}
       {data && data.items.length === 0 && (

@@ -126,7 +126,21 @@ export function StoryPlayer({ slug }: { slug: string }) {
     },
   }), [story, names, dial, showEnglish]);
 
-  if (error) return <Card className="p-4"><p className="text-base text-bad">{error}</p><Link href="/story" className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent-ink">← Story library</Link></Card>;
+  if (error) {
+    // The raw error ("offline", "Failed to fetch") means nothing to him; say what happened
+    // and that nothing is lost.
+    const offline = (typeof navigator !== "undefined" && !navigator.onLine) || /offline|fetch|network/i.test(error);
+    return (
+      <Card className="space-y-2 p-4" role="alert">
+        <p className="text-base font-semibold text-ink">{offline ? "This story needs a connection to open." : "This story didn't load."}</p>
+        <p className="text-base text-ink-soft">{offline ? "Your place is saved. Try again when you're back online." : "Your place is saved. Try again in a moment."}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" onClick={() => window.location.reload()}>Try again</Button>
+          <Link href="/story" className="inline-flex min-h-12 items-center px-2 font-semibold text-accent-ink">← Story library</Link>
+        </div>
+      </Card>
+    );
+  }
   if (!story || !run || !ctx) return <div className="space-y-3" aria-busy="true" aria-label="Loading story"><div className="h-24 animate-pulse rounded-3xl bg-line" /><div className="h-40 animate-pulse rounded-3xl bg-line" /></div>;
   if (!chapter) return <Card className="p-4"><p className="text-base">This story has no playable chapters yet. Coming soon.</p><Link href="/story" className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent-ink">← Story library</Link></Card>;
 

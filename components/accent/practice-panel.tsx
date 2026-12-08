@@ -200,7 +200,9 @@ function PanelInner({ item, voice, cue, mode = "echo", maxMs = 8000, onScored, r
         </Card>
       )}
 
-      <div className="flex items-center gap-3">
+      {/* Sticky above the tab bar: with the chart above it, Record otherwise starts below
+          the fold on a phone, and it is the one control every take needs (one-thumb reach). */}
+      <div className="sticky bottom-24 z-10 flex items-center gap-3 rounded-3xl bg-canvas/95 py-1 backdrop-blur">
         {phase === "recording" ? (
           <Button size="lg" variant="bad" className="flex-1" onClick={() => void stop()} data-testid="stop">■ Stop</Button>
         ) : (

@@ -26,17 +26,26 @@ export function TodayScreen() {
   const { data, isLoading } = useQuery({ queryKey: ["today"], queryFn: () => todaySnapshot(), staleTime: 0 });
   const [card, setCard] = useState<StoryCard | null>(null);
   const [line, setLine] = useState<{ zh: string; en: string } | null>(null);
+  // True once the after-paint fetches have finished (or failed): placeholders then give
+  // way to fallbacks instead of pulsing forever when he's offline on a first run.
+  const [settled, setSettled] = useState(false);
 
   // After paint: refresh the story card (network only if the run moved), then the Narrator.
   useEffect(() => {
     if (!data) return;
     let alive = true;
     void (async () => {
-      const c = (await refreshStoryCard()) ?? data.storyCard;
-      if (!alive) return;
-      setCard(c);
-      const l = await narratorLineForToday({ storyCard: c, partnerName: data.partnerName, streak: data.rewards.streak });
-      if (alive && l) setLine(l);
+      try {
+        const c = (await refreshStoryCard()) ?? data.storyCard;
+        if (!alive) return;
+        setCard(c);
+        const l = await narratorLineForToday({ storyCard: c, partnerName: data.partnerName, streak: data.rewards.streak });
+        if (alive && l) setLine(l);
+      } catch {
+        // Offline or the API is down: the cached card and line (if any) stay on screen.
+      } finally {
+        if (alive) setSettled(true);
+      }
     })();
     return () => { alive = false; };
   }, [data]);
@@ -56,7 +65,7 @@ export function TodayScreen() {
   return (
     <div className="space-y-4" data-testid="today">
       <h1 className="sr-only">Today</h1>
-      <NarratorLine line={narrator} />
+      <NarratorLine line={narrator} settled={settled} />
 
       {data.debriefs[0] && <DebriefCard d={data.debriefs[0]} onDone={() => void qc.invalidateQueries({ queryKey: ["today"] })} />}
 
@@ -72,7 +81,7 @@ export function TodayScreen() {
         </p>
       </div>
 
-      <TodayStoryCard card={storyCard} fill={fill} />
+      <TodayStoryCard card={storyCard} fill={fill} settled={settled} />
 
       <QuickModes />
 

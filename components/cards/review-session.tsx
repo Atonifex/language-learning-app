@@ -42,6 +42,7 @@ export function ReviewSessionView({ items, onDone, doneHref = "/cards" }: { item
   const fire = useUi((s) => s.reward);
   const toast = useUi((s) => s.toast);
   const [finished, setFinished] = useState<Summary | null>(null);
+  const feedbackRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void distractorPool().then(setPool);
@@ -50,6 +51,14 @@ export function ReviewSessionView({ items, onDone, doneHref = "/cards" }: { item
   }, []);
 
   const current = session.current?.item;
+
+  // On a phone the answer options fill the screen, so the verdict and its "why" land
+  // below the fold, under the sticky rating bar. Bring them into view on every answer.
+  useEffect(() => {
+    if (!answer) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    feedbackRef.current?.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+  }, [answer]);
 
   const onAnswer = useCallback((a: Answer) => {
     setAnswer(a);
@@ -123,7 +132,7 @@ export function ReviewSessionView({ items, onDone, doneHref = "/cards" }: { item
       </div>
       <CardFront key={`${current.card.id}:${session.done}`} item={current} pool={pool} startedAt={startedAt} answered={answer !== null} onAnswer={onAnswer} />
       {answer && (
-        <div className="space-y-3">
+        <div ref={feedbackRef} className="scroll-mt-20 space-y-3">
           <FeedbackBanner v={{ correct: answer.correct, why: answer.why, answer: answer.expected, answerEn: answer.expectedEn, natural: answer.natural, given: answer.given }} />
           <CardBack note={current.note} />
           <p className="text-center text-sm text-ink-soft">Suggested rating is highlighted. Tap another to override.</p>

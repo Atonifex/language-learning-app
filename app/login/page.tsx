@@ -4,6 +4,7 @@
  * partner using Partner Mode. Google sign-in appears once the provider is enabled
  * in the Supabase dashboard.
  */
+import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { supabaseBrowser } from "@/lib/supabase/browser";
@@ -46,6 +47,8 @@ function LoginForm() {
         {state === "error" && <p className="mt-3 rounded-xl bg-bad-tint p-3 text-bad">That didn&apos;t work. Try again in a minute.</p>}
         {state === "unconfigured" && <p className="mt-3 rounded-xl bg-warn-tint p-3 text-warn">Cloud sign-in isn&apos;t set up yet (no Supabase keys). Your progress is saved on this phone.</p>}
       </Card>
+      {/* Sign-in is optional, so this page must never be a dead end (e.g. after tapping Partner Mode). */}
+      <Link href="/" className="inline-flex min-h-11 items-center text-base font-semibold text-accent-ink">← Back to Primer without signing in</Link>
     </main>
   );
 }

@@ -74,7 +74,7 @@ export function Arcade({ pools }: { pools: Pools }) {
               <div className="text-3xl" aria-hidden>{g.emoji}</div>
               <div className="font-extrabold">{g.title}</div>
               <div className="text-sm text-ink-soft">{g.blurb}</div>
-              <div className="mt-1 flex gap-1"><Chip tone="blue">{g.skill}</Chip>{n > 1 && <Chip tone="neutral">{n} sets</Chip>}</div>
+              <div className="mt-1 flex flex-wrap gap-1"><Chip tone="blue" className="whitespace-nowrap">{g.skill}</Chip>{n > 1 && <Chip tone="neutral" className="whitespace-nowrap">{n} sets</Chip>}</div>
             </button>
           );
         })}

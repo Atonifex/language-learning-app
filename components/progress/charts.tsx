@@ -12,6 +12,8 @@ import type { SkillScores } from "@/lib/schemas";
 const ACCENT = "var(--color-accent)";
 const GRID = "var(--color-line)";
 
+const PAD = 56;
+
 export function SkillsRadar({ scores }: { scores: SkillScores }) {
   const size = 300;
   const c = size / 2;
@@ -19,7 +21,8 @@ export function SkillsRadar({ scores }: { scores: SkillScores }) {
   const pts = radarPoints(scores, c, c, r, 22);
   return (
     <figure>
-      <svg viewBox={`0 0 ${size} ${size}`} className="mx-auto w-full max-w-[320px]" role="img" aria-label="Skills radar">
+      {/* Side padding in the viewBox: labels sit outside the 300-unit plot and were clipped. */}
+      <svg viewBox={`${-PAD} 0 ${size + 2 * PAD} ${size}`} className="mx-auto w-full max-w-[400px]" role="img" aria-label="Skills radar">
         {[0.25, 0.5, 0.75, 1].map((f) => <polygon key={f} points={radarRing(f, c, c, r)} fill="none" stroke={GRID} strokeWidth={1} />)}
         {pts.map((p) => {
           const end = radarPoints({ ...scores, [p.skill]: 100 } as SkillScores, c, c, r).find((x) => x.skill === p.skill)!;
@@ -31,7 +34,7 @@ export function SkillsRadar({ scores }: { scores: SkillScores }) {
             <circle cx={p.x} cy={p.y} r={6} fill={ACCENT} stroke="var(--color-paper)" strokeWidth={2}>
               <title>{`${SKILL_LABEL[p.skill]}: ${p.value}/100`}</title>
             </circle>
-            <text x={p.labelX} y={p.labelY} textAnchor={Math.abs(p.labelX - c) < 4 ? "middle" : p.labelX > c ? "start" : "end"} dominantBaseline="middle" className="fill-[var(--color-ink)] text-[13px]">
+            <text x={p.labelX} y={p.labelY} textAnchor={Math.abs(p.labelX - c) < 4 ? "middle" : p.labelX > c ? "start" : "end"} dominantBaseline="middle" className="fill-[var(--color-ink)] text-[15px]">
               {SKILL_LABEL[p.skill]} {p.value}
             </text>
           </g>

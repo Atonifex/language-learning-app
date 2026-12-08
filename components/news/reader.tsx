@@ -92,7 +92,7 @@ export function NewsReader({ item }: { item: NewsItem }) {
         <ul className="divide-y divide-line rounded-3xl border border-line bg-paper">
           {version.keyVocab.map((v) => (
             <li key={v.zh} className="flex items-center gap-3 px-4 py-2">
-              <button type="button" onClick={() => void speak(v.zh)} className="zh min-h-11 text-left text-xl font-semibold text-ink" aria-label={`Play ${v.zh}`}>{v.zh}</button>
+              <button type="button" onClick={() => void speak(v.zh)} className="zh min-h-11 min-w-11 text-left text-xl font-semibold text-ink" aria-label={`Play ${v.zh}`}>{v.zh}</button>
               <div className="min-w-0 flex-1">
                 {v.pinyin && <p className="text-sm text-accent-ink">{v.pinyin}</p>}
                 <p className="text-sm text-ink">{v.en}</p>

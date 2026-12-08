@@ -69,7 +69,7 @@ export default function DirectionsDash({ config, onDone, lang, dial }: GameProps
       <div className="grid grid-cols-3 gap-2">
         {ACTIONS.map((x) => (
           <button key={x.a} type="button" onClick={() => move(x.a)} disabled={!!picked} aria-label={x.label}
-            className={clsx("min-h-14 rounded-2xl border text-base font-semibold", !picked ? "border-line bg-paper" : x.a === want ? "border-good bg-good-tint text-good" : x.a === picked ? "border-bad bg-bad-tint text-bad" : "border-line bg-paper opacity-60")}>
+            className={clsx("min-h-14 rounded-2xl border text-base font-semibold", !picked ? "border-line bg-paper" : x.a === want ? "border-good bg-good-tint text-good" : x.a === picked ? "border-bad bg-bad-tint text-bad" : "border-line bg-paper text-ink-soft")}>
             <span className="block text-2xl" aria-hidden>{x.icon}</span>{x.label}
           </button>
         ))}

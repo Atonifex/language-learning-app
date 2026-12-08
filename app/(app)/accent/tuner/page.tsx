@@ -33,7 +33,7 @@ export default function TunerPage() {
       <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (valid) setText(draft.trim()); }}>
         <label className="sr-only" htmlFor="tuner-text">Sentence</label>
         <input id="tuner-text" lang="zh-CN" value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={60}
-          className="zh min-h-12 flex-1 rounded-2xl border border-line bg-paper px-4 text-xl text-ink focus:border-accent" />
+          className="zh min-h-12 min-w-0 flex-1 rounded-2xl border border-line bg-paper px-4 text-xl text-ink focus:border-accent" />
         <Button type="submit" disabled={!valid}>Use</Button>
       </form>
       {!valid && <p className="text-base text-bad">{hanCount === 0 ? "Type some Chinese characters." : `Keep it to ${MAX_CHARS} characters for a readable chart.`}</p>}

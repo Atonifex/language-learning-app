@@ -36,7 +36,7 @@ export function NoteBrowser() {
         {data.map((n) => (
           <li key={n.id}>
             <button type="button" onClick={() => setOpen(n)} className="flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left hover:bg-canvas">
-              <span lang="zh-CN" className="zh shrink-0 text-xl">{n.payload.zh}</span>
+              <span lang="zh-CN" className="zh min-w-0 max-w-[60%] shrink-0 truncate text-xl">{n.payload.zh}</span>
               <span className="min-w-0 flex-1 truncate text-base text-ink">{n.payload.en}</span>
               <Chip tone="neutral" className="shrink-0 text-xs">{n.kind}</Chip>
             </button>

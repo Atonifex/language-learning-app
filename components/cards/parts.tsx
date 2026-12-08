@@ -63,7 +63,8 @@ export function ChoiceGrid({ options, by, state, onPick }: { options: Option[]; 
               !answered && "border-line bg-paper text-ink hover:border-accent",
               answered && isCorrect && "border-good bg-good-tint text-good",
               answered && isPicked && !isCorrect && "animate-shake border-bad bg-bad-tint text-bad",
-              answered && !isCorrect && !isPicked && "border-line bg-paper text-ink-soft opacity-70",
+              // No opacity here: the other options' meanings explain the mistake, so they stay AA-readable.
+              answered && !isCorrect && !isPicked && "border-line bg-paper text-ink-soft",
             )}
           >
             {by === "zh" ? <span lang="zh-CN" className="zh text-2xl">{o.zh}</span> : shortGloss(o.en)}
@@ -231,7 +232,7 @@ export function RatingBar({ suggested, intervals, onRate, disabled }: { suggeste
           disabled={disabled}
           onClick={() => onRate(r)}
           aria-pressed={r === suggested}
-          className={clsx("flex min-h-16 flex-col items-center justify-center rounded-2xl border-2 font-bold transition active:scale-95", tones[r], r === suggested ? "ring-4 ring-accent/40" : "opacity-90")}
+          className={clsx("flex min-h-16 flex-col items-center justify-center rounded-2xl border-2 font-bold transition active:scale-95", tones[r], r === suggested && "ring-4 ring-accent/40")}
         >
           <span className="text-base">{RATING_LABELS[r]}</span>
           <span className="text-sm font-semibold">{intervals[r]}</span>

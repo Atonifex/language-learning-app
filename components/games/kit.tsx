@@ -246,7 +246,7 @@ export function McqGame({ game, title, emoji, questions, seconds = 60, onDone, l
                 state === "idle" && "border-line bg-paper hover:border-accent active:scale-[0.99]",
                 state === "right" && "animate-pop border-good bg-good-tint text-good",
                 state === "wrong" && "animate-shake border-bad bg-bad-tint text-bad",
-                state === "dim" && "border-line bg-paper opacity-60")}>
+                state === "dim" && "border-line bg-paper text-ink-soft")}>
               <span className={q.zhOptions ? "zh" : undefined}>{o.label}</span>
               {o.sub && picked !== null && <span className="block text-sm text-ink-soft">{o.sub}</span>}
             </button>

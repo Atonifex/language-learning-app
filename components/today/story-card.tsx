@@ -7,7 +7,17 @@ import Link from "next/link";
 import { ProgressBar } from "@/components/ui/primitives";
 import type { StoryCard } from "@/lib/session/today";
 
-export function TodayStoryCard({ card, fill }: { card: StoryCard | null; fill: (s: string) => string }) {
+export function TodayStoryCard({ card, fill, settled = false }: { card: StoryCard | null; fill: (s: string) => string; settled?: boolean }) {
+  // Nothing cached and the story couldn't be fetched (offline first run): a plain door
+  // into the library instead of a placeholder that pulses forever.
+  if (!card && settled) {
+    return (
+      <Link href="/story" className="block rounded-3xl bg-ink p-5 text-white shadow-sm active:scale-[0.99]" data-testid="today-story">
+        <span className="text-sm font-bold uppercase tracking-wide text-gold-tint">Your story</span>
+        <p className="mt-1 text-base">Your story will load once you&apos;re back online. Tap to open the library ▸</p>
+      </Link>
+    );
+  }
   if (!card) return <div className="h-32 animate-pulse rounded-3xl bg-line" aria-busy="true" aria-label="Loading your story" />;
   const pull = card.cliffhanger ?? (card.started ? card.hook : card.tagline);
   return (

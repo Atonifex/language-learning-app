@@ -1,6 +1,6 @@
 "use client";
 /**
- * Settings screen (spec 6.11): partner name, voices, pinyin mode, theme, retention
+ * Settings screen (spec 6.11): partner name, voices, pinyin mode, theme (picker hidden until a dark palette exists), retention
  * target, new cards a day, daily minutes, AI spend vs caps with live/mock status,
  * data export, FSRS re-optimize, account and default language. Every change saves
  * to the local profile immediately (and syncs when signed in); there is no Save
@@ -95,9 +95,8 @@ export function SettingsView({ voices }: { voices: Voices }) {
         <Field label={`Speaking speed: ${p.voicePrefs.speed.toFixed(1)}×`} htmlFor="speed">
           <input id="speed" type="range" min={0.7} max={1.2} step={0.1} value={p.voicePrefs.speed} onChange={(e) => void update({ voicePrefs: { ...p.voicePrefs, speed: Number(e.target.value) } })} className="h-11 w-full accent-[var(--color-accent)]" />
         </Field>
-        <Field label="Theme">
-          <Segmented label="Theme" value={p.theme} onChange={(v) => void update({ theme: v })} options={[{ value: "light", label: "☀️ Light" }, { value: "dark", label: "🌙 Dark" }]} />
-        </Field>
+        {/* Theme picker hidden: there is no dark palette yet, and the old Dark option put
+            light text on white cards (UX audit). The profile field stays for when it lands. */}
       </Card>
 
       <SectionTitle>Learning plan</SectionTitle>

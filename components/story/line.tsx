@@ -65,7 +65,7 @@ export function StoryLine({ speaker, zh, en, emotion, keyLine, autoPlay }: { spe
           <div className="flex-1">{story.lang === "zh" ? <ZhText text={text} size="md" pinyinMode={dial.pinyin} /> : <span className="text-xl">{text}</span>}</div>
           <button type="button" onClick={play} className="grid min-h-11 min-w-11 place-items-center rounded-full text-base text-accent-ink hover:bg-accent-tint" aria-label={`Play ${name}'s line`}>🔊</button>
         </div>
-        {hasEn && (showEnglish || showEn) ? <p className="text-base italic text-ink-soft">{english}</p> : hasEn ? <button type="button" onClick={() => setShowEn(true)} className="min-h-11 text-sm font-semibold text-accent-ink">EN</button> : null}
+        {hasEn && (showEnglish || showEn) ? <p className="text-base italic text-ink-soft">{english}</p> : hasEn ? <button type="button" onClick={() => setShowEn(true)} className="min-h-11 min-w-11 text-sm font-semibold text-accent-ink">EN</button> : null}
       </div>
     </div>
   );

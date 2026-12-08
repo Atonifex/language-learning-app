@@ -40,8 +40,9 @@ export function TopBar() {
       </Link>
       <div className="flex items-center gap-2">
         {mocked && (
-          <Link href="/more/settings" className="rounded-full border border-warn/30 bg-warn-tint px-2.5 py-1 text-xs font-bold text-warn" title="Some AI services are running on mocks until keys are added">
-            MOCK
+          // The pill stays small; the link around it is a full 44 px tap target.
+          <Link href="/more/settings" className="inline-flex min-h-11 items-center" title="Some AI services are running on mocks until keys are added" aria-label="Mock mode: some AI services use sample answers. Open settings">
+            <span className="rounded-full border border-warn/30 bg-warn-tint px-2.5 py-1 text-xs font-bold text-warn">MOCK</span>
           </Link>
         )}
         <div role="radiogroup" aria-label="Language" className="flex rounded-full border border-line bg-canvas p-0.5">
@@ -51,7 +52,7 @@ export function TopBar() {
               role="radio"
               aria-checked={lang === l}
               onClick={() => { setLang(l); void saveProfile({ activeLang: l }); }}
-              className={clsx("min-h-10 min-w-12 rounded-full px-3 text-sm font-bold", lang === l ? "bg-accent text-white" : "text-ink-soft")}
+              className={clsx("min-h-11 min-w-12 rounded-full px-3 text-sm font-bold", lang === l ? "bg-accent text-white" : "text-ink-soft")}
             >
               {l === "zh" ? "中文" : "ES"}
             </button>

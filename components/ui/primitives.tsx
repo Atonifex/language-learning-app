@@ -20,7 +20,7 @@ export function Button({ variant = "primary", size = "md", className, ...props }
       {...props}
       className={clsx(
         "inline-flex items-center justify-center gap-2 rounded-2xl font-semibold transition disabled:cursor-not-allowed disabled:opacity-50",
-        size === "sm" && "min-h-11 px-3 text-sm",
+        size === "sm" && "min-h-11 min-w-11 px-3 text-sm",
         size === "md" && "min-h-12 px-5 text-base",
         size === "lg" && "min-h-16 px-6 text-lg",
         buttonStyles[variant],

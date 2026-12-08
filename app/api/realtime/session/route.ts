@@ -1,74 +1,36 @@
-import { NextResponse } from "next/server"
-import { defaultPersonas, type Persona } from "@/lib/personas"
+/**
+ * POST /api/realtime/session { scene: {kind, slug, chapterId, beatId} … } → a
+ * short-lived OpenAI Realtime client secret plus the scene's display info.
+ *
+ * The client NEVER sends a prompt: instructions are built here from the bible (or the
+ * side-quest deck / a companion / server-signed remix content) and only the ephemeral
+ * `ek_…` secret leaves the server. Instructions are never logged or returned.
+ * Without an OpenAI key the route answers `mode: "mock"` and the client runs the
+ * text-and-browser-speech version of the same scene.
+ */
+import { z } from "zod";
+import { jsonRoute } from "@/server/http/route";
+import { LearnerBrief, MemoryContext, SafeName, SceneRef } from "@/lib/story/types";
+import { mintRealtimeSecret } from "@/server/realtime/openai";
+import { openaiVoiceFor, resolveScene, sceneInstructions } from "@/server/story/scene";
 
-export async function POST(request: Request) {
-  const apiKey = process.env.OPENAI_API_KEY
-  if (!apiKey) {
-    return NextResponse.json({ error: "Missing OPENAI_API_KEY" }, { status: 500 })
-  }
+const Body = z.object({
+  scene: SceneRef,
+  story: z.unknown().optional(),
+  memory: MemoryContext.optional(),
+  learner: LearnerBrief.optional(),
+  partnerName: SafeName.optional(),
+  dialRate: z.number().min(0.5).max(1.5).optional(),
+  premium: z.boolean().optional(),
+});
 
-  let personaId: string | undefined
-  let voice: string | undefined
-  let storySystemPrompt: string | undefined
-  try {
-    const body = await request.json().catch(() => ({}))
-    personaId = (body as { personaId?: string })?.personaId
-    voice = (body as { voice?: string })?.voice
-    storySystemPrompt = (body as { storySystemPrompt?: string })?.storySystemPrompt
-  } catch {}
-
-  const persona: Persona = (defaultPersonas as Persona[]).find((p: Persona) => p.id === personaId) ?? defaultPersonas[0]
-  
-  // Combine persona prompt with story context if provided
-  // When story context exists, it should override/enhance the persona prompt naturally
-  // The story prompt already contains character instructions, so we prioritize it
-  const finalInstructions = storySystemPrompt 
-    ? storySystemPrompt
-    : persona.systemPrompt
-    
-  // Debug logging
-  console.log('=== REALTIME SESSION INSTRUCTIONS ===')
-  console.log('Persona:', personaId)
-  console.log('Has story context:', !!storySystemPrompt)
-  console.log('Final instructions length:', finalInstructions.length)
-  console.log('Instructions:', finalInstructions)
-  console.log('=====================================')
-  
-
-  try {
-    const res = await fetch("https://api.openai.com/v1/realtime/sessions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        "OpenAI-Beta": "realtime=v1",
-      },
-      body: JSON.stringify({
-        model: "gpt-realtime-mini", //gpt-realtime and mini were release in October 2025. Realtime is 8x more expensive but more powerful.
-        //OLD: gpt-4o-realtime-preview-2024-12-17
-        voice: voice || "shimmer",
-        modalities: ["text", "audio"],
-        instructions: finalInstructions,
-        // Spanish primary, allow code-switch
-        input_audio_format: "pcm16",
-        output_audio_format: "pcm16",
-        // Enable server-side transcription of user speech
-        input_audio_transcription: { model: "whisper-1" },
-        // Ensure turn detection (server VAD) is active
-        turn_detection: { type: "server_vad", threshold: 0.5, prefix_padding_ms: 300, silence_duration_ms: 300, create_response: true, interrupt_response: true },
-      }),
-    })
-
-    if (!res.ok) {
-      const errText = await res.text()
-      return NextResponse.json({ error: "Failed to create session", details: errText }, { status: 500 })
-    }
-
-    const data = await res.json()
-    // Expecting { client_secret: { value: string, ... }, ... }
-    return NextResponse.json({ session: data })
-  } catch (e: unknown) {
-    const message = e instanceof Error ? e.message : "Unknown error"
-    return NextResponse.json({ error: message }, { status: 500 })
-  }
-} 
+export const POST = jsonRoute({ name: "realtime.session", schema: Body, perMinute: 10, maxBytes: 300_000 }, async (b) => {
+  const scene = await resolveScene(b.scene, b.story, { partnerName: b.partnerName });
+  const lead = scene.characters[0]!;
+  const voice = openaiVoiceFor(lead);
+  const instructions = await sceneInstructions({ scene, memory: b.memory, learner: b.learner, dialRate: b.dialRate, partnerName: b.partnerName });
+  const mint = await mintRealtimeSecret({ instructions, voice, premium: b.premium, speed: b.dialRate ? Math.max(0.8, Math.min(1.1, b.dialRate)) : 0.95 });
+  // Scenes are capped at their own length (≤ 4 min); Free Talk uses the session cap.
+  const sceneSeconds = Math.round(scene.info.maxMinutes * 60);
+  return { ...mint, info: scene.info, voice, sceneSeconds: Math.min(sceneSeconds, mint.maxSeconds) };
+});

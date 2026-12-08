@@ -1,0 +1,1627 @@
+{
+  "meta": {
+    "slug": "livehouse-brothers",
+    "lang": "zh",
+    "title": {
+      "zh": "Livehouse兄弟",
+      "en": "Band of Brothers"
+    },
+    "tagline": "Three weeks to the battle of the bands. A drummer with a barbecue stall, a bassist who never talks, a frontman who never apologises, and Ivan, the new guy who has to learn to roast back.",
+    "level": "B1+",
+    "levelMax": "B2",
+    "themes": [
+      "friendship",
+      "music",
+      "male register",
+      "city life",
+      "conflict and reconciliation"
+    ],
+    "status": "skeleton",
+    "contentRules": "Casual and slangy male banter, teasing and mild swearing-adjacent language (靠, 我去) are fine; no slurs. Drinking appears socially; nobody is pressured to drink."
+  },
+  "setting": {
+    "place": "Shanghai: a basement rehearsal room in Yangpu, Da Liu's barbecue stall, Xiao Ma's bedroom studio, the livehouse 铁皮罐子 in a converted factory, a football pitch under the elevated highway",
+    "time": "Present day, late spring; the three weeks before a battle of the bands",
+    "description": "Ivan answers an ad for a keyboard player and walks into a band that's been arguing for five years. They have a great song, '外滩没有海', no stable name, and a slot at Fang Jie's battle of the bands. Over barbecue, football and rehearsals he learns how Chinese men talk when nobody's being polite."
+  },
+  "cast": [
+    {
+      "id": "lao_luo",
+      "name": "老骆",
+      "nameEn": "Lao Luo (Luo Yifan)",
+      "age": 33,
+      "role": "Frontman, guitarist and lyricist",
+      "bio": "Came to Shanghai from Xi'an ten years ago with a guitar and no plan. Works days as a copywriter at an ad agency and hates it. His father still sends him civil-service exam brochures. Wrote the band's best song, '外滩没有海', and is very protective of it.",
+      "personality": "Dramatic, proud, poetic, generous with praise and terrible at apologising.",
+      "speechStyle": "Big, theatrical delivery with Shaanxi flavour: '美得很' (awesome), '嫽咋咧' (great), '咥' (to eat heartily). Speaks in grand declarations ('音乐就是命！'), then undercuts himself with a laugh. Calls everyone '兄弟'.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "gravelly, dramatic",
+        "rate": 1
+      },
+      "accentFeatures": [
+        "Shaanxi flavour: 美得很, 嫽咋咧, 咥",
+        "occasional Xi'an-style falling tone on sentence ends"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 40
+      },
+      "relationshipArc": "Tests Ivan as a rival for the band's soul; their song-credit fight forces him to admit others helped write 'his' song, and he ends by giving Ivan a co-writing credit.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 33, lanky, shoulder-length messy black hair, stubble, silver ring on his thumb, worn black leather jacket over a faded band T-shirt, beat-up sunburst electric guitar slung on his back"
+    },
+    {
+      "id": "da_liu",
+      "name": "大刘",
+      "nameEn": "Da Liu (Liu Qiang)",
+      "age": 35,
+      "role": "Drummer; runs a barbecue stall",
+      "bio": "A big northeasterner from Harbin who runs a late-night barbecue stall in Yangpu. Played drums in a wedding band for years. The band's glue and its loudest heart; secretly the most scared the band will end.",
+      "personality": "Loud, loyal, funny, roasts everyone, first to make peace.",
+      "speechStyle": "Booming northeastern speech: '整' (do it), '嘎哈呢' (what are you doing), '老铁' (bro), '必须的', '杠杠的' (awesome), '别磨叽'. Roasts constantly and laughs at his own jokes before the punchline.",
+      "register": "slang",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "booming, cheerful",
+        "rate": 1.08
+      },
+      "accentFeatures": [
+        "northeastern Mandarin: 整, 嘎哈, 杠杠的",
+        "strong tone contours, fourth tones hit hard"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 55
+      },
+      "companionSkill": "male_banter",
+      "relationshipArc": "Adopts Ivan from day one ('老外兄弟'), teaches him to roast back, and leans on him when his wrist injury threatens the gig.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 35, big and broad-shouldered, shaved head, short beard, black apron over a white tank top, tattooed forearms, drumsticks stuck in his back pocket, standing over a smoking charcoal grill with lamb skewers"
+    },
+    {
+      "id": "xiao_ma",
+      "name": "小马",
+      "nameEn": "Xiao Ma (Ma Hao)",
+      "age": 26,
+      "role": "Bassist and the band's sound engineer",
+      "bio": "A Shanghai local who works as a backend programmer in Zhangjiang. Records and mixes the band in his tiny bedroom studio. Wrote the bassline hook that made '外滩没有海' great, and never said so.",
+      "personality": "Quiet, dry, precise, deeply stubborn when he feels disrespected.",
+      "speechStyle": "Low-key, deadpan, short sentences. Shanghainese words ('阿拉', '侬', '老灵额' = very good) and online slang ('绝了', '我裂开了', '离谱', '破防了'). Answers jokes with one devastating word.",
+      "register": "online",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "deadpan",
+        "rate": 0.98
+      },
+      "accentFeatures": [
+        "Shanghainese words: 阿拉, 侬, 老灵额",
+        "flat Shanghai-style tones"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 40
+      },
+      "companionSkill": "slang_wit",
+      "relationshipArc": "Hard to read at first; Ivan earns his trust by noticing his music. The credit fight is Xiao Ma finally speaking up, and Ivan has to decide whose side he is on.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 26, slim, round glasses, neat undercut, black hoodie with a small embroidered logo, over-ear headphones around his neck, a five-string bass in a padded gig bag, laptop with stickers"
+    },
+    {
+      "id": "fang_jie",
+      "name": "芳姐",
+      "nameEn": "Sister Fang (Fang Hui)",
+      "age": 46,
+      "role": "Owner of the livehouse 铁皮罐子 and organiser of the battle of the bands",
+      "bio": "Ran sound for touring bands in the 2000s, then opened a 300-capacity livehouse in a former factory. Has seen a thousand bands break up. Tough on contracts, soft on musicians.",
+      "personality": "Blunt, businesslike, sardonic, quietly kind.",
+      "speechStyle": "Clipped and fast, no wasted words: '行不行？给句痛快话。', '丑话说在前头', '规矩就是规矩'. Calls every band '小朋友们'. Laughs once per conversation, short and dry.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "dry, brisk",
+        "rate": 1.05
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "respect",
+        "start": 35
+      },
+      "companionSkill": "business",
+      "relationshipArc": "Sees the band as one more hopeful act; their honesty after the gig earns them a monthly residency at her venue.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese woman, 46, short grey-streaked hair, black-framed glasses pushed up on her head, black denim jacket covered in band pins, walkie-talkie on her belt, leaning on a mixing desk in a dim livehouse"
+    },
+    {
+      "id": "a_zhe",
+      "name": "阿哲",
+      "nameEn": "A Zhe (Zhou Zhe)",
+      "age": 30,
+      "role": "The band's former guitarist, now frontman of rival band 霓虹野兽",
+      "bio": "Left the band two years ago for a better-funded project. His band 'Neon Beasts' is the favourite to win. Still feels guilty about leaving, and still wants Lao Luo's approval.",
+      "personality": "Charming, polished, competitive, not a villain.",
+      "speechStyle": "Smooth and trendy, peppering Chinese with English: 'vibe', 'flow', '这首歌很有 feel'. Laid-back Hangzhou cadence, ends sentences with '的呀'. Compliments that sting.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunyangNeural",
+        "style": "smooth",
+        "rate": 1
+      },
+      "accentFeatures": [
+        "Hangzhou/Jiangnan softness: sentence-final 的呀",
+        "English loanwords mid-sentence"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 30
+      },
+      "relationshipArc": "The rival who tries to poach Ivan before the gig; afterwards he shows up at the barbecue and makes peace with Lao Luo.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 30, styled wavy hair, small gold hoop earring, oversized vintage shirt with a neon pattern, white sneakers, sleek black guitar case, easy confident smile"
+    },
+    {
+      "id": "partner",
+      "name": "{partnerName}",
+      "nameEn": "{partnerName}",
+      "age": 28,
+      "role": "Ivan's partner",
+      "bio": "Lives with Ivan in Shanghai and has heard every one of his rehearsal complaints. Comes to the gig with a sign she won't let him see in advance.",
+      "personality": "Warm, teasing, honest.",
+      "speechStyle": "Natural, relaxed Shanghai-young-professional Mandarin, teases Ivan's new bro slang ('你现在说话怎么跟大刘一样？').",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoxiaoNeural",
+        "style": "warm, teasing",
+        "rate": 1
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "affection",
+        "start": 70
+      },
+      "companionSkill": "family",
+      "relationshipArc": "A light outside perspective: she notices when the band starts to matter to Ivan more than he admits.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese woman, 28, shoulder-length hair, denim jacket over a simple dress, holding a hand-made cardboard sign at a concert, smiling"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "shuobaile",
+      "jiangzhen",
+      "haibieshuo",
+      "fanzheng",
+      "jianzhi",
+      "renbuzhu",
+      "huashuohuilai",
+      "daodi",
+      "bijing",
+      "feibuke"
+    ],
+    "vocabDomains": [
+      "music (节奏, 拍子, 编曲, 混音, 音轨, 副歌, 和弦, 贝斯, 鼓)",
+      "teasing and roasting (损, 怼, 吹牛, 装, 菜)",
+      "arguing and making up (吵架, 道歉, 讲道理, 和好, 署名)",
+      "football (射门, 越位, 犯规, 守门员)",
+      "barbecue and night food (撸串, 腰子, 羊肉串, 啤酒)"
+    ],
+    "registerGoals": [
+      "Natural casual male register: 行, 搞定, 靠谱, 我跟你说, 兄弟",
+      "Teasing and taking a roast without losing face",
+      "Arguing among friends and de-escalating",
+      "Talking about music precisely (tempo, arrangement, mix)"
+    ],
+    "cultureNotes": [
+      "Barbecue culture (撸串) and late-night stalls as male social space",
+      "Roasting (互损) as affection among friends",
+      "Shanghai's livehouse and indie scene",
+      "Credit and face: why 署名 matters",
+      "Regional speech among friends: northeastern, Shaanxi, Shanghainese"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_credit",
+      "chapterId": "band-ch08",
+      "description": "The demo credits only Lao Luo. Back Xiao Ma (Xiao Ma trust up, Lao Luo respect down), back Lao Luo (the reverse), or propose a full-band credit (both suspicious at first; sets up the ch10 reconciliation fastest)."
+    },
+    {
+      "id": "bp_azhe",
+      "chapterId": "band-ch09",
+      "description": "With the band falling apart, A Zhe offers Ivan a spot in Neon Beasts. Turn him down flat, take a jam session 'just to see' (Da Liu hurt, but Ivan learns A Zhe's band's secret), or use the call to find out why A Zhe really left."
+    },
+    {
+      "id": "bp_mic",
+      "chapterId": "band-ch11",
+      "description": "The power cuts mid-set. Ivan grabs the unplugged mic: roast his bandmates to keep the crowd laughing, or start an a cappella singalong of the chorus. Converges when power returns; changes Fang Jie's verdict and the viral clip."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_thorns",
+      "title": {
+        "zh": "负荆请罪",
+        "en": "Carrying Thorns to Ask Forgiveness"
+      },
+      "source": "《史记·廉颇蔺相如列传》 (Warring States period): General Lian Po and minister Lin Xiangru of Zhao",
+      "parallel": "Lao Luo has to apologise to Xiao Ma for taking all the credit. Like the proud general Lian Po, he shows up at the barbecue carrying a bundle — of skewers, not thorns — and the band laughs its way back together.",
+      "lines": [
+        {
+          "zh": "战国的时候，赵国有一个大将军，叫廉颇，还有一个大臣，叫蔺相如。",
+          "en": "In the Warring States period, the state of Zhao had a great general, Lian Po, and a minister, Lin Xiangru."
+        },
+        {
+          "zh": "廉颇觉得蔺相如只会说话，凭什么官比他大？他很不服气。",
+          "en": "Lian Po thought Lin Xiangru was all talk: why should he outrank him? He was furious."
+        },
+        {
+          "zh": "可是蔺相如总是让着他。他说：“我们两个吵起来，国家就危险了。”",
+          "en": "But Lin Xiangru always gave way. He said: 'If the two of us fight, the country is in danger.'"
+        },
+        {
+          "zh": "廉颇听了，非常惭愧。他背着荆条，到蔺相如家门口请罪。",
+          "en": "When Lian Po heard this he was deeply ashamed. He carried thorny branches on his back to Lin Xiangru's door to ask forgiveness."
+        },
+        {
+          "zh": "从那以后，两个人成了最好的朋友。",
+          "en": "From then on, the two became the best of friends."
+        }
+      ],
+      "chengyu": [
+        "负荆请罪",
+        "将相和"
+      ]
+    },
+    {
+      "id": "tale_zhiyin",
+      "title": {
+        "zh": "高山流水",
+        "en": "High Mountains, Flowing Water"
+      },
+      "source": "《列子·汤问》 / 《吕氏春秋》 (Spring and Autumn period): the zither player Bo Ya and his friend Zhong Ziqi",
+      "parallel": "Lao Luo and Ivan, writing lyrics by the river, talk about what it means to have someone who truly hears your music; Bo Ya broke his zither when the one friend who understood him died.",
+      "lines": [],
+      "chengyu": [
+        "高山流水",
+        "知音难觅"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Bro Talk Pack (roasting, taking a roast, arguing and making up, music words)",
+    "postcard": "The band on the livehouse stage under red lights, Da Liu mid-crash, Ivan at the keys laughing",
+    "companionUnlock": "da_liu"
+  },
+  "acts": [
+    {
+      "number": 1,
+      "name": "exposition",
+      "title": "新来的 · The New Guy",
+      "chapters": [
+        {
+          "id": "band-ch01",
+          "number": 1,
+          "title": {
+            "zh": "试音",
+            "en": "The Audition"
+          },
+          "summary": "Ivan answers an ad for a keyboard player and finds himself in a sweaty basement in Yangpu, being sized up by three strangers. They roast his accent, his shoes and his chords, then ask him to describe the groove he wants for their song.",
+          "hook": "Da Liu twirls a drumstick and looks Ivan up and down: '老外？会打拍子不？别整那些花里胡哨的，先来四个八拍。'",
+          "cliffhanger": "Lao Luo says he's in, on one condition: 'Survive Friday night at Da Liu's barbecue. Nobody's lasted.'",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "jianzhi",
+              "jiangzhen"
+            ],
+            "vocab": [
+              "节奏",
+              "拍子",
+              "和弦",
+              "键盘",
+              "试音",
+              "排练室"
+            ],
+            "canDo": [
+              "Introduce himself casually to a group of guys",
+              "Describe a rhythm or groove in simple words"
+            ],
+            "culture": [
+              "Casual male greetings and nicknames (老X, 小X, 大X)",
+              "Roasting newcomers as a test"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The basement rehearsal room: egg-crate foam on the walls, cables everywhere. The three bandmates roast Ivan; he plays; they argue about whether he's any good.",
+              "characters": [
+                "lao_luo",
+                "da_liu",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "jianzhi",
+                "jiangzhen"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "slang_decode",
+              "framing": {
+                "zh": "大刘他们一开口全是东北话和网络词。听懂了，才接得上话。",
+                "en": "Da Liu and co. talk in northeastern slang and internet speak. Understand it, or you're out of the conversation."
+              },
+              "config": {
+                "terms": [
+                  "整",
+                  "老铁",
+                  "杠杠的",
+                  "别磨叽"
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "大刘问你：“你觉得这首歌缺啥？”用很自然的口气回答。",
+                "en": "Da Liu asks: 'What do you think this song's missing?' Answer casually."
+              },
+              "modelAnswers": [
+                "讲真，鼓挺好的，就是副歌前面缺一点东西。我加个和弦试试？",
+                "我跟你说，前奏可以再慢一点，让贝斯先进来。"
+              ],
+              "targetPattern": "jiangzhen",
+              "character": "da_liu"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "“周五，大刘的烧烤摊。没人活着出来过。”",
+                  "en": "'Friday, Da Liu's barbecue stall. Nobody's come out alive.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch02",
+          "number": 2,
+          "title": {
+            "zh": "撸串之夜",
+            "en": "Skewer Night"
+          },
+          "summary": "Friday at Da Liu's barbecue stall: lamb skewers, cold beer, and a non-stop roast session. Ivan learns that being teased is affection, and that the only way to survive is to roast back.",
+          "hook": "Da Liu slaps down a plate of grilled kidneys: '老外兄弟，这个吃了，你就是自己人。不吃，你就是客人。' Everyone watches.",
+          "cliffhanger": "Fang Jie calls Lao Luo mid-roast. He listens, puts the phone down and grins: 'Battle of the bands. Three weeks. We're in.' Xiao Ma: 'We don't even have a name.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "haibieshuo",
+              "jianzhi"
+            ],
+            "vocab": [
+              "撸串",
+              "腰子",
+              "羊肉串",
+              "损",
+              "怼",
+              "自己人"
+            ],
+            "canDo": [
+              "Take a joke without losing face and roast back",
+              "Order and talk about barbecue food"
+            ],
+            "culture": [
+              "Barbecue stalls (烧烤摊) as a place for men to bond",
+              "Roasting as affection; never pushing a joke into real insult"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Smoke, plastic stools, beer. Each bandmate roasts Ivan; Ivan must answer in kind (say_it_like_a_local style). Da Liu laughs hardest when Ivan gets him back.",
+              "characters": [
+                "da_liu",
+                "lao_luo",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "haibieshuo",
+                "jianzhi"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "大刘又在烤你。选一个最像哥们儿的回法。",
+                "en": "Da Liu is roasting you again. Pick the most bro-like comeback."
+              },
+              "config": {
+                "prompt": "大刘说：你这中文，跟你的键盘一样，有点跑调。",
+                "options": [
+                  {
+                    "zh": "谢谢你的意见，我会继续努力。",
+                    "kind": "textbook",
+                    "why": "Polite, but way too formal for a barbecue"
+                  },
+                  {
+                    "zh": "那也比你的鼓准！",
+                    "kind": "natural",
+                    "why": "Quick, cheeky, exactly how guys rib each other"
+                  },
+                  {
+                    "zh": "你说啥呢老铁，杠杠的绝绝子！",
+                    "kind": "too_slangy",
+                    "why": "Random slang pile-up"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "大刘损你：“你的中文跟你的键盘一样，有点跑调。”怼回去，但要好玩。",
+                "en": "Da Liu roasts you: 'Your Chinese is like your keyboard, a bit out of tune.' Roast him back, but keep it fun."
+              },
+              "modelAnswers": [
+                "还别说，我跑调，你跑拍。咱俩正好一个乐队。",
+                "行啊大刘，你的鼓打得跟你烤串一样，简直太猛了，都糊了。"
+              ],
+              "targetPattern": "haibieshuo",
+              "character": "da_liu"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "老骆放下手机：“乐队大赛，三个星期。我们报上了。”小马：“我们连名字都没有。”",
+                  "en": "Lao Luo puts down his phone: 'Battle of the bands. Three weeks. We're in.' Xiao Ma: 'We don't even have a name.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch03",
+          "number": 3,
+          "title": {
+            "zh": "铁皮罐子",
+            "en": "The Tin Can"
+          },
+          "summary": "At the livehouse 铁皮罐子 Fang Jie lays down the rules: one original song, fifteen minutes, judges plus audience vote. Then A Zhe walks in, the band's ex-guitarist and frontman of the favourites, Neon Beasts.",
+          "hook": "Fang Jie doesn't look up from her mixing desk: '丑话说在前头：超时一分钟，扣分。吵架，滚蛋。行不行？给句痛快话。'",
+          "cliffhanger": "A Zhe claps Lao Luo on the shoulder: 'Still playing 外滩没有海? Nice. We play it better, though, 的呀.' Lao Luo's jaw tightens.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "fanzheng",
+              "bijing"
+            ],
+            "vocab": [
+              "报名",
+              "规矩",
+              "评委",
+              "投票",
+              "原创",
+              "超时"
+            ],
+            "canDo": [
+              "Understand rules and conditions explained quickly",
+              "Respond to a rival's provocation without escalating"
+            ],
+            "culture": [
+              "Shanghai's livehouse scene; venues in converted factories",
+              "Face and rivalry between former bandmates"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The empty livehouse in daylight. Fang Jie's rapid-fire rules (gist challenge). A Zhe's smooth entrance and the old tension with Lao Luo.",
+              "characters": [
+                "fang_jie",
+                "a_zhe",
+                "lao_luo",
+                "da_liu",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "fanzheng",
+                "bijing"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "方姐飞快地讲完了比赛规则。三个问题：几分钟？几首歌？怎么打分？",
+                "en": "Fang Jie rattles off the competition rules. Three questions: how long, how many songs, how is it scored?"
+              },
+              "config": {
+                "topic": "乐队比赛规则",
+                "questions": 3
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "阿哲挑衅你们。替乐队回一句，酷一点，不要吵架。",
+                "en": "A Zhe needles the band. Answer for the band: cool, no fighting."
+              },
+              "modelAnswers": [
+                "行啊，反正到时候台上见。",
+                "毕竟是我们的歌，谁唱得好，观众说了算。"
+              ],
+              "targetPattern": "fanzheng",
+              "character": "a_zhe"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "阿哲笑着说：“这首歌，我们唱得比你们好。”老骆的手握成了拳头。",
+                  "en": "A Zhe smiles: 'We play this song better than you.' Lao Luo's hand curls into a fist."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "rising_action",
+      "title": "排练 · Rehearsals",
+      "chapters": [
+        {
+          "id": "band-ch04",
+          "number": 4,
+          "title": {
+            "zh": "排练翻车",
+            "en": "Rehearsal Crash"
+          },
+          "summary": "The first real rehearsal falls apart: Da Liu rushes, Lao Luo drags, Xiao Ma says nothing and plays perfectly. Ivan proposes a new arrangement that starts with the bass, and for one minute everything clicks.",
+          "hook": "Mid-song, Lao Luo stops and points his guitar neck at Da Liu: '你到底会不会数拍子？你这是在打鼓还是在剁肉？'",
+          "cliffhanger": "Xiao Ma, who hasn't spoken all night, plays a bassline nobody's heard. Everyone stops. Da Liu whispers: '我去……这是啥？'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "daodi",
+              "shuobaile"
+            ],
+            "vocab": [
+              "编曲",
+              "拖拍",
+              "抢拍",
+              "前奏",
+              "副歌",
+              "速度"
+            ],
+            "canDo": [
+              "Give constructive criticism among peers",
+              "Propose a change and explain it"
+            ],
+            "culture": [
+              "Arguing directly among close male friends without breaking the friendship"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The basement, a broken metronome. Arguments about tempo. Ivan mediates with a concrete arrangement idea (sentence_forge on music terms).",
+              "characters": [
+                "lao_luo",
+                "da_liu",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "daodi",
+                "shuobaile"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "sentence_forge",
+              "framing": {
+                "zh": "排练又乱了。你的想法得一句话说清楚。把词块排好，再说出来。",
+                "en": "Rehearsal's a mess again. Your idea needs to fit in one sentence. Order the chunks, then say it."
+              },
+              "config": {
+                "chunks": [
+                  "说白了，",
+                  "问题不是",
+                  "谁快谁慢，",
+                  "是我们",
+                  "都不听贝斯。"
+                ],
+                "answer": "说白了，问题不是谁快谁慢，是我们都不听贝斯。"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "说白了，问题在哪儿？用“说白了”给大家一个解决办法。",
+                "en": "What's the real problem? Use 说白了 to give everyone a fix."
+              },
+              "modelAnswers": [
+                "说白了，大家速度不一样。我们开个节拍器，从贝斯开始。",
+                "说白了，副歌太早了。前面让小马的贝斯多走八个小节。"
+              ],
+              "targetPattern": "shuobaile"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "小马弹了一段谁都没听过的贝斯。大刘小声说：“我去……这是啥？”",
+                  "en": "Xiao Ma plays a bassline nobody's heard. Da Liu whispers, 'Whoa... what was that?'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch05",
+          "number": 5,
+          "title": {
+            "zh": "桥下踢球",
+            "en": "Football Under the Overpass"
+          },
+          "summary": "Saturday five-a-side under the elevated highway against Neon Beasts. Trash talk, a dodgy offside call, and a hard tackle from A Zhe's drummer that leaves Da Liu holding his wrist.",
+          "hook": "Da Liu, already sweating before kickoff: '今天必须赢！输了的请吃串，老外兄弟，你守门！' Ivan has never played in goal.",
+          "cliffhanger": "Da Liu laughs it off, but his right wrist is swelling purple. 'Drummer. Right hand. Two weeks to the gig.' Nobody laughs back.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "renbuzhu",
+              "chadianer"
+            ],
+            "vocab": [
+              "射门",
+              "越位",
+              "犯规",
+              "守门员",
+              "扭伤",
+              "肿"
+            ],
+            "canDo": [
+              "Trash-talk playfully during a game",
+              "Ask about an injury and suggest seeing a doctor"
+            ],
+            "culture": [
+              "Pickup football as male socialising",
+              "Playing down injuries to save face"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Concrete pitch under the overpass, traffic roaring above. Banter between teams; Ivan in goal; the foul.",
+              "characters": [
+                "da_liu",
+                "a_zhe",
+                "lao_luo",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "renbuzhu",
+                "chadianer"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "speed_decoder",
+              "framing": {
+                "zh": "霓虹野兽的队员在场边飞快地放狠话。他到底说了什么？",
+                "en": "A Neon Beasts player trash-talks fast from the touchline. What did he actually say?"
+              },
+              "config": {
+                "careful": "今天你们输定了，回去好好练练吧。",
+                "natural": "今儿你们输定了回去好好练练吧"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "大刘说手没事。劝他去医院看看，用兄弟之间的口气。",
+                "en": "Da Liu says his wrist is fine. Talk him into getting it checked, bro-style."
+              },
+              "modelAnswers": [
+                "兄弟，别装了，手都肿成这样了。走，我陪你去医院。",
+                "我忍不住要说一句：你是鼓手，手比面子重要。"
+              ],
+              "targetPattern": "renbuzhu",
+              "character": "da_liu"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "大刘的手腕肿得发紫：“鼓手，右手，还有两个星期。”",
+                  "en": "Da Liu's wrist is swollen purple: 'Drummer. Right hand. Two weeks left.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch06",
+          "number": 6,
+          "title": {
+            "zh": "混音",
+            "en": "The Mix"
+          },
+          "summary": "In Xiao Ma's bedroom studio they record a demo, Da Liu drumming with a taped wrist. Mixing becomes a negotiation: everyone wants to be louder. Ivan finds the balance, and Xiao Ma quietly thanks him.",
+          "hook": "Xiao Ma hands Ivan headphones: '侬听听。第三轨，是不是有问题？' Ivan hears it: a click buried under the kick drum.",
+          "cliffhanger": "3 a.m.: Lao Luo uploads the demo to the band's page without telling anyone. 'Too good to wait!' he posts in the group chat.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "huashuohuilai",
+              "debu"
+            ],
+            "vocab": [
+              "混音",
+              "音轨",
+              "音量",
+              "低音",
+              "录音",
+              "耳机"
+            ],
+            "canDo": [
+              "Describe sound and give precise mixing feedback",
+              "Negotiate between people who all want more"
+            ],
+            "culture": [
+              "Bedroom studios and the DIY music scene"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Tiny room, egg-crate foam, two monitors. Each bandmate pushes his fader up; Ivan arbitrates. Da Liu jokes through the pain.",
+              "characters": [
+                "xiao_ma",
+                "da_liu",
+                "lao_luo"
+              ],
+              "targetPatterns": [
+                "huashuohuilai",
+                "debu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "upgrade_it",
+              "framing": {
+                "zh": "老骆非要把吉他推大。把你的意见说得更有说服力。",
+                "en": "Lao Luo insists on pushing his guitar up. Make your point more persuasive."
+              },
+              "config": {
+                "plain": "你的吉他太大声了。",
+                "pattern": "huashuohuilai",
+                "model": "你的吉他是好听，不过话说回来，太大声了，贝斯就听不见了。"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "老骆想把吉他再调大一点。说服他，用“话说回来”。",
+                "en": "Lao Luo wants his guitar louder. Persuade him otherwise using 话说回来."
+              },
+              "modelAnswers": [
+                "吉他确实好听。话说回来，这首歌的魂是贝斯，不能盖住它。",
+                "你的声音很重要，话说回来，大家都大声，就等于没人大声。"
+              ],
+              "targetPattern": "huashuohuilai",
+              "character": "lao_luo"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "凌晨三点，老骆在群里发：“太好了，等不及了，已经发了！”",
+                  "en": "3 a.m., Lao Luo posts in the group: 'Too good to wait, it's up!'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch07",
+          "number": 7,
+          "title": {
+            "zh": "江边写词",
+            "en": "Lyrics by the River"
+          },
+          "summary": "Lao Luo takes Ivan to the Huangpu riverside at night to fix the last verse. He talks about his father, the civil-service brochures, and why the song says the Bund has no sea. Ivan tells him the story of Bo Ya and Zhong Ziqi.",
+          "hook": "Lao Luo, sitting on the embankment with two cans of beer: '兄弟，你知道为什么外滩没有海吗？' He waits. 'Because nobody here gets to go anywhere.'",
+          "cliffhanger": "Back home, Ivan opens the demo page. Under the track, in big letters: '词曲：老骆'. The bassline, the intro, his arrangement: nothing.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "bijing",
+              "feibuke"
+            ],
+            "vocab": [
+              "歌词",
+              "押韵",
+              "梦想",
+              "老爸",
+              "考公务员",
+              "知音"
+            ],
+            "canDo": [
+              "Talk about dreams and family pressure",
+              "Suggest and refine a line of lyrics"
+            ],
+            "culture": [
+              "Family pressure toward stable jobs (考公)",
+              "知音: the friend who truly hears your music"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The Bund at midnight across the water. Lao Luo opens up; they work on the verse. Ivan tells the Primer Tale 高山流水.",
+              "characters": [
+                "lao_luo"
+              ],
+              "targetPatterns": [
+                "bijing",
+                "feibuke"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "shadow_chase",
+              "framing": {
+                "zh": "老骆把最后一段歌词念给你听。跟着念，节奏和语气都要对。",
+                "en": "Lao Luo speaks the last verse to you. Shadow him: rhythm and feeling both count."
+              },
+              "config": {
+                "line": "外滩没有海，可是这里有我们。"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "老骆问你为什么学中文。真诚地回答他。",
+                "en": "Lao Luo asks why you're learning Chinese. Answer him honestly."
+              },
+              "modelAnswers": [
+                "说实话，一开始是为了{partnerName}，后来觉得非学会不可，因为我想真正听懂你们。",
+                "毕竟音乐和语言差不多，你得听懂了，才能一起玩。"
+              ],
+              "targetPattern": "feibuke",
+              "character": "lao_luo"
+            },
+            {
+              "id": "b2t",
+              "type": "primer_tale",
+              "taleId": "tale_zhiyin"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "歌的下面写着：“词曲：老骆。”别的名字，一个都没有。",
+                  "en": "Under the track: 'Lyrics and music: Lao Luo.' No other names at all."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch08",
+          "number": 8,
+          "title": {
+            "zh": "署名",
+            "en": "The Credit"
+          },
+          "summary": "At rehearsal Xiao Ma finally explodes: the bassline is the song's hook, and he's not even mentioned. Lao Luo says it's his song, full stop. Da Liu tries a joke and makes it worse. Ivan must choose (bp_credit).",
+          "hook": "Xiao Ma unplugs his bass mid-song. Silence. '老骆，那段贝斯是谁写的？你到底说不说？'",
+          "cliffhanger": "Whatever Ivan said, Xiao Ma zips up his gig bag: '侬寻别人吧。' (Find someone else.) The door slams. The gig is in nine days.",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "daodi",
+              "shuobaile"
+            ],
+            "vocab": [
+              "署名",
+              "功劳",
+              "吵架",
+              "讲道理",
+              "面子",
+              "退出"
+            ],
+            "canDo": [
+              "Take a side or mediate in a heated argument",
+              "State facts calmly when emotions run high"
+            ],
+            "culture": [
+              "Credit and face: 署名 as public recognition",
+              "How male friends argue: direct, loud, then silent"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Rehearsal room, the screen showing the credit. A shouting match; Da Liu's failed joke; Ivan's intervention.",
+              "characters": [
+                "xiao_ma",
+                "lao_luo",
+                "da_liu"
+              ],
+              "targetPatterns": [
+                "daodi",
+                "shuobaile"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "debate_corner",
+              "framing": {
+                "zh": "两个人吵得不可开交。轮到你了：歌名下面，该不该写小马的名字？一分钟。",
+                "en": "They're at each other's throats. Your turn: should Xiao Ma's name go on the song? One minute."
+              },
+              "config": {
+                "prompt": "《外滩没有海》的贝斯是小马写的。署名该不该加上他？说出理由。",
+                "seconds": 60
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "两个人吵起来了。说一句话，让大家冷静下来，说出你的立场。",
+                "en": "The two are shouting. Say something to calm everyone down and state your position."
+              },
+              "modelAnswers": [
+                "行了行了，都别喊了。说白了，这首歌是大家一起做出来的。",
+                "老骆，讲真，贝斯那段确实是小马写的。署名的事，我们得说清楚。"
+              ],
+              "targetPattern": "shuobaile"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "“侬寻别人吧。”门“砰”地关上了。离演出还有九天。",
+                  "en": "'Find someone else.' The door slams. Nine days to the gig."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "climax",
+      "title": "演出 · The Gig",
+      "chapters": [
+        {
+          "id": "band-ch09",
+          "number": 9,
+          "title": {
+            "zh": "散了？",
+            "en": "Is It Over?"
+          },
+          "summary": "Nobody shows up to rehearsal. A Zhe calls with an offer: Neon Beasts need a keyboard player (bp_azhe). Ivan goes to find Xiao Ma at his office in Zhangjiang and listens to what's really wrong.",
+          "hook": "Ivan's phone lights up: 阿哲. 'Hey bro, I heard. 你们那边……还好吧？我这边有个位置，keyboard。来不来？'",
+          "cliffhanger": "Xiao Ma, at last: 'I don't need my name on it. I need him to say it to my face.' Now Ivan has to get Lao Luo to do the one thing he never does.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "yaobushi",
+              "fanzheng"
+            ],
+            "vocab": [
+              "散伙",
+              "邀请",
+              "拒绝",
+              "委屈",
+              "当面",
+              "道歉"
+            ],
+            "canDo": [
+              "Turn down an offer tactfully",
+              "Listen and reflect someone's feelings back"
+            ],
+            "culture": [
+              "Saving face for both sides: apologies in person (当面)"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "A Zhe's call, then a convenience-store bench outside Xiao Ma's tech park at lunch. Xiao Ma talks more than he has all story.",
+              "characters": [
+                "a_zhe",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "yaobushi",
+                "fanzheng"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "阿哲请你加入霓虹野兽。怎么拒绝，才不伤和气？",
+                "en": "A Zhe invites you to join Neon Beasts. How do you say no without burning the bridge?"
+              },
+              "config": {
+                "prompt": "阿哲：来不来？我们这边vibe很好的呀。",
+                "options": [
+                  {
+                    "zh": "对不起，我不能接受你的邀请。",
+                    "kind": "textbook",
+                    "why": "Correct but cold"
+                  },
+                  {
+                    "zh": "谢了兄弟，不过我那边还没散呢。",
+                    "kind": "natural",
+                    "why": "Warm, honest, leaves the door open"
+                  },
+                  {
+                    "zh": "滚吧你，叛徒！",
+                    "kind": "too_slangy",
+                    "why": "Picks a fight you don't need"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "拒绝阿哲（或者先问清楚），但别得罪他。",
+                "en": "Turn A Zhe down (or ask questions first) without offending him."
+              },
+              "modelAnswers": [
+                "谢了兄弟，不过我们还没散呢。台上见。",
+                "反正我先不答应。你先跟我说说，你当年为什么走？"
+              ],
+              "targetPattern": "fanzheng",
+              "character": "a_zhe"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "小马说：“我不要名字。我要他当面说一句。”",
+                  "en": "Xiao Ma: 'I don't need my name. I need him to say it to my face.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch10",
+          "number": 10,
+          "title": {
+            "zh": "负荆请罪",
+            "en": "Carrying Thorns"
+          },
+          "summary": "Ivan tells Lao Luo the story of Lian Po carrying thorns to apologise. That night Lao Luo turns up at Da Liu's stall with a bundle of raw skewers on his back, to apologise to Xiao Ma in front of everyone. The band is back, but Da Liu's wrist is worse than he admits.",
+          "hook": "Lao Luo walks up to the barbecue stall with fifty raw lamb skewers tied across his back like a bundle of thorns. Da Liu drops his tongs: '你这是嘎哈呢？！'",
+          "cliffhanger": "As they toast, Da Liu winces lifting the bottle. Ivan sees it. Da Liu shakes his head: 'Don't say a word. I'm playing.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "huashuohuilai",
+              "jianzhi"
+            ],
+            "vocab": [
+              "道歉",
+              "原谅",
+              "兄弟",
+              "和好",
+              "干杯",
+              "署名"
+            ],
+            "canDo": [
+              "Help someone frame an apology",
+              "Accept an apology and move on graciously"
+            ],
+            "culture": [
+              "负荆请罪 and the culture of public apology among friends",
+              "Toasting to reconciliation"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Primer Tale 负荆请罪, told by Ivan to Lao Luo. Then the stall: the 'skewers of thorns', Lao Luo's apology, Xiao Ma's one-word reply, laughter.",
+              "characters": [
+                "lao_luo",
+                "xiao_ma",
+                "da_liu"
+              ],
+              "targetPatterns": [
+                "huashuohuilai",
+                "jianzhi"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "chengyu_duel",
+              "framing": {
+                "zh": "老骆听完廉颇的故事，挠挠头：“这些成语，到底怎么用？”",
+                "en": "After the Lian Po story, Lao Luo scratches his head: 'So how do you actually use these idioms?'"
+              },
+              "config": {
+                "chengyu": [
+                  "负荆请罪",
+                  "不打不相识",
+                  "握手言和"
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "帮老骆想一句道歉的话，自然一点，男人之间那种。",
+                "en": "Help Lao Luo come up with an apology line: natural, the way guys say it."
+              },
+              "modelAnswers": [
+                "小马，我错了。那段贝斯是你的，歌是我们大家的。",
+                "兄弟，我这人好面子，话说回来，错了就是错了。对不住。"
+              ],
+              "targetPattern": "huashuohuilai",
+              "character": "lao_luo"
+            },
+            {
+              "id": "b2t",
+              "type": "primer_tale",
+              "taleId": "tale_thorns"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "大刘举杯的时候，手抖了一下。“别说出去，我能打。”",
+                  "en": "Da Liu's hand shakes as he raises his glass. 'Don't tell anyone. I'm playing.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch11",
+          "number": 11,
+          "title": {
+            "zh": "外滩没有海",
+            "en": "The Bund Has No Sea"
+          },
+          "summary": "Gig night at 铁皮罐子. Neon Beasts are brilliant. The band starts strong until, mid-song, the power cuts and the room goes black. Ivan grabs the dead mic and has to hold three hundred people with nothing but his Chinese (bp_mic).",
+          "hook": "Backstage, Lao Luo grips Ivan's shoulder: '一会儿不管发生什么，都别停。' Ten minutes later, the stage goes black.",
+          "cliffhanger": "The lights slam back on. Da Liu counts in with a wrist he shouldn't be using, and the whole room is already singing the chorus.",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "feibuke",
+              "renbuzhu"
+            ],
+            "vocab": [
+              "停电",
+              "观众",
+              "一起唱",
+              "坚持",
+              "舞台",
+              "安可"
+            ],
+            "canDo": [
+              "Speak spontaneously to a crowd",
+              "Lead a group in a call-and-response"
+            ],
+            "culture": [
+              "Livehouse audiences and call-and-response",
+              "Stage banter in Chinese gigs"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Packed livehouse, heat, neon. The set, the blackout, Ivan's improvised moment (live scene with the crowd), the return of the lights.",
+              "characters": [
+                "lao_luo",
+                "da_liu",
+                "xiao_ma",
+                "fang_jie",
+                "partner"
+              ],
+              "targetPatterns": [
+                "feibuke",
+                "renbuzhu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "directions_dash",
+              "framing": {
+                "zh": "灯全灭了。方姐在对讲机里喊：“备用电闸在后台！”听清路线，摸黑找到它。",
+                "en": "Blackout. Fang Jie shouts over the radio: 'Backup switch is backstage!' Follow her directions in the dark."
+              },
+              "config": {
+                "route": "stage left, down the corridor, second door, red switch"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "停电了！对着三百个观众，说几句话，让大家别走。",
+                "en": "Power's out! Say something to three hundred people so they stay."
+              },
+              "modelAnswers": [
+                "大家别走！今天这首歌，非唱完不可！跟我一起唱副歌！",
+                "没电也没事，鼓不用插电！大家给大刘鼓个掌！"
+              ],
+              "targetPattern": "feibuke"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "灯亮了。大刘数拍子，全场已经在唱副歌了。",
+                  "en": "The lights come back. Da Liu counts in, and the whole room is already singing the chorus."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "falling_action",
+      "title": "之后 · After",
+      "chapters": [
+        {
+          "id": "band-ch12",
+          "number": 12,
+          "title": {
+            "zh": "结果",
+            "en": "The Result"
+          },
+          "summary": "Neon Beasts win the judges' vote; Ivan's band wins the audience vote by a landslide. Fang Jie calls them into her office and, instead of a trophy, offers a monthly residency, if they can stop fighting. Ivan negotiates the terms.",
+          "hook": "Fang Jie reads the results like a weather report: '评委，霓虹野兽。观众……' She pauses for the first time all night. '……你们。'",
+          "cliffhanger": "Xiao Ma shows his phone: a clip of Ivan's blackout speech has 200,000 views. Top comment: '这个老外比我还会说'.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "jingran",
+              "bijing"
+            ],
+            "vocab": [
+              "驻场",
+              "合同",
+              "条件",
+              "分成",
+              "每个月",
+              "排期"
+            ],
+            "canDo": [
+              "Negotiate simple terms (dates, money, conditions)",
+              "Respond modestly to praise"
+            ],
+            "culture": [
+              "Venue residencies and door-split deals",
+              "Modesty when praised (哪里哪里 vs. natural modern responses)"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Fang Jie's cramped office, posters to the ceiling. Business talk in her clipped style; the band elbows Ivan forward to negotiate.",
+              "characters": [
+                "fang_jie",
+                "lao_luo",
+                "da_liu",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "jingran",
+                "bijing"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "haggle",
+              "framing": {
+                "zh": "方姐给你们开了驻场的价。你得往上谈，但别谈崩了。",
+                "en": "Fang Jie names her price for the residency. Push it up without blowing the deal."
+              },
+              "config": {
+                "item": "每周五晚驻场演出（每场）",
+                "startPrice": 800,
+                "targetPrice": 1200,
+                "direction": "up"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "跟芳姐谈驻场的条件。礼貌但是要争取。",
+                "en": "Negotiate the residency with Fang Jie. Polite, but push for a good deal."
+              },
+              "modelAnswers": [
+                "芳姐，每个月一场没问题。毕竟我们有四个人，门票分成能不能再多一点？",
+                "行，我们答应不吵架。不过周五的场，能不能给我们？"
+              ],
+              "targetPattern": "bijing",
+              "character": "fang_jie"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "视频二十万播放。热评第一：“这个老外比我还会说。”",
+                  "en": "The clip has 200,000 views. Top comment: 'This foreigner talks better than I do.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "band-ch13",
+          "number": 13,
+          "title": {
+            "zh": "阿哲来了",
+            "en": "A Zhe Shows Up"
+          },
+          "summary": "A Zhe turns up at Da Liu's stall with beer, to congratulate them and to apologise to Lao Luo for leaving two years ago. The roasting resumes, gentler this time. Ivan keeps the peace and gets roasted by everyone.",
+          "hook": "A Zhe sets two crates of beer on the table: '我来认输的呀。' Da Liu: '认输就认输，带啤酒干啥？显摆？'",
+          "cliffhanger": "Fang Jie texts the group: a festival in Chengdu wants them in August. Three days, two shows. Somebody will have to quit a day job.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "huashuohuilai",
+              "haibieshuo"
+            ],
+            "vocab": [
+              "认输",
+              "当年",
+              "离开",
+              "原谅",
+              "庆祝",
+              "音乐节"
+            ],
+            "canDo": [
+              "Mediate between two people with history",
+              "Join group banter as an equal"
+            ],
+            "culture": [
+              "Making peace over food and drink",
+              "The loyalty-versus-ambition tension in bands"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Late night at the stall. A Zhe and Lao Luo talk about why he left. Ivan steers it away from a fight and into roasting.",
+              "characters": [
+                "a_zhe",
+                "lao_luo",
+                "da_liu",
+                "xiao_ma"
+              ],
+              "targetPatterns": [
+                "huashuohuilai",
+                "haibieshuo"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "toast_master",
+              "framing": {
+                "zh": "阿哲带着啤酒来了。站起来，给他敬一杯，把过去的事放下。",
+                "en": "A Zhe has brought beer. Stand up, toast him, and put the past to rest."
+              },
+              "config": {
+                "occasion": "跟阿哲和好",
+                "mustInclude": [
+                  "不打不相识",
+                  "都在酒里"
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "阿哲和老骆又快吵起来了。用一个玩笑把气氛缓和下来。",
+                "en": "A Zhe and Lao Luo are about to fight again. Defuse it with a joke."
+              },
+              "modelAnswers": [
+                "行了两位，还别说，你们俩吵架的节奏比排练还整齐。",
+                "话说回来，你们俩当年要是不吵，哪有我什么事？"
+              ],
+              "targetPattern": "haibieshuo"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "芳姐发消息：成都音乐节，八月，邀请你们。总得有人辞职了。",
+                  "en": "Fang Jie texts: Chengdu festival, August, they're invited. Someone's going to have to quit a job."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "resolution",
+      "title": "兄弟 · Brothers",
+      "chapters": [
+        {
+          "id": "band-ch14",
+          "number": 14,
+          "title": {
+            "zh": "天台",
+            "en": "The Rooftop"
+          },
+          "summary": "At dawn on the roof of Xiao Ma's building, the band finally names itself, and Ivan's suggestion wins. Lao Luo shows the new credit on the song: all four names. Ivan answers the question that's been hanging since the audition: is he really in?",
+          "hook": "Da Liu holds out a fresh drumstick with something written on it in marker: '老外兄弟 — 正式成员'.",
+          "cliffhanger": "Lao Luo plays the first chords of a new song: 'This one's for Chengdu. 词：老骆，伊万。' {partnerName} texts: '你现在说话怎么跟大刘一样？'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "jiangzhen",
+              "fanzheng"
+            ],
+            "vocab": [
+              "乐队名字",
+              "正式",
+              "兄弟",
+              "未来",
+              "巡演",
+              "署名"
+            ],
+            "canDo": [
+              "Propose an idea and argue for it among friends",
+              "Express friendship and commitment in natural male speech"
+            ],
+            "culture": [
+              "兄弟 as a bond, not just a word",
+              "Band names and their meanings"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Rooftop, sunrise over Yangpu, cold coffee and leftover skewers. Name brainstorm, the new credit, the drumstick.",
+              "characters": [
+                "lao_luo",
+                "da_liu",
+                "xiao_ma",
+                "partner"
+              ],
+              "targetPatterns": [
+                "jiangzhen",
+                "fanzheng"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "天快亮了。老骆说：“兄弟，从你来试音那天讲起，讲讲这三个星期。”",
+                "en": "Dawn's coming. Lao Luo says: 'Bro, start from your audition and tell us about these three weeks.'"
+              },
+              "config": {
+                "prompt": "从试音那天开始，讲讲这三个星期发生的事。",
+                "seconds": 60
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "提一个乐队名字，说说为什么。",
+                "en": "Suggest a band name and explain why."
+              },
+              "modelAnswers": [
+                "讲真，就叫'外滩没有海'吧。那是我们一起写的第一首歌。",
+                "我觉得叫'铁皮兄弟'。反正我们是在铁皮罐子认识的。"
+              ],
+              "targetPattern": "jiangzhen"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "大刘递给你一根鼓棒，上面写着：“老外兄弟——正式成员”。",
+                  "en": "Da Liu hands you a drumstick: 'Foreign Bro: Official Member'."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

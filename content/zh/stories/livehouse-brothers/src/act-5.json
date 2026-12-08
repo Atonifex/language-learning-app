@@ -1,0 +1,83 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "兄弟 · Brothers",
+  "chapters": [
+    {
+      "id": "band-ch14",
+      "number": 14,
+      "title": {
+        "zh": "天台",
+        "en": "The Rooftop"
+      },
+      "summary": "At dawn on the roof of Xiao Ma's building, the band finally names itself, and Ivan's suggestion wins. Lao Luo shows the new credit on the song: all four names. Ivan answers the question that's been hanging since the audition: is he really in?",
+      "hook": "Da Liu holds out a fresh drumstick with something written on it in marker: '老外兄弟 — 正式成员'.",
+      "cliffhanger": "Lao Luo plays the first chords of a new song: 'This one's for Chengdu. 词：老骆，伊万。' {partnerName} texts: '你现在说话怎么跟大刘一样？'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "jiangzhen",
+          "fanzheng"
+        ],
+        "vocab": [
+          "乐队名字",
+          "正式",
+          "兄弟",
+          "未来",
+          "巡演",
+          "署名"
+        ],
+        "canDo": [
+          "Propose an idea and argue for it among friends",
+          "Express friendship and commitment in natural male speech"
+        ],
+        "culture": [
+          "兄弟 as a bond, not just a word",
+          "Band names and their meanings"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Rooftop, sunrise over Yangpu, cold coffee and leftover skewers. Name brainstorm, the new credit, the drumstick.",
+          "characters": [
+            "lao_luo",
+            "da_liu",
+            "xiao_ma",
+            "partner"
+          ],
+          "targetPatterns": [
+            "jiangzhen",
+            "fanzheng"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "天快亮了。老骆说：“兄弟，从你来试音那天讲起，讲讲这三个星期。”", "en": "Dawn's coming. Lao Luo says: 'Bro, start from your audition and tell us about these three weeks.'" }, "config": { "prompt": "从试音那天开始，讲讲这三个星期发生的事。", "seconds": 60 } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "提一个乐队名字，说说为什么。",
+            "en": "Suggest a band name and explain why."
+          },
+          "modelAnswers": [
+            "讲真，就叫'外滩没有海'吧。那是我们一起写的第一首歌。",
+            "我觉得叫'铁皮兄弟'。反正我们是在铁皮罐子认识的。"
+          ],
+          "targetPattern": "jiangzhen"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "大刘递给你一根鼓棒，上面写着：“老外兄弟——正式成员”。",
+              "en": "Da Liu hands you a drumstick: 'Foreign Bro: Official Member'."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

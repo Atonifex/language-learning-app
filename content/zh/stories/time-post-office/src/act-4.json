@@ -1,0 +1,168 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "回音 · Echoes",
+  "chapters": [
+    {
+      "id": "post-ch12",
+      "number": 12,
+      "title": {
+        "zh": "回音",
+        "en": "Echoes"
+      },
+      "summary": "The building is half-emptied, but one last bundle arrives tied with red string. Each friend writes back: Wei Qing's poem is copied all over Chang'an; Shen's tea house flourishes; Bai Mei sang her song under her own name; Chen's stall became a company. The details differ with Ivan's choices.",
+      "hook": "Xiaoyu finds the bundle on the counter at dawn, with a note in four handwritings: '致我们的朋友'.",
+      "cliffhanger": "The last envelope in the bundle is addressed not to Ivan, but to '钟伟民'. The handwriting is Chen Jianhua's, and the postmark says 2026.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "guoran",
+          "shide"
+        ],
+        "vocab": [
+          "后来",
+          "成功",
+          "出名",
+          "公司",
+          "流传",
+          "感谢"
+        ],
+        "canDo": [
+          "Summarise what happened to someone over many years",
+          "React with surprise and joy"
+        ],
+        "culture": [
+          "How Tang poems spread by being copied and sung",
+          "1930s record labels and singer credits"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Ivan and Xiaoyu read the four replies aloud, one by one; each reflects the branch choices. Then the envelope for Zhong Bo.",
+          "characters": [
+            "xiaoyu",
+            "wei_qing",
+            "shen_sanniang",
+            "bai_mei",
+            "chen_jianhua"
+          ],
+          "targetPatterns": [
+            "guoran",
+            "shide"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "chengyu_duel",
+          "framing": { "zh": "小雨把四个朋友的结局摆在桌上：“哪个成语配哪个人？”", "en": "Xiaoyu lays the four friends' endings on the counter: 'Which idiom goes with whom?'" },
+          "config": {
+            "chengyu": ["苦尽甘来", "一举成名", "有情人终成眷属", "落叶归根"]
+          }
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "跟晓雨说说哪个朋友的结局最让你感动，为什么。",
+            "en": "Tell Xiaoyu which friend's ending moves you most, and why."
+          },
+          "modelAnswers": [
+            "白玫果然用自己的名字唱了那首歌。我太为她高兴了。",
+            "韦青后来真的成了诗人。是他自己坚持下来的，不是我。"
+          ],
+          "targetPattern": "guoran",
+          "character": "xiaoyu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "最后一个信封写着“钟伟民收”。邮戳：2026年。",
+              "en": "The last envelope reads 'To Zhong Weimin'. Postmark: 2026."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch13",
+      "number": 13,
+      "title": {
+        "zh": "钟伯的信",
+        "en": "Zhong Bo's Letter"
+      },
+      "summary": "Chen Jianhua is alive, seventy-three, and still in Shenzhen. His letter says he never blamed his friend and kept a desk for him for forty years. Zhong Bo, whose hands shake, asks Ivan to help him write his first reply in four decades.",
+      "hook": "Zhong Bo can't open the envelope; his hands won't stop shaking. He gives it to Ivan: '你念吧。我怕看不清。'",
+      "cliffhanger": "Xiaoyu books two high-speed rail tickets to Shenzhen. Then she looks at Ivan: 'Grandpa says he needs one more thing first: a letter from you, to yourself.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yaobushi",
+          "jiranjiu"
+        ],
+        "vocab": [
+          "原谅",
+          "想念",
+          "见面",
+          "老朋友",
+          "四十年",
+          "高铁"
+        ],
+        "canDo": [
+          "Read a letter aloud and help an elderly person respond",
+          "Express forgiveness and reconnection"
+        ],
+        "culture": [
+          "Old friendships and reunions; the respect of addressing a peer as 兄"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Ivan reads Chen's letter aloud. Zhong Bo dictates his reply in slow, old-fashioned phrases; Ivan writes and suggests simpler words. Xiaoyu cries and pretends she isn't.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu",
+            "chen_jianhua"
+          ],
+          "targetPatterns": [
+            "yaobushi",
+            "jiranjiu"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "phone_call", "framing": { "zh": "小雨拨通了深圳的电话。电话那头，七十三岁的陈建华嗓门很大，带着湖南口音。", "en": "Xiaoyu dials Shenzhen. On the line, 73-year-old Chen Jianhua is loud, with a Hunan accent." }, "config": { "scenario": "Introduce yourself to Chen Jianhua and arrange for Zhong Bo to visit him." } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "帮钟伯写回信的第一句。",
+            "en": "Help Zhong Bo write the first line of his reply."
+          },
+          "modelAnswers": [
+            "建华兄：见字如面。四十年了，要不是你先来信，我恐怕永远没有勇气写。",
+            "建华：既然你还记得我，那我们见一面吧。"
+          ],
+          "targetPattern": "yaobushi",
+          "character": "zhong_bo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“爷爷说，走之前，还差一封信——你写给你自己的。”",
+              "en": "'Grandpa says before we go, there's one letter missing: the one you write to yourself.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

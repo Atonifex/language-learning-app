@@ -1,0 +1,237 @@
+{
+  "number": 1,
+  "name": "exposition",
+  "title": "第一封信 · The First Letter",
+  "chapters": [
+    {
+      "id": "post-ch01",
+      "number": 1,
+      "title": {
+        "zh": "雨中的邮局",
+        "en": "A Post Office in the Rain"
+      },
+      "summary": "Caught in a downpour in Hongkou, Ivan shelters under the arch of a post office that should be closed. Inside, an old man sorts letters by lamplight and a brass slot marked '无法投递' rattles. A yellowed envelope falls out, addressed '致拆信之人' — to whoever opens this.",
+      "hook": "The brass slot clatters on its own. An envelope sealed with red wax slides onto the floor at Ivan's feet. The stamp shows no country, only the word '长安'.",
+      "cliffhanger": "Zhong Bo takes off his glasses: '它选了你。这封信，只有你能回。' Then the lamp goes out.",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "shide",
+          "bijing"
+        ],
+        "vocab": [
+          "邮局",
+          "信封",
+          "邮票",
+          "投递",
+          "拆",
+          "躲雨"
+        ],
+        "canDo": [
+          "Ask an older stranger politely what a place is and whether he may stay",
+          "Describe an old object"
+        ],
+        "culture": [
+          "Hongkou's old lanes and 1920s post office architecture",
+          "Addressing an elderly man respectfully (老先生, 您)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Rain on stone. The old post office, lamplight and brass. Zhong Bo is polite but cryptic. Ivan finds the envelope from Chang'an.",
+          "characters": [
+            "zhong_bo"
+          ],
+          "targetPatterns": [
+            "shide",
+            "bijing"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "gist_grab", "framing": { "zh": "钟伯一边整理信，一边讲这家邮局的两条规矩。听清楚，回答三个问题。", "en": "Zhong Bo sorts letters while explaining the post office's two rules. Listen, then answer three questions." }, "config": { "topic": "无法投递的信和两条规矩", "questions": 3 } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "礼貌地问老先生，这是什么地方，你能不能在这儿躲一会儿雨。",
+            "en": "Politely ask the old man what this place is and whether you can shelter here for a bit."
+          },
+          "modelAnswers": [
+            "老先生，打扰一下，这是邮局吗？我能在这儿躲一会儿雨吗？",
+            "不好意思，外面雨太大了。请问这里还开着吗？"
+          ],
+          "character": "zhong_bo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "信封上写着：“致拆信之人。长安，韦青。”",
+              "en": "The envelope reads: 'To whoever opens this. Chang'an, Wei Qing.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch02",
+      "number": 2,
+      "title": {
+        "zh": "长安来信",
+        "en": "A Letter from Chang'an"
+      },
+      "summary": "Wei Qing, a young Tang poet who has failed the imperial exam twice, writes that he will burn his poems and go home. Zhong Bo hands Ivan the receiver of an antique telephone: whatever he says will reach Chang'an as ink.",
+      "hook": "The letter's first line: '见字如面。吾名韦青，今科又落第矣。' Xiaoyu, scanning in the corner, laughs: 'Nice prank. Who wrote this?' Then the ink on the page moves.",
+      "cliffhanger": "As Ivan hangs up, a second page appears in the envelope, wet ink still shining: '君是何人？为何说话如此奇怪？'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "yaobushi",
+          "shide"
+        ],
+        "vocab": [
+          "科举",
+          "落第",
+          "诗",
+          "放弃",
+          "回家",
+          "见字如面"
+        ],
+        "canDo": [
+          "Understand a short letter in light classical style",
+          "Encourage someone who has failed"
+        ],
+        "culture": [
+          "The imperial examination and the pressure on poor scholars",
+          "'见字如面' — 'seeing my writing is like seeing my face'"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Ivan reads Wei Qing's letter with Xiaoyu's sceptical help. Zhong Bo explains: one reply per letter, never tell the future. Ivan speaks his reply into the old telephone.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu",
+            "wei_qing"
+          ],
+          "targetPatterns": [
+            "yaobushi",
+            "shide"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "钟伯说：跟唐朝人说话，太白了不行。把这句话说得更有分量。", "en": "Zhong Bo says: to a Tang poet, plain words won't do. Give this sentence more weight." }, "config": { "plain": "你不要放弃。", "pattern": "jiranjiu", "model": "既然已经走到这一步了，就别放弃。" } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "对着电话，给韦青回话。劝他别放弃。",
+            "en": "Speak into the telephone and reply to Wei Qing. Tell him not to give up."
+          },
+          "modelAnswers": [
+            "韦青，你好。要不是你写了这封信，我就不会知道你的诗有多好。别烧了。",
+            "落第不是你的错。你的诗是写给人看的，不是只写给考官的。别放弃。"
+          ],
+          "targetPattern": "yaobushi"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "新的一页出现了：“君是何人？为何说话如此奇怪？”",
+              "en": "A new page appears: 'Who are you, sir? Why do you speak so strangely?'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "post-ch03",
+      "number": 3,
+      "title": {
+        "zh": "怎么写信",
+        "en": "How to Write a Letter"
+      },
+      "summary": "Zhong Bo insists real replies are written by hand. Xiaoyu, now intrigued, teaches Ivan the Chinese letter format like a design brief. Ivan writes his first proper letter to Wei Qing, explaining who he is without revealing the future.",
+      "hook": "Zhong Bo slides a sheet of red-lined letter paper across the counter: '电话是给急事的。朋友之间，要写信。字如其人。'",
+      "cliffhanger": "Ivan seals the letter. Behind him the slot clatters again. This one smells of tea, and the seal says '临安'.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "jiranjiu",
+          "wulundou"
+        ],
+        "vocab": [
+          "称呼",
+          "正文",
+          "此致",
+          "敬礼",
+          "落款",
+          "日期"
+        ],
+        "canDo": [
+          "Write a short personal letter with correct opening and closing",
+          "Introduce himself in writing"
+        ],
+        "culture": [
+          "Letter format: 称呼 on its own line, indented body, 此致 / 敬礼, signature and date at bottom right"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The counter, ink and fountain pens. Xiaoyu sketches the letter layout as boxes. Ivan writes a careful reply; Zhong Bo checks it and taps twice where something is wrong.",
+          "characters": [
+            "zhong_bo",
+            "xiaoyu"
+          ],
+          "targetPatterns": [
+            "jiranjiu",
+            "wulundou"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "小雨把信的开头剪成了几块：“格式就是设计，顺序不能错。”", "en": "Xiaoyu has cut the letter's opening into pieces: 'Format is design. Order matters.'" },
+          "config": {
+            "chunks": ["韦青兄：", "见字如面。", "我叫伊万，", "是一个住在上海的美国人。"],
+            "answer": "韦青兄：见字如面。我叫伊万，是一个住在上海的美国人。"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "在信的开头，用书面语介绍你自己。",
+            "en": "At the start of the letter, introduce yourself in written style."
+          },
+          "modelAnswers": [
+            "韦青兄：见字如面。我叫伊万，是一个住在很远地方的人。既然信到了我手里，我就一定回。",
+            "韦兄你好！我是从很远的地方给你写信的。无论你在哪儿，我们都可以做朋友。"
+          ],
+          "targetPattern": "jiranjiu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "又一封信落下来。信封上有茶香，写着：“临安，沈记茶坊。”",
+              "en": "Another letter drops. It smells of tea: 'Lin'an, Shen's Tea House.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

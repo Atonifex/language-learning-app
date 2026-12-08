@@ -1,0 +1,163 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "雪后 · After the Snow",
+  "chapters": [
+    {
+      "id": "lhasa-ch12",
+      "number": 12,
+      "title": {
+        "zh": "当雄的诊所",
+        "en": "The Clinic at Damxung"
+      },
+      "summary": "Rescue vehicles bring the group to the town clinic at Damxung. Ivan explains what happened to the doctor, and Gao Ming has to call the agency. Chen Lu deletes the footage she shot of the rescue.",
+      "hook": "The doctor turns to Ivan, not Tashi: '你是发现他的人？跟我说说，他在外面多长时间？'",
+      "cliffhanger": "At dawn a herder knocks at the clinic door, holding a frozen, folded paper he found by the cairn.",
+      "estMinutes": 6,
+      "targets": {
+        "patterns": [
+          "shide",
+          "chadianer"
+        ],
+        "vocab": [
+          "医生",
+          "体温",
+          "冻伤",
+          "观察",
+          "多长时间",
+          "报告"
+        ],
+        "canDo": [
+          "Narrate an emergency in sequence with times",
+          "Thank people sincerely"
+        ],
+        "culture": [
+          "Herders' hospitality on the plateau: strangers bringing tea and blankets (雪中送炭)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Damxung clinic, warm and cramped. Lao Zhou on oxygen. Ivan recounts the rescue to the doctor. A herder family brings butter tea and blankets for everyone.",
+          "characters": [
+            "tashi",
+            "gao_ming",
+            "chen_lu",
+            "lao_zhou"
+          ],
+          "targetPatterns": [
+            "shide",
+            "chadianer"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "retell", "framing": { "zh": "医生让你从头讲一遍：老周什么时候不见的，你们是怎么找到他的。", "en": "The doctor asks you to start from the beginning: when Lao Zhou went missing and how you found him." }, "config": { "prompt": "按时间顺序讲讲暴风雪里发生的事，用上“是……的”。", "seconds": 45 } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "医生要你按顺序说清楚发生了什么。用“是……的”。",
+            "en": "The doctor wants to know what happened, in order. Use 是…的."
+          },
+          "modelAnswers": [
+            "我们是三点左右发现他不见的，是在山口的石头堆后面找到他的。",
+            "他是自己下车的，大概在外面待了二十分钟。"
+          ],
+          "targetPattern": "shide"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_charcoal_in_snow"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "牧民打开手里的纸——是老周妻子的信。",
+              "en": "The herder unfolds the paper: it is Lao Zhou's wife's letter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lhasa-ch13",
+      "number": 13,
+      "title": {
+        "zh": "纳木错",
+        "en": "Namtso"
+      },
+      "summary": "The storm has passed. Tashi drives the group, slowly, to Namtso at dawn. Lao Zhou asks Ivan to read his wife's damp, half-smudged letter aloud by the turquoise lake, and Tashi helps him hang prayer flags for her.",
+      "hook": "The lake appears over the last rise, so blue it doesn't look real. Lao Zhou takes off his glasses and hands Ivan the letter: '我眼睛不行了，你帮我念。'",
+      "cliffhanger": "Tashi says quietly: 'Tonight, at Drolma's, we have dinner. Everybody must say one thing. You too, Ivan. In Chinese.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "kanqilai",
+          "yaobushi"
+        ],
+        "vocab": [
+          "湖",
+          "经幡",
+          "念",
+          "感动",
+          "舍不得",
+          "风景"
+        ],
+        "canDo": [
+          "Read a short personal letter aloud with feeling",
+          "Describe a landscape and his feelings about it"
+        ],
+        "culture": [
+          "Hanging prayer flags (经幡) and the meaning of wind carrying prayers",
+          "Walking clockwise around the lakeshore mani piles"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Dawn at Namtso, snowfields on the far shore. Ivan reads the smudged letter aloud; some words are illegible and he fills them in from context. Tashi ties prayer flags.",
+          "characters": [
+            "lao_zhou",
+            "tashi",
+            "chen_lu"
+          ],
+          "targetPatterns": [
+            "kanqilai",
+            "yaobushi"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "老周请你把信里的一句话慢慢读出来。跟着录音读，读得稳一点儿。", "en": "Lao Zhou asks you to read one line of the letter slowly. Shadow the recording; keep it steady." }, "config": { "line": "你替我去看看纳木错，看看那片蓝。" } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "念完信，告诉老周你的感受。用“要不是……”。",
+            "en": "After reading the letter, tell Lao Zhou how you feel. Use 要不是…."
+          },
+          "modelAnswers": [
+            "要不是您坚持，我们谁都看不到这么美的湖。",
+            "要不是阿姨，您也不会来这里，我也不会认识您。"
+          ],
+          "targetPattern": "yaobushi",
+          "character": "lao_zhou"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "扎西说：“今天晚上，每个人都要说一句话。你也要，用中文。”",
+              "en": "Tashi says: 'Tonight everyone says something. You too. In Chinese.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

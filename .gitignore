@@ -41,3 +41,15 @@ yarn-error.log*
 next-env.d.ts
 
 .vercel
+
+# keep the template, ignore real secrets
+!.env.example
+
+# private learner data (Pleco exports etc.) never goes in git
+/data/private/
+/playwright-report/
+/test-results/
+# generated service worker
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js

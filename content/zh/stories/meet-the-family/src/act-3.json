@@ -1,0 +1,499 @@
+{
+  "number": 3,
+  "name": "climax",
+  "title": "寿宴 · The Banquet",
+  "chapters": [
+    {
+      "id": "ch-3-1",
+      "number": 9,
+      "title": { "zh": "祝酒词", "en": "Rehearsing the Toast" },
+      "summary": "With one day to go, {partnerName} and Ajie run a toast boot camp: the birthday formulas, the rules of 敬酒, and how to say no to 舅舅 without saying no. Late at night on the rooftop, {partnerName} admits why this visit matters so much to her.",
+      "hook": "7 a.m.: Ajie turns up with a ring light and a phone tripod. 'Rehearsal, bro. I'm recording. If you mess up, it goes on Douyin.'",
+      "cliffhanger": "Ajie bursts onto the rooftop: his dad has changed the seating plan. Ivan is at the main table right next to 舅舅, who has ordered ten bottles of 52% baijiu.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": ["yaobushi", "bijing", "buguandou", "kongpa"],
+        "vocab": ["祝寿", "福如东海", "寿比南山", "敬酒", "先干为敬", "随意", "以茶代酒", "包涵"],
+        "canDo": ["Build and deliver a short formal birthday toast", "Decline a proposal indirectly with a reason and an alternative"],
+        "culture": ["Birthday toast formulas", "敬酒 etiquette: stand, two hands, glass lower", "以茶代酒 as a respectful refusal"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "ajie", "zh": "哥，排练。我录下来，你要是说砸了，我就发抖音。", "en": "Rehearsal, bro. I'm recording. If you blow it, it's going on Douyin.", "emotion": "deadpan" },
+            { "speaker": "partner", "zh": "别闹。听着：给老人祝寿，有两句是必须说的。“福如东海，寿比南山。”", "en": "Knock it off. Listen: for an elder's birthday there are two lines you must say. 'Fortune as vast as the Eastern Sea, life as long as the Southern Mountain.'" },
+            { "speaker": "partner", "zh": "福气像东海一样大，寿命像南山一样长。说的时候要慢，要有气势。", "en": "Blessings as big as the Eastern Sea, life as long as the Southern Mountain. Say it slowly, with weight." },
+            { "speaker": "you", "zh": "福如东海……寿比……南山。我怎么觉得像在念咒？", "en": "Fortune as vast… as the Southern… Mountain. Why does this feel like casting a spell?" },
+            { "speaker": "ajie", "zh": "差不多吧。念对了，全家都给你加分。", "en": "Pretty much. Cast it right and the whole family levels you up." }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "{partnerName}把祝酒词写在小卡片上，又故意剪碎了。拼回去，然后大声说出来。", "en": "{partnerName} wrote the toast on a card, then cut it into pieces on purpose. Put it back together, then say it out loud." },
+          "config": {
+            "chunks": ["祝奶奶", "福如东海，", "寿比南山，", "身体健康，", "天天开心！"],
+            "answer": "祝奶奶福如东海，寿比南山，身体健康，天天开心！"
+          },
+          "targets": ["福如东海", "寿比南山", "身体健康"]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "ajie", "zh": "敬酒的规矩，我来。第一，站起来。第二，两只手拿杯子。第三，你的杯子要比长辈的低。", "en": "Toasting rules, that's me. One: stand up. Two: hold the glass with both hands. Three: your glass goes lower than the elder's." },
+            { "speaker": "ajie", "zh": "然后说：“我干了，您随意。”就是我喝完，你想喝多少喝多少。这叫先干为敬。", "en": "Then you say: 'I'll finish mine; you drink as you like.' Meaning I drain my glass, you drink however much you want. That's called 'drinking first to show respect'." },
+            { "speaker": "partner", "zh": "你要是不想喝，就说“以茶代酒”。没人会怪你……除了我舅舅。", "en": "If you don't want to drink, say 'tea in place of wine'. Nobody will hold it against you… except my uncle." }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "challenge",
+          "game": "toast_master",
+          "framing": { "zh": "阿杰的手机就是“观众”。对着镜头给奶奶祝寿。他在直播，观众只有一个：他妈。", "en": "Ajie's phone is your 'audience'. Deliver your birthday toast to Grandma into the camera. He's live-streaming it to an audience of one: his mum." },
+          "config": { "occasion": "奶奶八十大寿（彩排）", "mustInclude": ["福如东海", "寿比南山"], "maxSeconds": 45, "audience": "rehearsal" },
+          "targets": ["福如东海", "寿比南山", "敬您一杯"],
+          "onSuccess": { "meters": { "ajie": 5 } }
+        },
+        {
+          "id": "b5",
+          "type": "challenge",
+          "game": "upgrade_it",
+          "framing": { "zh": "{partnerName}：“明天舅舅肯定还会提合作。你不能直接说‘我不想’。来，把这句话升级一下。”", "en": "{partnerName}: \"Tomorrow my uncle will definitely bring up the deal again. You can't just say 'I don't want to'. Come on, upgrade this sentence.\"" },
+          "config": {
+            "plain": "舅舅，我不想投资。",
+            "pattern": "bijing",
+            "model": "舅舅，这事儿我真得再想想。毕竟我对物流一窍不通，不能拿您的生意开玩笑。"
+          },
+          "targets": ["毕竟", "一窍不通"],
+          "onSuccess": { "flags": { "practiced_decline": true } }
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "晚上，楼顶。远处是稻田和小城的灯。{partnerName}靠在栏杆上，很久没说话。", "en": "Night, on the roof. Rice fields and the town's lights in the distance. {partnerName} leans on the railing and says nothing for a long time." },
+            { "speaker": "partner", "zh": "你知道吗，上一个……他连门都没进。在楼下站了五分钟，就说他还是回上海吧。", "en": "You know, the last one… he never even made it through the door. Stood downstairs for five minutes, then said he'd better head back to Shanghai.", "emotion": "quiet" },
+            { "speaker": "partner", "zh": "要不是你，我都不敢再带人回家了。", "en": "If it weren't for you, I'd never have dared bring anyone home again.", "keyLine": true, "emotion": "soft" }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "speak",
+          "prompt": { "zh": "告诉她，为什么就算有三十个亲戚、一个舅舅和十瓶白酒，你还是愿意来。", "en": "Tell her why, thirty relatives, one uncle and ten bottles of baijiu notwithstanding, you still wanted to come." },
+          "modelAnswers": [
+            "不管你家有多少亲戚，我都想认识。因为他们是你的家人。",
+            "既然来了，我就不怕。再说，有你呢。",
+            "说实话，我也紧张。不过为了你，值。"
+          ],
+          "targetPattern": "buguandou",
+          "character": "partner"
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "partner", "zh": "……你这人，平时话不多，一说就说到点子上。", "en": "…You don't say much, but when you do, it hits the spot.", "emotion": "moved" },
+            { "speaker": "narrator", "zh": "她踮起脚，在你脸上亲了一下。", "en": "She stands on her toes and kisses your cheek." },
+            { "speaker": "partner", "zh": "明天我恐怕顾不上你了。我妈让我在厨房和门口帮忙。你就……靠你自己了。", "en": "Tomorrow I'm afraid I won't be able to look after you. Mum's got me on kitchen and door duty. You'll be… on your own.", "keyLine": true }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "楼顶的门“砰”地开了。阿杰喘着气。", "en": "The rooftop door bangs open. Ajie, out of breath." },
+            { "zh": "“哥！姐！出事了！我爸把明天的座位表改了。你坐主桌，就在他旁边。”", "en": "\"Bro! Sis! Trouble! My dad changed tomorrow's seating plan. You're at the main table, right next to him.\"" },
+            { "zh": "“他还订了十瓶五十二度的白酒。”", "en": "\"And he's ordered ten bottles of 52% baijiu.\"" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-3-2",
+      "number": 10,
+      "title": { "zh": "寿宴", "en": "The Birthday Banquet" },
+      "summary": "The banquet: a giant 寿 character, a pyramid of peach buns, thirty relatives and no {partnerName} beside him. Ivan picks his seat, greets a wave of aunts and uncles, survives the rounds of toasts and faces 舅舅's baijiu challenge.",
+      "hook": "You walk into a room of thirty strangers who all already know about the clock, the deal and your 'fifty thousand a month'.",
+      "cliffhanger": "舅舅 taps his glass, stands up and announces 'one more happy event': his partnership with the foreign nephew-in-law. The microphone is coming your way.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": ["kongpa", "bijing", "chadianer"],
+        "vocab": ["主桌", "主位", "寿桃", "长寿面", "二姑", "姑父", "舅妈", "干杯", "酒量"],
+        "canDo": ["Toast elders correctly at a banquet", "Decline alcohol politely without causing offence"],
+        "culture": ["Seating order: guest of honour faces the door", "Rounds of 敬酒", "Drinking pressure and face-saving refusals"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            { "zh": "饭店二楼的大包间。墙上一个金色的大“寿”字，桌上一座寿桃堆成的小山。", "en": "The big private room upstairs at the restaurant. A huge golden 寿 character on the wall, a little mountain of peach buns on the table." },
+            { "zh": "三十多个亲戚，说话声、笑声、小孩的哭声，吵得像菜市场。", "en": "Thirty-odd relatives: chatter, laughter, crying toddlers, as loud as the morning market." },
+            { "zh": "每个人看你的眼神都说明：钟的事、合作的事、“五万块”的事，他们全知道了。", "en": "The way everyone looks at you says it all: the clock, the deal, the 'fifty thousand a month', they've heard everything." },
+            { "zh": "{partnerName}在门口收礼，远远冲你做了个“加油”的手势。", "en": "{partnerName} is at the door taking gifts, and gives you a 'you've got this' fist from across the room." }
+          ],
+          "illustrationPrompt": "Chinese banquet room decorated in red, golden 寿 character on the wall, pyramid of peach-shaped buns, two large round tables with lazy susans, crowd of relatives of all ages, elderly grandmother in a red jacket at the seat facing the door"
+        },
+        {
+          "id": "b1r",
+          "type": "dialogue",
+          "requires": { "flags": { "first_reaction": "joke" } },
+          "lines": [
+            { "speaker": "partner", "zh": "（微信）还想买票回上海吗？来不及了。加油！", "en": "(WeChat) Still want that ticket back to Shanghai? Too late. You've got this!" }
+          ]
+        },
+        {
+          "id": "b1q",
+          "type": "dialogue",
+          "requires": { "flags": { "first_reaction": "brave" } },
+          "lines": [
+            { "speaker": "partner", "zh": "（微信）“人多热闹”，这可是你说的。好好享受吧。", "en": "(WeChat) 'The more the merrier': your words. Enjoy." }
+          ]
+        },
+        {
+          "id": "b2",
+          "type": "choice",
+          "prompt": { "zh": "主桌还有三个空位。阿杰小声问：“哥，你坐哪儿？”", "en": "Three empty seats left at the main table. Ajie whispers: \"Bro, where are you sitting?\"" },
+          "options": [
+            {
+              "id": "seat_facing_door",
+              "zh": "坐正对着门的那个位子，视野最好。",
+              "en": "The seat facing the door. Best view.",
+              "effects": { "meters": { "mom": -5, "jiujiu": 5 } },
+              "response": [
+                { "speaker": "ajie", "zh": "哥！那是奶奶的位子！主位！快起来！", "en": "Bro! That's Grandma's seat! The seat of honour! Get up!", "emotion": "panicked" },
+                { "speaker": "jiujiu", "zh": "哈哈哈！有胆量！我喜欢！", "en": "Hahaha! Gutsy! I like it!" }
+              ]
+            },
+            {
+              "id": "seat_by_service",
+              "zh": "坐离门最近、上菜的那个位子。",
+              "en": "The seat nearest the door, where the dishes come in.",
+              "effects": { "meters": { "dad": 5, "grandma": 5 } },
+              "response": [
+                { "speaker": "grandma", "zh": "这孩子，懂规矩。", "en": "This boy knows the rules.", "emotion": "approving" }
+              ]
+            },
+            {
+              "id": "wait_for_host",
+              "zh": "先不坐，等叔叔阿姨安排。",
+              "en": "Don't sit yet; wait for Uncle and Auntie to seat you.",
+              "effects": { "meters": { "dad": 5, "mom": 5 } },
+              "response": [
+                { "speaker": "mom", "zh": "坐这儿坐这儿，挨着你叔叔！", "en": "Sit here, sit here, next to your uncle Li!", "emotion": "pleased" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "challenge",
+          "game": "forms_of_address",
+          "framing": { "zh": "亲戚们一个接一个过来“看看洋女婿”。阿杰在你耳边快速介绍，你要马上叫对。", "en": "Relatives come over one after another to 'have a look at the foreign son-in-law'. Ajie briefs you in a rapid whisper; you have to get each title right on the spot." },
+          "config": {
+            "people": [
+              { "who": "爸爸的二姐", "answer": "二姑好", "distractors": ["二姨好", "二婶好"] },
+              { "who": "二姑的丈夫", "answer": "姑父好", "distractors": ["姨父好", "姑姑好"] },
+              { "who": "舅舅的太太", "answer": "舅妈好", "distractors": ["婶婶好", "姑妈好"] },
+              { "who": "{partnerName}的表姐（二姑的女儿）", "answer": "表姐好", "distractors": ["堂姐好", "大姐好"] }
+            ],
+            "timeLimitSec": 25
+          },
+          "targets": ["二姑", "姑父", "舅妈", "表姐"],
+          "onSuccess": { "meters": { "mom": 5, "grandma": 5 } }
+        },
+        {
+          "id": "b3g",
+          "type": "dialogue",
+          "requires": { "flags": { "served_grandma": true } },
+          "lines": [
+            { "speaker": "grandma", "zh": "（对亲戚们）这孩子，第一天吃饭就知道先给我夹菜。", "en": "(to the relatives) This boy, on his very first night, knew to serve me first.", "emotion": "proud" }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "菜上了一轮又一轮。然后，敬酒开始了。", "en": "Course after course arrives. Then the toasting begins." },
+            { "speaker": "jiujiu", "zh": "来！兄弟！今天老太太大寿，咱俩先走一个！", "en": "Come on! Brother! It's Grandma's big day; you and me, let's have one first!", "emotion": "booming" },
+            { "speaker": "narrator", "zh": "他给你倒了满满一杯五十二度的白酒。二两。", "en": "He fills your glass to the brim with 52% baijiu. A hundred millilitres." },
+            { "speaker": "narrator", "zh": "桌上的亲戚开始拍桌子：“干！干！干！”", "en": "The relatives start banging the table: \"Down it! Down it! Down it!\"" }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "live_scene",
+          "characters": ["jiujiu", "dad", "mom", "ajie"],
+          "goal": { "zh": "在主桌敬一轮酒：先接住舅舅的热情，再分别敬叔叔和阿姨，说对祝酒的话，规矩做到位，又不让自己喝倒。", "en": "Get through a round of toasts at the main table: take 舅舅's enthusiasm in your stride, then toast Uncle Li and Auntie Wang separately with the right words and etiquette, without drinking yourself under the table." },
+          "successCriteria": [
+            "Responds to 舅舅's toast warmly without a flat refusal",
+            "Toasts Dad with appropriate words (e.g. 祝叔叔身体健康 / 谢谢您这几天照顾)",
+            "Toasts Mom and thanks her for the food",
+            "Uses 我干了，您随意 or 以茶代酒 or 我酒量不行 correctly at least once",
+            "Uses 恐怕 or 毕竟 to soften a limit on his drinking"
+          ],
+          "openingLine": { "speaker": "jiujiu", "zh": "兄弟，男人喝酒，要痛快！你不干，就是看不起舅舅啊！", "en": "Brother, a man drinks without fuss! If you don't down it, you're looking down on your uncle!", "emotion": "loud, half joking" },
+          "hints": [
+            { "zh": "舅舅先敬你，先接住他这一杯；自己敬酒时按辈分来，从奶奶开始。可以说：“舅舅，我酒量不行，恐怕……”", "en": "舅舅 is toasting you, so answer his glass first; when you toast, go by seniority, starting with Grandma. Try: 舅舅，我酒量不行，恐怕……" },
+            { "zh": "敬叔叔：“叔叔，这几天麻烦您了，我敬您一杯，我干了，您随意。”", "en": "To Dad: 叔叔，这几天麻烦您了，我敬您一杯，我干了，您随意." },
+            { "zh": "站起来，两只手，杯子比长辈的低。每次敬酒说短一点儿。", "en": "Stand up, both hands, glass lower than the elder's. Keep each toast short." }
+          ],
+          "targetPatterns": ["kongpa", "bijing"],
+          "maxMinutes": 4,
+          "onSuccess": { "meters": { "dad": 5, "mom": 5, "jiujiu": 5 }, "flags": { "toast_round": "smooth" } },
+          "onFail": { "flags": { "toast_round": "rough" } }
+        },
+        {
+          "id": "b6",
+          "type": "choice",
+          "branchId": "drink",
+          "prompt": { "zh": "舅舅又倒满了：“最后一杯！这杯不干，就不是一家人！”三十个人在看。", "en": "舅舅 refills your glass: \"Last one! If you don't down this one, you're not family!\" Thirty people are watching." },
+          "options": [
+            {
+              "id": "drink_down",
+              "zh": "（一口干了）舅舅，我先干为敬！",
+              "en": "(Down it in one) Uncle, I'll drink first to show respect!",
+              "effects": { "meters": { "jiujiu": 15, "ajie": 5, "dad": -10, "grandma": -5 }, "flags": { "drank": "full", "offended_dad": true } },
+              "response": [
+                { "speaker": "jiujiu", "zh": "好！！是我们家的人！", "en": "Yes!! Now you're one of us!", "emotion": "ecstatic" },
+                { "speaker": "narrator", "zh": "喉咙像着了火。桌子开始慢慢地转，可是转盘没人碰。", "en": "Your throat is on fire. The table starts slowly spinning, though nobody's touching the lazy susan." }
+              ]
+            },
+            {
+              "id": "sip",
+              "zh": "舅舅，我酒量真不行，我抿一口，意思一下，您别见怪。",
+              "en": "Uncle, I really can't hold my drink. I'll take a sip to show my respect; you drink as you like.",
+              "effects": { "meters": { "jiujiu": 5, "dad": 5 }, "flags": { "drank": "sip" } },
+              "response": [
+                { "speaker": "jiujiu", "zh": "行吧行吧，心意到了就行！", "en": "Fine, fine, it's the thought that counts!", "emotion": "good-natured" }
+              ]
+            },
+            {
+              "id": "tea_for_wine",
+              "zh": "（站起来，双手举茶杯）舅舅，我等会儿还要给奶奶祝寿，恐怕得留着清醒。我以茶代酒，敬您！",
+              "en": "(Stand, raise your teacup in both hands) Uncle, I still have to toast Grandma's birthday soon, so I'm afraid I need to stay clear-headed. Tea in place of wine: to you!",
+              "effects": { "meters": { "jiujiu": -5, "dad": 10, "grandma": 5 }, "flags": { "drank": "tea" } },
+              "response": [
+                { "speaker": "jiujiu", "zh": "哎……行，有理由，有理由。", "en": "Ah… fine, he's got a reason, he's got a reason.", "emotion": "a little deflated" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "requires": { "flags": { "drank": "full" } },
+          "lines": [
+            { "speaker": "narrator", "zh": "五分钟以后，你拍着爸爸的肩膀，大声说——", "en": "Five minutes later you're clapping Dad on the shoulder and announcing loudly—" },
+            { "speaker": "you", "zh": "老李！来，咱俩也走一个！", "en": "Old Li! Come on, you and me, one more!", "emotion": "tipsy" },
+            { "speaker": "narrator", "zh": "主桌突然安静了。没人这么叫过他。除了舅舅。", "en": "The main table goes silent. Nobody calls him that. Except 舅舅." },
+            { "speaker": "ajie", "zh": "（小声）哥……你喝多了。差点儿就叫他“兄弟”了。", "en": "(whispering) Bro… you're drunk. You nearly called him 'brother'." }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "requires": { "flags": { "drank": "tea" } },
+          "lines": [
+            { "speaker": "grandma", "zh": "好孩子，懂事。", "en": "Good boy. Sensible.", "emotion": "approving" },
+            { "speaker": "narrator", "zh": "爸爸一句话没说，把转盘上的长寿面转到了你面前。", "en": "Without a word, Dad turns the lazy susan so the longevity noodles stop in front of you." }
+          ]
+        },
+        {
+          "id": "b8n",
+          "type": "choice",
+          "prompt": { "zh": "长寿面端上来了。按规矩，今天第一碗面……", "en": "The longevity noodles arrive. By custom, today the first bowl…" },
+          "options": [
+            {
+              "id": "serve_noodles",
+              "zh": "站起来，先给奶奶盛一碗，双手端过去。",
+              "en": "Stand, serve Grandma the first bowl and hand it over with both hands.",
+              "effects": { "meters": { "grandma": 5, "mom": 3 } },
+              "response": [
+                { "speaker": "grandma", "zh": "好，好。面长，寿也长。", "en": "Good, good. Long noodles, long life.", "emotion": "beaming" }
+              ]
+            },
+            {
+              "id": "wait_grandma",
+              "zh": "先别动筷子，等奶奶先吃。",
+              "en": "Keep your chopsticks down until Grandma has started.",
+              "effects": { "meters": { "dad": 3 } },
+              "response": [
+                { "speaker": "mom", "zh": "看看，懂规矩！", "en": "See that? He knows the rules!" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "舅舅拿筷子敲了敲杯子，站了起来。", "en": "舅舅 taps his glass with a chopstick and stands up." },
+            { "zh": "“各位！各位！今天除了老太太大寿，还有一件大喜事要宣布！”", "en": "\"Everyone! Everyone! Besides Grandma's birthday, there's one more happy event to announce today!\"" },
+            { "zh": "“我跟我们家这个洋外甥女婿，要合作了！来，兄弟，跟大家说两句！”", "en": "\"Me and our foreign nephew-in-law are going into business! Come, brother, say a few words!\"" },
+            { "zh": "话筒，递到了你手里。", "en": "The microphone lands in your hand." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch-3-3",
+      "number": 11,
+      "title": { "zh": "寿比南山", "en": "As Long as the Southern Mountain" },
+      "summary": "Microphone in hand, Ivan has to turn down 舅舅's deal in front of thirty relatives without making him lose face, then deliver the birthday toast to Grandma in his own style. What happens next depends on everything he has done this week.",
+      "hook": "Thirty faces, one microphone, and 舅舅 grinning: 'Go on, tell them about our partnership!'",
+      "cliffhanger": "After midnight a note slides under the door in Dad's square engineer's handwriting: 'Tomorrow, 5:30, downstairs. Chess.'",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": ["bijing", "kongpa", "yaobushi", "buguandou"],
+        "vocab": ["话筒", "格局", "抬举", "伺候", "福气", "包涵", "敬您"],
+        "canDo": ["Decline a public proposal indirectly while giving the other person face", "Deliver a birthday toast in a chosen register"],
+        "culture": ["Giving face (给面子) in public", "Redirecting attention to the elder of honour", "Birthday toast formulas"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            { "zh": "话筒有点儿烫。也可能是你的手在出汗。", "en": "The microphone feels hot. Or maybe it's your sweaty hand." },
+            { "zh": "{partnerName}在另一桌，端着生日蛋糕，动不了。她用嘴型说：“慢慢说。”", "en": "{partnerName} is at the other table holding the birthday cake, stuck. She mouths: \"Take it slow.\"" },
+            { "zh": "奶奶坐在主位上，笑眯眯地看着你。爸爸低着头，在转手里的杯子。", "en": "Grandma sits in the seat of honour, smiling at you. Dad's head is down, turning the glass in his hand." }
+          ]
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "先别急着说“合作”。拿起话筒，先跟满屋子的长辈打个招呼。", "en": "Don't rush into the 'partnership'. Microphone up: greet the room full of elders first." },
+          "modelAnswers": ["各位长辈，各位亲戚，大家好！", "奶奶，叔叔阿姨，各位亲戚，晚上好！我先给大家问个好。"]
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "jiujiu", "zh": "说说！跟大家说说，咱们的合作！美国、中国，强强联合！", "en": "Go on! Tell everyone about our partnership! America and China, two powerhouses joining forces!", "emotion": "showman" },
+            { "speaker": "narrator", "zh": "所有人都在等。阿杰在桌子下面，偷偷对你竖了个大拇指。", "en": "Everyone waits. Under the table, Ajie gives you a sneaky thumbs up." }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "dialogue",
+          "requires": { "flags": { "deal": "accepted" } },
+          "lines": [
+            { "speaker": "narrator", "zh": "你想起来了：那天你说的是“好好好”。在三十个人眼里，你已经答应了。", "en": "You remember: that day you said 'yeah, yeah, yeah'. As far as thirty people are concerned, you've already agreed." },
+            { "speaker": "narrator", "zh": "现在你要当着所有人把话收回来，还不能让舅舅下不来台。", "en": "Now you have to take it back in front of everyone, without leaving 舅舅 stranded on stage." }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "live_scene",
+          "characters": ["jiujiu", "dad", "grandma"],
+          "goal": { "zh": "当着三十个亲戚，委婉地拒绝舅舅的合作，同时给足他面子，最后把大家的注意力带回到奶奶的大寿上。", "en": "In front of thirty relatives, turn down 舅舅's deal indirectly while giving him plenty of face, then bring everyone's attention back to Grandma's birthday." },
+          "successCriteria": [
+            "Never says a flat 不/不行/我不投",
+            "Praises 舅舅 sincerely (his ability, his generosity, organising the banquet)",
+            "Gives a reason with 毕竟 or 恐怕 (inexperience, needing to discuss with {partnerName}, today is Grandma's day)",
+            "Offers a face-saving alternative or postponement (以后慢慢聊, 先帮您问问朋友, 先从小事做起)",
+            "Turns the focus back to Grandma (今天最重要的是奶奶)"
+          ],
+          "openingLine": { "speaker": "jiujiu", "zh": "怎么样，兄弟？跟大家说说，咱们什么时候签？", "en": "Well, brother? Tell everyone: when are we signing?", "emotion": "expectant" },
+          "hints": [
+            { "zh": "先夸舅舅，再说理由：“舅舅这么能干……不过毕竟我……”", "en": "Praise him first, then give your reason: 舅舅这么能干……不过毕竟我……" },
+            { "zh": "给他一个台阶：“这事儿咱们以后慢慢聊，今天最重要的是奶奶。”", "en": "Give him a way down: 这事儿咱们以后慢慢聊，今天最重要的是奶奶." },
+            { "zh": "别说“不”。说“今天不谈，也不是我一个人能定的”，然后把话题交给奶奶。", "en": "Don't say no. Say 'not today, and not me alone', and hand the spotlight to Grandma." }
+          ],
+          "targetPatterns": ["bijing", "kongpa", "yaobushi"],
+          "maxMinutes": 4,
+          "onSuccess": { "meters": { "jiujiu": 10, "dad": 15, "grandma": 5 }, "flags": { "deal_resolved": "graceful" } },
+          "onFail": { "meters": { "jiujiu": -15 }, "flags": { "deal_resolved": "awkward" } }
+        },
+        {
+          "id": "b5",
+          "type": "dialogue",
+          "requires": { "meterMin": { "jiujiu": 50 } },
+          "lines": [
+            { "speaker": "jiujiu", "zh": "哈哈哈！听见没有！我外甥女婿说了，先把老太太伺候好！这才叫格局！", "en": "Hahaha! You hear that? My nephew-in-law says first we look after the old lady! Now that's vision!", "emotion": "face saved, relieved" },
+            { "speaker": "narrator", "zh": "大家笑着鼓掌。舅舅坐下的时候，偷偷擦了一下额头。", "en": "Everyone laughs and claps. As 舅舅 sits down, he secretly wipes his forehead." }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "requires": { "meterMax": { "jiujiu": 49 } },
+          "lines": [
+            { "speaker": "narrator", "zh": "舅舅的脸一下子红到了脖子。他重重地坐下，没人敢出声。", "en": "舅舅 flushes red down to his neck. He sits down heavily. Nobody dares make a sound." },
+            { "speaker": "ajie", "zh": "（站起来）来来来！下面有请洋哥，给奶奶祝寿！大家鼓掌！", "en": "(standing up) OK, OK! Next up, Foreign Bro, with a birthday toast for Grandma! Round of applause!", "emotion": "rescuing" },
+            { "speaker": "narrator", "zh": "阿杰坐下时，在桌子下面拍了拍他爸的膝盖。", "en": "As Ajie sits back down, he pats his dad's knee under the table." }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "choice",
+          "branchId": "toast_style",
+          "prompt": { "zh": "该给奶奶祝寿了。你想怎么开头？", "en": "Time for the birthday toast to Grandma. How do you open?" },
+          "options": [
+            {
+              "id": "humble",
+              "zh": "“我中文说得不好，大家多包涵。我就想说：谢谢奶奶，谢谢叔叔阿姨，让我在这儿像在自己家一样。”",
+              "en": "\"My Chinese isn't great, so please bear with me. I just want to say: thank you, Grandma, Uncle, Auntie, for making me feel at home.\"",
+              "effects": { "meters": { "dad": 10, "grandma": 10, "mom": 5 }, "flags": { "toast_style": "humble" } },
+              "response": [
+                { "speaker": "mom", "zh": "（擦眼睛）这孩子……", "en": "(wiping her eyes) This boy…" }
+              ]
+            },
+            {
+              "id": "funny",
+              "zh": "“奶奶，我来这儿五天，胖了五斤。阿姨说这叫‘欢迎’。今天我代表我这五斤肉，祝您……”",
+              "en": "\"Grandma, I've been here five days and gained five jin. Auntie says that's called 'welcome'. Today, on behalf of those five jin, I wish you…\"",
+              "effects": { "meters": { "ajie": 10, "jiujiu": 10, "mom": 10 }, "flags": { "toast_style": "funny" } },
+              "response": [
+                { "speaker": "jiujiu", "zh": "哈哈哈哈！说得好！姐，你这是喂猪呢！", "en": "Hahahaha! Brilliant! Sis, you're fattening him up like a pig!", "emotion": "roaring" },
+                { "speaker": "mom", "zh": "去你的！", "en": "Oh, shut it!", "emotion": "laughing" }
+              ]
+            },
+            {
+              "id": "poetic",
+              "zh": "“奶奶，六十年前，有个北方小伙子，为了一块‘冷豆腐’留了下来。这几天，我终于明白他为什么不走了。”",
+              "en": "\"Grandma, sixty years ago a boy from the north stayed here for a piece of 'cold tofu'. This week I finally understood why he never left.\"",
+              "effects": { "meters": { "grandma": 15, "dad": 5 }, "flags": { "toast_style": "poetic" } },
+              "response": [
+                { "speaker": "grandma", "zh": "（愣了一下，捂住嘴笑了，眼泪下来了）这孩子……", "en": "(startled, then laughing behind her hand, tears coming) Oh, this boy…", "emotion": "overcome" }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "challenge",
+          "game": "toast_master",
+          "framing": { "zh": "站起来，双手举杯，杯子比奶奶的低。三十个人安静了。现在，把你的祝酒词说完。", "en": "Stand up, glass in both hands, held lower than Grandma's. Thirty people fall silent. Now finish your toast." },
+          "config": { "occasion": "奶奶八十大寿（补办）", "mustInclude": ["福如东海", "寿比南山"], "maxSeconds": 60, "styleFromFlag": "toast_style", "audience": "30 relatives" },
+          "targets": ["福如东海", "寿比南山", "身体健康"],
+          "onSuccess": { "meters": { "grandma": 10, "mom": 5 }, "flags": { "toast_delivered": true } }
+        },
+        {
+          "id": "b9",
+          "type": "dialogue",
+          "requires": { "meterMin": { "dad": 70 } },
+          "lines": [
+            { "speaker": "narrator", "zh": "你话音刚落，爸爸站了起来。他举起杯子，对着你。", "en": "As your last word fades, Dad stands. He raises his glass, toward you." },
+            { "speaker": "dad", "zh": "说得好。", "en": "Well said.", "keyLine": true },
+            { "speaker": "narrator", "zh": "两个字。然后整个主桌都站了起来。{partnerName}在门口，哭得蛋糕都快拿不住了。", "en": "Two words. Then the whole main table stands. At the door, {partnerName} is crying so hard she can barely hold the cake." }
+          ]
+        },
+        {
+          "id": "b10",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "寿宴散了。半夜十二点，一张纸条从门缝下面塞了进来。", "en": "The banquet is over. At midnight a slip of paper slides under the door." },
+            { "zh": "方方正正的字，像工程图纸上的一样：", "en": "Square, precise characters, like the labels on an engineering drawing:" },
+            { "zh": "“明早五点半。楼下。象棋。”", "en": "\"Tomorrow 5:30. Downstairs. Chess.\"" }
+          ]
+        }
+      ]
+    }
+  ]
+}

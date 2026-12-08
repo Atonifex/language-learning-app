@@ -1,0 +1,567 @@
+{
+  "id": "fast-speech",
+  "title": {
+    "zh": "快语速",
+    "en": "Fast speech"
+  },
+  "description": "Spec 6.7 fast-speech library as a pack: careful vs natural pairs (这样 → 酱, 这样子 → 酱紫, 那样 → 酿, 不知道 → bu'r dao, 我们 → m'men, 怎么 → zem and more), short listening chunks where several reductions stack, particle linking (啊 → ya/wa/na), and recognition-only items for her family's eastern-Anhui accent (n/l merger, -eng heard as -en). Reduction items mirror fast-speech.json and were checked by the language auditor (verified). Mostly a listening pack: produce the neutral reductions (half-third 我, light 不, zhèige), recognise the regional and online ones.",
+  "items": [
+    {
+      "id": "fsp-zhege",
+      "kind": "fast_speech",
+      "zh": "这个",
+      "pinyin": "zhège → zhèige / zhèi'g",
+      "en": "this (one)",
+      "notes": "zhèi comes from a fusion of 这 + 一 (this one). Northern and Beijing speakers say zhèige most of the time; the 个 shrinks to a light 'g'. Written form never changes. Also the filler 这个… while thinking.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-nage",
+      "kind": "fast_speech",
+      "zh": "那个",
+      "pinyin": "nàge → nèige / nèi'g",
+      "en": "that (one); also the 'um' filler",
+      "notes": "Same fusion as 这个 (那 + 一 → nèi). As a hesitation filler it is almost always nèige in northern speech.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-nage-which",
+      "kind": "fast_speech",
+      "zh": "哪个",
+      "pinyin": "nǎge → něige",
+      "en": "which (one)",
+      "notes": "哪 + 一 → něi. Common across the north and in standard broadcast speech as well.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-women",
+      "kind": "fast_speech",
+      "zh": "我们",
+      "pinyin": "wǒmen → m'men / wǒm",
+      "en": "we, us",
+      "notes": "In fast Beijing and northern speech 我 is swallowed into a syllabic m before 们 (m-men); elsewhere it becomes a quick half-third wǒm. Recognition target; producing a clean half-third wǒmen is already natural.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-zenme",
+      "kind": "fast_speech",
+      "zh": "怎么",
+      "pinyin": "zěnme → zěm / zěme",
+      "en": "how, why",
+      "notes": "The -n and the vowel of 么 merge: zěnme → zěm. Very common nationwide in quick questions: 怎么了 (zěm le), 怎么回事儿 (zěm huí shìr).",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-zenmeyang",
+      "kind": "fast_speech",
+      "zh": "怎么样",
+      "pinyin": "zěnmeyàng → zěm yàng",
+      "en": "how about it, how is it",
+      "notes": "Middle syllable nearly disappears. 你觉得怎么样 often sounds like nǐ jué'de zěmyàng.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-shenme",
+      "kind": "fast_speech",
+      "zh": "什么",
+      "pinyin": "shénme → shém / shén'm",
+      "en": "what",
+      "notes": "么 loses its vowel: shénme → shém. In 为什么, 干什么, 什么时候 it is often very short. Taiwan speakers often say shéme without the n.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-sha",
+      "kind": "fast_speech",
+      "zh": "什么 → 啥",
+      "pinyin": "shénme → shá",
+      "en": "what (colloquial word)",
+      "notes": "Not a phonetic reduction but a separate colloquial word, strongly northern and northeastern, now heard everywhere on the mainland and online (干啥, 啥时候, 没啥). Fine for male casual speech; with elders 什么 is safer.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-ganma",
+      "kind": "fast_speech",
+      "zh": "干什么 → 干嘛",
+      "pinyin": "gàn shénme → gànmá",
+      "en": "what are you doing / why",
+      "notes": "National colloquial form, also written 干吗. 你干嘛呢？ = What are you up to? 干嘛不去？ = Why not go? Tone of 嘛 here is rising (má).",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-buzhidao",
+      "kind": "fast_speech",
+      "zh": "不知道 → 不儿道",
+      "pinyin": "bù zhīdào → bùr dào / bu'r dao",
+      "en": "don't know",
+      "notes": "The zh of 知 collapses into an r-like sound: bù zhīdào → bùr dào. Typical of Beijing and northern fast speech; the 不儿道 spelling is jokey and online. Elsewhere you'll hear a softened bù zh'dào. Recognise it; you don't need to produce it.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-jiang",
+      "kind": "fast_speech",
+      "zh": "这样 → 酱",
+      "pinyin": "zhèyàng → jiàng",
+      "en": "like this, so",
+      "notes": "zhè + yàng fused into one syllable. Originated in Taiwanese speech and spread through mainland online writing (原来是酱). In speech it sounds cute or playful; as a man, use it in texts and comments rather than in serious talk.",
+      "register": "online",
+      "tags": [
+        "reduction",
+        "online",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-jiangzi",
+      "kind": "fast_speech",
+      "zh": "这样子 → 酱紫",
+      "pinyin": "zhèyàngzi → jiàngzǐ",
+      "en": "like this",
+      "notes": "Online spelling of the fused 这样子. Taiwan-origin, widely recognised on RedNote and Weibo. Playful, slightly cutesy register: understand it, avoid it in male speech.",
+      "register": "online",
+      "tags": [
+        "reduction",
+        "online",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-niang",
+      "kind": "fast_speech",
+      "zh": "那样 → 酿",
+      "pinyin": "nàyàng → niàng",
+      "en": "like that",
+      "notes": "Fusion of 那样, the partner of 酱. Taiwan-origin internet usage; less common than 酱. Recognition only.",
+      "register": "online",
+      "tags": [
+        "reduction",
+        "online",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-beng",
+      "kind": "fast_speech",
+      "zh": "不用 → 甭",
+      "pinyin": "búyòng → béng",
+      "en": "no need to, don't",
+      "notes": "A real fused character: 不 + 用 → 甭. Beijing and northern; very natural for men (甭客气, 甭管了 = never mind). Less used in the south and Anhui, where 不用 is normal.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-lia",
+      "kind": "fast_speech",
+      "zh": "两个 → 俩",
+      "pinyin": "liǎng ge → liǎ",
+      "en": "two (people/things), both",
+      "notes": "Fusion of 两个; never add 个 after it (*俩个人 → 俩人). Northern origin but used across the mainland: 咱俩, 我们俩, 你们俩.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-sa",
+      "kind": "fast_speech",
+      "zh": "三个 → 仨",
+      "pinyin": "sān ge → sā",
+      "en": "three (people/things)",
+      "notes": "Fusion of 三个, strongly northern/Beijing (我们仨). Less common in the south than 俩. Recognise it; say 三个 by default.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-shibushi",
+      "kind": "fast_speech",
+      "zh": "是不是",
+      "pinyin": "shì bu shì → shìb'shì / shì'shì",
+      "en": "is it or not, right?",
+      "notes": "The middle 不 is neutral and very short, often just a quick 'b' or swallowed completely. Same for 对不对 (duì'duì), 要不要, 好不好. Keep the first syllable stronger than the last.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-meiyou",
+      "kind": "fast_speech",
+      "zh": "没有 → 没",
+      "pinyin": "méiyǒu → méi / méiyou",
+      "en": "not have; didn't",
+      "notes": "Before a verb or noun, speakers mostly drop 有: 我没去, 没钱. When 有 stays it is usually light (méiyou). As a one-word answer, 没有 and 没 are both common.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-yihuir",
+      "kind": "fast_speech",
+      "zh": "一会儿",
+      "pinyin": "yíhuìr → yìhuǐr / yìhuǐ",
+      "en": "a moment, in a bit",
+      "notes": "Dictionaries give yíhuìr, but in Beijing and much northern speech it is yìhuǐr (等一会儿, 一会儿见). Southern speakers often say 一会 without erhua, or 等下.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-yidianr",
+      "kind": "fast_speech",
+      "zh": "一点儿",
+      "pinyin": "yìdiǎnr → yìdiǎr",
+      "en": "a little",
+      "notes": "Erhua deletes the -n: diǎnr is pronounced diǎr. Same for 玩儿 (wár), 一块儿 (yíkuàr). Southern and Anhui speakers mostly say 一点 (yìdiǎn) without erhua.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-duoshao",
+      "kind": "fast_speech",
+      "zh": "多少",
+      "pinyin": "duōshǎo → duōshao",
+      "en": "how much / how many",
+      "notes": "As a question word 少 is neutral and short: 多少钱 (duōshao qián). Full-tone duōshǎo is the 'more or less' meaning (多少有点). Northern speakers often shorten 多少钱 further to duōsh'qián.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-juede",
+      "kind": "fast_speech",
+      "zh": "我觉得",
+      "pinyin": "wǒ juéde → wǒ jué'd",
+      "en": "I think",
+      "notes": "我 becomes a half third tone and 得 shrinks to a schwa or vanishes. The whole chunk is one beat. Very high frequency: worth automating.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-buhaoyisi",
+      "kind": "fast_speech",
+      "zh": "不好意思",
+      "pinyin": "bù hǎoyìsi → bù hǎo yìs / bùhǎoyìs'",
+      "en": "sorry, excuse me",
+      "notes": "The final 思 loses its vowel (devoiced s). Same for 意思 (yìs), 东西 (dōngx'), 谢谢 (xièx'). Neutral-tone syllables are short and light.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-gaosu",
+      "kind": "fast_speech",
+      "zh": "告诉",
+      "pinyin": "gàosu → gàos'",
+      "en": "tell",
+      "notes": "Neutral-tone 诉 devoices to a hiss. Listen for it in 我跟你说 / 告诉你 (gàos'nǐ).",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-dengxia",
+      "kind": "fast_speech",
+      "zh": "等一下 → 等下",
+      "pinyin": "děng yíxià → děng xià / děng xia",
+      "en": "wait a moment; in a bit",
+      "notes": "一 disappears: 等下 is common in speech and texts, especially in the south and in Anhui and Shanghai (等下见 = see you in a bit). Same with 看下, 试下.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-zheme",
+      "kind": "fast_speech",
+      "zh": "这么",
+      "pinyin": "zhème → zhèm / zhènme / zème",
+      "en": "so, like this",
+      "notes": "么 shrinks to m. Beijing speakers often say zhènme (with an -n). Taiwan and some southern speakers flatten zh to z (zème).",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-meiguanxi",
+      "kind": "fast_speech",
+      "zh": "没关系",
+      "pinyin": "méi guānxi → méi guānx'",
+      "en": "it doesn't matter",
+      "notes": "Neutral 系 is clipped. In real life 没事儿 / 没事 is more common than 没关系 for small apologies.",
+      "register": "neutral",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-zanlia",
+      "kind": "fast_speech",
+      "zh": "我们两个 → 咱俩",
+      "pinyin": "wǒmen liǎng ge → zán liǎ",
+      "en": "the two of us (you and me)",
+      "notes": "咱 (inclusive 'we', northern) + 俩. Very natural male-neutral phrase across the north; understood everywhere. 咱们 (zánmen) often sounds like zám'n.",
+      "register": "casual",
+      "tags": [
+        "reduction",
+        "spoken",
+        "verified"
+      ]
+    },
+    {
+      "id": "fsp-ni-ganma-ne",
+      "kind": "sentence",
+      "zh": "你干嘛呢？",
+      "pinyin": "Nǐ gànmá ne?",
+      "en": "What are you up to?",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "chunk",
+        "greeting"
+      ],
+      "notes": "Heard as nǐ gàm'ne in one breath. A standard opener on the phone or WeChat voice between friends."
+    },
+    {
+      "id": "fsp-zenme-huishir",
+      "kind": "sentence",
+      "zh": "怎么回事儿？",
+      "pinyin": "Zěnme huí shìr?",
+      "en": "What's going on? / What happened?",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "chunk"
+      ],
+      "notes": "Natural: zěm huí shìr, with the stress on 事儿. Southern speakers drop the erhua: 怎么回事."
+    },
+    {
+      "id": "fsp-beng-keqi",
+      "kind": "sentence",
+      "zh": "甭客气，咱俩谁跟谁啊。",
+      "pinyin": "Béng kèqi, zán liǎ shéi gēn shéi a.",
+      "en": "Don't mention it, we're mates.",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "chunk",
+        "northern",
+        "male-register"
+      ],
+      "notes": "Two fusions (甭, 俩) in one line. 咱俩谁跟谁 = 'between you and me, no need for formalities'."
+    },
+    {
+      "id": "fsp-wo-bu-zhidao-a",
+      "kind": "sentence",
+      "zh": "我也不知道啊，你问问他吧。",
+      "pinyin": "Wǒ yě bù zhīdào a, nǐ wènwen tā ba.",
+      "en": "No idea, ask him.",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "chunk"
+      ],
+      "notes": "Natural: wǒ yě bùr dào a; 啊 after -ao becomes wa (dào wa). Linking particles to the previous vowel is a big part of natural rhythm."
+    },
+    {
+      "id": "fsp-sha-shihou",
+      "kind": "sentence",
+      "zh": "你啥时候回来？",
+      "pinyin": "Nǐ shá shíhou huílai?",
+      "en": "When are you back?",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "chunk",
+        "northern"
+      ],
+      "notes": "啥 for 什么; 时候 often shortens to shíh'. Her family may use 什么时候 instead; both are understood everywhere."
+    },
+    {
+      "id": "fsp-shi-ba",
+      "kind": "sentence",
+      "zh": "是吧？我就说嘛。",
+      "pinyin": "Shì ba? Wǒ jiù shuō ma.",
+      "en": "Right? Told you so.",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "chunk",
+        "male-register"
+      ],
+      "notes": "Both particles are short and low. 我就说嘛 = I said so all along; male-neutral and very common."
+    },
+    {
+      "id": "fsp-name-ge",
+      "kind": "sentence",
+      "zh": "那个那个……就是那个谁，你知道吧？",
+      "pinyin": "Nèige nèige… jiùshì nèige shéi, nǐ zhīdào ba?",
+      "en": "Um, um… you know, what's-his-name, you know who I mean?",
+      "register": "casual",
+      "tags": [
+        "listening",
+        "filler"
+      ],
+      "notes": "那个谁 = what's-his-name. Every 那个 here is nèige. Natural word-search behaviour worth copying."
+    },
+    {
+      "id": "fsp-linking-a",
+      "kind": "fast_speech",
+      "zh": "啊 → 呀 / 哇 / 哪",
+      "pinyin": "a → ya / wa / na",
+      "en": "the particle 啊 changes sound after the previous syllable",
+      "register": "neutral",
+      "tags": [
+        "linking",
+        "particle"
+      ],
+      "notes": "After -a/-e/-i/-o/-ü: ya (来呀, 去呀, 写呀); after -u/-ao/-ou: wa (好哇, 走哇); after -n: na (看哪). After the buzzing i of 是/吃 it sounds more like ra (是啊 → shì ra). These are automatic sound changes, not feminine forms; it's the drawn-out, high-pitched version that sounds soft."
+    },
+    {
+      "id": "fsp-family-nl",
+      "kind": "fast_speech",
+      "zh": "牛奶 → 刘来（n/l 不分）",
+      "pinyin": "niúnǎi → liú lǎi",
+      "en": "n/l merger in her family's accent (recognition only)",
+      "register": "neutral",
+      "tags": [
+        "family-accent",
+        "recognition-only",
+        "anhui"
+      ],
+      "notes": "In much of Anhui (and Jiangsu, Sichuan, Hunan) n and l merge: 牛奶 niúnǎi may sound like liúlǎi, 男 nán like lán, 女 nǚ like lǚ. Understand it; keep your own n and l distinct."
+    },
+    {
+      "id": "fsp-family-eng",
+      "kind": "fast_speech",
+      "zh": "生日 → 申日（eng 读成 en）",
+      "pinyin": "shēngrì → shēn rì",
+      "en": "-eng heard as -en in her family's accent (recognition only)",
+      "register": "neutral",
+      "tags": [
+        "family-accent",
+        "recognition-only",
+        "anhui"
+      ],
+      "notes": "Common in Anhui and much of the south: 生 shēng → shēn, 能 néng → nén, 风 fēng → fēn. Context makes it clear. Keep -ng in your own speech."
+    },
+    {
+      "id": "fsp-family-in-ing",
+      "kind": "fast_speech",
+      "zh": "明天 → 民天（ing 读成 in）",
+      "pinyin": "míngtiān → míntiān",
+      "en": "-ing heard as -in (recognition only)",
+      "register": "neutral",
+      "tags": [
+        "family-accent",
+        "recognition-only",
+        "anhui"
+      ],
+      "notes": "Goes with the eng/en merger: 明 míng → mín, 星 xīng → xīn, 听 tīng → tīn. Don't copy it in production; Accent Lab drills -n/-ng separately."
+    },
+    {
+      "id": "fsp-family-zh-z",
+      "kind": "fast_speech",
+      "zh": "是不是 → sì bu sì（翘舌变平舌）",
+      "pinyin": "shì bu shì → sì bu sì",
+      "en": "retroflex zh/ch/sh flattened to z/c/s (recognition only)",
+      "register": "neutral",
+      "tags": [
+        "family-accent",
+        "recognition-only",
+        "southern"
+      ],
+      "notes": "Many southern and some Anhui speakers (and most of Taiwan) merge zh/ch/sh into z/c/s: 吃饭 → cī fàn, 知道 → zīdao. Very common among older relatives. Recognise it; keep your own retroflexes."
+    }
+  ]
+}

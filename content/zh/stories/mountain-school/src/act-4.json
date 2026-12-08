@@ -1,0 +1,172 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "长桌宴 · The Long Table",
+  "chapters": [
+    {
+      "id": "school-ch12",
+      "number": 12,
+      "title": {
+        "zh": "长桌宴",
+        "en": "The Long-Table Feast"
+      },
+      "summary": "The village celebrates with a long-table feast stretching down the main path. The county crew is invited, toasts fly, and the village head asks Ivan to give the toast for the whole village. Long Fei's stream has brought orders and a promise of a retaining wall.",
+      "hook": "The village head stands, clears his throat, and for once smiles: '今天这杯酒，让我们的老外老师来敬。' Two hundred faces turn.",
+      "cliffhanger": "Long Fei shows Aduo a comment on the livestream replay, from an account in Dongguan: '我是阿朵的爸爸。我看到了。我回来过苗年。'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "xingkui",
+          "yueyue"
+        ],
+        "vocab": [
+          "长桌宴",
+          "敬酒",
+          "感谢",
+          "辛苦",
+          "团结",
+          "订单"
+        ],
+        "canDo": [
+          "Give a toast on behalf of a group",
+          "Thank different people for specific help"
+        ],
+        "culture": [
+          "长桌宴 etiquette: toasts down the table, songs, feeding guests by hand",
+          "Thanking guests from outside the village"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "A table a hundred metres long, sour-soup fish and new rice. Ivan's toast (toast_master). Grandma Yang's song. Long Fei's phone.",
+          "characters": [
+            "cunzhang",
+            "long_fei",
+            "yang_apo",
+            "aduo"
+          ],
+          "targetPatterns": [
+            "xingkui",
+            "yueyue"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "say_it_like_a_local",
+          "framing": { "zh": "第三碗酒又端过来了。怎么推，才不让主人没面子？", "en": "A third bowl of wine is coming your way. How do you decline without costing your host face?" },
+          "config": {
+            "prompt": "村长：老师，再来一碗！",
+            "options": [
+              { "zh": "对不起，我不能再喝了。", "kind": "textbook", "why": "Correct, but blunt" },
+              { "zh": "村长，心意我领了，这碗我喝一半，您别见怪！", "kind": "natural", "why": "Respectful, gives face, still drinks a little" },
+              { "zh": "不喝了不喝了，喝多了要死人的！", "kind": "too_slangy", "why": "Dramatic and a bit rude" }
+            ]
+          }
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "代表全村，给县里来帮忙的人敬酒。",
+            "en": "On behalf of the village, toast the county crew who came to help."
+          },
+          "modelAnswers": [
+            "这杯酒敬大家！幸亏你们来了，路才这么快通。大家辛苦了！",
+            "我们挖了三天，越挖越有劲儿，因为知道你们在那边。干杯！"
+          ],
+          "targetPattern": "xingkui"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "直播评论里，一个东莞的号说：“我是阿朵的爸爸。我回来过苗年。”",
+              "en": "A livestream comment from Dongguan: 'I'm Aduo's dad. I'm coming home for Miao New Year.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school-ch13",
+      "number": 13,
+      "title": {
+        "zh": "最后一课",
+        "en": "The Last Lesson"
+      },
+      "summary": "Ivan's six weeks are ending. He teaches his last lesson, and the kids teach him instead: Shitou leads a lesson on rice fish, Aduo gives the speech she wouldn't give before, to Ivan and to her father on a video call. Teacher Wu gives Ivan her verdict.",
+      "hook": "Ivan walks in to find the kids at the front and Shitou at the blackboard with a chalk fish: '今天我当老师！你坐下！'",
+      "cliffhanger": "Teacher Wu, closing the classroom door: 'Tomorrow at the gate, they have something planned. Don't cry in front of the kids. 我是说真的.'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "debu",
+          "liandouye"
+        ],
+        "vocab": [
+          "最后",
+          "毕业",
+          "演讲",
+          "视频",
+          "舍不得",
+          "回来"
+        ],
+        "canDo": [
+          "Give feedback and praise to learners",
+          "Express mixed feelings about leaving"
+        ],
+        "culture": [
+          "Respect for teachers (尊师)",
+          "Video calls as the link for left-behind families"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Role reversal: Shitou teaches, Aduo speaks to her father on Teacher Wu's phone. Teacher Wu's quiet verdict.",
+          "characters": [
+            "aduo",
+            "shitou",
+            "wu_laoshi"
+          ],
+          "targetPatterns": [
+            "debu",
+            "liandouye"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "吴老师说：“表扬要具体。”把这句话升级一下，再说给阿朵听。", "en": "Teacher Wu says: 'Praise should be specific.' Upgrade this sentence, then say it to Aduo." }, "config": { "plain": "你讲得很好。", "pattern": "bujinerqie", "model": "你不仅讲得清楚，而且特别有感情。" } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "阿朵讲完了。给她一点具体的表扬。",
+            "en": "Aduo has finished her speech. Give her some specific praise."
+          },
+          "modelAnswers": [
+            "阿朵，你讲得太好了，连你爸爸都哭了！",
+            "你的声音很清楚，故事也讲得很有意思。我为你骄傲。"
+          ],
+          "targetPattern": "liandouye",
+          "character": "aduo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "吴老师说：“明天在寨门，孩子们准备了东西。别在他们面前哭。”",
+              "en": "Teacher Wu: 'Tomorrow at the gate, the kids have something ready. Don't cry in front of them.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

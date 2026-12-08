@@ -1,0 +1,467 @@
+{
+  "meta": {
+    "slug": "chengdu-after-dark",
+    "lang": "zh",
+    "title": {
+      "zh": "成都夜话",
+      "en": "Chengdu After Dark"
+    },
+    "tagline": "A lost 1986 master tape, a framed studio owner, a hotpot boss with a network of delivery riders, and a sound engineer who hears everything, including what you don't say.",
+    "level": "B1+",
+    "themes": [
+      "romance",
+      "action",
+      "mystery",
+      "travel",
+      "music",
+      "food"
+    ],
+    "status": "complete",
+    "contentRules": "Romance between adults (Ivan and 林夏, 29). Flirting, teasing, tension, a near-kiss in Act 2 and a kiss at dawn in Act 5; anything further is implied and fades to black. No explicit content. Crime is non-violent (a theft and a chase); no one is seriously hurt. Real Chengdu districts are used as backdrop; the theatre, shops, studio and livehouse are fictional. No politics."
+  },
+  "setting": {
+    "place": "成都 Chengdu: the 玉林路 bar streets, an old 1980s recording studio, 人民公园 teahouse, 宽窄巷子, the 建设路 night market, the 锦江 riverside, and a fictional Sichuan opera theatre (蜀韵剧场).",
+    "time": "Today, late autumn. One week, mostly after dark, ending at dawn on a rooftop.",
+    "description": "Ivan flies to Chengdu to record a track for his album in 张老板's studio, the room where the legendary folk singer 何秋云 cut her only master tape, 《锦江月》, in 1986. On his second night the power goes out for ninety seconds and the tape vanishes. The empty box turns up in 张老板's car. With 林夏, a sharp-tongued sound engineer who records everything, and 胖哥, a hotpot owner who knows every delivery rider in the city, Ivan follows sounds, smells and silk threads through teahouses, antique shops and night markets to a face-changing show where the thief hides behind the seventh mask. The mystery is fair: every clue Ivan uses in the final confrontation is planted earlier (张老板's limp, 老K's sandalwood and white gloves, the folding-fan snap, the opera silk thread, the whispered 第七张脸, the burned hand)."
+  },
+  "cast": [
+    {
+      "id": "lin_xia",
+      "name": "林夏",
+      "nameEn": "Lin Xia",
+      "age": 29,
+      "role": "Sound engineer at the 回声 livehouse on 玉林路 and 张老板's former apprentice. Love interest and partner in the investigation.",
+      "bio": "Dropped out of a Chongqing music college at 20, turned up at 张老板's studio with one bag and talked her way into cleaning tapes. The first tape she ever cleaned was 何秋云's 《锦江月》. Now runs sound at a livehouse, records the city at night on a pocket recorder (rain on tin roofs, mahjong tiles, scooter horns) and is quietly the best engineer in Chengdu. Rides an old red-and-black motorbike.",
+      "personality": "Teases first, softens later. Hates tourists asking where 'the end of 玉林路' is. Competent, impatient, loyal to 张老板 like a daughter. Hides fear behind jokes; when she stops joking, it matters.",
+      "speechStyle": "Fast, dry, clipped. Teases first, compliments sideways. Fillers: 切, 行吧, 你行不行啊. Catchphrases: 再来一条 (another take), 别想多, 我什么都录. Uses engineer jargon (底噪, 电平, 混响, 跑调, 抢拍) as metaphors for people. Drops a Sichuan word only when teasing (你想啥子呢). Standard Mandarin with a light Chengdu lilt.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaochenNeural",
+        "style": "casual, teasing, softer at night",
+        "rate": 1.05
+      },
+      "accentFeatures": [
+        "light Chengdu lilt",
+        "occasional Sichuanese 啥子 when teasing"
+      ],
+      "meter": {
+        "kind": "affection",
+        "start": 20
+      },
+      "companionSkill": "accent_rhythm",
+      "relationshipArc": "Sizes him up as another tourist musician; respects his ear after the recording analysis; opens up on the rooftop (near-kiss interrupted); kiss at dawn after they finish the song; invites him on tour.",
+      "isRomanceable": true,
+      "portraitPrompt": "Chinese woman, 29, sharp cheekbones, black hair in a messy low bun with a pencil stuck through it, studio headphones always around her neck, oversized black denim jacket over a faded band T-shirt, silver ear cuffs, small scar on left eyebrow, a half-smile like she's about to tease you. Neon-lit livehouse background, warm amber light."
+    },
+    {
+      "id": "pang_ge",
+      "name": "胖哥",
+      "nameEn": "Pang Ge (Big Bro)",
+      "age": 40,
+      "role": "Owner of 胖哥火锅, an eight-table hotpot shop near 玉林. Informant, bro Companion.",
+      "bio": "Born and raised in Chengdu, real name 刘大勇. Cooked in Chongqing for ten years, came home and opened his shop with his wife 胖嫂, who runs the money and, he admits, him. Feeds half the delivery riders in the district for free after midnight, so they tell him everything. Old friend of 张老板.",
+      "personality": "Huge laugh, huge heart, easily offended and quickly over it. Proud of Sichuan food and words. Brave in a clumsy way. Thinks he's a great judge of romance.",
+      "speechStyle": "Loud and quick, laughs mid-sentence (哈哈哈). Calls Ivan 兄弟. Ends sentences with 噻 and 嘛. Sichuanese words every few lines: 巴适 (great), 要得 (OK), 安逸 (comfy), 莫得 (没有), 晓得 (知道), 啥子 (什么), 搞快点 (hurry), 瓜娃子 (silly kid, affectionate), 雄起 (go!), 对头 (right). Catchphrases: 莫得问题！ and 来都来了.",
+      "register": "slang",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "booming, cheerful",
+        "rate": 1.1
+      },
+      "accentFeatures": [
+        "Sichuanese particles 噻 and 嘛",
+        "n/l merger (light): 牛奶 can sound like liulai",
+        "zh/ch/sh often flattened to z/c/s",
+        "-ing and -in merged"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 30
+      },
+      "companionSkill": "male_banter",
+      "relationshipArc": "Treats Ivan as a tourist to impress with spice; becomes his 兄弟 through the chase; feels slighted if Ivan trusts 林夏 over him, then gets over it; kicks down a door for him in the finale.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese man, 40, big round belly, shaved head, thick neck with a jade pendant, white apron splashed with red chilli oil over a black T-shirt, plastic slippers, a towel over one shoulder, laughing with his whole face. Steamy hotpot shop with red lanterns behind him."
+    },
+    {
+      "id": "chen_apo",
+      "name": "陈阿婆",
+      "nameEn": "Grandma Chen",
+      "age": 75,
+      "role": "Teahouse regular in 人民公园. Witness, keeper of memories, teller of the Primer Tale.",
+      "bio": "Sewed costumes for a Sichuan opera troupe for thirty years. Made the stage dress 何秋云 wore in 1986 and was in the studio the day 《锦江月》 was recorded. Now sits at the same bamboo table every morning with a 盖碗茶 and a bag of sunflower seeds, playing mahjong with three old friends and watching everyone.",
+      "personality": "Unhurried, sharp-eyed, mischievous. Treats young people as grandchildren who need feeding and lecturing. Never answers a question directly the first time.",
+      "speechStyle": "Slow and unhurried, pauses to crack sunflower seeds. Calls Ivan 小伙子 or 娃儿. Sichuanese 晓得, 莫得, 要得, 啥子, 安逸; old sayings; ends sentences with 嘛 and 哦. Tells stories in short, vivid sentences.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoruiNeural",
+        "style": "slow, warm, storytelling",
+        "rate": 0.85
+      },
+      "accentFeatures": [
+        "Sichuanese tones and particles 嘛/哦",
+        "n/l merger",
+        "zh/ch/sh flattened to z/c/s"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 40
+      },
+      "companionSkill": "culture_chengyu",
+      "relationshipArc": "Tests Ivan's manners at the teahouse; identifies the opera silk; lifts him after the Act 2 setback with 卧薪尝胆; sings the lost verse she remembers from 1986.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese woman, 75, small and upright, silver hair in a neat short perm, round reading glasses on a beaded chain, navy cardigan over a flowered blouse, a covered porcelain tea bowl in front of her and sunflower-seed shells in a small pile, knowing smile. Bamboo chairs and green trees of a park teahouse."
+    },
+    {
+      "id": "lao_k",
+      "name": "老K",
+      "nameEn": "Old K (柯明远 Ke Mingyuan)",
+      "age": 45,
+      "role": "Antiques collector, owner of 柯氏雅藏 in 宽窄巷子. Antagonist.",
+      "bio": "Real name 柯明远. Made money in property, now collects 'cultural treasures' and sells some quietly to overseas buyers. Has offered 张老板 more and more money for the 何秋云 tape for a year. Believes beautiful things belong to people who can 'appreciate' and afford them. Paid off the debts of a young opera apprentice to own him.",
+      "personality": "Smooth, patient, condescending. Never raises his voice until he is cornered. Genuinely loves Sichuan opera, which is how he gives himself away.",
+      "speechStyle": "Measured, polished, formal standard Mandarin with no regional trace. 您 to everyone, even waiters. Literary phrases and chengyu: 久仰, 恕我直言, 不妨, 鄙人, 明珠蒙尘, 物归其所. Snaps his folding fan open (啪) before making a point. Smells of sandalwood (檀香) and always wears white cotton gloves.",
+      "register": "formal",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunyangNeural",
+        "style": "calm, polished, faintly mocking",
+        "rate": 0.9
+      },
+      "accentFeatures": [],
+      "relationshipArc": "Charming stranger at the hotpot door; open bidder at the soundcheck; silent menace at the teahouse; exposed on stage at the opera finale.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese man, 45, slim, slicked-back hair greying at the temples, rimless glasses, dark grey Chinese-collar jacket, white cotton gloves, a black lacquered folding fan in one hand, faint polite smile that doesn't reach his eyes. Dim antique shop with incense smoke."
+    },
+    {
+      "id": "zhang_laoban",
+      "name": "张老板",
+      "nameEn": "Boss Zhang (张卫东 Zhang Weidong)",
+      "age": 55,
+      "role": "Owner of 老张录音棚, the old studio where 何秋云 recorded in 1986. Ivan's producer. Framed for the theft.",
+      "bio": "Started as a teenage tea boy at the state record company's Chengdu studio in the 1980s and bought the room when it closed. Keeps the 何秋云 master in a safe in the tape room and has refused every offer. Bad left knee from a motorbike crash; walks with a heavy limp and stops to rest on stairs.",
+      "personality": "Gruff, stubborn, sentimental about the eighties. Few words, big loyalty. Treats 林夏 like a daughter and 胖哥 like a younger brother.",
+      "speechStyle": "Gruff short sentences, sighs (唉) before bad news. Calls 林夏 丫头. Says 说了不卖就是不卖. Chengdu Mandarin with an occasional 要得 or 莫得. Talks about the old days with 那时候….",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "gruff, tired, warm underneath",
+        "rate": 0.95
+      },
+      "accentFeatures": [
+        "light Sichuanese intonation",
+        "zh/ch/sh sometimes flattened"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 50
+      },
+      "relationshipArc": "Hosts Ivan; framed and detained in Act 1; freed after the finale; tells 完璧归赵 at the celebration; puts 《锦江月》 on Ivan's album.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese man, 55, stocky, grey crew cut, heavy eyebags, reading glasses pushed up on his forehead, brown corduroy jacket, walking with a slight limp, holding a glass jar of green tea. Old recording studio with a reel-to-reel tape machine and faded 1980s posters."
+    },
+    {
+      "id": "xiao_wu",
+      "name": "小吴",
+      "nameEn": "Xiao Wu (吴小川 Wu Xiaochuan)",
+      "age": 26,
+      "role": "Face-changing (变脸) apprentice at the 蜀韵剧场. The masked thief, coerced by 老K.",
+      "bio": "Talented, poor, scared. Borrowed money for his mother's hospital bills from the wrong people; 老K paid the interest and now 'owns' him. Performs the seventh and hardest face in the theatre's 变脸 act. Rides a red motorbike and hums opera gong patterns when nervous.",
+      "personality": "Jumpy, ashamed, decent underneath. Wants out.",
+      "speechStyle": "Quick, nervous, swallows the ends of sentences, starts lines with 我…我不是…. Hums 匡七匡七 opera gong rhythms under his breath when scared.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "young, nervous",
+        "rate": 1.15
+      },
+      "accentFeatures": [
+        "Sichuanese intonation",
+        "n/l merger"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 10
+      },
+      "relationshipArc": "Thief in a mask; burned hand during the chase gives him away; can be persuaded backstage to turn on 老K.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese man, 26, thin and wiry, half-washed red-and-black opera greasepaint at his hairline and behind his ears, white bandage on his right hand, red motorbike jacket, anxious eyes."
+    },
+    {
+      "id": "wang_jingguan",
+      "name": "王警官",
+      "nameEn": "Officer Wang",
+      "age": 42,
+      "role": "Local police officer handling the theft.",
+      "bio": "Careful, tired, fair. Has known 张老板 for years and hates arresting him, but the card log and the box in the car are hard evidence.",
+      "personality": "By the book, but listens to evidence. Dry humour.",
+      "speechStyle": "Calm, neutral standard Mandarin, short procedural sentences: 说说吧, 怎么回事, 请配合一下. Uses 您 with elders, 你 with Ivan.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunyeNeural",
+        "style": "calm, procedural",
+        "rate": 0.95
+      },
+      "accentFeatures": [],
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese man, 42, police uniform with light-blue shirt, tired eyes, notebook in hand, slight stubble."
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "juran",
+      "guoran",
+      "pianpian",
+      "xingkui",
+      "chadianer",
+      "napaye",
+      "liandouye",
+      "zaiye",
+      "yaobushi",
+      "nanguai",
+      "jingran",
+      "budebu",
+      "renbuzhu",
+      "kanqilai",
+      "shuobuding",
+      "haoburongyi"
+    ],
+    "vocabDomains": [
+      "music and recording: 混音, 底噪, 电平, 混响, 跑调, 抢拍, 和声, 节拍, 母带, 开盘带, 再来一条",
+      "food and spice levels: 微辣, 中辣, 特辣, 鸳鸯锅, 麻, 油碟, 毛肚, 冰粉",
+      "directions: 路口, 左拐, 右拐, 直走, 掉头, 巷子, 桥, 抄近路",
+      "mystery and evidence: 线索, 证据, 冤枉, 嫌疑, 门卡, 监控, 停电, 电闸",
+      "Sichuan opera and teahouse: 变脸, 锣鼓, 帮腔, 面具, 盖碗茶, 采耳, 麻将",
+      "Sichuanese words to recognise (glossed): 巴适, 要得, 安逸, 莫得, 晓得, 啥子, 搞快点, 瓜娃子, 雄起, 对头"
+    ],
+    "registerGoals": [
+      "Tease back and flirt in a confident male register (少来, 得了吧, 行啊你) without cutesy forms",
+      "Male banter with 胖哥 (兄弟, 靠谱, 搞定, 谁先喝水谁买单)",
+      "Polite 您 and indirect requests with elders (陈阿婆) and the police",
+      "Recognise formal, literary register (老K) and answer it plainly",
+      "Recognise Sichuanese words and particles without producing them (except a well-placed 要得)"
+    ],
+    "cultureNotes": [
+      "Chengdu 微辣 is not mild for outsiders; 鸳鸯锅 is teased as the tourist option; 毛肚 is dipped 七上八下; 冰粉 and soy milk cool the burn; 麻 (花椒 numbing) is different from 辣",
+      "Teahouse etiquette: tilt or leave the lid of a 盖碗 on the saucer edge to ask for more hot water; the long-spout kettle pourer; 采耳 ear cleaning with a vibrating tuning fork",
+      "Sichuan mahjong (血战到底): only three suits, 碰 and 杠, play continues after the first win",
+      "变脸 is a closely guarded stage technique; 帮腔 offstage chorus; 锣鼓 percussion patterns",
+      "敬酒: 我先干为敬; the host toasts the guest of honour first",
+      "蜀犬吠日: Sichuan is so cloudy dogs bark at the sun; 玉林路 and tourists hunting for the song 《成都》"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_key_clue",
+      "chapterId": "ch06",
+      "description": "Ivan finds 老K's backstage pass and the torn handover note. Trust 林夏 (her theatre friend gets them in through the sound booth; affection up, 胖哥 sulks) or 胖哥 (his riders identify the thief's motorbike; trust up, 林夏 feels like an outsider). Changes who leads in ch07, how 林夏 reacts to the setback in ch09 and how Ivan gets backstage in ch11."
+    },
+    {
+      "id": "bp_chase_route",
+      "chapterId": "ch08",
+      "description": "Choose the chase route: straight through the 建设路 night market (fast, chaotic, near miss), along the 锦江 river path (open, safe, he almost escapes), or through the 玉林 alleys (only works well if 胖哥's riders are watching the exits). Each route changes the action narration and meters; all end with the decoy tin box."
+    },
+    {
+      "id": "bp_confess",
+      "chapterId": "ch14",
+      "description": "After the perfect take, confess to 林夏 now or wait. Confessing makes the rooftop scene a reply to his words; waiting means she calls him out (偏偏这种时候不说话) and he must say it at dawn in ch15."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "wo_xin_chang_dan",
+      "title": {
+        "zh": "卧薪尝胆",
+        "en": "Sleeping on Brushwood, Tasting Gall"
+      },
+      "source": "卧薪尝胆 (Spring and Autumn period, King Goujian of Yue; 《史记·越王勾践世家》, brushwood detail from later tradition)",
+      "parallel": "Told by 陈阿婆 with a cup of bitter 苦丁茶 the morning after the chase ends in a decoy tape, a police complaint and 张老板 still detained. Goujian lost everything, swallowed his pride, kept the bitterness close as a reminder and waited years for the right moment. Ivan and 林夏 must stop charging blindly, stay quiet, gather proof and strike at the opera finale.",
+      "lines": [
+        {
+          "zh": "两千多年前，有两个国家，一个叫吴，一个叫越。",
+          "en": "More than two thousand years ago there were two states, one called Wu and one called Yue."
+        },
+        {
+          "zh": "它们是邻居，也是死对头。",
+          "en": "They were neighbours, and bitter enemies."
+        },
+        {
+          "zh": "有一年，越王勾践带兵去打吴国，结果一败涂地。",
+          "pinyin": "Yǒu yì nián, Yuèwáng Gōujiàn dài bīng qù dǎ Wúguó, jiéguǒ yíbài-túdì.",
+          "en": "One year King Goujian of Yue led his army against Wu, and was utterly crushed (一败涂地)."
+        },
+        {
+          "zh": "吴王夫差让勾践去吴国当仆人。",
+          "pinyin": "Wúwáng Fūchāi ràng Gōujiàn qù Wúguó dāng púrén.",
+          "en": "King Fuchai of Wu made Goujian come to Wu and serve as a servant."
+        },
+        {
+          "zh": "一个国王，给别人喂马，打扫马棚。",
+          "en": "A king, feeding another man's horses and sweeping his stables."
+        },
+        {
+          "zh": "别人笑他，骂他，他一句话都不说。",
+          "en": "People laughed at him and cursed him, and he didn't say a word."
+        },
+        {
+          "zh": "他不是不生气，他是在等。",
+          "en": "It wasn't that he wasn't angry. He was waiting."
+        },
+        {
+          "zh": "受了委屈，还要背着重担往前走，这叫“忍辱负重”。",
+          "en": "Swallowing humiliation while still carrying the heavy load forward: that's called 忍辱负重."
+        },
+        {
+          "zh": "三年以后，夫差觉得他已经老实了，就放他回国。",
+          "en": "After three years Fuchai thought he had been tamed and let him go home."
+        },
+        {
+          "zh": "回到越国，勾践不睡软床，晚上睡在一堆柴草上。",
+          "en": "Back in Yue, Goujian gave up his soft bed and slept on a pile of brushwood at night."
+        },
+        {
+          "zh": "他在房间里挂了一个苦胆，每天吃饭以前，先尝一口。",
+          "en": "He hung a gall bladder in his room, and before every meal he tasted it."
+        },
+        {
+          "zh": "苦得要命。可是他偏偏要尝。",
+          "en": "Bitter as death. But he insisted on tasting it."
+        },
+        {
+          "zh": "尝完了，他就问自己：“你忘了输的那一天吗？”",
+          "en": "After tasting it he would ask himself: 'Have you forgotten the day you lost?'"
+        },
+        {
+          "zh": "他和大臣一起种地，自己的老婆织布。",
+          "en": "He farmed alongside his ministers, and his own wife wove cloth."
+        },
+        {
+          "zh": "他们不吵不闹，不让吴国看出来。",
+          "en": "They made no noise and kept Wu from noticing anything."
+        },
+        {
+          "zh": "一年，两年，十年……越国慢慢强大起来。",
+          "en": "One year, two years, ten years... Yue slowly grew strong."
+        },
+        {
+          "zh": "有一天，夫差带着大军出去开会，国里空了。",
+          "en": "One day Fuchai marched his army away to a meeting of the states, leaving his country empty."
+        },
+        {
+          "zh": "勾践说：“就是现在。”",
+          "en": "Goujian said: 'Now.'"
+        },
+        {
+          "zh": "越国的兵像潮水一样冲过去。这一次，吴国输了。",
+          "en": "Yue's soldiers poured in like the tide. This time it was Wu that lost."
+        },
+        {
+          "zh": "后来人们就说“卧薪尝胆”：睡在柴草上，尝苦胆。",
+          "en": "Later people said 卧薪尝胆: sleep on brushwood, taste gall."
+        },
+        {
+          "zh": "意思是，吃了大亏，不要哭，不要乱冲。记住这个苦，忍着，准备好，再出手。",
+          "en": "It means: when you've taken a big loss, don't cry and don't charge blindly. Remember the bitterness, endure, get ready, then strike."
+        },
+        {
+          "zh": "小伙子，你今天输了一回。苦不苦？",
+          "en": "Young man, you lost one round today. Is it bitter?"
+        },
+        {
+          "zh": "苦就对了。把这杯茶喝完，然后想想，你的“那一天”是哪一天。",
+          "en": "Bitter is right. Finish this tea, then think about which day is your 'now'."
+        }
+      ],
+      "chengyu": [
+        "卧薪尝胆",
+        "忍辱负重",
+        "一败涂地"
+      ]
+    },
+    {
+      "id": "wan_bi_gui_zhao",
+      "title": {
+        "zh": "完璧归赵",
+        "en": "Returning the Jade Whole to Zhao"
+      },
+      "source": "完璧归赵 (Warring States period, 蔺相如 Lin Xiangru; 《史记·廉颇蔺相如列传》)",
+      "parallel": "Told by 张老板 over hotpot after the master tape comes home. A powerful king tried to take a priceless treasure with empty promises; a clever envoy used wits instead of force and brought it home whole. 老K tried to buy, then steal, a treasure; Ivan used evidence instead of fists. But the tape didn't come back quite whole, which sets up the lost verse.",
+      "lines": [
+        {
+          "zh": "战国的时候，赵国有一块宝玉，叫和氏璧。",
+          "pinyin": "Zhànguó de shíhou, Zhàoguó yǒu yí kuài bǎoyù, jiào Héshì bì.",
+          "en": "In the Warring States period, the state of Zhao had a precious jade disc called the He Shi Bi."
+        },
+        {
+          "zh": "秦王听说了，说：“我用十五座城换你的玉。”",
+          "en": "The King of Qin heard of it and said: 'I'll trade you fifteen cities for your jade.'"
+        },
+        {
+          "zh": "赵王很头疼。给吧，怕秦王骗人；不给吧，怕秦王打过来。",
+          "en": "The King of Zhao had a headache. If he gave it, Qin might cheat him; if he didn't, Qin might attack."
+        },
+        {
+          "zh": "这时候，一个叫蔺相如的人站出来：“我带玉去。城给了，玉留下；城不给，我一定把玉完完整整地带回来。”",
+          "pinyin": "Zhè shíhou, yí ge jiào Lìn Xiàngrú de rén zhàn chūlái.",
+          "en": "Then a man named Lin Xiangru stepped forward: 'I'll take the jade. If they give the cities, the jade stays; if not, I'll bring it back whole.'"
+        },
+        {
+          "zh": "到了秦国，秦王拿着玉，看了又看，给大臣们传着看，就是不提城的事。",
+          "en": "In Qin, the king held the jade, admired it, passed it round his ministers, and never mentioned the cities."
+        },
+        {
+          "zh": "蔺相如明白了：秦王根本不想给城。",
+          "en": "Lin Xiangru understood: the king never meant to give the cities."
+        },
+        {
+          "zh": "他走上前说：“大王，这块玉上有一个小毛病，我指给您看。”",
+          "en": "He stepped forward: 'Your Majesty, this jade has a tiny flaw. Let me show you.'"
+        },
+        {
+          "zh": "玉一回到手里，他马上退到柱子旁边。",
+          "en": "The moment the jade was back in his hands, he backed up against a pillar."
+        },
+        {
+          "zh": "“您要是硬抢，我的头和这块玉，一起撞在柱子上！”",
+          "en": "'If you try to take it by force, my head and this jade hit the pillar together!'"
+        },
+        {
+          "zh": "秦王怕玉碎了，只好说：“好好好，城给你，别激动。”",
+          "en": "The king, afraid the jade would shatter, could only say: 'Fine, fine, you'll get the cities, calm down.'"
+        },
+        {
+          "zh": "可是蔺相如一点儿都不信。当天晚上，他让手下穿上破衣服，抄小路，把玉悄悄送回了赵国。",
+          "en": "But Lin Xiangru didn't believe a word. That night he had a servant dress in rags, take back roads and quietly carry the jade home to Zhao."
+        },
+        {
+          "zh": "后来，人们说“完璧归赵”，意思是把东西完完整整地还给原来的主人。",
+          "en": "Afterwards people said 完璧归赵: return something whole to its rightful owner."
+        },
+        {
+          "zh": "他没有用刀，没有用兵，用的是脑子。",
+          "en": "He used no sword and no army. He used his head."
+        },
+        {
+          "zh": "唉……就是我们这盘带子，不太“完”。",
+          "en": "Sigh... it's just that our tape isn't quite 'whole'."
+        }
+      ],
+      "chengyu": [
+        "完璧归赵",
+        "价值连城",
+        "物归原主"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "成都夜话 phrase pack: teasing back and flirting in male register, spice levels and hotpot orders, recording-studio Mandarin, and the ten Sichuanese words (巴适, 要得, 安逸, 莫得, 晓得, 啥子, 搞快点, 瓜娃子, 雄起, 对头) with glosses",
+    "postcard": "林夏 on a 玉林 rooftop at dawn, headphones round her neck, the city in mist and a thin line of sun behind her",
+    "companionUnlock": "胖哥 unlocks in Free Talk as the male-banter Companion: roasting, bragging about spice, and Sichuanese words with glosses"
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "slug": "time-post-office",
+    "lang": "zh",
+    "title": {
+      "zh": "时光邮局",
+      "en": "The Time Post Office"
+    },
+    "tagline": "Letters from a Tang poet, a Song tea merchant, a 1930s jazz singer and a 1980s dreamer land in an old Shanghai post office, and only Ivan can answer them. One rule: never tell them the future.",
+    "level": "B1+",
+    "levelMax": "B2",
+    "themes": [
+      "history",
+      "culture",
+      "fable",
+      "writing",
+      "friendship across time"
+    ],
+    "status": "skeleton",
+    "contentRules": "History is told at human scale through ordinary lives; no political commentary. Historical details (Tang exams, Song whipped tea, 1930s Shanghai dance halls, 1980s Shenzhen) are accurate in flavour; classical Chinese is light and always glossed."
+  },
+  "setting": {
+    "place": "A shuttered 1920s branch post office on a Hongkou lane, Shanghai, and through its letters: Chang'an, Lin'an (Hangzhou), the Shanghai Bund, Shenzhen",
+    "time": "Present day, a rainy autumn; the letters come from about 800, 1180, 1934 and 1984",
+    "description": "Ivan ducks into an old post office to escape the rain. Behind the brass slot marked '无法投递' (undeliverable) are letters from other centuries, addressed to 'whoever reads this'. The keeper, Zhong Bo, lets him reply by writing on old letter paper or speaking into the antique telephone, under two rules: one reply per letter, and never tell anyone their future. The building will be sold in a few weeks."
+  },
+  "cast": [
+    {
+      "id": "zhong_bo",
+      "name": "钟伯",
+      "nameEn": "Uncle Zhong (Zhong Weimin)",
+      "age": 79,
+      "role": "Keeper of the old post office",
+      "bio": "Worked at this Hongkou branch post office for fifty years, and still opens it every rainy afternoon though it officially closed long ago. In 1984 he nearly went south to Shenzhen with a friend; he stayed to care for his mother and the post office, and never learned what became of that friend.",
+      "personality": "Gentle, mysterious, exacting about rules and handwriting; dry humour; carries an old regret.",
+      "speechStyle": "Slow, measured, slightly literary: '莫急', '且慢', '字如其人'. Quotes a line of poetry, then explains it in plain words. Taps the counter twice before saying something important. Old Shanghai touches: '阿拉', '慢慢叫'.",
+      "register": "literary",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunyeNeural",
+        "style": "storyteller, unhurried",
+        "rate": 0.85
+      },
+      "accentFeatures": [
+        "old Shanghai touches: '阿拉' (we/I), '慢慢叫' (take it slow)"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 40
+      },
+      "companionSkill": "culture_chengyu",
+      "relationshipArc": "From cryptic gatekeeper who tests Ivan's handwriting and manners, to a mentor who trusts him with the counter, to an old man who finally asks Ivan to help him write the letter he never sent.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 79, small and upright, white hair combed back, round wire glasses, faded green postal uniform jacket with brass buttons over a grey cardigan, fountain pen clipped to the pocket, standing behind a wooden counter with brass mail slots"
+    },
+    {
+      "id": "xiaoyu",
+      "name": "林晓雨",
+      "nameEn": "Lin Xiaoyu",
+      "age": 24,
+      "role": "Zhong Bo's granddaughter, design student digitising the letters",
+      "bio": "A design graduate student who comes in to scan and catalogue the post office's archive before the building is sold. Doesn't believe in the letters at first and keeps looking for the prank.",
+      "personality": "Sceptical, witty, modern, protective of her grandfather.",
+      "speechStyle": "Quick and casual with internet slang: '离谱', '绝了', '我真的会谢', '破防了'. Teases Ivan ('你这字，像小学生'), explains letter formats like a design brief with bullet points.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaochenNeural",
+        "style": "casual, teasing",
+        "rate": 1.08
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "trust",
+        "start": 45
+      },
+      "companionSkill": "slang_wit",
+      "relationshipArc": "Goes from 'this is a prank and you're in on it' to Ivan's co-conspirator, then the one who discovers her grandfather's hidden letters.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese woman, 24, short bob with a clip, oversized cream knit sweater, tote bag with a flatbed scanner inside, cotton archivist gloves, small tattoo of a postage stamp on her wrist"
+    },
+    {
+      "id": "wei_qing",
+      "name": "韦青",
+      "nameEn": "Wei Qing",
+      "age": 26,
+      "role": "A young poet in Tang-dynasty Chang'an",
+      "bio": "A scholar from a poor family in Sichuan who has failed the imperial examination twice. Lodges in a cheap room near the West Market, writes poems on the backs of tea receipts, and is about to give up and go home.",
+      "personality": "Earnest, romantic, self-doubting, quick to laugh at himself.",
+      "speechStyle": "Light classical flavour kept simple: '见字如面', '吾', '君', '何也', '甚好'. Writes in short balanced phrases, often slips in a line of his own verse. When upset he drops the classical style and writes plainly.",
+      "register": "literary",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "earnest, poetic",
+        "rate": 0.95
+      },
+      "accentFeatures": [
+        "light classical vocabulary (吾, 君, 甚, 何)"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 50
+      },
+      "relationshipArc": "From a stranger writing to 'whoever finds this' to a friend who signs his letters '君之友', and whose last poem is dedicated to Ivan.",
+      "isRomanceable": false,
+      "portraitPrompt": "Young Tang-dynasty scholar, 26, slim, hair tied in a topknot under a black futou cap, faded blue round-collared robe, ink stains on his fingers, writing by an oil lamp in a small room with a window onto Chang'an rooftops"
+    },
+    {
+      "id": "shen_sanniang",
+      "name": "沈三娘",
+      "nameEn": "Shen Sanniang",
+      "age": 38,
+      "role": "Song-dynasty tea merchant in Hangzhou (Lin'an)",
+      "bio": "Took over her late husband's tea house beside West Lake and made it the best in Lin'an. A rival merchant, Wang, is spreading rumours and mixing cheap leaves into 'her' tea to ruin her name before the spring tea competition (斗茶).",
+      "personality": "Shrewd, proud, funny, generous to her staff, ruthless to cheats.",
+      "speechStyle": "Brisk merchant's letters: gets straight to the point, counts in prices and weights, ends with '顺颂商祺'. Uses tea terms (点茶, 茶汤, 咬盏) and sayings like '货真价实' and '和气生财'.",
+      "register": "polite",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "brisk, confident",
+        "rate": 1.0
+      },
+      "accentFeatures": [
+        "Song-era trade vocabulary"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 40
+      },
+      "companionSkill": "business",
+      "relationshipArc": "From testing Ivan with merchant riddles to treating him as her one honest adviser; his advice decides how she beats her rival.",
+      "isRomanceable": false,
+      "portraitPrompt": "Song-dynasty woman, 38, hair in a high bun with a jade pin, pale green beizi jacket over a long skirt, holding a black-glazed jian tea bowl with white froth, a tea house balcony over West Lake behind her"
+    },
+    {
+      "id": "bai_mei",
+      "name": "白玫",
+      "nameEn": "Bai Mei",
+      "age": 26,
+      "role": "Jazz singer at a 1930s Shanghai dance hall",
+      "bio": "Sings other people's songs every night at the Paramount (百乐门) dance hall in 1934. Secretly writes her own melodies and wants to record one under her own name, but the hall's owner says a singer should 'just sing'.",
+      "personality": "Glamorous, sharp-tongued, lonely, fiercely ambitious.",
+      "speechStyle": "Flirty, quick and theatrical, mixing old Shanghai words ('侬', '嗲', '老灵额') with English loanwords of the era ('派对', '摩登', '爵士'). Writes in a hurry, with dashes and exclamation marks, and signs off '你的白玫'.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoyiNeural",
+        "style": "playful, theatrical",
+        "rate": 1.05
+      },
+      "accentFeatures": [
+        "old Shanghai words: 侬, 嗲, 老灵额",
+        "1930s loanwords: 摩登, 派对, 爵士"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 40
+      },
+      "relationshipArc": "She first writes to the post office to mock it; Ivan the musician helps her finish a song, and the question of whether to warn her about 1937 becomes the story's hardest choice.",
+      "isRomanceable": false,
+      "portraitPrompt": "1930s Shanghai jazz singer, 26, finger-waved black bob, red lipstick, high-collared silver qipao with beaded trim, long gloves, standing beside an old ribbon microphone with a big band blurred behind her"
+    },
+    {
+      "id": "chen_jianhua",
+      "name": "陈建华",
+      "nameEn": "Chen Jianhua",
+      "age": 31,
+      "role": "A 1984 factory worker who goes south to Shenzhen",
+      "bio": "A skilled radio repairman at a state factory in Hunan, with an 'iron rice bowl' job his parents are proud of. In 1984 he's thinking of quitting to open an electronics repair stall in Shenzhen with a friend from Shanghai, 'Old Zhong'.",
+      "personality": "Energetic, practical, optimistic, a bit reckless; loyal to friends.",
+      "speechStyle": "Fast, plain and full of 1980s slogans and phrases: '下海', '万元户', '时间就是金钱', '干就完了'. Light Hunan flavour ('冇得', '咯'). Numbers everywhere: prices, wages, train hours.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "energetic",
+        "rate": 1.12
+      },
+      "accentFeatures": [
+        "Hunan flavour: 'n/l' merger, sentence-final 咯",
+        "1980s slogans"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 45
+      },
+      "relationshipArc": "Asks Ivan whether to give up his secure job; Ivan's answer shapes the risk he takes, and his final letter answers the question Zhong Bo has carried for forty years.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese man in 1984, 31, wiry, short hair, white short-sleeved shirt with a pen in the pocket, grey work trousers, a canvas bag of radio parts and a soldering iron, standing by a half-built street with cranes behind him"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "shide",
+      "yaobushi",
+      "zhisuoyishiyinwei",
+      "youyu",
+      "suizhe",
+      "jiranjiu",
+      "yuqiburu",
+      "ningkeyebu",
+      "wulundou",
+      "bijing"
+    ],
+    "vocabDomains": [
+      "letter writing (称呼, 见字如面, 此致敬礼, 盼复, 落款)",
+      "narrating the past (当年, 后来, 那时候, 曾经)",
+      "history and dynasties (唐朝, 宋朝, 科举, 长安)",
+      "trade and tea (茶叶, 斗茶, 掌柜, 名声)",
+      "music (歌词, 旋律, 唱片)",
+      "work and risk (铁饭碗, 下海, 辞职, 风险)"
+    ],
+    "registerGoals": [
+      "Written register: formal openings and closings, 您/贵/敬 forms",
+      "Light classical flavour (吾, 君, 何, 甚) recognised and used sparingly",
+      "Narrating past events in sequence",
+      "Giving advice tactfully in writing"
+    ],
+    "cultureNotes": [
+      "Chinese letter format: 称呼 on its own line, 问候, 正文, 祝颂语 (此致 / 敬礼), 署名, 日期",
+      "The imperial examination (科举) and the life of a failed candidate in Tang Chang'an",
+      "Song-dynasty whipped tea (点茶) and tea competitions (斗茶)",
+      "1930s Shanghai dance halls and popular music (时代曲)",
+      "1980s reform era: 'iron rice bowl' jobs and 'jumping into the sea' (下海) in Shenzhen",
+      "Chengyu and the stories behind them (破釜沉舟, 鸿雁传书)"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_tea",
+      "chapterId": "post-ch04",
+      "description": "Shen Sanniang's rival is cheating. Advise her to beat him honestly at the tea competition (her reputation grows slowly, trust up) or to expose him publicly with a trap (fast win, but she makes an enemy who returns in ch10)."
+    },
+    {
+      "id": "bp_south",
+      "chapterId": "post-ch07",
+      "description": "Chen Jianhua asks if he should quit his secure factory job for Shenzhen. Encourage him (he goes at once, bigger risk) or urge caution (he waits a year and goes with a plan). Converges: he goes either way, but his ch12 fate and how he remembers 'the letter-writer' differ."
+    },
+    {
+      "id": "bp_warn",
+      "chapterId": "post-ch08",
+      "description": "Ivan knows war will reach Shanghai in 1937. Break Zhong Bo's rule and hint to Bai Mei that she should leave before then (her next letter comes back stamped 查无此人 and the post office lights flicker), or keep the rule and give her courage instead (Zhong Bo respect up)."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_goose_letter",
+      "title": {
+        "zh": "鸿雁传书",
+        "en": "The Wild Goose Carries a Letter"
+      },
+      "source": "《汉书·苏武传》 (Han dynasty): Su Wu, held for nineteen years far in the north, and the letter tied to a wild goose",
+      "parallel": "On the post office's last night Ivan wonders whether letters across impossible distances can really arrive. Su Wu's story says a message sent with enough faith finds its way, and the goose became the Chinese symbol of letters.",
+      "lines": [
+        {
+          "zh": "汉朝的时候，有一个叫苏武的人，被留在了很远很远的北方。",
+          "en": "In the Han dynasty, a man named Su Wu was held far, far away in the north."
+        },
+        {
+          "zh": "他在那里放羊，一放就是十九年。",
+          "en": "He herded sheep there, and the herding went on for nineteen years."
+        },
+        {
+          "zh": "后来，有人说：皇帝打猎的时候，射下一只大雁，雁的脚上绑着一封信。",
+          "en": "Later someone said: when the emperor went hunting he shot down a wild goose with a letter tied to its foot."
+        },
+        {
+          "zh": "信上写着：苏武还活着。",
+          "en": "The letter said: Su Wu is still alive."
+        },
+        {
+          "zh": "从那以后，人们就用“鸿雁”来说书信。",
+          "en": "Ever since, people have used 'wild goose' to mean a letter."
+        }
+      ],
+      "chengyu": [
+        "鸿雁传书",
+        "苏武牧羊"
+      ]
+    },
+    {
+      "id": "tale_burn_boats",
+      "title": {
+        "zh": "破釜沉舟",
+        "en": "Break the Pots, Sink the Boats"
+      },
+      "source": "《史记·项羽本纪》 (Qin-Han transition): Xiang Yu crosses the river and destroys the boats so his army cannot retreat",
+      "parallel": "Wei Qing must decide whether to sit the exam a third time with no fallback, as Xiang Yu left his army no way home; later it echoes Chen Jianhua quitting his iron rice bowl.",
+      "lines": [],
+      "chengyu": [
+        "破釜沉舟",
+        "背水一战"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Letter Writer's Pack (openings, closings, polite formulas, narrating the past)",
+    "postcard": "The old post office counter by lamplight, four letters fanned out from four centuries",
+    "companionUnlock": "zhong_bo"
+  }
+}

@@ -1,44 +1,76 @@
+/*
+ * Primer design tokens (Tailwind v4 CSS-first config).
+ * Light theme by default. Every text/background pair below meets WCAG AA:
+ * ink on paper 16:1, accent on white 5.6:1, and status colours use dark text on a
+ * pale tint (never grey text on a coloured background).
+ */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #2f2222;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-paper: #ffffff;
+  --color-canvas: #f6f7fb;
+  --color-ink: #111827;
+  --color-ink-soft: #374151; /* secondary text, 10.3:1 on white */
+  --color-line: #e5e7eb;
+  --color-accent: #2150fe; /* brand blue */
+  --color-accent-ink: #1a3fd0;
+  --color-accent-tint: #e8edff;
+  --color-good: #0f7b3f;
+  --color-good-tint: #e6f6ec;
+  --color-warn: #8a4b00;
+  --color-warn-tint: #fff4e0;
+  --color-bad: #b42318;
+  --color-bad-tint: #fdecea;
+  --color-gold: #8a5a00;
+  --color-gold-tint: #fef6d8;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-zh: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+
+  --animate-pop: pop 380ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  --animate-shake: shake 320ms ease-in-out;
+  --animate-rise: rise 900ms ease-out forwards;
+  --animate-confetti: confetti 1100ms ease-out forwards;
+  --animate-glow: glow 1600ms ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@keyframes rise { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-48px); opacity: 0; } }
+@keyframes glow { 0%, 100% { box-shadow: 0 0 0 0 rgb(33 80 254 / 0.35); } 50% { box-shadow: 0 0 0 10px rgb(33 80 254 / 0); } }
+@keyframes confetti {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  100% { transform: translate(var(--dx, 0), var(--dy, 120px)) rotate(var(--rot, 360deg)); opacity: 0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html, body { height: 100%; }
-
+html { -webkit-text-size-adjust: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px; /* spec: body text at least 16 px */
+  line-height: 1.55;
+  overscroll-behavior-y: contain;
+}
+/* No dark palette yet: every component is built on the light tokens, so a dark body
+   colour alone put light text on white cards (116 AA failures in the UX audit). The
+   theme toggle is hidden in Settings until a full dark token set exists. */
+
+/* Chinese text gets the CJK stack. */
+.zh { font-family: var(--font-zh); letter-spacing: 0.01em; }
+
+/* Ruby pinyin for "always" pinyin mode. */
+ruby rt { font-size: 0.6em; color: var(--color-ink-soft); font-family: var(--font-sans); }
+
+/* Respect reduced motion: keep the feedback, drop the theatrics. */
+@media (prefers-reduced-motion: reduce) {
+  /* One iteration too: an infinite 1 ms animation (skeleton pulse, glow) strobes. */
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
 
-button:focus-visible {
-  outline: 2px solid #E8B4B8;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(232, 180, 184, 0.2);
-}
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; border-radius: 6px; }
 
-/* Subtle paper texture overlay */
-.main-texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cdefs%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0.04'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3C/defs%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
-  opacity: 0.3;
-}
+/* Safe-area padding for the bottom nav on Android gesture bars. */
+.pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0.5rem); }

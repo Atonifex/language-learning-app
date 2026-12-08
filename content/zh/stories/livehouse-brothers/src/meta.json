@@ -1,0 +1,302 @@
+{
+  "meta": {
+    "slug": "livehouse-brothers",
+    "lang": "zh",
+    "title": {
+      "zh": "Livehouse兄弟",
+      "en": "Band of Brothers"
+    },
+    "tagline": "Three weeks to the battle of the bands. A drummer with a barbecue stall, a bassist who never talks, a frontman who never apologises, and Ivan, the new guy who has to learn to roast back.",
+    "level": "B1+",
+    "levelMax": "B2",
+    "themes": [
+      "friendship",
+      "music",
+      "male register",
+      "city life",
+      "conflict and reconciliation"
+    ],
+    "status": "skeleton",
+    "contentRules": "Casual and slangy male banter, teasing and mild swearing-adjacent language (靠, 我去) are fine; no slurs. Drinking appears socially; nobody is pressured to drink."
+  },
+  "setting": {
+    "place": "Shanghai: a basement rehearsal room in Yangpu, Da Liu's barbecue stall, Xiao Ma's bedroom studio, the livehouse 铁皮罐子 in a converted factory, a football pitch under the elevated highway",
+    "time": "Present day, late spring; the three weeks before a battle of the bands",
+    "description": "Ivan answers an ad for a keyboard player and walks into a band that's been arguing for five years. They have a great song, '外滩没有海', no stable name, and a slot at Fang Jie's battle of the bands. Over barbecue, football and rehearsals he learns how Chinese men talk when nobody's being polite."
+  },
+  "cast": [
+    {
+      "id": "lao_luo",
+      "name": "老骆",
+      "nameEn": "Lao Luo (Luo Yifan)",
+      "age": 33,
+      "role": "Frontman, guitarist and lyricist",
+      "bio": "Came to Shanghai from Xi'an ten years ago with a guitar and no plan. Works days as a copywriter at an ad agency and hates it. His father still sends him civil-service exam brochures. Wrote the band's best song, '外滩没有海', and is very protective of it.",
+      "personality": "Dramatic, proud, poetic, generous with praise and terrible at apologising.",
+      "speechStyle": "Big, theatrical delivery with Shaanxi flavour: '美得很' (awesome), '嫽咋咧' (great), '咥' (to eat heartily). Speaks in grand declarations ('音乐就是命！'), then undercuts himself with a laugh. Calls everyone '兄弟'.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "gravelly, dramatic",
+        "rate": 1.0
+      },
+      "accentFeatures": [
+        "Shaanxi flavour: 美得很, 嫽咋咧, 咥",
+        "occasional Xi'an-style falling tone on sentence ends"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 40
+      },
+      "relationshipArc": "Tests Ivan as a rival for the band's soul; their song-credit fight forces him to admit others helped write 'his' song, and he ends by giving Ivan a co-writing credit.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 33, lanky, shoulder-length messy black hair, stubble, silver ring on his thumb, worn black leather jacket over a faded band T-shirt, beat-up sunburst electric guitar slung on his back"
+    },
+    {
+      "id": "da_liu",
+      "name": "大刘",
+      "nameEn": "Da Liu (Liu Qiang)",
+      "age": 35,
+      "role": "Drummer; runs a barbecue stall",
+      "bio": "A big northeasterner from Harbin who runs a late-night barbecue stall in Yangpu. Played drums in a wedding band for years. The band's glue and its loudest heart; secretly the most scared the band will end.",
+      "personality": "Loud, loyal, funny, roasts everyone, first to make peace.",
+      "speechStyle": "Booming northeastern speech: '整' (do it), '嘎哈呢' (what are you doing), '老铁' (bro), '必须的', '杠杠的' (awesome), '别磨叽'. Roasts constantly and laughs at his own jokes before the punchline.",
+      "register": "slang",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "booming, cheerful",
+        "rate": 1.08
+      },
+      "accentFeatures": [
+        "northeastern Mandarin: 整, 嘎哈, 杠杠的",
+        "strong tone contours, fourth tones hit hard"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 55
+      },
+      "companionSkill": "male_banter",
+      "relationshipArc": "Adopts Ivan from day one ('老外兄弟'), teaches him to roast back, and leans on him when his wrist injury threatens the gig.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 35, big and broad-shouldered, shaved head, short beard, black apron over a white tank top, tattooed forearms, drumsticks stuck in his back pocket, standing over a smoking charcoal grill with lamb skewers"
+    },
+    {
+      "id": "xiao_ma",
+      "name": "小马",
+      "nameEn": "Xiao Ma (Ma Hao)",
+      "age": 26,
+      "role": "Bassist and the band's sound engineer",
+      "bio": "A Shanghai local who works as a backend programmer in Zhangjiang. Records and mixes the band in his tiny bedroom studio. Wrote the bassline hook that made '外滩没有海' great, and never said so.",
+      "personality": "Quiet, dry, precise, deeply stubborn when he feels disrespected.",
+      "speechStyle": "Low-key, deadpan, short sentences. Shanghainese words ('阿拉', '侬', '老灵额' = very good) and online slang ('绝了', '我裂开了', '离谱', '破防了'). Answers jokes with one devastating word.",
+      "register": "online",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "deadpan",
+        "rate": 0.98
+      },
+      "accentFeatures": [
+        "Shanghainese words: 阿拉, 侬, 老灵额",
+        "flat Shanghai-style tones"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 40
+      },
+      "companionSkill": "slang_wit",
+      "relationshipArc": "Hard to read at first; Ivan earns his trust by noticing his music. The credit fight is Xiao Ma finally speaking up, and Ivan has to decide whose side he is on.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 26, slim, round glasses, neat undercut, black hoodie with a small embroidered logo, over-ear headphones around his neck, a five-string bass in a padded gig bag, laptop with stickers"
+    },
+    {
+      "id": "fang_jie",
+      "name": "芳姐",
+      "nameEn": "Sister Fang (Fang Hui)",
+      "age": 46,
+      "role": "Owner of the livehouse 铁皮罐子 and organiser of the battle of the bands",
+      "bio": "Ran sound for touring bands in the 2000s, then opened a 300-capacity livehouse in a former factory. Has seen a thousand bands break up. Tough on contracts, soft on musicians.",
+      "personality": "Blunt, businesslike, sardonic, quietly kind.",
+      "speechStyle": "Clipped and fast, no wasted words: '行不行？给句痛快话。', '丑话说在前头', '规矩就是规矩'. Calls every band '小朋友们'. Laughs once per conversation, short and dry.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "dry, brisk",
+        "rate": 1.05
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "respect",
+        "start": 35
+      },
+      "companionSkill": "business",
+      "relationshipArc": "Sees the band as one more hopeful act; their honesty after the gig earns them a monthly residency at her venue.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese woman, 46, short grey-streaked hair, black-framed glasses pushed up on her head, black denim jacket covered in band pins, walkie-talkie on her belt, leaning on a mixing desk in a dim livehouse"
+    },
+    {
+      "id": "a_zhe",
+      "name": "阿哲",
+      "nameEn": "A Zhe (Zhou Zhe)",
+      "age": 30,
+      "role": "The band's former guitarist, now frontman of rival band 霓虹野兽",
+      "bio": "Left the band two years ago for a better-funded project. His band 'Neon Beasts' is the favourite to win. Still feels guilty about leaving, and still wants Lao Luo's approval.",
+      "personality": "Charming, polished, competitive, not a villain.",
+      "speechStyle": "Smooth and trendy, peppering Chinese with English: 'vibe', 'flow', '这首歌很有 feel'. Laid-back Hangzhou cadence, ends sentences with '的呀'. Compliments that sting.",
+      "register": "casual",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunyangNeural",
+        "style": "smooth",
+        "rate": 1.0
+      },
+      "accentFeatures": [
+        "Hangzhou/Jiangnan softness: sentence-final 的呀",
+        "English loanwords mid-sentence"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 30
+      },
+      "relationshipArc": "The rival who tries to poach Ivan before the gig; afterwards he shows up at the barbecue and makes peace with Lao Luo.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 30, styled wavy hair, small gold hoop earring, oversized vintage shirt with a neon pattern, white sneakers, sleek black guitar case, easy confident smile"
+    },
+    {
+      "id": "partner",
+      "name": "{partnerName}",
+      "nameEn": "{partnerName}",
+      "age": 28,
+      "role": "Ivan's partner",
+      "bio": "Lives with Ivan in Shanghai and has heard every one of his rehearsal complaints. Comes to the gig with a sign she won't let him see in advance.",
+      "personality": "Warm, teasing, honest.",
+      "speechStyle": "Natural, relaxed Shanghai-young-professional Mandarin, teases Ivan's new bro slang ('你现在说话怎么跟大刘一样？').",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoxiaoNeural",
+        "style": "warm, teasing",
+        "rate": 1.0
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "affection",
+        "start": 70
+      },
+      "companionSkill": "family",
+      "relationshipArc": "A light outside perspective: she notices when the band starts to matter to Ivan more than he admits.",
+      "isRomanceable": false,
+      "portraitPrompt": "Chinese woman, 28, shoulder-length hair, denim jacket over a simple dress, holding a hand-made cardboard sign at a concert, smiling"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "shuobaile",
+      "jiangzhen",
+      "haibieshuo",
+      "fanzheng",
+      "jianzhi",
+      "renbuzhu",
+      "huashuohuilai",
+      "daodi",
+      "bijing",
+      "feibuke"
+    ],
+    "vocabDomains": [
+      "music (节奏, 拍子, 编曲, 混音, 音轨, 副歌, 和弦, 贝斯, 鼓)",
+      "teasing and roasting (损, 怼, 吹牛, 装, 菜)",
+      "arguing and making up (吵架, 道歉, 讲道理, 和好, 署名)",
+      "football (射门, 越位, 犯规, 守门员)",
+      "barbecue and night food (撸串, 腰子, 羊肉串, 啤酒)"
+    ],
+    "registerGoals": [
+      "Natural casual male register: 行, 搞定, 靠谱, 我跟你说, 兄弟",
+      "Teasing and taking a roast without losing face",
+      "Arguing among friends and de-escalating",
+      "Talking about music precisely (tempo, arrangement, mix)"
+    ],
+    "cultureNotes": [
+      "Barbecue culture (撸串) and late-night stalls as male social space",
+      "Roasting (互损) as affection among friends",
+      "Shanghai's livehouse and indie scene",
+      "Credit and face: why 署名 matters",
+      "Regional speech among friends: northeastern, Shaanxi, Shanghainese"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_credit",
+      "chapterId": "band-ch08",
+      "description": "The demo credits only Lao Luo. Back Xiao Ma (Xiao Ma trust up, Lao Luo respect down), back Lao Luo (the reverse), or propose a full-band credit (both suspicious at first; sets up the ch10 reconciliation fastest)."
+    },
+    {
+      "id": "bp_azhe",
+      "chapterId": "band-ch09",
+      "description": "With the band falling apart, A Zhe offers Ivan a spot in Neon Beasts. Turn him down flat, take a jam session 'just to see' (Da Liu hurt, but Ivan learns A Zhe's band's secret), or use the call to find out why A Zhe really left."
+    },
+    {
+      "id": "bp_mic",
+      "chapterId": "band-ch11",
+      "description": "The power cuts mid-set. Ivan grabs the unplugged mic: roast his bandmates to keep the crowd laughing, or start an a cappella singalong of the chorus. Converges when power returns; changes Fang Jie's verdict and the viral clip."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_thorns",
+      "title": {
+        "zh": "负荆请罪",
+        "en": "Carrying Thorns to Ask Forgiveness"
+      },
+      "source": "《史记·廉颇蔺相如列传》 (Warring States period): General Lian Po and minister Lin Xiangru of Zhao",
+      "parallel": "Lao Luo has to apologise to Xiao Ma for taking all the credit. Like the proud general Lian Po, he shows up at the barbecue carrying a bundle — of skewers, not thorns — and the band laughs its way back together.",
+      "lines": [
+        {
+          "zh": "战国的时候，赵国有一个大将军，叫廉颇，还有一个大臣，叫蔺相如。",
+          "en": "In the Warring States period, the state of Zhao had a great general, Lian Po, and a minister, Lin Xiangru."
+        },
+        {
+          "zh": "廉颇觉得蔺相如只会说话，凭什么官比他大？他很不服气。",
+          "en": "Lian Po thought Lin Xiangru was all talk: why should he outrank him? He was furious."
+        },
+        {
+          "zh": "可是蔺相如总是让着他。他说：“我们两个吵起来，国家就危险了。”",
+          "en": "But Lin Xiangru always gave way. He said: 'If the two of us fight, the country is in danger.'"
+        },
+        {
+          "zh": "廉颇听了，非常惭愧。他背着荆条，到蔺相如家门口请罪。",
+          "en": "When Lian Po heard this he was deeply ashamed. He carried thorny branches on his back to Lin Xiangru's door to ask forgiveness."
+        },
+        {
+          "zh": "从那以后，两个人成了最好的朋友。",
+          "en": "From then on, the two became the best of friends."
+        }
+      ],
+      "chengyu": [
+        "负荆请罪",
+        "将相和"
+      ]
+    },
+    {
+      "id": "tale_zhiyin",
+      "title": {
+        "zh": "高山流水",
+        "en": "High Mountains, Flowing Water"
+      },
+      "source": "《列子·汤问》 / 《吕氏春秋》 (Spring and Autumn period): the zither player Bo Ya and his friend Zhong Ziqi",
+      "parallel": "Lao Luo and Ivan, writing lyrics by the river, talk about what it means to have someone who truly hears your music; Bo Ya broke his zither when the one friend who understood him died.",
+      "lines": [],
+      "chengyu": [
+        "高山流水",
+        "知音难觅"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Bro Talk Pack (roasting, taking a roast, arguing and making up, music words)",
+    "postcard": "The band on the livehouse stage under red lights, Da Liu mid-crash, Ivan at the keys laughing",
+    "companionUnlock": "da_liu"
+  }
+}

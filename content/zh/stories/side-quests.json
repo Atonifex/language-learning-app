@@ -1,0 +1,415 @@
+[
+  {
+    "id": "sq-sim-card",
+    "title": {
+      "zh": "办电话卡",
+      "en": "Getting a SIM Card"
+    },
+    "minutes": 3,
+    "setup_en": "You've just landed in Shanghai and need a local SIM card with data. The China Mobile shop clerk needs your passport and wants to sell you the most expensive plan.",
+    "goal": {
+      "zh": "办一张有流量的电话卡，选一个合适的套餐。",
+      "en": "Get a SIM card with data and choose a plan that fits."
+    },
+    "character": {
+      "name": "小周",
+      "role": "China Mobile shop clerk",
+      "speechStyle": "Fast, scripted sales patter ('我们现在有活动哦'), reads plan details at speed, slows down if asked.",
+      "voiceGender": "female"
+    },
+    "openingLine": {
+      "zh": "您好，办卡是吧？护照带了吗？我们现在有个活动，一百九十九一个月，流量不限。",
+      "en": "Hi, getting a SIM? Brought your passport? We've got a promotion: 199 a month, unlimited data."
+    },
+    "successCriteria": [
+      "Says he needs a SIM card and shows his passport",
+      "Asks about at least two plans and their price and data",
+      "Declines the expensive plan politely and picks a cheaper one",
+      "Confirms the monthly price and phone number before paying"
+    ],
+    "targetPatterns": [
+      "yuqiburu",
+      "zhiyaojiu"
+    ],
+    "vocab": [
+      "电话卡",
+      "套餐",
+      "流量",
+      "护照",
+      "实名",
+      "月租"
+    ]
+  },
+  {
+    "id": "sq-pharmacy",
+    "title": {
+      "zh": "买感冒药",
+      "en": "Cold Medicine at the Pharmacy"
+    },
+    "minutes": 3,
+    "setup_en": "You've woken up with a sore throat, runny nose and a slight fever. The neighbourhood pharmacist asks about your symptoms before recommending something.",
+    "goal": {
+      "zh": "说清楚症状，买到合适的感冒药，问清楚怎么吃。",
+      "en": "Describe your symptoms, get suitable cold medicine and understand how to take it."
+    },
+    "character": {
+      "name": "王药师",
+      "role": "Neighbourhood pharmacist",
+      "speechStyle": "Calm, practical, asks short questions one at a time ('发烧吗？几天了？'), suggests both Western and Chinese medicine.",
+      "voiceGender": "female"
+    },
+    "openingLine": {
+      "zh": "你好，哪里不舒服？",
+      "en": "Hi, what's bothering you?"
+    },
+    "successCriteria": [
+      "Describes at least three symptoms and how long he's had them",
+      "Mentions any allergy or answers the allergy question",
+      "Asks how many times a day and how much to take",
+      "Understands whether to take it before or after meals"
+    ],
+    "targetPatterns": [
+      "kongpa",
+      "debu"
+    ],
+    "vocab": [
+      "感冒",
+      "嗓子疼",
+      "流鼻涕",
+      "发烧",
+      "过敏",
+      "一天三次"
+    ]
+  },
+  {
+    "id": "sq-barber",
+    "title": {
+      "zh": "话痨理发师",
+      "en": "The Chatty Barber"
+    },
+    "minutes": 4,
+    "setup_en": "You need a haircut. The barber is friendly, talks nonstop and has strong opinions about what would suit you.",
+    "goal": {
+      "zh": "说清楚你想要的发型，同时跟理发师聊天。",
+      "en": "Explain the haircut you want while keeping up the small talk."
+    },
+    "character": {
+      "name": "阿强",
+      "role": "Barber at a small neighbourhood salon",
+      "speechStyle": "Chatty, jokey, jumps between topics (football, rent, your love life), offers upsells ('要不要染一下？').",
+      "voiceGender": "male"
+    },
+    "openingLine": {
+      "zh": "兄弟，坐！今天想怎么剪？我跟你说，你这个脸型啊，特别适合短一点。",
+      "en": "Sit down, bro! How do you want it today? I'm telling you, your face shape really suits short."
+    },
+    "successCriteria": [
+      "Explains length on top and sides (e.g. 两边短一点，上面留长一点)",
+      "Turns down the dye or treatment upsell politely",
+      "Answers at least two small-talk questions naturally",
+      "Checks the result and asks for one adjustment"
+    ],
+    "targetPatterns": [
+      "jiangzhen",
+      "fanzheng"
+    ],
+    "vocab": [
+      "剪头发",
+      "两边",
+      "上面",
+      "短一点",
+      "染发",
+      "洗头"
+    ]
+  },
+  {
+    "id": "sq-online-return",
+    "title": {
+      "zh": "网上退货",
+      "en": "Returning an Online Order"
+    },
+    "minutes": 3,
+    "setup_en": "Headphones you ordered online arrived with one side not working. You chat with the shop's customer service (text chat) to get a return or exchange.",
+    "goal": {
+      "zh": "跟客服说明问题，申请退货或者换货。",
+      "en": "Explain the problem to customer service and get a return or exchange."
+    },
+    "character": {
+      "name": "小美（客服）",
+      "role": "Online shop customer-service agent",
+      "speechStyle": "Overly cute customer-service text style ('亲~', '这边帮您查一下哦'), formulaic, asks for order number and photos.",
+      "voiceGender": "female"
+    },
+    "openingLine": {
+      "zh": "亲，您好~请问有什么可以帮您的呢？",
+      "en": "Hi dear~ how can I help you today?"
+    },
+    "successCriteria": [
+      "Gives the order number and describes the fault clearly",
+      "Says whether he wants a refund or an exchange",
+      "Asks who pays the return shipping",
+      "Confirms the next steps and timeline"
+    ],
+    "targetPatterns": [
+      "yaobushi",
+      "debu"
+    ],
+    "vocab": [
+      "退货",
+      "换货",
+      "订单号",
+      "坏了",
+      "运费",
+      "退款"
+    ]
+  },
+  {
+    "id": "sq-lost-phone",
+    "title": {
+      "zh": "地铁上丢了手机",
+      "en": "Lost Phone on the Metro"
+    },
+    "minutes": 4,
+    "setup_en": "You left your phone on a Line 2 train. At the station service centre, you need to describe the phone and your trip so staff can contact the train.",
+    "goal": {
+      "zh": "说清楚手机的样子、时间和车厢，请工作人员帮忙找。",
+      "en": "Describe the phone, the time and the carriage so staff can help find it."
+    },
+    "character": {
+      "name": "李师傅",
+      "role": "Metro station service-centre staff",
+      "speechStyle": "Brisk but helpful, procedural ('几点的车？往哪个方向？'), uses the radio mid-conversation.",
+      "voiceGender": "male"
+    },
+    "openingLine": {
+      "zh": "怎么了？东西丢了？别急，慢慢说。",
+      "en": "What happened? Lost something? Don't panic, tell me slowly."
+    },
+    "successCriteria": [
+      "Says when he got off and which direction the train was going",
+      "Describes the phone (colour, case, lock screen)",
+      "Gives a contact number or way to be reached",
+      "Thanks the staff and confirms where to collect it"
+    ],
+    "targetPatterns": [
+      "chadianer",
+      "xingkui"
+    ],
+    "vocab": [
+      "丢",
+      "车厢",
+      "方向",
+      "手机壳",
+      "失物招领",
+      "联系方式"
+    ]
+  },
+  {
+    "id": "sq-didi-driver",
+    "title": {
+      "zh": "好奇的滴滴司机",
+      "en": "The Curious DiDi Driver"
+    },
+    "minutes": 4,
+    "setup_en": "A 40-minute DiDi ride across town. The driver is fascinated by America and asks about salaries, guns, healthcare and whether you like Chinese food.",
+    "goal": {
+      "zh": "跟司机聊天，回答他关于美国的问题，也问他一些问题。",
+      "en": "Chat with the driver, answer his questions about America and ask him some back."
+    },
+    "character": {
+      "name": "张师傅",
+      "role": "DiDi driver in his 40s",
+      "speechStyle": "Talkative, direct, a little nosy ('你一个月挣多少？'), offers strong opinions, laughs loudly, Beijing-ish 儿化.",
+      "voiceGender": "male"
+    },
+    "openingLine": {
+      "zh": "哎，你是美国人吧？我一直想问问，你们那儿真的人人都有枪吗？",
+      "en": "Hey, you're American, right? I've always wanted to ask: does everyone over there really have a gun?"
+    },
+    "successCriteria": [
+      "Answers at least three questions about the US with some detail",
+      "Deflects the salary question tactfully",
+      "Asks the driver at least two questions about himself or the city",
+      "Confirms the destination or gives a direction near the end"
+    ],
+    "targetPatterns": [
+      "duilaishuo",
+      "bijing",
+      "huashuohuilai"
+    ],
+    "vocab": [
+      "工资",
+      "医保",
+      "物价",
+      "开车",
+      "习惯",
+      "目的地"
+    ]
+  },
+  {
+    "id": "sq-mobile-pay",
+    "title": {
+      "zh": "开通手机支付",
+      "en": "Setting Up Mobile Payment"
+    },
+    "minutes": 3,
+    "setup_en": "You're trying to link a foreign card to Alipay in a convenience store queue and the payment keeps failing. A helpful young cashier walks you through it.",
+    "goal": {
+      "zh": "在收银员的帮助下设置好支付宝，付款成功。",
+      "en": "Set up Alipay with the cashier's help and pay successfully."
+    },
+    "character": {
+      "name": "小林",
+      "role": "Convenience-store cashier, early 20s",
+      "speechStyle": "Patient, quick, tech-savvy, explains in steps ('你先点这里，然后……'), uses 扫码 and 付款码.",
+      "voiceGender": "male"
+    },
+    "openingLine": {
+      "zh": "没关系没关系，后面不急。你是绑不了卡吗？我看看。",
+      "en": "No worries, the queue can wait. You can't link your card? Let me see."
+    },
+    "successCriteria": [
+      "Explains what's going wrong (card not accepted, verification failed)",
+      "Follows step-by-step instructions and confirms each step",
+      "Asks whether to scan or show his payment code",
+      "Thanks the cashier and apologises to the queue naturally"
+    ],
+    "targetPatterns": [
+      "debu",
+      "laidejilaibuji"
+    ],
+    "vocab": [
+      "支付宝",
+      "绑卡",
+      "扫码",
+      "付款码",
+      "验证码",
+      "失败"
+    ]
+  },
+  {
+    "id": "sq-clinic",
+    "title": {
+      "zh": "去诊所看病",
+      "en": "A Clinic Visit"
+    },
+    "minutes": 4,
+    "setup_en": "You've had stomach pain for two days. At a community clinic you register, then see a doctor who asks rapid questions and wants a blood test.",
+    "goal": {
+      "zh": "挂号，向医生说清楚病情，听懂医嘱。",
+      "en": "Register, explain your condition to the doctor and understand the instructions."
+    },
+    "character": {
+      "name": "陈医生",
+      "role": "Doctor at a community clinic",
+      "speechStyle": "Efficient and fast, asks yes/no questions in quick succession, uses some medical terms then rephrases when asked.",
+      "voiceGender": "female"
+    },
+    "openingLine": {
+      "zh": "哪里不舒服？多长时间了？",
+      "en": "What's the problem? How long has it been?"
+    },
+    "successCriteria": [
+      "Registers at the front desk (挂号) with his ID",
+      "Describes location, type and duration of the pain",
+      "Answers questions about food, sleep and medication",
+      "Repeats back the doctor's instructions (tests, medicine, follow-up)"
+    ],
+    "targetPatterns": [
+      "shide",
+      "kongpa",
+      "debu"
+    ],
+    "vocab": [
+      "挂号",
+      "肚子疼",
+      "拉肚子",
+      "验血",
+      "医嘱",
+      "复查"
+    ]
+  },
+  {
+    "id": "sq-gift-for-mom",
+    "title": {
+      "zh": "给阿姨买礼物",
+      "en": "A Gift for Your Partner's Mother"
+    },
+    "minutes": 4,
+    "setup_en": "Before visiting {partnerName}'s family, you go to a department store to buy a gift for her mother. The shop assistant has ideas and you have to avoid gift taboos.",
+    "goal": {
+      "zh": "选一份合适的礼物，避开送礼的禁忌，请店员包装。",
+      "en": "Choose a suitable gift, avoid gift-giving taboos and have it wrapped."
+    },
+    "character": {
+      "name": "刘姐",
+      "role": "Department-store shop assistant",
+      "speechStyle": "Warm and persuasive, asks about the recipient ('阿姨多大年纪？喜欢什么？'), gently warns about taboos.",
+      "voiceGender": "female"
+    },
+    "openingLine": {
+      "zh": "帅哥，给谁买礼物啊？女朋友的妈妈？那可得好好挑挑！",
+      "en": "Handsome, who's the gift for? Your girlfriend's mum? Then you'd better choose carefully!"
+    },
+    "successCriteria": [
+      "Describes the recipient (age, interests) in a few sentences",
+      "Rejects at least one taboo gift (clock, pears, sharp objects) with the reason",
+      "Compares two options on price or meaning",
+      "Asks for gift wrapping and a suitable colour (red, not white)"
+    ],
+    "targetPatterns": [
+      "jiranjiu",
+      "yuqiburu"
+    ],
+    "vocab": [
+      "礼物",
+      "送钟",
+      "包装",
+      "红色",
+      "保健品",
+      "丝巾"
+    ]
+  },
+  {
+    "id": "sq-landlord-call",
+    "title": {
+      "zh": "给房东打电话",
+      "en": "A Call with the Landlord"
+    },
+    "minutes": 3,
+    "setup_en": "Your apartment's water heater has broken and the landlord is slow to fix things. You call to report it and get a repair time agreed.",
+    "goal": {
+      "zh": "说清楚问题，跟房东约好修理时间。",
+      "en": "Report the problem clearly and agree on a repair time with the landlord."
+    },
+    "character": {
+      "name": "赵阿姨",
+      "role": "Landlady in her 60s",
+      "speechStyle": "Fast Shanghai-accented Mandarin, a bit defensive at first ('上个月不是刚修过吗？'), warms up if you're polite and firm.",
+      "voiceGender": "female"
+    },
+    "openingLine": {
+      "zh": "喂？哪位啊？哦，你啊。又怎么了？",
+      "en": "Hello? Who's this? Oh, you. What is it this time?"
+    },
+    "successCriteria": [
+      "Describes the problem and since when",
+      "Stays polite but firm when the landlady pushes back",
+      "Agrees a specific day and time for the repair",
+      "Asks who pays and confirms the arrangement before hanging up"
+    ],
+    "targetPatterns": [
+      "zhiyoucai",
+      "budebu",
+      "bijing"
+    ],
+    "vocab": [
+      "热水器",
+      "坏了",
+      "修",
+      "房东",
+      "师傅",
+      "时间"
+    ]
+  }
+]

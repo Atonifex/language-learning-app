@@ -1,0 +1,1619 @@
+{
+  "meta": {
+    "slug": "road-to-lhasa",
+    "lang": "zh",
+    "title": {
+      "zh": "雪域之路",
+      "en": "Road to the Roof of the World"
+    },
+    "tagline": "Forty-eight hours of train, one thin-air headache, and a blizzard on a 5,190-metre pass: Ivan has to understand a guide whose Mandarin is a second language, because one day a life depends on it.",
+    "level": "B1",
+    "levelMax": "B1+",
+    "themes": [
+      "travel",
+      "adventure",
+      "culture",
+      "health",
+      "friendship"
+    ],
+    "status": "skeleton",
+    "contentRules": "Tibet is portrayed at human scale and with respect: daily life, hospitality, faith practice described accurately and without exoticism. No politics. Medical content (altitude sickness) stays practical and accurate: rest, oxygen, descend if severe."
+  },
+  "setting": {
+    "place": "Chengdu, the train across the Qinghai-Tibet plateau, Lhasa (Barkhor, Jokhang), the road over the Nagen La pass to Namtso lake",
+    "time": "Late September, present day; ten days with a small guided group",
+    "description": "Ivan joins a seven-person guided group from Chengdu. The train climbs for two days past grasslands, yaks and the Tanggula pass; in Lhasa the air is thin and the light is sharp. The group's guide 扎西 speaks careful, second-language Mandarin, and Ivan learns to listen past the accent. On the road to Namtso an early-season blizzard closes the pass."
+  },
+  "cast": [
+    {
+      "id": "tashi",
+      "name": "扎西",
+      "nameEn": "Tashi",
+      "age": 34,
+      "role": "Tibetan tour guide; Mandarin is his second language",
+      "bio": "Grew up in a farming village near Shigatse, learned Mandarin at middle school in Lhasa and has guided groups for ten years. Has a seven-year-old daughter, 白玛, whose drawings he keeps in his jacket. Knows every bend of the road to Namtso and every mood of its weather.",
+      "personality": "Calm, patient, quietly funny; proud of his home and happy to explain it; firm when safety is at stake.",
+      "speechStyle": "Slow and clear, short sentences, sometimes drops 了 or uses simple word order ('明天我们早早走'). Says '慢慢来' and '没事没事' to calm people, '对不对？' to check understanding, and laughs before delivering bad news. Sings under his breath on long drives.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "warm, unhurried",
+        "rate": 0.88
+      },
+      "accentFeatures": [
+        "second-language Mandarin: neutral tone on unstressed syllables flattened",
+        "zh/ch/sh often softened toward z/c/s",
+        "occasional missing aspect particle 了",
+        "simplified word order"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 40
+      },
+      "companionSkill": "accent_rhythm",
+      "relationshipArc": "Starts as the professional guide keeping a foreigner at arm's length; through altitude nights, butter tea and the blizzard, he comes to trust Ivan as the one he can hand the radio to.",
+      "isRomanceable": false,
+      "portraitPrompt": "Tibetan man, 34, weathered warm brown skin, short black hair under a grey wool beanie, laugh lines, turquoise bead bracelet, dark-red down jacket over a traditional-style collared shirt, sturdy hiking boots, a folded child's crayon drawing peeking from his chest pocket"
+    },
+    {
+      "id": "lao_zhou",
+      "name": "老周",
+      "nameEn": "Old Zhou (Zhou Jianping)",
+      "age": 66,
+      "role": "Retired geology teacher from Wuhan travelling alone",
+      "bio": "Taught geology at a Wuhan middle school for 35 years. His late wife always wanted to see Namtso; he carries her photo and a letter she wrote. Hides his altitude symptoms because he fears being sent home.",
+      "personality": "Stubborn, generous, a born lecturer about rocks and glaciers; brave and secretly scared.",
+      "speechStyle": "Teacher's cadence: explains everything in numbered points ('第一……第二……'), asks '懂了吧？', light Wuhan flavour ('冇得事' for no problem, '蛮好' for very good). Coughs and changes the subject when asked about his health.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "fatherly, lecturing",
+        "rate": 0.95
+      },
+      "accentFeatures": [
+        "Wuhan flavour: n/l merger (男 heard as 蓝)",
+        "'冇得' for 没有",
+        "'蛮' as intensifier"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 45
+      },
+      "relationshipArc": "From proud loner who calls Ivan '小伙子' and corrects his Chinese, to the man Ivan carries out of the snow, to a friend who asks Ivan to help him read his wife's letter at the lake.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 66, thin, silver crew cut, thick black-rimmed glasses, navy windbreaker zipped to the chin, khaki fishing vest full of pockets, a rock hammer on his belt, a small framed photo of a smiling woman in his hand"
+    },
+    {
+      "id": "chen_lu",
+      "name": "陈露",
+      "nameEn": "Chen Lu",
+      "age": 27,
+      "role": "Travel vlogger from Chengdu in the same group",
+      "bio": "Quit an office job in Chengdu to make travel videos; 80,000 followers and a lot of pressure to get the shot. Always filming, always snacking, secretly afraid her channel will fail.",
+      "personality": "Lively, impulsive, funny, kind underneath the phone screen.",
+      "speechStyle": "Fast and bubbly with Sichuan flavour: '巴适得很' (great), '要得' (OK), '安逸' (comfy), '雄起!' (come on!). Talks to her camera mid-sentence ('家人们，看这个！'). Ends questions with '嘛'.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoyiNeural",
+        "style": "bubbly",
+        "rate": 1.12
+      },
+      "accentFeatures": [
+        "Sichuan Mandarin: n/l merger",
+        "no retroflex (是 → sì)",
+        "'要得', '巴适', '安逸'"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 50
+      },
+      "companionSkill": "slang_wit",
+      "relationshipArc": "Treats Ivan as content at first ('外国小哥学中文!'); after he stops her chasing a dangerous shot at the pass, she puts the camera down and becomes his loyal travel friend.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese woman, 27, round face, high ponytail, oversized lilac puffer jacket, colourful scarf, phone on a gimbal always in hand, small backpack covered in enamel pins, rosy cheeks from the cold"
+    },
+    {
+      "id": "gao_ming",
+      "name": "高明",
+      "nameEn": "Gao Ming",
+      "age": 26,
+      "role": "Tour-agency coordinator handling permits and logistics",
+      "bio": "First year as a group coordinator for a Chengdu travel agency. Carries a folder of permits, a spreadsheet of names and a power bank for everyone. This is the first trip his boss has trusted him to run alone.",
+      "personality": "Anxious, rule-following, decent; panics quietly then fixes things.",
+      "speechStyle": "Rapid, procedural: '按规定……', '麻烦大家配合一下', '我再确认一遍'. Reads numbers twice. Apologises a lot ('不好意思不好意思').",
+      "register": "polite",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "earnest, hurried",
+        "rate": 1.1
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "trust",
+        "start": 50
+      },
+      "relationshipArc": "Ivan's permit mistake could get Gao in trouble; how Ivan handles it decides whether Gao becomes an ally who has his back at the pass.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 26, slim, neat side-parted hair, rectangular glasses, agency-logo fleece in bright orange, lanyard with ID card, clutching a clear plastic folder of documents"
+    },
+    {
+      "id": "drolma",
+      "name": "卓玛",
+      "nameEn": "Drolma",
+      "age": 45,
+      "role": "Guesthouse owner in Lhasa, Tashi's elder cousin",
+      "bio": "Runs a small family guesthouse in an old courtyard near the Barkhor. Raised three sons and half the neighbourhood's children. Makes the best butter tea on the street and will not let a guest leave hungry.",
+      "personality": "Motherly, teasing, practical; notices who is unwell before they do.",
+      "speechStyle": "Simple, warm Mandarin with Tibetan rhythm; repeats offers ('喝，喝，再喝一点'), calls Ivan '孩子', and uses '呀' a lot. Mixes in Tibetan words like 扎西德勒 (greeting) and 'thug je che' (thank you).",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "warm, motherly",
+        "rate": 0.9
+      },
+      "accentFeatures": [
+        "second-language Mandarin: even tones, slower pace",
+        "Tibetan greetings and thanks mixed in"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 50
+      },
+      "companionSkill": "family",
+      "relationshipArc": "Adopts Ivan as a guest-son, teaches him to make butter tea, and is the voice he hears on the phone before the climb to the pass.",
+      "isRomanceable": false,
+      "portraitPrompt": "Tibetan woman, 45, round kind face, long braids woven with red thread, coral and turquoise necklace, dark chuba robe with a striped pangden apron, holding a wooden tea churn, courtyard with potted geraniums behind her"
+    },
+    {
+      "id": "ama_lhamo",
+      "name": "拉姆阿妈",
+      "nameEn": "Ama Lhamo",
+      "age": 72,
+      "role": "Elderly pilgrim walking the kora around the Jokhang",
+      "bio": "Walks the Barkhor circuit every morning with her prayer wheel, as she has for fifty years. Speaks only a little Mandarin, learned from her grandchildren.",
+      "personality": "Serene, curious, gently amused by tourists; generous with a smile.",
+      "speechStyle": "Very few words of Mandarin, slow and sing-song: '这边，这边走', '好，好'. Communicates with gestures, a tap on the arm and a laugh.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoruiNeural",
+        "style": "gentle",
+        "rate": 0.8
+      },
+      "accentFeatures": [
+        "very limited Mandarin, single words and gestures",
+        "Tibetan intonation"
+      ],
+      "relationshipArc": "A brief, kind encounter: she turns Ivan around when he walks the wrong way and later walks a full circuit beside him.",
+      "isRomanceable": false,
+      "portraitPrompt": "Tibetan grandmother, 72, deeply lined face, grey braids under a woven headscarf, dark chuba with a bright striped apron, spinning a silver prayer wheel, prayer beads in the other hand, gentle toothless smile"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "chadianer",
+      "xingkui",
+      "kongpa",
+      "buguandou",
+      "zhiyaojiu",
+      "debu",
+      "kanqilai",
+      "yueyue",
+      "budebu",
+      "shuobuding"
+    ],
+    "vocabDomains": [
+      "health and symptoms (头疼, 恶心, 呼吸, 缺氧, 吸氧)",
+      "weather (暴风雪, 气温, 结冰, 能见度)",
+      "directions and terrain (山口, 海拔, 左转, 顺时针)",
+      "travel logistics (入藏函, 护照号, 集合, 行程)",
+      "feelings (紧张, 害怕, 感动, 舍不得)",
+      "food and drink (酥油茶, 糌粑, 牦牛肉)"
+    ],
+    "registerGoals": [
+      "Respectful requests to staff and elders (麻烦您……, 能不能请您……)",
+      "Describing symptoms clearly to a doctor",
+      "Listening to and accommodating second-language Mandarin (slowing down, checking, rephrasing)",
+      "Calm, clear instructions in an emergency"
+    ],
+    "cultureNotes": [
+      "Presenting and receiving a khata (哈达) with both hands",
+      "Walking clockwise (顺时针) around temples, stupas and the Barkhor; not touching people's heads; asking before photographing pilgrims",
+      "Butter tea etiquette: the host refills your bowl; leave some if you want no more",
+      "Altitude habits: walk slowly, no shower or alcohol on the first night, drink water",
+      "Prayer flags (经幡) and mani stones at passes; 扎西德勒 as greeting",
+      "Group travel permits for foreigners organised through agencies"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_permit",
+      "chapterId": "lhasa-ch05",
+      "description": "A typo in Ivan's passport number on the group permit. Own the mistake and help Gao Ming fix it formally (Gao trust up, half a day lost), or let Gao quietly 'handle it' (faster, but Gao is shaken and a checkpoint delay comes back in ch09)."
+    },
+    {
+      "id": "bp_secret",
+      "chapterId": "lhasa-ch08",
+      "description": "Ivan discovers Lao Zhou is hiding worsening altitude symptoms. Tell Tashi now (Lao Zhou angry, but he gets oxygen and is stronger at the pass) or keep his secret (Lao Zhou respect up, but he collapses harder in the blizzard)."
+    },
+    {
+      "id": "bp_pass",
+      "chapterId": "lhasa-ch09",
+      "description": "Snow starts on the climb to the pass. Back Tashi's call to wait at the last village or side with the group pushing on for Namtso sunset. Converges: either way the storm catches them, but the choice sets how much the group trusts Tashi's orders."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_old_horse",
+      "title": {
+        "zh": "老马识途",
+        "en": "The Old Horse Knows the Way"
+      },
+      "source": "《韩非子·说林上》 (Warring States period): Guan Zhong and the army of Qi lost in snow",
+      "parallel": "Lost in the blizzard on the pass, the group must trust the one who knows the road (Tashi) rather than their phones, just as Guan Zhong trusted the old horses to lead the army home through the snow.",
+      "lines": [
+        {
+          "zh": "两千多年前，齐国的军队打完仗回家。",
+          "en": "Over two thousand years ago, the army of Qi was heading home after a war."
+        },
+        {
+          "zh": "路上下起了大雪，大家都找不到路了。",
+          "en": "On the way a heavy snow fell, and no one could find the road."
+        },
+        {
+          "zh": "管仲说：“老马认识路，让它们走在前面吧。”",
+          "en": "Guan Zhong said: 'Old horses know the way. Let them walk in front.'"
+        },
+        {
+          "zh": "老马慢慢地走，军队跟着它们，终于回到了家。",
+          "en": "The old horses walked slowly ahead, the army followed, and at last they made it home."
+        }
+      ],
+      "chengyu": [
+        "老马识途"
+      ]
+    },
+    {
+      "id": "tale_charcoal_in_snow",
+      "title": {
+        "zh": "雪中送炭",
+        "en": "Sending Charcoal in the Snow"
+      },
+      "source": "Song dynasty: Emperor Taizong sends rice and charcoal to the poor in a bitter snowfall; phrase from 范成大's poem",
+      "parallel": "Mirrors the strangers at the roadside teahouse who bring the stranded group hot tea and blankets, and Ivan's own help to Lao Zhou: real kindness arrives when it is hardest to give.",
+      "lines": [],
+      "chengyu": [
+        "雪中送炭",
+        "锦上添花"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Altitude and Weather Survival Pack (symptoms, weather, directions, respectful requests)",
+    "postcard": "Namtso at dawn: prayer flags over a turquoise lake, snow peaks behind",
+    "companionUnlock": "tashi"
+  },
+  "acts": [
+    {
+      "number": 1,
+      "name": "exposition",
+      "title": "出发 · Departure",
+      "chapters": [
+        {
+          "id": "lhasa-ch01",
+          "number": 1,
+          "title": {
+            "zh": "成都站",
+            "en": "Chengdu Station"
+          },
+          "summary": "Ivan meets his tour group in the crowded waiting hall of Chengdu station. Coordinator Gao Ming checks documents twice, vlogger Chen Lu films Ivan for her channel, and retired teacher Lao Zhou lectures everyone about the plateau.",
+          "hook": "Chen Lu shoves a phone in Ivan's face: '家人们，外国小哥要去西藏！小哥，你怕不怕高反？' He has to answer live, on camera, in Chinese.",
+          "cliffhanger": "Gao Ming counts heads: six. There should be seven. Someone's ticket is under a name that doesn't match any passport.",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "kanqilai",
+              "zhiyaojiu"
+            ],
+            "vocab": [
+              "候车室",
+              "检票",
+              "集合",
+              "护照",
+              "高反",
+              "行程"
+            ],
+            "canDo": [
+              "Introduce himself to a group and say why he is travelling",
+              "Confirm a meeting time and place"
+            ],
+            "culture": [
+              "Group tours and agency coordinators",
+              "Snacks for the train: 冷吃兔 and other Chengdu favourites"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Waiting hall at Chengdu station. Gao Ming checks passports and permits, Lao Zhou explains altitude to anyone listening, Chen Lu films Ivan for her channel.",
+              "characters": [
+                "gao_ming",
+                "chen_lu",
+                "lao_zhou"
+              ],
+              "targetPatterns": [
+                "kanqilai",
+                "zhiyaojiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "say_it_like_a_local",
+              "framing": {
+                "zh": "直播间的弹幕刷屏了：“小哥怕不怕高反？”先选一个最自然的回答。",
+                "en": "Chen Lu's livestream chat floods: 'Is he scared of altitude sickness?' Pick the most natural reply first."
+              },
+              "config": {
+                "prompt": "家人们问你：怕不怕高反？",
+                "options": [
+                  {
+                    "zh": "我对高原反应感到非常担心。",
+                    "kind": "textbook",
+                    "why": "Correct but stiff, like a textbook"
+                  },
+                  {
+                    "zh": "有点儿怕，不过来都来了！",
+                    "kind": "natural",
+                    "why": "Casual and confident"
+                  },
+                  {
+                    "zh": "高反？小意思，绝绝子！",
+                    "kind": "too_slangy",
+                    "why": "Trying too hard with slang"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "陈露在直播，问你为什么要去西藏。用“只要……就……”回答。",
+                "en": "Chen Lu is livestreaming and asks why you're going to Tibet. Answer with 只要…就…."
+              },
+              "modelAnswers": [
+                "我一直想去看看。只要身体没问题，我就想走到纳木错。",
+                "其实吧，只要能看到真正的高原，我就觉得值了。"
+              ],
+              "targetPattern": "zhiyaojiu",
+              "character": "chen_lu"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "“七个人……怎么只有六个？”高明的脸一下子白了。",
+                  "en": "'Seven people... why are there only six?' Gao Ming's face goes white."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch02",
+          "number": 2,
+          "title": {
+            "zh": "天上的火车",
+            "en": "The Train in the Sky"
+          },
+          "summary": "Two days on the train across the plateau: oxygen hissing from vents, yaks on the grasslands, the Tanggula pass at 5,072 metres. Lao Zhou shares the compartment and his sunflower seeds, and Ivan feels the first throb of a headache.",
+          "hook": "Ivan wakes in the night: the carriage hums, his chest is tight, and a white plume of breath fogs the window as the train crosses the Tanggula pass.",
+          "cliffhanger": "Lao Zhou slips a pill bottle into his bag when he thinks no one sees, and coughs until his eyes water.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "yueyue",
+              "kanqilai"
+            ],
+            "vocab": [
+              "海拔",
+              "供氧",
+              "缺氧",
+              "牦牛",
+              "草原",
+              "胸闷"
+            ],
+            "canDo": [
+              "Describe how he feels physically",
+              "Make small talk with an older stranger about where they're from"
+            ],
+            "culture": [
+              "The Qinghai-Tibet railway: oxygenated carriages and the Tanggula pass",
+              "Sharing food with compartment mates"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Overnight in the hard-sleeper compartment. Lao Zhou explains permafrost with sunflower seeds as props. Ivan notices the higher they climb, the worse his head feels.",
+              "characters": [
+                "lao_zhou",
+                "chen_lu"
+              ],
+              "targetPatterns": [
+                "yueyue",
+                "kanqilai"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "车厢广播在介绍唐古拉山口。听三十秒，回答三个问题。",
+                "en": "The train announcement describes the Tanggula pass. Listen for thirty seconds, then answer three questions."
+              },
+              "config": {
+                "topic": "唐古拉山口：海拔、温度、乘客注意事项",
+                "questions": 3
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "老周问你感觉怎么样。用“越……越……”说说你的身体。",
+                "en": "Lao Zhou asks how you feel. Use 越…越… to describe your body."
+              },
+              "modelAnswers": [
+                "越往上走，我的头越疼。",
+                "说实话，海拔越高，我越喘不过气来。"
+              ],
+              "targetPattern": "yueyue",
+              "character": "lao_zhou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "老周咳得满脸通红，却说：“冇得事，冇得事。”",
+                  "en": "Lao Zhou coughs until his face is red, but says, 'It's nothing, nothing.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch03",
+          "number": 3,
+          "title": {
+            "zh": "扎西德勒",
+            "en": "Tashi Delek"
+          },
+          "summary": "At Lhasa station the guide Tashi welcomes the group with white khata scarves and three rules for the first night. Ivan struggles at first with Tashi's second-language Mandarin, then starts to hear its rhythm.",
+          "hook": "Tashi drapes a khata around Ivan's neck and says something that sounds like '今天你不要洗早' — Ivan has no idea why he can't wash his 'early'.",
+          "cliffhanger": "Tashi takes Ivan aside: 'Your face very white. Tonight, if head very pain, you call me. Any time.' At 2 a.m. Ivan's phone is in his hand.",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "budebu",
+              "debu"
+            ],
+            "vocab": [
+              "哈达",
+              "洗澡",
+              "慢慢走",
+              "喝水",
+              "规矩",
+              "吸氧"
+            ],
+            "canDo": [
+              "Understand instructions given in second-language Mandarin",
+              "Ask someone to repeat or slow down politely"
+            ],
+            "culture": [
+              "Receiving a khata with both hands and a slight bow",
+              "First-night altitude habits: no shower, no alcohol, walk slowly"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Lhasa station, bright thin air. Tashi gives khatas and explains three rules in his slow, slightly unusual Mandarin. Ivan must decode 'wash early' (洗澡).",
+              "characters": [
+                "tashi",
+                "gao_ming"
+              ],
+              "targetPatterns": [
+                "budebu",
+                "debu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "accent_listening",
+              "framing": {
+                "zh": "扎西的普通话是第二语言。听清他的三条规矩，弄明白他的意思。",
+                "en": "Tashi's Mandarin is his second language. Catch his three rules and work out what he means."
+              },
+              "config": {
+                "lines": [
+                  {
+                    "heard": "今天你洗澡不要",
+                    "meant": "今天你不要洗澡"
+                  },
+                  {
+                    "heard": "慢慢的走，不要跑",
+                    "meant": "慢慢地走，不要跑"
+                  },
+                  {
+                    "heard": "头很疼，你叫我",
+                    "meant": "如果头很疼，就叫我"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "你没听懂扎西的话。礼貌地请他再说一遍，并确认你听到的意思。",
+                "en": "You didn't catch what Tashi said. Politely ask him to repeat and confirm what you heard."
+              },
+              "modelAnswers": [
+                "不好意思，扎西，我没听清楚。您是说今天晚上不能洗澡，对吗？",
+                "麻烦您再说一遍，慢一点。今天不能洗澡，是吧？"
+              ],
+              "targetPattern": "debu",
+              "character": "tashi"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "凌晨两点，你的头像被锤子敲。手机上，扎西的号码就在眼前。",
+                  "en": "2 a.m. Your head pounds like a hammer. Tashi's number is right there on your screen."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "rising_action",
+      "title": "高原上的日子 · Days on the Plateau",
+      "chapters": [
+        {
+          "id": "lhasa-ch04",
+          "number": 4,
+          "title": {
+            "zh": "高反之夜",
+            "en": "Altitude Night"
+          },
+          "summary": "Ivan's headache turns into nausea. Tashi takes him to a small clinic where a doctor asks rapid questions, and Ivan must describe his symptoms precisely enough to get oxygen instead of a hospital referral.",
+          "hook": "Tashi knocks at 2:15 a.m. with a portable oxygen can: '你吸，慢慢的。如果还是不行，我们去诊所。' It's not enough.",
+          "cliffhanger": "Walking back at dawn, Ivan sees Lao Zhou's light still on, and hears him on the phone: '别告诉导游，我能坚持。'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "kongpa",
+              "chadianer"
+            ],
+            "vocab": [
+              "头疼",
+              "恶心",
+              "呼吸",
+              "血氧",
+              "诊所",
+              "吸氧"
+            ],
+            "canDo": [
+              "Describe symptoms, their timing and severity to a doctor",
+              "Understand simple medical instructions"
+            ],
+            "culture": [
+              "Altitude sickness basics: rest, oxygen, hydration; descend if severe",
+              "Small clinics near hotels in Lhasa"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "A small clinic at night. The doctor clips a pulse oximeter on Ivan's finger and fires questions. Tashi translates by slowing everything down.",
+              "characters": [
+                "tashi"
+              ],
+              "targetPatterns": [
+                "kongpa",
+                "chadianer"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "phone_call",
+              "framing": {
+                "zh": "凌晨两点，诊所的医生在电话里问你的症状。没有画面，只有声音。",
+                "en": "2 a.m. The clinic doctor asks about your symptoms over the phone. No pictures, only voices."
+              },
+              "config": {
+                "scenario": "Describe headache, nausea and when they started; ask whether to come in now."
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "医生问你哪里不舒服。说清楚症状，用上“恐怕”。",
+                "en": "The doctor asks what's wrong. Describe your symptoms clearly, using 恐怕."
+              },
+              "modelAnswers": [
+                "我头很疼，有点恶心，晚上睡不着。恐怕是高反了。",
+                "从昨天晚上开始头疼，现在呼吸也有点困难，恐怕得吸氧。"
+              ],
+              "targetPattern": "kongpa",
+              "character": "tashi"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "老周的门缝里传出低低的声音：“千万别告诉导游。”",
+                  "en": "Through Lao Zhou's door, a low voice: 'Whatever you do, don't tell the guide.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch05",
+          "number": 5,
+          "title": {
+            "zh": "入藏函上的一个数字",
+            "en": "One Digit on the Permit"
+          },
+          "summary": "Gao Ming discovers that Ivan's passport number on the group permit for Namtso has one wrong digit. Fixing it properly means a trip to the office and half a day lost; Gao suggests he could 'just handle it'.",
+          "hook": "Gao Ming holds up two documents side by side, hands shaking: '你看……这个数字，是8还是3？'",
+          "cliffhanger": "The office clerk stamps the form, then looks up: 'Weather report for the Nagen La pass just changed. You might want to leave tomorrow, not the day after.'",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "xingkui",
+              "budebu"
+            ],
+            "vocab": [
+              "入藏函",
+              "护照号",
+              "盖章",
+              "办事处",
+              "改",
+              "核对"
+            ],
+            "canDo": [
+              "Explain a document mistake and ask for it to be corrected",
+              "Make a respectful request to an official"
+            ],
+            "culture": [
+              "Permits for foreigners on group tours; why agencies handle paperwork",
+              "Office etiquette: patience, 麻烦您 and 谢谢您"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The agency's back office. Gao Ming compares Ivan's passport with the permit. One digit is wrong. Ivan chooses how to handle it (bp_permit).",
+              "characters": [
+                "gao_ming",
+                "tashi"
+              ],
+              "targetPatterns": [
+                "xingkui",
+                "budebu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "sentence_forge",
+              "framing": {
+                "zh": "高明让你在更正申请上写一句话。把词块排好，再念出来。",
+                "en": "Gao Ming needs one sentence on the correction form. Put the chunks in order, then read it out."
+              },
+              "config": {
+                "chunks": [
+                  "麻烦您",
+                  "帮我",
+                  "把护照号码上的",
+                  "这个数字",
+                  "改一下"
+                ],
+                "answer": "麻烦您帮我把护照号码上的这个数字改一下"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "在办事处，礼貌地向工作人员解释问题，请他们帮忙改。",
+                "en": "At the office, politely explain the problem to the clerk and ask them to correct it."
+              },
+              "modelAnswers": [
+                "您好，麻烦您看一下，我护照号这里写错了一个数字，能不能帮我改一下？",
+                "不好意思，是我们这边弄错了。我们不得不改一下，麻烦您了。"
+              ],
+              "targetPattern": "budebu"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "“明天就得出发。”高明抬起头，“不然，恐怕就走不了了。”",
+                  "en": "'We have to leave tomorrow,' Gao Ming says, looking up. 'Otherwise, we might not make it at all.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch06",
+          "number": 6,
+          "title": {
+            "zh": "转经",
+            "en": "Walking the Kora"
+          },
+          "summary": "On the Barkhor circuit around the Jokhang, Ivan starts walking the wrong way until an elderly pilgrim, Ama Lhamo, gently turns him around. He learns why the circuit goes clockwise and how to ask before taking photos.",
+          "hook": "A tap on Ivan's elbow. A grandmother with a prayer wheel smiles and points the other way: '这边，这边走。' Everyone around him is walking the opposite direction.",
+          "cliffhanger": "Chen Lu is nowhere to be seen — then Ivan spots her on the edge of a rooftop, filming over a railing far too low.",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "guoran",
+              "buguandou"
+            ],
+            "vocab": [
+              "顺时针",
+              "转经筒",
+              "朝圣",
+              "拍照",
+              "寺庙",
+              "磕头"
+            ],
+            "canDo": [
+              "Ask permission politely before photographing someone",
+              "Understand and follow a simple instruction about custom"
+            ],
+            "culture": [
+              "Walking clockwise around the Jokhang and other sacred sites",
+              "Asking before photographing pilgrims; not stepping over or touching prayer items"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Morning on the Barkhor. Pilgrims, juniper smoke, prayer wheels. Ama Lhamo turns Ivan around; Tashi explains clockwise circuits in simple words.",
+              "characters": [
+                "ama_lhamo",
+                "tashi",
+                "chen_lu"
+              ],
+              "targetPatterns": [
+                "guoran",
+                "buguandou"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "directions_dash",
+              "framing": {
+                "zh": "阿妈拉姆拉着你转经。顺时针走，听清楚每个路口往哪儿拐。",
+                "en": "Ama Lhamo leads you round the kora. Walk clockwise and catch which way to turn at each corner."
+              },
+              "config": {
+                "route": "Barkhor kora, clockwise, four corners"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "陈露想拍拉姆阿妈。你先替她问一下阿妈可不可以。",
+                "en": "Chen Lu wants to film Ama Lhamo. Ask Ama first whether that's OK."
+              },
+              "modelAnswers": [
+                "阿妈，不好意思，我朋友想给您拍张照片，可以吗？",
+                "阿妈您好，我们能不能给您拍一张照片？不行也没关系。"
+              ],
+              "character": "ama_lhamo"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "陈露站在屋顶边上，往后退了一步，又一步。",
+                  "en": "Chen Lu stands at the edge of the roof and steps back, and back again."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch07",
+          "number": 7,
+          "title": {
+            "zh": "酥油茶",
+            "en": "Butter Tea"
+          },
+          "summary": "At her courtyard guesthouse, Tashi's cousin Drolma teaches Ivan to churn butter tea and roll tsampa. Over the third bowl, Tashi talks about his daughter Pema and why he guides.",
+          "hook": "Drolma hands Ivan the wooden churn: '你来！用力，用力！' Tea splashes everywhere and the whole courtyard laughs.",
+          "cliffhanger": "Tashi checks the weather app and goes quiet. 'Namtso road... snow maybe come early this year.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "yueyue",
+              "jiranjiu"
+            ],
+            "vocab": [
+              "酥油茶",
+              "糌粑",
+              "添茶",
+              "碗",
+              "咸",
+              "习惯"
+            ],
+            "canDo": [
+              "Accept and politely decline food and drink",
+              "Ask about someone's family and work"
+            ],
+            "culture": [
+              "Butter tea etiquette: the host keeps refilling; leaving some tea means 'enough'",
+              "Tsampa (roasted barley flour) as a staple"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Drolma's courtyard, potted flowers, afternoon sun. Butter-tea lesson, then Tashi's story about his daughter's crayon drawings.",
+              "characters": [
+                "drolma",
+                "tashi"
+              ],
+              "targetPatterns": [
+                "yueyue",
+                "jiranjiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "tone_sniper",
+              "framing": {
+                "zh": "卓玛一边打茶一边教你说这些词。声调说对了，她才给你倒下一碗。",
+                "en": "Drolma teaches you these words while she churns. Get the tones right and you earn the next bowl."
+              },
+              "config": {
+                "words": [
+                  "酥油茶",
+                  "糌粑",
+                  "青稞",
+                  "哈达"
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "卓玛又要给你添茶。你已经喝了三碗了，用礼貌的方式表达。",
+                "en": "Drolma wants to refill your bowl again. You've had three. Say so politely."
+              },
+              "modelAnswers": [
+                "太好喝了！不过我真的喝不下了，谢谢卓玛姐。",
+                "既然您这么热情，那我再喝半碗，最后一碗啊。"
+              ],
+              "targetPattern": "jiranjiu",
+              "character": "drolma"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "扎西看着手机，轻声说：“雪……今年来得早。”",
+                  "en": "Tashi looks at his phone and says quietly, 'The snow... it's coming early this year.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch08",
+          "number": 8,
+          "title": {
+            "zh": "老周的秘密",
+            "en": "Lao Zhou's Secret"
+          },
+          "summary": "Ivan finds Lao Zhou short of breath on the guesthouse stairs. Lao Zhou confesses he came to Namtso for his late wife, and begs Ivan not to tell Tashi. Ivan must decide (bp_secret).",
+          "hook": "On the stairs Lao Zhou's lips are faintly blue. He grabs Ivan's sleeve: '小伙子，我求你一件事。'",
+          "cliffhanger": "Whatever Ivan chose, Tashi announces: 'Tomorrow, five o'clock, we go. If weather bad, we stop. My decide.' Nobody argues — yet.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "yaobushi",
+              "buguandou"
+            ],
+            "vocab": [
+              "坚持",
+              "嘴唇",
+              "发紫",
+              "遗憾",
+              "答应",
+              "秘密"
+            ],
+            "canDo": [
+              "Express concern for someone's health tactfully",
+              "Persuade someone to accept help"
+            ],
+            "culture": [
+              "Respect for elders versus speaking up for their safety",
+              "Mourning and keeping a promise to the dead"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Night on the guesthouse stairs. Lao Zhou shows his wife's photo and her unread letter, meant to be opened at Namtso. Ivan chooses whether to tell Tashi.",
+              "characters": [
+                "lao_zhou",
+                "tashi"
+              ],
+              "targetPatterns": [
+                "yaobushi",
+                "buguandou"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "debate_corner",
+              "framing": {
+                "zh": "老周求你保密。你心里有两个声音在吵架。给自己一分钟，选一边。",
+                "en": "Lao Zhou begs you to keep quiet. Two voices are arguing in your head. One minute: pick a side."
+              },
+              "config": {
+                "prompt": "该不该替老周保密，不告诉扎西？选一边，说出两个理由。",
+                "seconds": 60
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "劝老周告诉扎西他身体不舒服，用“不管……都……”。",
+                "en": "Persuade Lao Zhou to tell Tashi he's unwell, using 不管…都…."
+              },
+              "modelAnswers": [
+                "周老师，不管您多想去纳木错，身体都是第一位的。",
+                "不管怎么样，我们都得让扎西知道。他有氧气，也有经验。"
+              ],
+              "targetPattern": "buguandou",
+              "character": "lao_zhou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "老周把信放回口袋：“她等了一辈子，我不能让她再等了。”",
+                  "en": "Lao Zhou puts the letter back in his pocket: 'She waited her whole life. I can't make her wait again.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "climax",
+      "title": "那根拉山口 · The Nagen La Pass",
+      "chapters": [
+        {
+          "id": "lhasa-ch09",
+          "number": 9,
+          "title": {
+            "zh": "上山",
+            "en": "The Climb"
+          },
+          "summary": "The minibus climbs toward the 5,190-metre Nagen La pass. Snow begins. Tashi wants to wait at the last village; Chen Lu and others want to push on for the sunset over Namtso (bp_pass).",
+          "hook": "Halfway up, the first snowflakes hit the windscreen. Tashi pulls over and says: 'We wait here. One hour.' The bus groans in protest.",
+          "cliffhanger": "They are a kilometre below the pass when the snow becomes a white wall. The driver can't see the road. Then the engine stalls.",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "shuobuding",
+              "zhiyaojiu"
+            ],
+            "vocab": [
+              "山口",
+              "下雪",
+              "能见度",
+              "路滑",
+              "等一等",
+              "掉头"
+            ],
+            "canDo": [
+              "Give a reasoned opinion in a group disagreement",
+              "Understand a weather warning"
+            ],
+            "culture": [
+              "Prayer flags and the cry 'lha gyal lo' at mountain passes",
+              "Trusting local guides on mountain weather"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "The minibus on switchbacks, prayer flags snapping. Group argument: push on for the sunset or wait. Tashi stays calm but firm.",
+              "characters": [
+                "tashi",
+                "chen_lu",
+                "lao_zhou",
+                "gao_ming"
+              ],
+              "targetPatterns": [
+                "shuobuding",
+                "zhiyaojiu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "gist_grab",
+              "framing": {
+                "zh": "司机打开收音机，正在播天气预报。听清楚：雪什么时候来，会有多大？",
+                "en": "The driver turns on the radio weather report. Catch it: when is the snow coming, and how bad?"
+              },
+              "config": {
+                "topic": "那根拉山口天气预报",
+                "questions": 3
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "大家在吵要不要继续开。说出你的意见和理由。",
+                "en": "The group argues about pushing on. Give your opinion and your reason."
+              },
+              "modelAnswers": [
+                "我觉得听扎西的。天气说不定会越来越差，安全第一。",
+                "日落明天也能看，可是出了事就来不及了。我们等一等吧。"
+              ],
+              "targetPattern": "shuobuding"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "发动机熄火了。窗外什么都看不见，只有风。",
+                  "en": "The engine dies. Outside the window there's nothing but white, and wind."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch10",
+          "number": 10,
+          "title": {
+            "zh": "暴风雪",
+            "en": "Blizzard"
+          },
+          "summary": "Stranded below the pass, the group huddles in the bus as the temperature drops. Tashi radios for help in Tibetan and Mandarin. When they count heads, Lao Zhou is gone: he went out to the prayer-flag cairn with his wife's photo.",
+          "hook": "Gao Ming counts: '一、二、三、四、五……' He counts again. His voice cracks. 'Lao Zhou?'",
+          "cliffhanger": "Tashi ties a rope around his waist and holds out the other end to Ivan: 'You come. You listen my voice. Only my voice.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "chadianer",
+              "debu"
+            ],
+            "vocab": [
+              "暴风雪",
+              "零下",
+              "对讲机",
+              "绳子",
+              "失踪",
+              "冻"
+            ],
+            "canDo": [
+              "Follow short directions under stress",
+              "Report what he saw clearly and quickly"
+            ],
+            "culture": [
+              "Mani stone cairns and prayer flags at passes",
+              "Teamwork in emergencies"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Inside the snow-buried minibus. Everyone in all their layers. Tashi on the radio. Head count reveals Lao Zhou is missing. Chen Lu remembers seeing him walk toward the cairn. Primer Tale: 老马识途 told by Tashi to calm the group.",
+              "characters": [
+                "tashi",
+                "gao_ming",
+                "chen_lu"
+              ],
+              "targetPatterns": [
+                "chadianer",
+                "debu"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "speed_decoder",
+              "framing": {
+                "zh": "高明慌得说话特别快。他到底说了什么？",
+                "en": "Gao Ming is panicking and talking very fast. What did he actually say?"
+              },
+              "config": {
+                "careful": "大家先别乱走，我再数一遍人数，一个都不能少。",
+                "natural": "大家别乱走啊我再数一遍一个都不能少"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "快速告诉扎西你最后一次看见老周是什么时候、在哪儿。",
+                "en": "Quickly tell Tashi when and where you last saw Lao Zhou."
+              },
+              "modelAnswers": [
+                "十分钟前，他拿着照片往经幡那边走了，左边，大概一百米。",
+                "我看见他下车了，往山口那个石头堆走过去了。"
+              ],
+              "targetPattern": "debu",
+              "character": "tashi"
+            },
+            {
+              "id": "b2t",
+              "type": "primer_tale",
+              "taleId": "tale_old_horse"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "扎西把绳子的一头递给你：“跟着我的声音走。”",
+                  "en": "Tashi hands you one end of the rope: 'Follow my voice.'"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch11",
+          "number": 11,
+          "title": {
+            "zh": "听我的声音",
+            "en": "Follow My Voice"
+          },
+          "summary": "Roped together, Ivan and Tashi move through whiteout toward the cairn. Ivan must understand Tashi's clipped, wind-torn second-language instructions, find Lao Zhou half-buried behind the stones, and keep him talking as they carry him back.",
+          "hook": "Wind swallows every second word. Tashi's voice comes in fragments: '……左……三步……停！下面……冰！'",
+          "cliffhanger": "Back in the bus, Lao Zhou opens his eyes, then whispers: 'My letter... where is her letter?' It's gone.",
+          "estMinutes": 8,
+          "targets": {
+            "patterns": [
+              "xingkui",
+              "chadianer"
+            ],
+            "vocab": [
+              "往左",
+              "停下",
+              "冰",
+              "抬",
+              "坚持住",
+              "别睡"
+            ],
+            "canDo": [
+              "Follow fragmented directions in noise",
+              "Keep an injured person calm and awake with simple talk"
+            ],
+            "culture": [
+              "Rescue under whiteout; keeping a cold person awake and talking"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Whiteout. Ivan follows Tashi's voice and the rope. They find Lao Zhou behind the cairn, clutching the photo. Ivan keeps him awake by asking about his wife while they carry him back.",
+              "characters": [
+                "tashi",
+                "lao_zhou"
+              ],
+              "targetPatterns": [
+                "xingkui",
+                "chadianer"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "accent_listening",
+              "framing": {
+                "zh": "风把扎西的话吹得断断续续。把听到的碎片拼回完整的意思。",
+                "en": "The wind tears Tashi's words to pieces. Rebuild what he actually said."
+              },
+              "config": {
+                "lines": [
+                  {
+                    "heard": "……左……三步……停！",
+                    "meant": "往左走三步，停！"
+                  },
+                  {
+                    "heard": "下面……冰！",
+                    "meant": "下面是冰，小心！"
+                  },
+                  {
+                    "heard": "绳子……不要放！",
+                    "meant": "别放开绳子！"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "老周快睡着了。跟他说话，让他保持清醒。问他和妻子的故事。",
+                "en": "Lao Zhou is drifting off. Talk to him to keep him awake. Ask about him and his wife."
+              },
+              "modelAnswers": [
+                "周老师，别睡！您跟阿姨是怎么认识的？",
+                "坚持住！跟我说说，阿姨为什么那么想来纳木错？"
+              ],
+              "character": "lao_zhou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "幸亏找到了人。可是那封信，被风吹走了。",
+                  "en": "Thank goodness they found him. But the letter was taken by the wind."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "falling_action",
+      "title": "雪后 · After the Snow",
+      "chapters": [
+        {
+          "id": "lhasa-ch12",
+          "number": 12,
+          "title": {
+            "zh": "当雄的诊所",
+            "en": "The Clinic at Damxung"
+          },
+          "summary": "Rescue vehicles bring the group to the town clinic at Damxung. Ivan explains what happened to the doctor, and Gao Ming has to call the agency. Chen Lu deletes the footage she shot of the rescue.",
+          "hook": "The doctor turns to Ivan, not Tashi: '你是发现他的人？跟我说说，他在外面多长时间？'",
+          "cliffhanger": "At dawn a herder knocks at the clinic door, holding a frozen, folded paper he found by the cairn.",
+          "estMinutes": 6,
+          "targets": {
+            "patterns": [
+              "shide",
+              "chadianer"
+            ],
+            "vocab": [
+              "医生",
+              "体温",
+              "冻伤",
+              "观察",
+              "多长时间",
+              "报告"
+            ],
+            "canDo": [
+              "Narrate an emergency in sequence with times",
+              "Thank people sincerely"
+            ],
+            "culture": [
+              "Herders' hospitality on the plateau: strangers bringing tea and blankets (雪中送炭)"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Damxung clinic, warm and cramped. Lao Zhou on oxygen. Ivan recounts the rescue to the doctor. A herder family brings butter tea and blankets for everyone.",
+              "characters": [
+                "tashi",
+                "gao_ming",
+                "chen_lu",
+                "lao_zhou"
+              ],
+              "targetPatterns": [
+                "shide",
+                "chadianer"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "retell",
+              "framing": {
+                "zh": "医生让你从头讲一遍：老周什么时候不见的，你们是怎么找到他的。",
+                "en": "The doctor asks you to start from the beginning: when Lao Zhou went missing and how you found him."
+              },
+              "config": {
+                "prompt": "按时间顺序讲讲暴风雪里发生的事，用上“是……的”。",
+                "seconds": 45
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "医生要你按顺序说清楚发生了什么。用“是……的”。",
+                "en": "The doctor wants to know what happened, in order. Use 是…的."
+              },
+              "modelAnswers": [
+                "我们是三点左右发现他不见的，是在山口的石头堆后面找到他的。",
+                "他是自己下车的，大概在外面待了二十分钟。"
+              ],
+              "targetPattern": "shide"
+            },
+            {
+              "id": "b2t",
+              "type": "primer_tale",
+              "taleId": "tale_charcoal_in_snow"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "牧民打开手里的纸——是老周妻子的信。",
+                  "en": "The herder unfolds the paper: it is Lao Zhou's wife's letter."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "lhasa-ch13",
+          "number": 13,
+          "title": {
+            "zh": "纳木错",
+            "en": "Namtso"
+          },
+          "summary": "The storm has passed. Tashi drives the group, slowly, to Namtso at dawn. Lao Zhou asks Ivan to read his wife's damp, half-smudged letter aloud by the turquoise lake, and Tashi helps him hang prayer flags for her.",
+          "hook": "The lake appears over the last rise, so blue it doesn't look real. Lao Zhou takes off his glasses and hands Ivan the letter: '我眼睛不行了，你帮我念。'",
+          "cliffhanger": "Tashi says quietly: 'Tonight, at Drolma's, we have dinner. Everybody must say one thing. You too, Ivan. In Chinese.'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "kanqilai",
+              "yaobushi"
+            ],
+            "vocab": [
+              "湖",
+              "经幡",
+              "念",
+              "感动",
+              "舍不得",
+              "风景"
+            ],
+            "canDo": [
+              "Read a short personal letter aloud with feeling",
+              "Describe a landscape and his feelings about it"
+            ],
+            "culture": [
+              "Hanging prayer flags (经幡) and the meaning of wind carrying prayers",
+              "Walking clockwise around the lakeshore mani piles"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Dawn at Namtso, snowfields on the far shore. Ivan reads the smudged letter aloud; some words are illegible and he fills them in from context. Tashi ties prayer flags.",
+              "characters": [
+                "lao_zhou",
+                "tashi",
+                "chen_lu"
+              ],
+              "targetPatterns": [
+                "kanqilai",
+                "yaobushi"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "shadow_chase",
+              "framing": {
+                "zh": "老周请你把信里的一句话慢慢读出来。跟着录音读，读得稳一点儿。",
+                "en": "Lao Zhou asks you to read one line of the letter slowly. Shadow the recording; keep it steady."
+              },
+              "config": {
+                "line": "你替我去看看纳木错，看看那片蓝。"
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "念完信，告诉老周你的感受。用“要不是……”。",
+                "en": "After reading the letter, tell Lao Zhou how you feel. Use 要不是…."
+              },
+              "modelAnswers": [
+                "要不是您坚持，我们谁都看不到这么美的湖。",
+                "要不是阿姨，您也不会来这里，我也不会认识您。"
+              ],
+              "targetPattern": "yaobushi",
+              "character": "lao_zhou"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "扎西说：“今天晚上，每个人都要说一句话。你也要，用中文。”",
+                  "en": "Tashi says: 'Tonight everyone says something. You too. In Chinese.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "resolution",
+      "title": "告别 · Farewell",
+      "chapters": [
+        {
+          "id": "lhasa-ch14",
+          "number": 14,
+          "title": {
+            "zh": "扎西的歌",
+            "en": "Tashi's Song"
+          },
+          "summary": "A farewell dinner in Drolma's courtyard. Gao Ming apologises and thanks everyone, Chen Lu shows a video with no rescue footage in it, and Ivan gives a short toast to Tashi. Tashi answers with a song and a khata of his own.",
+          "hook": "Drolma pours the first cup and pushes Ivan to his feet: '孩子，你先说！' Seven faces turn toward him.",
+          "cliffhanger": "Tashi gives Ivan a crayon drawing from his daughter: a train, a lake, and a stick figure labelled 'Ivan'. On the back, in a child's handwriting: '叔叔，明年再来。'",
+          "estMinutes": 7,
+          "targets": {
+            "patterns": [
+              "buguandou",
+              "xingkui"
+            ],
+            "vocab": [
+              "感谢",
+              "照顾",
+              "敬",
+              "再来",
+              "唱歌",
+              "祝福"
+            ],
+            "canDo": [
+              "Give a short, sincere thank-you toast",
+              "Say goodbye warmly and make a promise to return"
+            ],
+            "culture": [
+              "Exchanging khatas at farewells",
+              "Toasting with highland barley wine or tea (not forcing alcohol on anyone)"
+            ]
+          },
+          "beats": [
+            {
+              "id": "b1",
+              "type": "generated",
+              "brief": "Drolma's courtyard under strings of lights. Speeches around the table. Ivan's toast, then Tashi sings a Tibetan song and translates one line into simple Mandarin.",
+              "characters": [
+                "tashi",
+                "drolma",
+                "lao_zhou",
+                "chen_lu",
+                "gao_ming"
+              ],
+              "targetPatterns": [
+                "buguandou",
+                "xingkui"
+              ],
+              "maxChars": 260
+            },
+            {
+              "id": "b1g",
+              "type": "challenge",
+              "game": "toast_master",
+              "framing": {
+                "zh": "卓玛把你推起来：“孩子，你先说！”给扎西敬一杯。",
+                "en": "Drolma pushes you to your feet: 'You first, child!' Toast Tashi."
+              },
+              "config": {
+                "occasion": "告别晚宴，敬导游扎西",
+                "mustInclude": [
+                  "辛苦了",
+                  "扎西德勒"
+                ]
+              }
+            },
+            {
+              "id": "b2",
+              "type": "speak",
+              "prompt": {
+                "zh": "给扎西敬一杯，说说这次旅行对你的意义。",
+                "en": "Raise a cup to Tashi and say what this trip has meant to you."
+              },
+              "modelAnswers": [
+                "扎西，这杯敬你。幸亏有你，我们大家才平平安安的。",
+                "不管以后我走到哪儿，我都会记得你的声音：“跟着我走。”"
+              ],
+              "targetPattern": "xingkui",
+              "character": "tashi"
+            },
+            {
+              "id": "b3",
+              "type": "cliffhanger",
+              "text": [
+                {
+                  "zh": "火车开了。你口袋里，有一张小女孩画的画：“叔叔，明年再来。”",
+                  "en": "The train pulls out. In your pocket is a little girl's drawing: 'Uncle, come back next year.'"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

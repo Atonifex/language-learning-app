@@ -1,0 +1,301 @@
+{
+  "meta": {
+    "slug": "road-to-lhasa",
+    "lang": "zh",
+    "title": {
+      "zh": "雪域之路",
+      "en": "Road to the Roof of the World"
+    },
+    "tagline": "Forty-eight hours of train, one thin-air headache, and a blizzard on a 5,190-metre pass: Ivan has to understand a guide whose Mandarin is a second language, because one day a life depends on it.",
+    "level": "B1",
+    "levelMax": "B1+",
+    "themes": [
+      "travel",
+      "adventure",
+      "culture",
+      "health",
+      "friendship"
+    ],
+    "status": "skeleton",
+    "contentRules": "Tibet is portrayed at human scale and with respect: daily life, hospitality, faith practice described accurately and without exoticism. No politics. Medical content (altitude sickness) stays practical and accurate: rest, oxygen, descend if severe."
+  },
+  "setting": {
+    "place": "Chengdu, the train across the Qinghai-Tibet plateau, Lhasa (Barkhor, Jokhang), the road over the Nagen La pass to Namtso lake",
+    "time": "Late September, present day; ten days with a small guided group",
+    "description": "Ivan joins a seven-person guided group from Chengdu. The train climbs for two days past grasslands, yaks and the Tanggula pass; in Lhasa the air is thin and the light is sharp. The group's guide 扎西 speaks careful, second-language Mandarin, and Ivan learns to listen past the accent. On the road to Namtso an early-season blizzard closes the pass."
+  },
+  "cast": [
+    {
+      "id": "tashi",
+      "name": "扎西",
+      "nameEn": "Tashi",
+      "age": 34,
+      "role": "Tibetan tour guide; Mandarin is his second language",
+      "bio": "Grew up in a farming village near Shigatse, learned Mandarin at middle school in Lhasa and has guided groups for ten years. Has a seven-year-old daughter, 白玛, whose drawings he keeps in his jacket. Knows every bend of the road to Namtso and every mood of its weather.",
+      "personality": "Calm, patient, quietly funny; proud of his home and happy to explain it; firm when safety is at stake.",
+      "speechStyle": "Slow and clear, short sentences, sometimes drops 了 or uses simple word order ('明天我们早早走'). Says '慢慢来' and '没事没事' to calm people, '对不对？' to check understanding, and laughs before delivering bad news. Sings under his breath on long drives.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunjianNeural",
+        "style": "warm, unhurried",
+        "rate": 0.88
+      },
+      "accentFeatures": [
+        "second-language Mandarin: neutral tone on unstressed syllables flattened",
+        "zh/ch/sh often softened toward z/c/s",
+        "occasional missing aspect particle 了",
+        "simplified word order"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 40
+      },
+      "companionSkill": "accent_rhythm",
+      "relationshipArc": "Starts as the professional guide keeping a foreigner at arm's length; through altitude nights, butter tea and the blizzard, he comes to trust Ivan as the one he can hand the radio to.",
+      "isRomanceable": false,
+      "portraitPrompt": "Tibetan man, 34, weathered warm brown skin, short black hair under a grey wool beanie, laugh lines, turquoise bead bracelet, dark-red down jacket over a traditional-style collared shirt, sturdy hiking boots, a folded child's crayon drawing peeking from his chest pocket"
+    },
+    {
+      "id": "lao_zhou",
+      "name": "老周",
+      "nameEn": "Old Zhou (Zhou Jianping)",
+      "age": 66,
+      "role": "Retired geology teacher from Wuhan travelling alone",
+      "bio": "Taught geology at a Wuhan middle school for 35 years. His late wife always wanted to see Namtso; he carries her photo and a letter she wrote. Hides his altitude symptoms because he fears being sent home.",
+      "personality": "Stubborn, generous, a born lecturer about rocks and glaciers; brave and secretly scared.",
+      "speechStyle": "Teacher's cadence: explains everything in numbered points ('第一……第二……'), asks '懂了吧？', light Wuhan flavour ('冇得事' for no problem, '蛮好' for very good). Coughs and changes the subject when asked about his health.",
+      "register": "neutral",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunzeNeural",
+        "style": "fatherly, lecturing",
+        "rate": 0.95
+      },
+      "accentFeatures": [
+        "Wuhan flavour: n/l merger (男 heard as 蓝)",
+        "'冇得' for 没有",
+        "'蛮' as intensifier"
+      ],
+      "meter": {
+        "kind": "respect",
+        "start": 45
+      },
+      "relationshipArc": "From proud loner who calls Ivan '小伙子' and corrects his Chinese, to the man Ivan carries out of the snow, to a friend who asks Ivan to help him read his wife's letter at the lake.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 66, thin, silver crew cut, thick black-rimmed glasses, navy windbreaker zipped to the chin, khaki fishing vest full of pockets, a rock hammer on his belt, a small framed photo of a smiling woman in his hand"
+    },
+    {
+      "id": "chen_lu",
+      "name": "陈露",
+      "nameEn": "Chen Lu",
+      "age": 27,
+      "role": "Travel vlogger from Chengdu in the same group",
+      "bio": "Quit an office job in Chengdu to make travel videos; 80,000 followers and a lot of pressure to get the shot. Always filming, always snacking, secretly afraid her channel will fail.",
+      "personality": "Lively, impulsive, funny, kind underneath the phone screen.",
+      "speechStyle": "Fast and bubbly with Sichuan flavour: '巴适得很' (great), '要得' (OK), '安逸' (comfy), '雄起!' (come on!). Talks to her camera mid-sentence ('家人们，看这个！'). Ends questions with '嘛'.",
+      "register": "casual",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoyiNeural",
+        "style": "bubbly",
+        "rate": 1.12
+      },
+      "accentFeatures": [
+        "Sichuan Mandarin: n/l merger",
+        "no retroflex (是 → sì)",
+        "'要得', '巴适', '安逸'"
+      ],
+      "meter": {
+        "kind": "trust",
+        "start": 50
+      },
+      "companionSkill": "slang_wit",
+      "relationshipArc": "Treats Ivan as content at first ('外国小哥学中文!'); after he stops her chasing a dangerous shot at the pass, she puts the camera down and becomes his loyal travel friend.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese woman, 27, round face, high ponytail, oversized lilac puffer jacket, colourful scarf, phone on a gimbal always in hand, small backpack covered in enamel pins, rosy cheeks from the cold"
+    },
+    {
+      "id": "gao_ming",
+      "name": "高明",
+      "nameEn": "Gao Ming",
+      "age": 26,
+      "role": "Tour-agency coordinator handling permits and logistics",
+      "bio": "First year as a group coordinator for a Chengdu travel agency. Carries a folder of permits, a spreadsheet of names and a power bank for everyone. This is the first trip his boss has trusted him to run alone.",
+      "personality": "Anxious, rule-following, decent; panics quietly then fixes things.",
+      "speechStyle": "Rapid, procedural: '按规定……', '麻烦大家配合一下', '我再确认一遍'. Reads numbers twice. Apologises a lot ('不好意思不好意思').",
+      "register": "polite",
+      "voice": {
+        "gender": "male",
+        "azureVoice": "zh-CN-YunxiNeural",
+        "style": "earnest, hurried",
+        "rate": 1.1
+      },
+      "accentFeatures": [],
+      "meter": {
+        "kind": "trust",
+        "start": 50
+      },
+      "relationshipArc": "Ivan's permit mistake could get Gao in trouble; how Ivan handles it decides whether Gao becomes an ally who has his back at the pass.",
+      "isRomanceable": false,
+      "portraitPrompt": "Han Chinese man, 26, slim, neat side-parted hair, rectangular glasses, agency-logo fleece in bright orange, lanyard with ID card, clutching a clear plastic folder of documents"
+    },
+    {
+      "id": "drolma",
+      "name": "卓玛",
+      "nameEn": "Drolma",
+      "age": 45,
+      "role": "Guesthouse owner in Lhasa, Tashi's elder cousin",
+      "bio": "Runs a small family guesthouse in an old courtyard near the Barkhor. Raised three sons and half the neighbourhood's children. Makes the best butter tea on the street and will not let a guest leave hungry.",
+      "personality": "Motherly, teasing, practical; notices who is unwell before they do.",
+      "speechStyle": "Simple, warm Mandarin with Tibetan rhythm; repeats offers ('喝，喝，再喝一点'), calls Ivan '孩子', and uses '呀' a lot. Mixes in Tibetan words like 扎西德勒 (greeting) and 'thug je che' (thank you).",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaohanNeural",
+        "style": "warm, motherly",
+        "rate": 0.9
+      },
+      "accentFeatures": [
+        "second-language Mandarin: even tones, slower pace",
+        "Tibetan greetings and thanks mixed in"
+      ],
+      "meter": {
+        "kind": "warmth",
+        "start": 50
+      },
+      "companionSkill": "family",
+      "relationshipArc": "Adopts Ivan as a guest-son, teaches him to make butter tea, and is the voice he hears on the phone before the climb to the pass.",
+      "isRomanceable": false,
+      "portraitPrompt": "Tibetan woman, 45, round kind face, long braids woven with red thread, coral and turquoise necklace, dark chuba robe with a striped pangden apron, holding a wooden tea churn, courtyard with potted geraniums behind her"
+    },
+    {
+      "id": "ama_lhamo",
+      "name": "拉姆阿妈",
+      "nameEn": "Ama Lhamo",
+      "age": 72,
+      "role": "Elderly pilgrim walking the kora around the Jokhang",
+      "bio": "Walks the Barkhor circuit every morning with her prayer wheel, as she has for fifty years. Speaks only a little Mandarin, learned from her grandchildren.",
+      "personality": "Serene, curious, gently amused by tourists; generous with a smile.",
+      "speechStyle": "Very few words of Mandarin, slow and sing-song: '这边，这边走', '好，好'. Communicates with gestures, a tap on the arm and a laugh.",
+      "register": "neutral",
+      "voice": {
+        "gender": "female",
+        "azureVoice": "zh-CN-XiaoruiNeural",
+        "style": "gentle",
+        "rate": 0.8
+      },
+      "accentFeatures": [
+        "very limited Mandarin, single words and gestures",
+        "Tibetan intonation"
+      ],
+      "relationshipArc": "A brief, kind encounter: she turns Ivan around when he walks the wrong way and later walks a full circuit beside him.",
+      "isRomanceable": false,
+      "portraitPrompt": "Tibetan grandmother, 72, deeply lined face, grey braids under a woven headscarf, dark chuba with a bright striped apron, spinning a silver prayer wheel, prayer beads in the other hand, gentle toothless smile"
+    }
+  ],
+  "curriculum": {
+    "patterns": [
+      "chadianer",
+      "xingkui",
+      "kongpa",
+      "buguandou",
+      "zhiyaojiu",
+      "debu",
+      "kanqilai",
+      "yueyue",
+      "budebu",
+      "shuobuding"
+    ],
+    "vocabDomains": [
+      "health and symptoms (头疼, 恶心, 呼吸, 缺氧, 吸氧)",
+      "weather (暴风雪, 气温, 结冰, 能见度)",
+      "directions and terrain (山口, 海拔, 左转, 顺时针)",
+      "travel logistics (入藏函, 护照号, 集合, 行程)",
+      "feelings (紧张, 害怕, 感动, 舍不得)",
+      "food and drink (酥油茶, 糌粑, 牦牛肉)"
+    ],
+    "registerGoals": [
+      "Respectful requests to staff and elders (麻烦您……, 能不能请您……)",
+      "Describing symptoms clearly to a doctor",
+      "Listening to and accommodating second-language Mandarin (slowing down, checking, rephrasing)",
+      "Calm, clear instructions in an emergency"
+    ],
+    "cultureNotes": [
+      "Presenting and receiving a khata (哈达) with both hands",
+      "Walking clockwise (顺时针) around temples, stupas and the Barkhor; not touching people's heads; asking before photographing pilgrims",
+      "Butter tea etiquette: the host refills your bowl; leave some if you want no more",
+      "Altitude habits: walk slowly, no shower or alcohol on the first night, drink water",
+      "Prayer flags (经幡) and mani stones at passes; 扎西德勒 as greeting",
+      "Group travel permits for foreigners organised through agencies"
+    ]
+  },
+  "branchPoints": [
+    {
+      "id": "bp_permit",
+      "chapterId": "lhasa-ch05",
+      "description": "A typo in Ivan's passport number on the group permit. Own the mistake and help Gao Ming fix it formally (Gao trust up, half a day lost), or let Gao quietly 'handle it' (faster, but Gao is shaken and a checkpoint delay comes back in ch09)."
+    },
+    {
+      "id": "bp_secret",
+      "chapterId": "lhasa-ch08",
+      "description": "Ivan discovers Lao Zhou is hiding worsening altitude symptoms. Tell Tashi now (Lao Zhou angry, but he gets oxygen and is stronger at the pass) or keep his secret (Lao Zhou respect up, but he collapses harder in the blizzard)."
+    },
+    {
+      "id": "bp_pass",
+      "chapterId": "lhasa-ch09",
+      "description": "Snow starts on the climb to the pass. Back Tashi's call to wait at the last village or side with the group pushing on for Namtso sunset. Converges: either way the storm catches them, but the choice sets how much the group trusts Tashi's orders."
+    }
+  ],
+  "primerTales": [
+    {
+      "id": "tale_old_horse",
+      "title": {
+        "zh": "老马识途",
+        "en": "The Old Horse Knows the Way"
+      },
+      "source": "《韩非子·说林上》 (Warring States period): Guan Zhong and the army of Qi lost in snow",
+      "parallel": "Lost in the blizzard on the pass, the group must trust the one who knows the road (Tashi) rather than their phones, just as Guan Zhong trusted the old horses to lead the army home through the snow.",
+      "lines": [
+        {
+          "zh": "两千多年前，齐国的军队打完仗回家。",
+          "en": "Over two thousand years ago, the army of Qi was heading home after a war."
+        },
+        {
+          "zh": "路上下起了大雪，大家都找不到路了。",
+          "en": "On the way a heavy snow fell, and no one could find the road."
+        },
+        {
+          "zh": "管仲说：“老马认识路，让它们走在前面吧。”",
+          "en": "Guan Zhong said: 'Old horses know the way. Let them walk in front.'"
+        },
+        {
+          "zh": "老马慢慢地走，军队跟着它们，终于回到了家。",
+          "en": "The old horses walked slowly ahead, the army followed, and at last they made it home."
+        }
+      ],
+      "chengyu": [
+        "老马识途"
+      ]
+    },
+    {
+      "id": "tale_charcoal_in_snow",
+      "title": {
+        "zh": "雪中送炭",
+        "en": "Sending Charcoal in the Snow"
+      },
+      "source": "Song dynasty: Emperor Taizong sends rice and charcoal to the poor in a bitter snowfall; phrase from 范成大's poem",
+      "parallel": "Mirrors the strangers at the roadside teahouse who bring the stranded group hot tea and blankets, and Ivan's own help to Lao Zhou: real kindness arrives when it is hardest to give.",
+      "lines": [],
+      "chengyu": [
+        "雪中送炭",
+        "锦上添花"
+      ]
+    }
+  ],
+  "rewards": {
+    "phrasePack": "Altitude and Weather Survival Pack (symptoms, weather, directions, respectful requests)",
+    "postcard": "Namtso at dawn: prayer flags over a turquoise lake, snow peaks behind",
+    "companionUnlock": "tashi"
+  }
+}

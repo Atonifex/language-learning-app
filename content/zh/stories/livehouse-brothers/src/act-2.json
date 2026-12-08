@@ -1,0 +1,396 @@
+{
+  "number": 2,
+  "name": "rising_action",
+  "title": "排练 · Rehearsals",
+  "chapters": [
+    {
+      "id": "band-ch04",
+      "number": 4,
+      "title": {
+        "zh": "排练翻车",
+        "en": "Rehearsal Crash"
+      },
+      "summary": "The first real rehearsal falls apart: Da Liu rushes, Lao Luo drags, Xiao Ma says nothing and plays perfectly. Ivan proposes a new arrangement that starts with the bass, and for one minute everything clicks.",
+      "hook": "Mid-song, Lao Luo stops and points his guitar neck at Da Liu: '你到底会不会数拍子？你这是在打鼓还是在剁肉？'",
+      "cliffhanger": "Xiao Ma, who hasn't spoken all night, plays a bassline nobody's heard. Everyone stops. Da Liu whispers: '我去……这是啥？'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "daodi",
+          "shuobaile"
+        ],
+        "vocab": [
+          "编曲",
+          "拖拍",
+          "抢拍",
+          "前奏",
+          "副歌",
+          "速度"
+        ],
+        "canDo": [
+          "Give constructive criticism among peers",
+          "Propose a change and explain it"
+        ],
+        "culture": [
+          "Arguing directly among close male friends without breaking the friendship"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The basement, a broken metronome. Arguments about tempo. Ivan mediates with a concrete arrangement idea (sentence_forge on music terms).",
+          "characters": [
+            "lao_luo",
+            "da_liu",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "daodi",
+            "shuobaile"
+          ],
+          "maxChars": 260
+        },
+        {
+          "id": "b1g",
+          "type": "challenge",
+          "game": "sentence_forge",
+          "framing": { "zh": "排练又乱了。你的想法得一句话说清楚。把词块排好，再说出来。", "en": "Rehearsal's a mess again. Your idea needs to fit in one sentence. Order the chunks, then say it." },
+          "config": {
+            "chunks": ["说白了，", "问题不是", "谁快谁慢，", "是我们", "都不听贝斯。"],
+            "answer": "说白了，问题不是谁快谁慢，是我们都不听贝斯。"
+          }
+        },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "说白了，问题在哪儿？用“说白了”给大家一个解决办法。",
+            "en": "What's the real problem? Use 说白了 to give everyone a fix."
+          },
+          "modelAnswers": [
+            "说白了，大家速度不一样。我们开个节拍器，从贝斯开始。",
+            "说白了，副歌太早了。前面让小马的贝斯多走八个小节。"
+          ],
+          "targetPattern": "shuobaile"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "小马弹了一段谁都没听过的贝斯。大刘小声说：“我去……这是啥？”",
+              "en": "Xiao Ma plays a bassline nobody's heard. Da Liu whispers, 'Whoa... what was that?'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch05",
+      "number": 5,
+      "title": {
+        "zh": "桥下踢球",
+        "en": "Football Under the Overpass"
+      },
+      "summary": "Saturday five-a-side under the elevated highway against Neon Beasts. Trash talk, a dodgy offside call, and a hard tackle from A Zhe's drummer that leaves Da Liu holding his wrist.",
+      "hook": "Da Liu, already sweating before kickoff: '今天必须赢！输了的请吃串，老外兄弟，你守门！' Ivan has never played in goal.",
+      "cliffhanger": "Da Liu laughs it off, but his right wrist is swelling purple. 'Drummer. Right hand. Two weeks to the gig.' Nobody laughs back.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "renbuzhu",
+          "chadianer"
+        ],
+        "vocab": [
+          "射门",
+          "越位",
+          "犯规",
+          "守门员",
+          "扭伤",
+          "肿"
+        ],
+        "canDo": [
+          "Trash-talk playfully during a game",
+          "Ask about an injury and suggest seeing a doctor"
+        ],
+        "culture": [
+          "Pickup football as male socialising",
+          "Playing down injuries to save face"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Concrete pitch under the overpass, traffic roaring above. Banter between teams; Ivan in goal; the foul.",
+          "characters": [
+            "da_liu",
+            "a_zhe",
+            "lao_luo",
+            "xiao_ma"
+          ],
+          "targetPatterns": [
+            "renbuzhu",
+            "chadianer"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "speed_decoder", "framing": { "zh": "霓虹野兽的队员在场边飞快地放狠话。他到底说了什么？", "en": "A Neon Beasts player trash-talks fast from the touchline. What did he actually say?" }, "config": { "careful": "今天你们输定了，回去好好练练吧。", "natural": "今儿你们输定了回去好好练练吧" } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "大刘说手没事。劝他去医院看看，用兄弟之间的口气。",
+            "en": "Da Liu says his wrist is fine. Talk him into getting it checked, bro-style."
+          },
+          "modelAnswers": [
+            "兄弟，别装了，手都肿成这样了。走，我陪你去医院。",
+            "我忍不住要说一句：你是鼓手，手比面子重要。"
+          ],
+          "targetPattern": "renbuzhu",
+          "character": "da_liu"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "大刘的手腕肿得发紫：“鼓手，右手，还有两个星期。”",
+              "en": "Da Liu's wrist is swollen purple: 'Drummer. Right hand. Two weeks left.'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch06",
+      "number": 6,
+      "title": {
+        "zh": "混音",
+        "en": "The Mix"
+      },
+      "summary": "In Xiao Ma's bedroom studio they record a demo, Da Liu drumming with a taped wrist. Mixing becomes a negotiation: everyone wants to be louder. Ivan finds the balance, and Xiao Ma quietly thanks him.",
+      "hook": "Xiao Ma hands Ivan headphones: '侬听听。第三轨，是不是有问题？' Ivan hears it: a click buried under the kick drum.",
+      "cliffhanger": "3 a.m.: Lao Luo uploads the demo to the band's page without telling anyone. 'Too good to wait!' he posts in the group chat.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "huashuohuilai",
+          "debu"
+        ],
+        "vocab": [
+          "混音",
+          "音轨",
+          "音量",
+          "低音",
+          "录音",
+          "耳机"
+        ],
+        "canDo": [
+          "Describe sound and give precise mixing feedback",
+          "Negotiate between people who all want more"
+        ],
+        "culture": [
+          "Bedroom studios and the DIY music scene"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Tiny room, egg-crate foam, two monitors. Each bandmate pushes his fader up; Ivan arbitrates. Da Liu jokes through the pain.",
+          "characters": [
+            "xiao_ma",
+            "da_liu",
+            "lao_luo"
+          ],
+          "targetPatterns": [
+            "huashuohuilai",
+            "debu"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "upgrade_it", "framing": { "zh": "老骆非要把吉他推大。把你的意见说得更有说服力。", "en": "Lao Luo insists on pushing his guitar up. Make your point more persuasive." }, "config": { "plain": "你的吉他太大声了。", "pattern": "huashuohuilai", "model": "你的吉他是好听，不过话说回来，太大声了，贝斯就听不见了。" } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "老骆想把吉他再调大一点。说服他，用“话说回来”。",
+            "en": "Lao Luo wants his guitar louder. Persuade him otherwise using 话说回来."
+          },
+          "modelAnswers": [
+            "吉他确实好听。话说回来，这首歌的魂是贝斯，不能盖住它。",
+            "你的声音很重要，话说回来，大家都大声，就等于没人大声。"
+          ],
+          "targetPattern": "huashuohuilai",
+          "character": "lao_luo"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "凌晨三点，老骆在群里发：“太好了，等不及了，已经发了！”",
+              "en": "3 a.m., Lao Luo posts in the group: 'Too good to wait, it's up!'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch07",
+      "number": 7,
+      "title": {
+        "zh": "江边写词",
+        "en": "Lyrics by the River"
+      },
+      "summary": "Lao Luo takes Ivan to the Huangpu riverside at night to fix the last verse. He talks about his father, the civil-service brochures, and why the song says the Bund has no sea. Ivan tells him the story of Bo Ya and Zhong Ziqi.",
+      "hook": "Lao Luo, sitting on the embankment with two cans of beer: '兄弟，你知道为什么外滩没有海吗？' He waits. 'Because nobody here gets to go anywhere.'",
+      "cliffhanger": "Back home, Ivan opens the demo page. Under the track, in big letters: '词曲：老骆'. The bassline, the intro, his arrangement: nothing.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "bijing",
+          "feibuke"
+        ],
+        "vocab": [
+          "歌词",
+          "押韵",
+          "梦想",
+          "老爸",
+          "考公务员",
+          "知音"
+        ],
+        "canDo": [
+          "Talk about dreams and family pressure",
+          "Suggest and refine a line of lyrics"
+        ],
+        "culture": [
+          "Family pressure toward stable jobs (考公)",
+          "知音: the friend who truly hears your music"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "The Bund at midnight across the water. Lao Luo opens up; they work on the verse. Ivan tells the Primer Tale 高山流水.",
+          "characters": [
+            "lao_luo"
+          ],
+          "targetPatterns": [
+            "bijing",
+            "feibuke"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "shadow_chase", "framing": { "zh": "老骆把最后一段歌词念给你听。跟着念，节奏和语气都要对。", "en": "Lao Luo speaks the last verse to you. Shadow him: rhythm and feeling both count." }, "config": { "line": "外滩没有海，可是这里有我们。" } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "老骆问你为什么学中文。真诚地回答他。",
+            "en": "Lao Luo asks why you're learning Chinese. Answer him honestly."
+          },
+          "modelAnswers": [
+            "说实话，一开始是为了{partnerName}，后来觉得非学会不可，因为我想真正听懂你们。",
+            "毕竟音乐和语言差不多，你得听懂了，才能一起玩。"
+          ],
+          "targetPattern": "feibuke",
+          "character": "lao_luo"
+        },
+        {
+          "id": "b2t",
+          "type": "primer_tale",
+          "taleId": "tale_zhiyin"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "歌的下面写着：“词曲：老骆。”别的名字，一个都没有。",
+              "en": "Under the track: 'Lyrics and music: Lao Luo.' No other names at all."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "band-ch08",
+      "number": 8,
+      "title": {
+        "zh": "署名",
+        "en": "The Credit"
+      },
+      "summary": "At rehearsal Xiao Ma finally explodes: the bassline is the song's hook, and he's not even mentioned. Lao Luo says it's his song, full stop. Da Liu tries a joke and makes it worse. Ivan must choose (bp_credit).",
+      "hook": "Xiao Ma unplugs his bass mid-song. Silence. '老骆，那段贝斯是谁写的？你到底说不说？'",
+      "cliffhanger": "Whatever Ivan said, Xiao Ma zips up his gig bag: '侬寻别人吧。' (Find someone else.) The door slams. The gig is in nine days.",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "daodi",
+          "shuobaile"
+        ],
+        "vocab": [
+          "署名",
+          "功劳",
+          "吵架",
+          "讲道理",
+          "面子",
+          "退出"
+        ],
+        "canDo": [
+          "Take a side or mediate in a heated argument",
+          "State facts calmly when emotions run high"
+        ],
+        "culture": [
+          "Credit and face: 署名 as public recognition",
+          "How male friends argue: direct, loud, then silent"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "generated",
+          "brief": "Rehearsal room, the screen showing the credit. A shouting match; Da Liu's failed joke; Ivan's intervention.",
+          "characters": [
+            "xiao_ma",
+            "lao_luo",
+            "da_liu"
+          ],
+          "targetPatterns": [
+            "daodi",
+            "shuobaile"
+          ],
+          "maxChars": 260
+        },
+        { "id": "b1g", "type": "challenge", "game": "debate_corner", "framing": { "zh": "两个人吵得不可开交。轮到你了：歌名下面，该不该写小马的名字？一分钟。", "en": "They're at each other's throats. Your turn: should Xiao Ma's name go on the song? One minute." }, "config": { "prompt": "《外滩没有海》的贝斯是小马写的。署名该不该加上他？说出理由。", "seconds": 60 } },
+        {
+          "id": "b2",
+          "type": "speak",
+          "prompt": {
+            "zh": "两个人吵起来了。说一句话，让大家冷静下来，说出你的立场。",
+            "en": "The two are shouting. Say something to calm everyone down and state your position."
+          },
+          "modelAnswers": [
+            "行了行了，都别喊了。说白了，这首歌是大家一起做出来的。",
+            "老骆，讲真，贝斯那段确实是小马写的。署名的事，我们得说清楚。"
+          ],
+          "targetPattern": "shuobaile"
+        },
+        {
+          "id": "b3",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "“侬寻别人吧。”门“砰”地关上了。离演出还有九天。",
+              "en": "'Find someone else.' The door slams. Nine days to the gig."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

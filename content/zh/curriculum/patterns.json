@@ -1,0 +1,3152 @@
+[
+  {
+    "id": "jiranjiu",
+    "pattern": "既然…就…",
+    "pinyin": "jìrán… jiù…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Since (as we both know)…, then… — draws a conclusion or suggestion from a fact both speakers already accept.",
+    "usage_notes": "The 既然 clause states something already known or just said (often by the other person); the second clause gives a decision, suggestion or rhetorical question, usually with 就 / 那就 / 还 / 也 and often ending in 吧. 既然 can sit before or after the subject; 就 must come after the subject of the second clause. Very useful for accepting hospitality gracefully (既然您这么说了，那我就…) and for closing a discussion in business.",
+    "examples": [
+      {
+        "zh": "既然叔叔阿姨都这么说了，那我就不客气了。",
+        "pinyin": "Jìrán shūshu āyí dōu zhème shuō le, nà wǒ jiù bú kèqi le.",
+        "en": "Well, since you both insist, I won't stand on ceremony then."
+      },
+      {
+        "zh": "既然都来成都了，那就必须吃顿火锅。",
+        "pinyin": "Jìrán dōu lái Chéngdū le, nà jiù bìxū chī dùn huǒguō.",
+        "en": "Since we're in Chengdu anyway, we have to have a hotpot."
+      },
+      {
+        "zh": "既然他们不肯让步，我们也没必要再谈下去了。",
+        "pinyin": "Jìrán tāmen bù kěn ràngbù, wǒmen yě méi bìyào zài tán xiaqu le.",
+        "en": "Since they won't budge, there's no point us carrying on talking."
+      }
+    ],
+    "commonErrors": [
+      "Using 既然 for brand-new information: *既然我病了，我没去上班 → 因为我病了，所以没去上班。",
+      "Putting the subject after 就: *既然你想去，就你去吧 → 既然你想去，你就去吧。",
+      "Pairing it with 所以: *既然…所以… → 既然…就…"
+    ],
+    "drillTemplate": "既然{shared_fact}，那{subject}就{suggestion}吧。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yuqiburu",
+    "pattern": "与其…不如…",
+    "pinyin": "yǔqí… bùrú…",
+    "category": "logic_contrast",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "Rather than A, (it's) better to B — weighs two options and recommends the second.",
+    "usage_notes": "The rejected option goes after 与其, the preferred one after 不如. In speech people very often say 还不如 for extra punch. Great for giving advice and making a case in meetings. The HSK 3.0 grammar list places the related 与其…宁可/宁愿… in band 7-9; 与其 itself is a level 6 word.",
+    "examples": [
+      {
+        "zh": "与其在家干等，不如直接给他打个电话。",
+        "pinyin": "Yǔqí zài jiā gān děng, bùrú zhíjiē gěi tā dǎ ge diànhuà.",
+        "en": "Rather than sitting around waiting, just give him a call."
+      },
+      {
+        "zh": "与其花三个小时堵在路上，还不如坐高铁。",
+        "pinyin": "Yǔqí huā sān ge xiǎoshí dǔ zài lù shang, hái bùrú zuò gāotiě.",
+        "en": "Rather than spending three hours stuck in traffic, we might as well take the high-speed train."
+      },
+      {
+        "zh": "与其天天抱怨工作，不如想想怎么换一个。",
+        "pinyin": "Yǔqí tiāntiān bàoyuàn gōngzuò, bùrú xiǎngxiang zěnme huàn yí ge.",
+        "en": "Instead of complaining about your job every day, think about how to get a new one."
+      }
+    ],
+    "commonErrors": [
+      "Reversing the options: the thing you recommend goes after 不如, not after 与其.",
+      "Using 比 logic: *与其A比B好 → 与其A，不如B。"
+    ],
+    "drillTemplate": "与其{rejected_option}，还不如{better_option}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 6 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "buguandou",
+    "pattern": "不管…都…",
+    "pinyin": "bùguǎn… dōu…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "No matter (what/who/how/whether)…, still… — the result holds under every condition.",
+    "usage_notes": "The 不管 clause must contain an open question: a question word (什么、谁、怎么、多), an A不A form, or 还是 alternatives. 都 (or 也) goes after the subject of the second clause. 不管 is the everyday spoken choice; 无论 is more formal.",
+    "examples": [
+      {
+        "zh": "不管你几点到，我都去车站接你。",
+        "pinyin": "Bùguǎn nǐ jǐ diǎn dào, wǒ dōu qù chēzhàn jiē nǐ.",
+        "en": "Whatever time you get in, I'll pick you up at the station."
+      },
+      {
+        "zh": "不管她爸妈问什么，你都别紧张，实话实说就行。",
+        "pinyin": "Bùguǎn tā bàmā wèn shénme, nǐ dōu bié jǐnzhāng, shíhuà shíshuō jiù xíng.",
+        "en": "Whatever her parents ask, don't get nervous, just tell the truth."
+      },
+      {
+        "zh": "不管成不成，我们都得试一试。",
+        "pinyin": "Bùguǎn chéng bu chéng, wǒmen dōu děi shì yi shì.",
+        "en": "Whether it works out or not, we've got to give it a shot."
+      }
+    ],
+    "commonErrors": [
+      "No open question in the first clause: *不管下雨，我都去 → 不管下不下雨，我都去。",
+      "Using 但是 instead of 都: *不管多忙，但是我会去 → 不管多忙，我都会去。"
+    ],
+    "drillTemplate": "不管{question_word_clause}，{subject}都{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "wulundou",
+    "pattern": "无论…都…",
+    "pinyin": "wúlùn… dōu…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "formal",
+    "meaning_en": "No matter…, … — formal counterpart of 不管…都….",
+    "usage_notes": "Same grammar as 不管: the first clause needs a question word, A不A or 还是. Sounds more formal; use it in speeches, toasts, emails and business talk. 无论如何 (no matter what) is a very common fixed chunk.",
+    "examples": [
+      {
+        "zh": "无论结果怎么样，我们都很感谢贵公司的支持。",
+        "pinyin": "Wúlùn jiéguǒ zěnmeyàng, wǒmen dōu hěn gǎnxiè guì gōngsī de zhīchí.",
+        "en": "Whatever the outcome, we're very grateful for your company's support."
+      },
+      {
+        "zh": "无论如何，这个周末我都得把方案做完。",
+        "pinyin": "Wúlùn rúhé, zhège zhōumò wǒ dōu děi bǎ fāng'àn zuò wán.",
+        "en": "No matter what, I have to finish the proposal this weekend."
+      },
+      {
+        "zh": "无论走到哪儿，他都忘不了家乡的味道。",
+        "pinyin": "Wúlùn zǒu dào nǎr, tā dōu wàng bu liǎo jiāxiāng de wèidao.",
+        "en": "Wherever he goes, he can never forget the taste of home."
+      }
+    ],
+    "commonErrors": [
+      "Same as 不管: *无论天气冷，… → 无论天气冷不冷，…",
+      "Overusing 无论 in casual chat with friends, where 不管 sounds more natural."
+    ],
+    "drillTemplate": "无论{question_word_clause}，{subject}都{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jishiye",
+    "pattern": "即使…也…",
+    "pinyin": "jíshǐ… yě…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Even if…, still… — hypothetical concession.",
+    "usage_notes": "The 即使 clause is usually hypothetical; the 也 clause says the result won't change. 也 goes after the subject. In casual speech 就算…也… is more common; 哪怕…也… adds emotional emphasis on an extreme case. For real, known facts use 虽然/尽管 instead.",
+    "examples": [
+      {
+        "zh": "即使明天下雨，我们也照样出发。",
+        "pinyin": "Jíshǐ míngtiān xià yǔ, wǒmen yě zhàoyàng chūfā.",
+        "en": "Even if it rains tomorrow, we're still setting off."
+      },
+      {
+        "zh": "即使他不同意，我也要试试。",
+        "pinyin": "Jíshǐ tā bù tóngyì, wǒ yě yào shìshi.",
+        "en": "Even if he doesn't agree, I'm going to give it a try."
+      },
+      {
+        "zh": "即使多花点钱，我们也不能在质量上让步。",
+        "pinyin": "Jíshǐ duō huā diǎn qián, wǒmen yě bù néng zài zhìliàng shang ràngbù.",
+        "en": "Even if it costs a bit more, we can't compromise on quality."
+      }
+    ],
+    "commonErrors": [
+      "Using it for facts: *即使我很累，昨天还是去了 → 虽然我很累，昨天还是去了。",
+      "Dropping 也 or using 但是: *即使下雨，但是我去 → 即使下雨，我也去。"
+    ],
+    "drillTemplate": "即使{hypothesis}，{subject}也{unchanged_result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "napaye",
+    "pattern": "哪怕…也…",
+    "pinyin": "nǎpà… yě…",
+    "category": "logic_contrast",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Even if (it's only / even in the extreme case)…, still… — emphatic concession.",
+    "usage_notes": "Like 即使 but more emotional; the 哪怕 clause usually names an extreme or minimal case (哪怕一次、哪怕只有、哪怕再…). Sounds committed and sincere, good for promises to family and partner.",
+    "examples": [
+      {
+        "zh": "哪怕只住一晚，我也想去看看稻城亚丁。",
+        "pinyin": "Nǎpà zhǐ zhù yì wǎn, wǒ yě xiǎng qù kànkan Dàochéng Yàdīng.",
+        "en": "Even if it's just one night, I want to go and see Daocheng Yading."
+      },
+      {
+        "zh": "哪怕再忙，每周也得给家里打个电话。",
+        "pinyin": "Nǎpà zài máng, měi zhōu yě děi gěi jiā li dǎ ge diànhuà.",
+        "en": "However busy you are, you should call home every week."
+      },
+      {
+        "zh": "哪怕只有一成的希望，我们也得争取一下。",
+        "pinyin": "Nǎpà zhǐyǒu yì chéng de xīwàng, wǒmen yě děi zhēngqǔ yíxià.",
+        "en": "Even if there's only a ten percent chance, we have to go for it."
+      }
+    ],
+    "commonErrors": [
+      "Mis-toning 哪 as nà: it is nǎpà.",
+      "Using it for neutral, non-extreme conditions where 即使 or 就算 is more natural."
+    ],
+    "drillTemplate": "哪怕{extreme_case}，{subject}也{commitment}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zhiyaojiu",
+    "pattern": "只要…就…",
+    "pinyin": "zhǐyào… jiù…",
+    "category": "logic_contrast",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "As long as…, then… — a sufficient condition.",
+    "usage_notes": "只要 sets a low bar: meet it and the result follows. Contrast 只有…才… (the only way). 就 goes after the subject of the second clause. Very handy for reassurance and for business terms.",
+    "examples": [
+      {
+        "zh": "只要你开口，我就帮你搞定。",
+        "pinyin": "Zhǐyào nǐ kāi kǒu, wǒ jiù bāng nǐ gǎodìng.",
+        "en": "Just say the word and I'll sort it out for you."
+      },
+      {
+        "zh": "只要价格合适，我们就可以长期合作。",
+        "pinyin": "Zhǐyào jiàgé héshì, wǒmen jiù kěyǐ chángqī hézuò.",
+        "en": "As long as the price is right, we can work together long term."
+      },
+      {
+        "zh": "只要天气好，明天就能看到雪山。",
+        "pinyin": "Zhǐyào tiānqì hǎo, míngtiān jiù néng kàndào xuěshān.",
+        "en": "As long as the weather's good, we'll see the snow mountains tomorrow."
+      }
+    ],
+    "commonErrors": [
+      "Mixing the pairs: *只要…才… → 只要…就… / 只有…才…",
+      "Putting 就 before the subject: *只要你来，就我高兴 → 只要你来，我就高兴。"
+    ],
+    "drillTemplate": "只要{condition}，{subject}就{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zhiyoucai",
+    "pattern": "只有…才…",
+    "pinyin": "zhǐyǒu… cái…",
+    "category": "logic_contrast",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "Only if…, (only then)… — a necessary condition.",
+    "usage_notes": "只有 names the one condition that makes the result possible; 才 (not 就) marks the result and goes after the subject. Stronger and stricter than 只要.",
+    "examples": [
+      {
+        "zh": "只有亲自去一趟，才能知道那边的真实情况。",
+        "pinyin": "Zhǐyǒu qīnzì qù yí tàng, cái néng zhīdào nàbiān de zhēnshí qíngkuàng.",
+        "en": "Only by going there yourself can you find out what's really going on."
+      },
+      {
+        "zh": "外国人只有办了入藏函，才能进西藏。",
+        "pinyin": "Wàiguórén zhǐyǒu bàn le rù Zàng hán, cái néng jìn Xīzàng.",
+        "en": "Foreigners can only enter Tibet once they've got the Tibet entry permit."
+      },
+      {
+        "zh": "只有你自己想清楚了，别人才帮得了你。",
+        "pinyin": "Zhǐyǒu nǐ zìjǐ xiǎng qīngchu le, biérén cái bāng de liǎo nǐ.",
+        "en": "Only when you've thought it through yourself can anyone else help you."
+      }
+    ],
+    "commonErrors": [
+      "*只有…就… → 只有…才…",
+      "Putting 才 before the subject: *只有努力，才你能成功 → 只有努力，你才能成功。"
+    ],
+    "drillTemplate": "只有{necessary_condition}，{subject}才能{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "chufeifouze",
+    "pattern": "除非…否则…",
+    "pinyin": "chúfēi… fǒuzé…",
+    "category": "logic_contrast",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "Unless…, otherwise… — the 除非 clause is the only condition that avoids the outcome.",
+    "usage_notes": "除非 introduces the only acceptable condition; 否则 (formal) or 不然/要不然 (spoken) gives what happens without it. There is also 除非…才… (only if…). A firm, slightly tough tone: useful for stating a bottom line in negotiations.",
+    "examples": [
+      {
+        "zh": "除非他们降价，否则这单我们不签。",
+        "pinyin": "Chúfēi tāmen jiàngjià, fǒuzé zhè dān wǒmen bù qiān.",
+        "en": "Unless they lower the price, we're not signing this deal."
+      },
+      {
+        "zh": "除非你提前订票，不然国庆节根本买不到。",
+        "pinyin": "Chúfēi nǐ tíqián dìng piào, bùrán Guóqìng Jié gēnběn mǎi bu dào.",
+        "en": "Unless you book ahead, you basically can't get tickets over National Day."
+      },
+      {
+        "zh": "除非有急事，否则吃饭的时候别看手机。",
+        "pinyin": "Chúfēi yǒu jíshì, fǒuzé chī fàn de shíhou bié kàn shǒujī.",
+        "en": "Unless it's urgent, don't look at your phone during the meal."
+      }
+    ],
+    "commonErrors": [
+      "Adding a negative inside the 除非 clause by English habit: *除非他们不降价 (= unless they don't lower it) reverses the meaning.",
+      "Forgetting 否则/不然, leaving the sentence hanging."
+    ],
+    "drillTemplate": "除非{only_condition}，否则{consequence}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 6",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yifangmianlingyifangmian",
+    "pattern": "一方面…另一方面…",
+    "pinyin": "yì fāngmiàn… lìng yì fāngmiàn…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "On the one hand…, on the other hand… — two aspects or two reasons.",
+    "usage_notes": "Unlike English, the two sides often point the same way (two reasons), not only opposite ways. Add 也 after 另一方面 when the second reason adds to the first. Good scaffolding for longer answers about plans and opinions.",
+    "examples": [
+      {
+        "zh": "我去安徽，一方面是见她家人，另一方面也想看看小城市的生活。",
+        "pinyin": "Wǒ qù Ānhuī, yì fāngmiàn shì jiàn tā jiārén, lìng yì fāngmiàn yě xiǎng kànkan xiǎo chéngshì de shēnghuó.",
+        "en": "I'm going to Anhui partly to meet her family, and partly because I want to see small-town life."
+      },
+      {
+        "zh": "换工作一方面是为了钱，另一方面是想学点新东西。",
+        "pinyin": "Huàn gōngzuò yì fāngmiàn shì wèile qián, lìng yì fāngmiàn shì xiǎng xué diǎn xīn dōngxi.",
+        "en": "Changing jobs is partly about money and partly about wanting to learn something new."
+      },
+      {
+        "zh": "这个政策一方面能刺激消费，另一方面也可能带来风险。",
+        "pinyin": "Zhège zhèngcè yì fāngmiàn néng cìjī xiāofèi, lìng yì fāngmiàn yě kěnéng dàilái fēngxiǎn.",
+        "en": "On the one hand this policy can boost spending; on the other, it may bring risks."
+      }
+    ],
+    "commonErrors": [
+      "Saying 另外一方面 is fine, but *一边…一边… is a different pattern (doing two actions at once).",
+      "Mis-toning 一: it is yì before fāngmiàn (4th tone sandhi before 1st tone)."
+    ],
+    "drillTemplate": "{topic}一方面{aspect1}，另一方面也{aspect2}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "budanbufaner",
+    "pattern": "不但不…反而…",
+    "pinyin": "búdàn bù… fǎn'ér…",
+    "category": "logic_contrast",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Not only did it not…, but on the contrary… — the outcome is the opposite of what was expected.",
+    "usage_notes": "Use 不但没(有)…反而… for past events. The first clause negates the expected result, the 反而 clause gives the opposite. Good for telling stories with a twist and complaining.",
+    "examples": [
+      {
+        "zh": "我帮他说话，他不但不感谢，反而怪我多管闲事。",
+        "pinyin": "Wǒ bāng tā shuō huà, tā búdàn bù gǎnxiè, fǎn'ér guài wǒ duō guǎn xiánshì.",
+        "en": "I stood up for him, and instead of thanking me he told me to mind my own business."
+      },
+      {
+        "zh": "吃了药，烧不但没退，反而更高了。",
+        "pinyin": "Chī le yào, shāo búdàn méi tuì, fǎn'ér gèng gāo le.",
+        "en": "I took the medicine, but instead of going down the fever got worse."
+      },
+      {
+        "zh": "打折以后，销量不但没涨，反而下降了。",
+        "pinyin": "Dǎzhé yǐhòu, xiāoliàng búdàn méi zhǎng, fǎn'ér xiàjiàng le.",
+        "en": "After the discount, sales didn't go up; they actually fell."
+      }
+    ],
+    "commonErrors": [
+      "Using 而且 instead of 反而: 不但…而且 adds, 不但不…反而 reverses.",
+      "Omitting the negative: *不但涨，反而降 makes no sense."
+    ],
+    "drillTemplate": "{subject}不但没{expected_result}，反而{opposite_result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "ningkeyebu",
+    "pattern": "宁可…也不…",
+    "pinyin": "nìngkě… yě bù…",
+    "category": "logic_contrast",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Would rather A than B — accepts a cost (A) to avoid something worse (B).",
+    "usage_notes": "The sacrifice goes after 宁可, the thing refused after 也不. Variant 宁可…也要… (would even do A to achieve B). Shows firm principles; good for business values and personal choices. 宁 is nìng (4th tone) here.",
+    "examples": [
+      {
+        "zh": "我宁可多花点钱，也不想坐十几个小时的硬座。",
+        "pinyin": "Wǒ nìngkě duō huā diǎn qián, yě bù xiǎng zuò shí jǐ ge xiǎoshí de yìngzuò.",
+        "en": "I'd rather pay more than sit on a hard seat for twelve-plus hours."
+      },
+      {
+        "zh": "他宁可自己扛着，也不愿意跟家里人开口。",
+        "pinyin": "Tā nìngkě zìjǐ kángzhe, yě bú yuànyì gēn jiālirén kāi kǒu.",
+        "en": "He'd rather carry it all himself than ask his family for help."
+      },
+      {
+        "zh": "我们宁可少赚一点，也不能砸了自己的牌子。",
+        "pinyin": "Wǒmen nìngkě shǎo zhuàn yìdiǎn, yě bù néng zá le zìjǐ de páizi.",
+        "en": "We'd rather earn a bit less than ruin our own brand."
+      }
+    ],
+    "commonErrors": [
+      "Pronouncing 宁可 as níngkě.",
+      "Swapping the clauses so the preferred option ends up after 也不."
+    ],
+    "drillTemplate": "{subject}宁可{sacrifice}，也不{refused_option}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yaobushi",
+    "pattern": "要不是…",
+    "pinyin": "yàobúshì…",
+    "category": "logic_contrast",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "If it weren't for… / If it hadn't been for… — a counterfactual about something that did happen.",
+    "usage_notes": "The 要不是 clause states a real fact; the second clause says what would have happened otherwise, usually with 就/早就/肯定/还 … 了. Often expresses thanks (要不是你…) or blame. Not the same as 要不 (how about / otherwise).",
+    "examples": [
+      {
+        "zh": "要不是你提醒我，我早就忘了。",
+        "pinyin": "Yàobúshì nǐ tíxǐng wǒ, wǒ zǎo jiù wàng le.",
+        "en": "If you hadn't reminded me, I'd have totally forgotten."
+      },
+      {
+        "zh": "要不是堵车，我们半小时前就到了。",
+        "pinyin": "Yàobúshì dǔ chē, wǒmen bàn xiǎoshí qián jiù dào le.",
+        "en": "If it weren't for the traffic, we'd have got here half an hour ago."
+      },
+      {
+        "zh": "要不是她，我根本不会来中国。",
+        "pinyin": "Yàobúshì tā, wǒ gēnběn bú huì lái Zhōngguó.",
+        "en": "If it weren't for her, I'd never have come to China."
+      }
+    ],
+    "commonErrors": [
+      "Using it for open hypotheticals: *要不是明天下雨 → 如果明天不下雨…",
+      "Forgetting the 了 / 早就 in the result clause, which makes it sound unfinished."
+    ],
+    "drillTemplate": "要不是{real_cause}，{subject}早就{counterfactual}了。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 5 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zhisuoyishiyinwei",
+    "pattern": "之所以…是因为…",
+    "pinyin": "zhīsuǒyǐ… shì yīnwèi…",
+    "category": "logic_contrast",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "formal",
+    "meaning_en": "The reason (that)… is because… — states the result first, then the cause.",
+    "usage_notes": "Result first, cause second: the reverse of 因为…所以…. 之所以 comes after the subject. Sounds considered and articulate; ideal for presentations, interviews and explaining big life decisions to her parents.",
+    "examples": [
+      {
+        "zh": "我之所以选择在上海开公司，是因为这边人才和资源都很集中。",
+        "pinyin": "Wǒ zhīsuǒyǐ xuǎnzé zài Shànghǎi kāi gōngsī, shì yīnwèi zhèbiān réncái hé zīyuán dōu hěn jízhōng.",
+        "en": "The reason I chose to set up the company in Shanghai is that talent and resources are concentrated here."
+      },
+      {
+        "zh": "我之所以学中文，一开始是因为喜欢中国音乐。",
+        "pinyin": "Wǒ zhīsuǒyǐ xué Zhōngwén, yì kāishǐ shì yīnwèi xǐhuan Zhōngguó yīnyuè.",
+        "en": "The reason I started learning Chinese was originally that I loved Chinese music."
+      },
+      {
+        "zh": "这个项目之所以失败，主要是因为沟通不够。",
+        "pinyin": "Zhège xiàngmù zhīsuǒyǐ shībài, zhǔyào shì yīnwèi gōutōng bú gòu.",
+        "en": "The main reason this project failed was a lack of communication."
+      }
+    ],
+    "commonErrors": [
+      "Reversing the order: *因为…，之所以… → 之所以…，是因为…",
+      "Putting 之所以 before the subject: *之所以我来 → 我之所以来"
+    ],
+    "drillTemplate": "{subject}之所以{result}，是因为{cause}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 6 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "youyu",
+    "pattern": "由于…",
+    "pinyin": "yóuyú…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "formal",
+    "meaning_en": "Due to… / Owing to… — formal cause marker.",
+    "usage_notes": "Formal: announcements, news, emails, business explanations. Pairs with 因此 or 所以, or stands alone before a noun phrase (由于天气原因). In casual speech 因为 is more natural; using 由于 with friends sounds like reading a notice.",
+    "examples": [
+      {
+        "zh": "由于天气原因，您乘坐的航班延误了。",
+        "pinyin": "Yóuyú tiānqì yuányīn, nín chéngzuò de hángbān yánwù le.",
+        "en": "Due to the weather, your flight has been delayed."
+      },
+      {
+        "zh": "由于原材料涨价，我们的报价需要调整一下。",
+        "pinyin": "Yóuyú yuáncáiliào zhǎngjià, wǒmen de bàojià xūyào tiáozhěng yíxià.",
+        "en": "Owing to higher raw material costs, we need to adjust our quote."
+      },
+      {
+        "zh": "由于路上堵车，会议推迟到了三点。",
+        "pinyin": "Yóuyú lù shang dǔ chē, huìyì tuīchí dào le sān diǎn.",
+        "en": "Because of traffic, the meeting was pushed back to three."
+      }
+    ],
+    "commonErrors": [
+      "Overusing 由于 in casual chat where 因为 fits.",
+      "Following it with a bare verb: *由于下雨了很多 → 由于雨下得很大"
+    ],
+    "drillTemplate": "由于{cause}，{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "suizhe",
+    "pattern": "随着…",
+    "pinyin": "suízhe…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Along with… / As… (changes), … — one change brings another.",
+    "usage_notes": "Usually followed by a noun phrase describing a change (…的发展、…的提高、…的增长) or a short clause, then the result clause often with 越来越 or 也. Common in news and when discussing trends in China.",
+    "examples": [
+      {
+        "zh": "随着年龄的增长，我越来越理解我爸了。",
+        "pinyin": "Suízhe niánlíng de zēngzhǎng, wǒ yuè lái yuè lǐjiě wǒ bà le.",
+        "en": "As I get older, I understand my dad more and more."
+      },
+      {
+        "zh": "随着高铁越来越方便，小城市和大城市的距离也近了。",
+        "pinyin": "Suízhe gāotiě yuè lái yuè fāngbiàn, xiǎo chéngshì hé dà chéngshì de jùlí yě jìn le.",
+        "en": "As high-speed rail gets more convenient, small towns and big cities feel closer."
+      },
+      {
+        "zh": "随着天气变暖，来西藏旅游的人多起来了。",
+        "pinyin": "Suízhe tiānqì biàn nuǎn, lái Xīzàng lǚyóu de rén duō qilai le.",
+        "en": "As the weather warms up, more people are travelling to Tibet."
+      }
+    ],
+    "commonErrors": [
+      "Following it with a static noun: *随着中国，… → 随着中国经济的发展，…",
+      "Mis-toning 随着 as suìzhe; it is suízhe."
+    ],
+    "drillTemplate": "随着{change}，{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "nanguai",
+    "pattern": "难怪",
+    "pinyin": "nánguài",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "No wonder… — the speaker has just found the explanation for something.",
+    "usage_notes": "Puts the surprising result after 难怪; the explanation often comes in a separate clause with 原来 (so that's why). Order is flexible: 原来…，难怪… or 难怪…，原来…. Nearly interchangeable with 怪不得, which is a bit more colloquial. Listed in HSK 3.0 band 7-9 but extremely common in daily speech.",
+    "examples": [
+      {
+        "zh": "原来你在四川待过，难怪这么能吃辣。",
+        "pinyin": "Yuánlái nǐ zài Sìchuān dāi guo, nánguài zhème néng chī là.",
+        "en": "Oh, you've lived in Sichuan. No wonder you can handle spice like that."
+      },
+      {
+        "zh": "难怪他今天这么高兴，原来签了个大单。",
+        "pinyin": "Nánguài tā jīntiān zhème gāoxìng, yuánlái qiān le ge dà dān.",
+        "en": "No wonder he's so happy today. Turns out he closed a big deal."
+      },
+      {
+        "zh": "今天周末啊，难怪人这么多。",
+        "pinyin": "Jīntiān zhōumò a, nánguài rén zhème duō.",
+        "en": "Oh, it's the weekend. No wonder it's so packed."
+      }
+    ],
+    "commonErrors": [
+      "Putting the cause after 难怪: *难怪他签了大单 (when you mean 'no wonder he's happy').",
+      "Confusing with 难道 (rhetorical 'surely not')."
+    ],
+    "drillTemplate": "原来{explanation}，难怪{observed_result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, band 7-9 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "bijing",
+    "pattern": "毕竟",
+    "pinyin": "bìjìng",
+    "category": "attitude_adverb",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "After all — offers a basic fact that should be taken into account, often to justify or excuse.",
+    "usage_notes": "Placed before the predicate or at the start of the clause. Typically justifies an attitude: be patient, it's normal, it's understandable. Pairs naturally with 是. Very useful for diplomatic talk with family and business partners.",
+    "examples": [
+      {
+        "zh": "别怪他了，他毕竟是第一次来中国。",
+        "pinyin": "Bié guài tā le, tā bìjìng shì dì yī cì lái Zhōngguó.",
+        "en": "Go easy on him. It is his first time in China, after all."
+      },
+      {
+        "zh": "毕竟是第一次见家长，紧张一点很正常。",
+        "pinyin": "Bìjìng shì dì yī cì jiàn jiāzhǎng, jǐnzhāng yìdiǎn hěn zhèngcháng.",
+        "en": "It's the first time meeting the parents, after all. Being a bit nervous is normal."
+      },
+      {
+        "zh": "价格可以再谈，毕竟我们是长期合作。",
+        "pinyin": "Jiàgé kěyǐ zài tán, bìjìng wǒmen shì chángqī hézuò.",
+        "en": "We can talk about the price again. We're long-term partners, after all."
+      }
+    ],
+    "commonErrors": [
+      "Using 毕竟 to mean 'finally' (that is 终于/最后).",
+      "Placing it at the very end like English 'after all': *他是新人毕竟 → 他毕竟是新人。"
+    ],
+    "drillTemplate": "{suggestion}，毕竟{basic_fact}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "fanzheng",
+    "pattern": "反正",
+    "pinyin": "fǎnzhèng",
+    "category": "attitude_adverb",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "casual",
+    "meaning_en": "Anyway / In any case / Whatever happens — brushes other factors aside.",
+    "usage_notes": "Gives the decisive reason or the bottom line regardless of everything else. Very common, relaxed and male-neutral; a core item in the male register pack. Often follows 不管/无论 or a 'whatever' clause, and often goes at the start of a clause.",
+    "examples": [
+      {
+        "zh": "你去不去都行，反正我去。",
+        "pinyin": "Nǐ qù bu qù dōu xíng, fǎnzhèng wǒ qù.",
+        "en": "Up to you whether you come. I'm going anyway."
+      },
+      {
+        "zh": "别急，反正也赶不上了，慢慢走吧。",
+        "pinyin": "Bié jí, fǎnzhèng yě gǎn bu shàng le, mànmàn zǒu ba.",
+        "en": "Relax, we're not going to make it anyway. Take it easy."
+      },
+      {
+        "zh": "反正明天放假，今晚喝两杯呗。",
+        "pinyin": "Fǎnzhèng míngtiān fàngjià, jīnwǎn hē liǎng bēi bei.",
+        "en": "We're off tomorrow anyway, so let's have a couple of drinks tonight."
+      }
+    ],
+    "commonErrors": [
+      "Using it as 'on the contrary' (that is 反而).",
+      "Overusing it as a filler in formal settings, where it can sound dismissive."
+    ],
+    "drillTemplate": "{others_choice}都行，反正{subject}{decision}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "juran",
+    "pattern": "居然",
+    "pinyin": "jūrán",
+    "category": "attitude_adverb",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Unexpectedly / To my surprise — something happened that the speaker didn't expect.",
+    "usage_notes": "Goes before the verb phrase. Expresses surprise, sometimes indignation. Slightly more colloquial than 竟然. Pair with exclamation intonation; don't over-exaggerate the pitch range.",
+    "examples": [
+      {
+        "zh": "他居然一个人骑车去了拉萨！",
+        "pinyin": "Tā jūrán yí ge rén qí chē qù le Lāsà!",
+        "en": "He actually cycled to Lhasa on his own!"
+      },
+      {
+        "zh": "这么小的店居然能刷外国信用卡。",
+        "pinyin": "Zhème xiǎo de diàn jūrán néng shuā wàiguó xìnyòngkǎ.",
+        "en": "A shop this small actually takes foreign credit cards."
+      },
+      {
+        "zh": "我说了半天，他居然一句都没听进去。",
+        "pinyin": "Wǒ shuō le bàntiān, tā jūrán yí jù dōu méi tīng jinqu.",
+        "en": "I talked for ages and he didn't take in a single word."
+      }
+    ],
+    "commonErrors": [
+      "Putting it before the subject: *居然他来了 → 他居然来了。",
+      "Using it for expected outcomes (use 果然)."
+    ],
+    "drillTemplate": "{subject}居然{surprising_action}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jingran",
+    "pattern": "竟然",
+    "pinyin": "jìngrán",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Unexpectedly / Amazingly — stronger, slightly more written synonym of 居然.",
+    "usage_notes": "Same position as 居然 (before the predicate, after the subject). Slightly stronger and more common in writing and news. Both are fine in speech.",
+    "examples": [
+      {
+        "zh": "她外婆竟然还记得我的名字。",
+        "pinyin": "Tā wàipó jìngrán hái jìde wǒ de míngzi.",
+        "en": "Her grandma actually still remembered my name."
+      },
+      {
+        "zh": "这么重要的事，他竟然一点都不知道。",
+        "pinyin": "Zhème zhòngyào de shì, tā jìngrán yìdiǎn dōu bù zhīdào.",
+        "en": "Something this important, and he had no idea at all."
+      },
+      {
+        "zh": "一个小县城竟然有这么好吃的面。",
+        "pinyin": "Yí ge xiǎo xiànchéng jìngrán yǒu zhème hǎochī de miàn.",
+        "en": "Who'd have thought a little county town would have noodles this good."
+      }
+    ],
+    "commonErrors": [
+      "Placing it before the subject.",
+      "Confusing 竟然 (unexpectedly) with 究竟 (in questions: what on earth)."
+    ],
+    "drillTemplate": "{subject}竟然{surprising_fact}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "guoran",
+    "pattern": "果然",
+    "pinyin": "guǒrán",
+    "category": "attitude_adverb",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Sure enough / Just as expected.",
+    "usage_notes": "Confirms a prediction or what others said. Usually after the subject; can start the clause. The opposite of 居然/竟然. Common chunk: 果然名不虚传 (lives up to its reputation).",
+    "examples": [
+      {
+        "zh": "我就说会下雨吧，果然下了。",
+        "pinyin": "Wǒ jiù shuō huì xià yǔ ba, guǒrán xià le.",
+        "en": "Told you it'd rain. Sure enough, it's raining."
+      },
+      {
+        "zh": "大家都说这家店好吃，果然名不虚传。",
+        "pinyin": "Dàjiā dōu shuō zhè jiā diàn hǎochī, guǒrán míng bù xū chuán.",
+        "en": "Everyone said this place was good, and it really lives up to the hype."
+      },
+      {
+        "zh": "他说十分钟到，果然十分钟就到了。",
+        "pinyin": "Tā shuō shí fēnzhōng dào, guǒrán shí fēnzhōng jiù dào le.",
+        "en": "He said he'd be there in ten minutes, and sure enough he was."
+      }
+    ],
+    "commonErrors": [
+      "Using it for surprises (use 居然/竟然).",
+      "Confusing 果然 with 如果 because of the shared 果."
+    ],
+    "drillTemplate": "{prediction}，果然{confirmation}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "pianpian",
+    "pattern": "偏偏",
+    "pinyin": "piānpiān",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Of all times / Just (to spite expectations) / Insists on doing the opposite.",
+    "usage_notes": "Two uses: (1) bad luck that goes against what you hoped (偏偏今天…); (2) someone stubbornly doing the opposite of what's wanted (他偏偏要去). Carries frustration. 偏 alone works the same in speech.",
+    "examples": [
+      {
+        "zh": "平时都挺顺的，偏偏今天见客户的时候电脑坏了。",
+        "pinyin": "Píngshí dōu tǐng shùn de, piānpiān jīntiān jiàn kèhù de shíhou diànnǎo huài le.",
+        "en": "Usually everything goes fine, but of course today, meeting the client, my laptop died."
+      },
+      {
+        "zh": "大家都劝他别去，他偏偏要去。",
+        "pinyin": "Dàjiā dōu quàn tā bié qù, tā piānpiān yào qù.",
+        "en": "Everyone told him not to go, and he insisted on going."
+      },
+      {
+        "zh": "我今天没带伞，偏偏就下雨了。",
+        "pinyin": "Wǒ jīntiān méi dài sǎn, piānpiān jiù xià yǔ le.",
+        "en": "The one day I don't bring an umbrella, it rains."
+      }
+    ],
+    "commonErrors": [
+      "Using it for neutral coincidences: it needs a sense of 'against expectation or wishes'.",
+      "Placing it after the verb."
+    ],
+    "drillTemplate": "{normal_situation}，偏偏{annoying_exception}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "xingkui",
+    "pattern": "幸亏",
+    "pinyin": "xìngkuī",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Fortunately / Luckily (otherwise…) — a lucky factor prevented a bad outcome.",
+    "usage_notes": "Typically 幸亏A，不然/要不然/否则B: A is what saved you, B is what would have happened. 幸好 is a close synonym. Compare 好在 (a mitigating fact) and 多亏 (owing thanks to someone).",
+    "examples": [
+      {
+        "zh": "幸亏我们早出发了，不然肯定赶不上火车。",
+        "pinyin": "Xìngkuī wǒmen zǎo chūfā le, bùrán kěndìng gǎn bu shàng huǒchē.",
+        "en": "Good thing we left early, or we'd definitely have missed the train."
+      },
+      {
+        "zh": "幸亏带了高原药，要不然昨晚就麻烦了。",
+        "pinyin": "Xìngkuī dài le gāoyuán yào, yàobùrán zuówǎn jiù máfan le.",
+        "en": "Lucky I brought altitude medicine, otherwise last night would have been rough."
+      },
+      {
+        "zh": "幸亏有你在，不然我真不知道怎么跟她爸解释。",
+        "pinyin": "Xìngkuī yǒu nǐ zài, bùrán wǒ zhēn bù zhīdào zěnme gēn tā bà jiěshì.",
+        "en": "Thank goodness you were there, or I really wouldn't have known how to explain it to her dad."
+      }
+    ],
+    "commonErrors": [
+      "Leaving out the 'otherwise' clause when the danger isn't obvious from context.",
+      "Using 幸亏 for ongoing positive traits (use 好在)."
+    ],
+    "drillTemplate": "幸亏{lucky_factor}，不然{bad_outcome}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jianzhi",
+    "pattern": "简直",
+    "pinyin": "jiǎnzhí",
+    "category": "attitude_adverb",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Simply / Practically / Totally — exaggeration for effect.",
+    "usage_notes": "Used for hyperbole, positive or negative: 简直太…了, 简直是…, 简直不敢相信. It signals 'this is close to an extreme'. Natural for vivid storytelling; keep the intonation controlled rather than squealy.",
+    "examples": [
+      {
+        "zh": "这家的牛肉面简直太香了。",
+        "pinyin": "Zhè jiā de niúròu miàn jiǎnzhí tài xiāng le.",
+        "en": "The beef noodles here are just unreal."
+      },
+      {
+        "zh": "早高峰的地铁简直不是人坐的。",
+        "pinyin": "Zǎo gāofēng de dìtiě jiǎnzhí bú shì rén zuò de.",
+        "en": "The subway at morning rush hour is simply inhuman."
+      },
+      {
+        "zh": "这个价格简直是在抢钱。",
+        "pinyin": "Zhège jiàgé jiǎnzhí shì zài qiǎng qián.",
+        "en": "At that price they're basically robbing people."
+      }
+    ],
+    "commonErrors": [
+      "Using it as a neutral 'simply/just' (只是): *我简直想问一下 → 我只是想问一下。",
+      "Mis-hearing it as 直接 (directly)."
+    ],
+    "drillTemplate": "{topic}简直{exaggeration}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "daodi",
+    "pattern": "到底",
+    "pinyin": "dàodǐ",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "(In questions) …on earth / exactly / after all — presses for a real answer.",
+    "usage_notes": "In questions it adds impatience or insistence. The question must be a question-word or A不A question, never a 吗 question. Also means 'in the end' (他到底还是来了) and 'after all' (他到底是专家). Spoken equivalent of 究竟.",
+    "examples": [
+      {
+        "zh": "你到底去不去？给个准话。",
+        "pinyin": "Nǐ dàodǐ qù bu qù? Gěi ge zhǔnhuà.",
+        "en": "Are you coming or not? Give me a straight answer."
+      },
+      {
+        "zh": "这事到底谁说了算？",
+        "pinyin": "Zhè shì dàodǐ shéi shuō le suàn?",
+        "en": "So who actually gets the final say on this?"
+      },
+      {
+        "zh": "他们到底想要什么价格？",
+        "pinyin": "Tāmen dàodǐ xiǎng yào shénme jiàgé?",
+        "en": "What price are they actually after?"
+      }
+    ],
+    "commonErrors": [
+      "Using it with 吗: *你到底去吗？ → 你到底去不去？",
+      "Putting 到底 before a question-word subject: *到底谁…? is fine, but *谁到底来? sounds off."
+    ],
+    "drillTemplate": "{subject}到底{question}？",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jiujing",
+    "pattern": "究竟",
+    "pinyin": "jiūjìng",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "formal",
+    "meaning_en": "(In questions) exactly / actually — more formal synonym of 到底.",
+    "usage_notes": "Same grammar as 到底 in questions (no 吗). Common in news, reports and serious conversations. In casual speech 到底 is more natural.",
+    "examples": [
+      {
+        "zh": "这次事故究竟是怎么发生的，目前还在调查。",
+        "pinyin": "Zhè cì shìgù jiūjìng shì zěnme fāshēng de, mùqián hái zài diàochá.",
+        "en": "Exactly how the accident happened is still under investigation."
+      },
+      {
+        "zh": "你究竟是怎么想的？",
+        "pinyin": "Nǐ jiūjìng shì zěnme xiǎng de?",
+        "en": "What exactly were you thinking?"
+      },
+      {
+        "zh": "房价究竟还会不会涨，谁也说不准。",
+        "pinyin": "Fángjià jiūjìng hái huì bu huì zhǎng, shéi yě shuō bu zhǔn.",
+        "en": "Whether house prices will actually keep rising, nobody can say."
+      }
+    ],
+    "commonErrors": [
+      "Using it with 吗.",
+      "Confusing with 竟然 (unexpectedly)."
+    ],
+    "drillTemplate": "{subject}究竟{question}？",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "kongpa",
+    "pattern": "恐怕",
+    "pinyin": "kǒngpà",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "polite",
+    "meaning_en": "I'm afraid (that)… / Probably… — softens an unwelcome estimate or refusal.",
+    "usage_notes": "Placed before the predicate or at the start of the clause. Softens bad news and refusals: a key tool for polite, indirect 'no' in business. Not the same as 怕 (to fear) used alone.",
+    "examples": [
+      {
+        "zh": "这个价格恐怕不行，我们的成本都不够。",
+        "pinyin": "Zhège jiàgé kǒngpà bù xíng, wǒmen de chéngběn dōu bú gòu.",
+        "en": "I'm afraid that price won't work; it doesn't even cover our costs."
+      },
+      {
+        "zh": "现在出发恐怕来不及了。",
+        "pinyin": "Xiànzài chūfā kǒngpà láibují le.",
+        "en": "If we leave now I'm afraid we won't make it."
+      },
+      {
+        "zh": "今晚恐怕要下雪，山路不好走。",
+        "pinyin": "Jīnwǎn kǒngpà yào xià xuě, shānlù bù hǎo zǒu.",
+        "en": "It'll probably snow tonight, and the mountain roads will be tough."
+      }
+    ],
+    "commonErrors": [
+      "Using it to mean 'scared of': *我恐怕狗 → 我怕狗。",
+      "Overusing it in casual chat where 估计 or 可能 is more natural."
+    ],
+    "drillTemplate": "{proposal}恐怕{soft_refusal}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "shuobuding",
+    "pattern": "说不定",
+    "pinyin": "shuōbudìng",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "casual",
+    "meaning_en": "Maybe / Perhaps / Who knows, … — a real possibility.",
+    "usage_notes": "Starts the clause or comes before the predicate. Casual and very common. Also as a predicate: 这事还说不定 (it's not certain yet). Similar to 没准儿 (northern, very colloquial).",
+    "examples": [
+      {
+        "zh": "别着急，说不定他只是手机没电了。",
+        "pinyin": "Bié zháojí, shuōbudìng tā zhǐshì shǒujī méi diàn le.",
+        "en": "Don't worry, maybe his phone's just dead."
+      },
+      {
+        "zh": "多问几家，说不定还有便宜的票。",
+        "pinyin": "Duō wèn jǐ jiā, shuōbudìng hái yǒu piányi de piào.",
+        "en": "Ask around a few more places; there might still be cheap tickets."
+      },
+      {
+        "zh": "这事还说不定呢，先别告诉她爸妈。",
+        "pinyin": "Zhè shì hái shuōbudìng ne, xiān bié gàosu tā bàmā.",
+        "en": "It's not settled yet, so don't tell her parents for now."
+      }
+    ],
+    "commonErrors": [
+      "Reading it literally as 'can't say' and using it for refusals.",
+      "Using it for near-certainties (use 肯定/估计)."
+    ],
+    "drillTemplate": "别着急，说不定{possibility}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "buzhiyu",
+    "pattern": "不至于",
+    "pinyin": "búzhìyú",
+    "category": "attitude_adverb",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "Not to the point of… / It's not that bad — something won't go as far as feared.",
+    "usage_notes": "不至于 + verb phrase, or alone: 不至于吧 (come on, it's not that serious). Calms someone down or pushes back against exaggeration. 至于吗？ is the rhetorical version (is that really necessary?).",
+    "examples": [
+      {
+        "zh": "他不至于为这点小事生气吧？",
+        "pinyin": "Tā búzhìyú wèi zhè diǎn xiǎo shì shēngqì ba?",
+        "en": "Surely he won't get angry over something this small?"
+      },
+      {
+        "zh": "吃点辣的而已，不至于吧。",
+        "pinyin": "Chī diǎn là de éryǐ, búzhìyú ba.",
+        "en": "It's just a bit of spicy food, come on, it's not that bad."
+      },
+      {
+        "zh": "提前一天到，适应一下，就不至于那么难受。",
+        "pinyin": "Tíqián yì tiān dào, shìyìng yíxià, jiù búzhìyú nàme nánshòu.",
+        "en": "Get there a day early to acclimatise and it won't be that rough."
+      }
+    ],
+    "commonErrors": [
+      "Using it as plain negation (不会) without the sense of 'that extreme'.",
+      "Mis-toning: 不 becomes bú before zhì."
+    ],
+    "drillTemplate": "{subject}不至于{feared_extreme}吧？",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 6 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "hekuang",
+    "pattern": "何况",
+    "pinyin": "hékuàng",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Let alone… / Not to mention… / Besides…",
+    "usage_notes": "(1) After a statement about an easier case: 连A都…，(更)何况B (let alone B). (2) Adding a further, decisive reason: …，何况… (besides). 更何况 is very common in speech. 况且 is a more formal synonym for use (2).",
+    "examples": [
+      {
+        "zh": "这么远的路，年轻人都嫌累，何况她外婆都八十多了。",
+        "pinyin": "Zhème yuǎn de lù, niánqīngrén dōu xián lèi, hékuàng tā wàipó dōu bāshí duō le.",
+        "en": "Even young people find that journey tiring, let alone her grandma, who's over eighty."
+      },
+      {
+        "zh": "连本地人都找不到，更何况我们这些外地的。",
+        "pinyin": "Lián běndìrén dōu zhǎo bu dào, gèng hékuàng wǒmen zhèxiē wàidì de.",
+        "en": "Even locals can't find it, never mind outsiders like us."
+      },
+      {
+        "zh": "现在买房太贵了，何况我们也不打算一直住那儿。",
+        "pinyin": "Xiànzài mǎi fáng tài guì le, hékuàng wǒmen yě bù dǎsuan yìzhí zhù nàr.",
+        "en": "Buying a flat is too expensive right now, and besides, we don't plan to live there forever."
+      }
+    ],
+    "commonErrors": [
+      "Putting the harder case first: the easier case comes first, the harder one after 何况.",
+      "Using 何况 with 吗 or as a question word."
+    ],
+    "drillTemplate": "连{easier_case}都{result}，更何况{harder_case}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "shenzhi",
+    "pattern": "甚至",
+    "pinyin": "shènzhì",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Even / Going so far as — introduces the most extreme item.",
+    "usage_notes": "Before a verb phrase, a noun or a clause; often combines with 连…都/也. Builds a climax in descriptions and arguments. Placed before the element it emphasises.",
+    "examples": [
+      {
+        "zh": "他忙得甚至连饭都顾不上吃。",
+        "pinyin": "Tā máng de shènzhì lián fàn dōu gù bu shàng chī.",
+        "en": "He's so busy he doesn't even have time to eat."
+      },
+      {
+        "zh": "这个视频火了，甚至上了热搜。",
+        "pinyin": "Zhège shìpín huǒ le, shènzhì shàng le rèsōu.",
+        "en": "That video blew up; it even made the trending list."
+      },
+      {
+        "zh": "村里很多老人不会用智能手机，有的甚至没有手机。",
+        "pinyin": "Cūn li hěn duō lǎorén bú huì yòng zhìnéng shǒujī, yǒude shènzhì méiyǒu shǒujī.",
+        "en": "Lots of older people in the village can't use smartphones; some don't even have a phone."
+      }
+    ],
+    "commonErrors": [
+      "Using it for a mild item, which kills the climax.",
+      "Placing it at the end of the sentence like English 'even'."
+    ],
+    "drillTemplate": "{statement}，甚至{extreme_item}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "haoburongyi",
+    "pattern": "好不容易",
+    "pinyin": "hǎobù róngyì",
+    "category": "attitude_adverb",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "With great difficulty / Finally (after a lot of effort).",
+    "usage_notes": "Before the verb, usually with 才: 好不容易才…. Odd but true: 好不容易 and 好容易 both mean 'with difficulty'. Also 'rare chance': 好不容易放个假 (we finally get a day off).",
+    "examples": [
+      {
+        "zh": "我们好不容易才订到这家民宿。",
+        "pinyin": "Wǒmen hǎobù róngyì cái dìngdào zhè jiā mínsù.",
+        "en": "It took us ages to manage to book this guesthouse."
+      },
+      {
+        "zh": "好不容易放个假，别谈工作了。",
+        "pinyin": "Hǎobù róngyì fàng ge jià, bié tán gōngzuò le.",
+        "en": "We finally get a holiday, so let's not talk about work."
+      },
+      {
+        "zh": "等了一个多小时，好不容易打到一辆车。",
+        "pinyin": "Děng le yí ge duō xiǎoshí, hǎobù róngyì dǎdào yí liàng chē.",
+        "en": "After waiting over an hour we finally managed to get a cab."
+      }
+    ],
+    "commonErrors": [
+      "Reading it as 'not easy' and using it as a predicate: *这个很好不容易 → 这个很不容易。",
+      "Forgetting 才 where the sentence needs it."
+    ],
+    "drillTemplate": "{subject}好不容易才{hard_won_result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 6",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "chadianer",
+    "pattern": "差点儿",
+    "pinyin": "chàdiǎnr",
+    "category": "attitude_adverb",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Almost / Nearly (but didn't).",
+    "usage_notes": "For something unwanted, 差点儿V and 差点儿没V both mean it did NOT happen (我差点儿摔了 = 我差点儿没摔). For something wanted, 差点儿没V means you almost failed but succeeded. 差一点 is the southern/non-erhua form.",
+    "examples": [
+      {
+        "zh": "我刚才差点儿坐过站。",
+        "pinyin": "Wǒ gāngcái chàdiǎnr zuò guò zhàn.",
+        "en": "I almost missed my stop just now."
+      },
+      {
+        "zh": "路太滑了，我差点儿摔一跤。",
+        "pinyin": "Lù tài huá le, wǒ chàdiǎnr shuāi yì jiāo.",
+        "en": "The road was so slippery I nearly fell over."
+      },
+      {
+        "zh": "票太难抢了，我差点儿没买到。",
+        "pinyin": "Piào tài nán qiǎng le, wǒ chàdiǎnr méi mǎidào.",
+        "en": "Tickets were so hard to get, I almost didn't get one (but I did)."
+      }
+    ],
+    "commonErrors": [
+      "Assuming 差点儿没 always flips the meaning: with unwanted events it doesn't.",
+      "Pronouncing it chā diǎn: it is chà."
+    ],
+    "drillTemplate": "{subject}差点儿{near_miss}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "debu",
+    "pattern": "V得/不+complement(说不清楚)",
+    "pinyin": "V de/bu + complement (shuō bu qīngchu)",
+    "category": "complement",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "Potential complement: can / can't (manage to) achieve a result — 说得清楚 / 说不清楚, 听得懂 / 听不懂.",
+    "usage_notes": "Insert 得 (can) or 不 (can't) between a verb and its result or direction complement: 听不懂, 买不到, 吃不完, 来不了. This is how Chinese says 'can't manage to' — much more natural than 不能 + verb. V得了/V不了 (level 4) means 'able / unable to do it at all'. The object usually goes after the whole unit or is topicalised to the front.",
+    "examples": [
+      {
+        "zh": "这事儿电话里说不清楚，见面再聊吧。",
+        "pinyin": "Zhè shìr diànhuà li shuō bu qīngchu, jiànmiàn zài liáo ba.",
+        "en": "I can't explain this properly over the phone; let's talk when we meet."
+      },
+      {
+        "zh": "他们老家话我听得懂一点，但是说不了。",
+        "pinyin": "Tāmen lǎojiā huà wǒ tīng de dǒng yìdiǎn, dànshì shuō bu liǎo.",
+        "en": "I can understand a bit of their local dialect, but I can't speak it."
+      },
+      {
+        "zh": "点这么多菜，我们两个人哪吃得完？",
+        "pinyin": "Diǎn zhème duō cài, wǒmen liǎng ge rén nǎ chī de wán?",
+        "en": "Ordering this many dishes? How are the two of us going to finish them?"
+      }
+    ],
+    "commonErrors": [
+      "Using 不能 instead: *我不能听懂 → 我听不懂。",
+      "Using the potential form with 把: *我把饭吃不完 → 饭我吃不完。",
+      "Negating with 没 for inability: *我没听得懂 → 我没听懂 / 我听不懂。"
+    ],
+    "drillTemplate": "这个{object}我{verb}不{complement}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "laidejilaibuji",
+    "pattern": "来得及/来不及",
+    "pinyin": "láidejí / láibují",
+    "category": "complement",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "There's still time (to…) / There isn't enough time (to…).",
+    "usage_notes": "Followed by a verb phrase or used alone. 还来得及吗？ (is there still time?) is a high-frequency travel phrase. 没来得及 + V = didn't get round to doing it (in time).",
+    "examples": [
+      {
+        "zh": "八点的高铁，现在走还来得及吗？",
+        "pinyin": "Bā diǎn de gāotiě, xiànzài zǒu hái láidejí ma?",
+        "en": "The train's at eight. If we leave now, will we still make it?"
+      },
+      {
+        "zh": "来不及吃早饭了，路上买点吧。",
+        "pinyin": "Láibují chī zǎofàn le, lù shang mǎi diǎn ba.",
+        "en": "No time for breakfast. Let's grab something on the way."
+      },
+      {
+        "zh": "我还没来得及告诉她，她就知道了。",
+        "pinyin": "Wǒ hái méi láidejí gàosu tā, tā jiù zhīdào le.",
+        "en": "Before I even had a chance to tell her, she already knew."
+      }
+    ],
+    "commonErrors": [
+      "*没有时间来得及 → 来不及 is already 'no time'.",
+      "Using 不来得及: the negative is 来不及, past is 没来得及。"
+    ],
+    "drillTemplate": "现在{action}还来得及吗？",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "chulai",
+    "pattern": "V+出来",
+    "pinyin": "V + chulai",
+    "category": "complement",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Extended 出来: bring out into the open — recognise (看出来/听出来), produce (想出来), say out loud (说出来).",
+    "usage_notes": "Beyond physical 'come out', 出来 marks something becoming visible or known. 看出来/听出来 = recognise from what you see/hear; 想出来 = come up with (a new idea), unlike 想起来 = recall something you knew. Unstressed (chulai) after the verb. Potential forms: 看得出来 / 看不出来.",
+    "examples": [
+      {
+        "zh": "我听出来了，你是东北人吧？",
+        "pinyin": "Wǒ tīng chulai le, nǐ shì Dōngběi rén ba?",
+        "en": "I can tell from your accent, you're from the northeast, right?"
+      },
+      {
+        "zh": "有什么想法就说出来，别憋着。",
+        "pinyin": "Yǒu shénme xiǎngfǎ jiù shuō chulai, bié biēzhe.",
+        "en": "If you've got something on your mind, just say it. Don't bottle it up."
+      },
+      {
+        "zh": "这个办法是谁想出来的？太聪明了。",
+        "pinyin": "Zhège bànfǎ shì shéi xiǎng chulai de? Tài cōngming le.",
+        "en": "Who came up with this idea? That's brilliant."
+      }
+    ],
+    "commonErrors": [
+      "Confusing 想出来 (invent) with 想起来 (remember).",
+      "Stressing 出来 with full tones; it is usually light after the verb."
+    ],
+    "drillTemplate": "{subject}{verb}出来了，{follow_up}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus lists directional 出来 at level 2; extended meanings not listed separately, level estimated",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "qilai",
+    "pattern": "V+起来(想起来)",
+    "pinyin": "V + qilai (xiǎng qilai)",
+    "category": "complement",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "Extended 起来: recall (想起来), start and continue (笑起来/聊起来), and 'when it comes to doing' (说起来/做起来).",
+    "usage_notes": "想起来 = something comes back to mind. V起来 after a verb can mark an action starting (他们聊起来了). V起来 + adjective evaluates an activity (说起来容易，做起来难). With an object, it splits: 想起一件事来 / 下起雨来.",
+    "examples": [
+      {
+        "zh": "我想起来了，我们去年在成都见过。",
+        "pinyin": "Wǒ xiǎng qilai le, wǒmen qùnián zài Chéngdū jiàn guo.",
+        "en": "Oh, I remember now, we met in Chengdu last year."
+      },
+      {
+        "zh": "他一说到足球就停不下来，聊起来没完。",
+        "pinyin": "Tā yì shuō dào zúqiú jiù tíng bu xialai, liáo qilai méi wán.",
+        "en": "Once he starts on football he can't stop; he goes on and on."
+      },
+      {
+        "zh": "这事说起来简单，做起来难。",
+        "pinyin": "Zhè shì shuō qilai jiǎndān, zuò qilai nán.",
+        "en": "It's easy to say, hard to do."
+      }
+    ],
+    "commonErrors": [
+      "Using 想出来 for remembering a name: *我想出来他的名字了 → 我想起来他的名字了。",
+      "Wrong object placement: *下雨起来了 → 下起雨来了。"
+    ],
+    "drillTemplate": "这事{verb1}起来{adj1}，{verb2}起来{adj2}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "kanqilai",
+    "pattern": "看起来",
+    "pinyin": "kàn qilai",
+    "category": "complement",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "Looks (like) / Seems — an impression from appearance; also 听起来 (sounds), 吃起来 (tastes).",
+    "usage_notes": "Subject + 看起来 + adjective/clause, or at the start of the sentence. 听起来不错 is a perfect neutral, male-sounding reply to plans. 看样子 / 看来 are close, more inference-based.",
+    "examples": [
+      {
+        "zh": "你看起来有点累，昨晚没睡好？",
+        "pinyin": "Nǐ kàn qilai yǒudiǎn lèi, zuówǎn méi shuì hǎo?",
+        "en": "You look a bit tired. Didn't sleep well last night?"
+      },
+      {
+        "zh": "这家店看起来不怎么样，其实特别好吃。",
+        "pinyin": "Zhè jiā diàn kàn qilai bù zěnmeyàng, qíshí tèbié hǎochī.",
+        "en": "This place doesn't look like much, but the food's amazing."
+      },
+      {
+        "zh": "听起来不错，那就这么定了。",
+        "pinyin": "Tīng qilai búcuò, nà jiù zhème dìng le.",
+        "en": "Sounds good. Let's go with that then."
+      }
+    ],
+    "commonErrors": [
+      "*看起来像是很好 — drop 像是 or 很: 看起来很好 / 看起来像…",
+      "Saying 看上去 and 看起来 are different: they're near-synonyms."
+    ],
+    "drillTemplate": "{subject}看起来{impression}，其实{reality}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "xiaqu",
+    "pattern": "V+下去",
+    "pinyin": "V + xiaqu",
+    "category": "complement",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "Continue doing (from now on) — 坚持下去, 说下去, 学下去.",
+    "usage_notes": "Marks continuation into the future. 再这样V下去 warns about where things are heading. Potential form 活不下去 / 干不下去 (can't go on). Contrast 下来, which continues from past up to now.",
+    "examples": [
+      {
+        "zh": "不管多难，我都会坚持学下去。",
+        "pinyin": "Bùguǎn duō nán, wǒ dōu huì jiānchí xué xiaqu.",
+        "en": "However hard it gets, I'll keep on learning."
+      },
+      {
+        "zh": "你接着说下去，我听着呢。",
+        "pinyin": "Nǐ jiēzhe shuō xiaqu, wǒ tīngzhe ne.",
+        "en": "Go on, keep talking, I'm listening."
+      },
+      {
+        "zh": "再这样亏下去，公司就撑不住了。",
+        "pinyin": "Zài zhèyàng kuī xiaqu, gōngsī jiù chēng bu zhù le.",
+        "en": "If we keep losing money like this, the company won't survive."
+      }
+    ],
+    "commonErrors": [
+      "Using 下来 for future continuation: *我会坚持下来学 → 我会坚持学下去。",
+      "Putting the object between: *学中文下去 → 把中文学下去 / 中文我会学下去。"
+    ],
+    "drillTemplate": "再这样{verb}下去，{consequence}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "xialai",
+    "pattern": "V+下来",
+    "pinyin": "V + xialai",
+    "category": "complement",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Extended 下来: settle into a state (安静下来, 冷静下来), fix or record (定下来, 写下来, 记下来), persist up to now (坚持下来).",
+    "usage_notes": "With adjectives it marks a change into a calmer/lower state: 安静下来, 慢下来, 冷静下来 (HSK 3.0 level 5 'state' meaning). With verbs it fixes something permanently (定下来 = finalise) or describes holding on from past to present. Unstressed after the verb.",
+    "examples": [
+      {
+        "zh": "大家先安静下来，听我说两句。",
+        "pinyin": "Dàjiā xiān ānjìng xialai, tīng wǒ shuō liǎng jù.",
+        "en": "Everyone settle down for a sec, let me say a few words."
+      },
+      {
+        "zh": "时间定下来了吗？我好订机票。",
+        "pinyin": "Shíjiān dìng xialai le ma? Wǒ hǎo dìng jīpiào.",
+        "en": "Is the date fixed yet? Then I can book my flight."
+      },
+      {
+        "zh": "你把地址写下来，我怕记不住。",
+        "pinyin": "Nǐ bǎ dìzhǐ xiě xialai, wǒ pà jì bu zhù.",
+        "en": "Write the address down for me, I'm worried I'll forget it."
+      }
+    ],
+    "commonErrors": [
+      "Using 下来 with 'getting worse/up' adjectives: *热下来 → 热起来; 下来 pairs with calming/decreasing states.",
+      "Mixing it up with 下去 for future continuation."
+    ],
+    "drillTemplate": "{subject}先{adjective}下来，再{next_step}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "liandouye",
+    "pattern": "连…都/也…",
+    "pinyin": "lián… dōu/yě…",
+    "category": "emphasis_focus",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Even… — highlights an extreme example.",
+    "usage_notes": "连 + the surprising element + 都/也 + verb. The element can be the subject, object or a time phrase moved forward. Very often negative (连…都没/不…). The 连 can be dropped in fast speech but the 都 stays.",
+    "examples": [
+      {
+        "zh": "我紧张得连话都说不出来了。",
+        "pinyin": "Wǒ jǐnzhāng de lián huà dōu shuō bu chulai le.",
+        "en": "I was so nervous I couldn't even get a word out."
+      },
+      {
+        "zh": "你连火锅都没吃过？",
+        "pinyin": "Nǐ lián huǒguō dōu méi chī guo?",
+        "en": "You've never even had hotpot?"
+      },
+      {
+        "zh": "这个村子连信号都没有。",
+        "pinyin": "Zhège cūnzi lián xìnhào dōu méiyǒu.",
+        "en": "This village doesn't even have phone signal."
+      }
+    ],
+    "commonErrors": [
+      "Leaving the object after the verb: *我连没吃过火锅 → 我连火锅都没吃过。",
+      "Forgetting 都/也."
+    ],
+    "drillTemplate": "{subject}连{extreme_item}都{verb_phrase}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "feibuke",
+    "pattern": "非…不可",
+    "pinyin": "fēi… bùkě",
+    "category": "emphasis_focus",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "Must / Absolutely have to / Insist on — a strong necessity or determination.",
+    "usage_notes": "非 + verb phrase + 不可. In everyday speech people often say 非得…(不可) or 非要… and drop 不可: 她爸非要我喝 (her dad insisted I drink). 非得 is listed in HSK 3.0 band 7-9; the full 非…不可 frame is not separately listed, so this level is an estimate.",
+    "examples": [
+      {
+        "zh": "这次去成都，我非得去看大熊猫不可。",
+        "pinyin": "Zhè cì qù Chéngdū, wǒ fēi děi qù kàn dàxióngmāo bùkě.",
+        "en": "On this Chengdu trip I absolutely have to see the pandas."
+      },
+      {
+        "zh": "她爸非要我喝三杯，我实在推不掉。",
+        "pinyin": "Tā bà fēi yào wǒ hē sān bēi, wǒ shízài tuī bu diào.",
+        "en": "Her dad insisted I drink three glasses; there was no way out of it."
+      },
+      {
+        "zh": "这个问题非你出面不可。",
+        "pinyin": "Zhège wèntí fēi nǐ chūmiàn bùkě.",
+        "en": "This problem needs you to step in personally."
+      }
+    ],
+    "commonErrors": [
+      "*非不可去 word order → 非去不可。",
+      "Mis-hearing 非得 as fēide: 得 here is děi."
+    ],
+    "drillTemplate": "{subject}非{action}不可。",
+    "sources": [
+      "Not listed separately in the HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) syllabus; level estimated from related items",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "shide",
+    "pattern": "是…的",
+    "pinyin": "shì… de",
+    "category": "emphasis_focus",
+    "hsk": 2,
+    "cefr": "A2",
+    "register": "neutral",
+    "meaning_en": "Focus on the when / where / how / who of a past event; also a firm assertive tone (level 3).",
+    "usage_notes": "For an event already known to have happened, 是 goes before the detail you focus on and 的 at the end (or before a short object: 我是昨天买的票). 是 can be dropped in speech but 的 can't. Second use: 是…的 to state a firm opinion (这样做是不行的).",
+    "examples": [
+      {
+        "zh": "你是什么时候到的？",
+        "pinyin": "Nǐ shì shénme shíhou dào de?",
+        "en": "When did you get here?"
+      },
+      {
+        "zh": "我是坐高铁来的，没开车。",
+        "pinyin": "Wǒ shì zuò gāotiě lái de, méi kāichē.",
+        "en": "I came by high-speed train, I didn't drive."
+      },
+      {
+        "zh": "我们是在上海认识的。",
+        "pinyin": "Wǒmen shì zài Shànghǎi rènshi de.",
+        "en": "We met in Shanghai."
+      }
+    ],
+    "commonErrors": [
+      "Using 了 instead: *我们在上海认识了 when the focus is where → 我们是在上海认识的。",
+      "Using 是…的 for future events."
+    ],
+    "drillTemplate": "{subject}是{time_place_manner}{verb}的。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 2",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zaiye",
+    "pattern": "再…也…",
+    "pinyin": "zài… yě…",
+    "category": "emphasis_focus",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "No matter how (adjective)…, still… — however much something is, the result holds.",
+    "usage_notes": "再 + adjective/verb, then 也 + result. A punchy, compact alternative to 不管多…都…. Very common in advice and banter.",
+    "examples": [
+      {
+        "zh": "再忙也得吃饭啊。",
+        "pinyin": "Zài máng yě děi chī fàn a.",
+        "en": "However busy you are, you've still got to eat."
+      },
+      {
+        "zh": "菜再辣我也能吃。",
+        "pinyin": "Cài zài là wǒ yě néng chī.",
+        "en": "However spicy the food is, I can handle it."
+      },
+      {
+        "zh": "价格再低，质量不行也没用。",
+        "pinyin": "Jiàgé zài dī, zhìliàng bù xíng yě méi yòng.",
+        "en": "However low the price, it's useless if the quality's bad."
+      }
+    ],
+    "commonErrors": [
+      "Reading 再 as 'again' here.",
+      "Using 都 with a clause that has no question word: *再忙都… is heard in speech, but 也 is standard."
+    ],
+    "drillTemplate": "{topic}再{adjective}，{subject}也{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yueyue",
+    "pattern": "越…越…",
+    "pinyin": "yuè… yuè…",
+    "category": "emphasis_focus",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "The more…, the more…",
+    "usage_notes": "越 + verb/adjective, 越 + verb/adjective. Can share one subject (越看越喜欢) or have two (你越急，他越慢). 越来越 = more and more over time. Don't add 很 after 越.",
+    "examples": [
+      {
+        "zh": "这个地方我越看越喜欢。",
+        "pinyin": "Zhège dìfang wǒ yuè kàn yuè xǐhuan.",
+        "en": "The more I see of this place, the more I like it."
+      },
+      {
+        "zh": "雨越下越大了，咱们找个地方躲一下。",
+        "pinyin": "Yǔ yuè xià yuè dà le, zánmen zhǎo ge dìfang duǒ yíxià.",
+        "en": "The rain's getting heavier. Let's find somewhere to shelter."
+      },
+      {
+        "zh": "越往上走，空气越稀薄。",
+        "pinyin": "Yuè wǎng shàng zǒu, kōngqì yuè xībó.",
+        "en": "The higher you go, the thinner the air."
+      }
+    ],
+    "commonErrors": [
+      "*越来越很好 → 越来越好 (no 很).",
+      "*越多人越好 → 人越多越好。"
+    ],
+    "drillTemplate": "{subject}越{verb1}越{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "duilaishuo",
+    "pattern": "对…来说",
+    "pinyin": "duì… lái shuō",
+    "category": "opinion_framing",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "For… / As far as… is concerned — frames a statement from someone's perspective.",
+    "usage_notes": "Usually at the start of the sentence. Says what something means to a person or group, not what they think (that is 在…看来). The core of a lot of nuanced answers to parents' questions.",
+    "examples": [
+      {
+        "zh": "对我来说，见她家人比什么都重要。",
+        "pinyin": "Duì wǒ lái shuō, jiàn tā jiārén bǐ shénme dōu zhòngyào.",
+        "en": "For me, meeting her family matters more than anything."
+      },
+      {
+        "zh": "对小公司来说，现金流就是生命。",
+        "pinyin": "Duì xiǎo gōngsī lái shuō, xiànjīnliú jiù shì shēngmìng.",
+        "en": "For a small company, cash flow is everything."
+      },
+      {
+        "zh": "这点辣对四川人来说根本不算什么。",
+        "pinyin": "Zhè diǎn là duì Sìchuān rén lái shuō gēnběn bú suàn shénme.",
+        "en": "For Sichuan people this little bit of spice is nothing."
+      }
+    ],
+    "commonErrors": [
+      "*对我来看 / *对我觉得 → 对我来说 / 我觉得 / 在我看来。",
+      "Dropping 来说: *对我，这很重要 → 对我来说，这很重要。"
+    ],
+    "drillTemplate": "对{person}来说，{statement}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "nalaishuo",
+    "pattern": "拿…来说",
+    "pinyin": "ná… lái shuō",
+    "category": "opinion_framing",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Take… for example — introduces a concrete example for a general claim.",
+    "usage_notes": "State the general point first, then 拿X来说 (often 就拿X来说) and the specific detail. Makes arguments sound structured and natural. Similar: 比如说, 举个例子.",
+    "examples": [
+      {
+        "zh": "中国变化太快了，拿支付来说，现在几乎不用现金了。",
+        "pinyin": "Zhōngguó biànhuà tài kuài le, ná zhīfù lái shuō, xiànzài jīhū bú yòng xiànjīn le.",
+        "en": "China changes so fast. Take payments: hardly anyone uses cash now."
+      },
+      {
+        "zh": "小城市节奏慢多了，就拿她老家来说，晚上八点街上就没什么人了。",
+        "pinyin": "Xiǎo chéngshì jiézòu màn duō le, jiù ná tā lǎojiā lái shuō, wǎnshang bā diǎn jiē shang jiù méi shénme rén le.",
+        "en": "Small towns are much slower. Take her hometown: by eight in the evening the streets are empty."
+      },
+      {
+        "zh": "每个地方口味都不一样，就拿辣来说，四川和湖南就不是一个辣法。",
+        "pinyin": "Měi ge dìfang kǒuwèi dōu bù yíyàng, jiù ná là lái shuō, Sìchuān hé Húnán jiù bú shì yí ge làfǎ.",
+        "en": "Every region tastes different. Take spiciness: Sichuan and Hunan are spicy in totally different ways."
+      }
+    ],
+    "commonErrors": [
+      "Using it to give an opinion (that's 在…看来).",
+      "*拿例子来说 — put the actual example after 拿."
+    ],
+    "drillTemplate": "{general_claim}，就拿{example}来说，{detail}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zaikanlai",
+    "pattern": "在…看来",
+    "pinyin": "zài… kànlái",
+    "category": "opinion_framing",
+    "hsk": 3,
+    "cefr": "B1",
+    "register": "neutral",
+    "meaning_en": "In (someone's) view / As… see(s) it.",
+    "usage_notes": "Frames an opinion or judgement: 在我看来 = in my view. More measured than 我觉得 and good for presenting views on news and business. Use 对…来说 for what something means to someone, 在…看来 for what someone thinks.",
+    "examples": [
+      {
+        "zh": "在我看来，这个合作对双方都有好处。",
+        "pinyin": "Zài wǒ kànlái, zhège hézuò duì shuāngfāng dōu yǒu hǎochù.",
+        "en": "As I see it, this partnership benefits both sides."
+      },
+      {
+        "zh": "在她爸妈看来，工作稳定最重要。",
+        "pinyin": "Zài tā bàmā kànlái, gōngzuò wěndìng zuì zhòngyào.",
+        "en": "In her parents' eyes, a stable job is what matters most."
+      },
+      {
+        "zh": "在很多年轻人看来，买房已经不是必须的了。",
+        "pinyin": "Zài hěn duō niánqīngrén kànlái, mǎi fáng yǐjīng bú shì bìxū de le.",
+        "en": "To a lot of young people, buying a home isn't a must any more."
+      }
+    ],
+    "commonErrors": [
+      "*在我看 (missing 来) or *在我的看来 → 在我看来。",
+      "Mixing frames: *对我看来 → 在我看来 / 对我来说。"
+    ],
+    "drillTemplate": "在{person}看来，{opinion}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 3",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "shuobaile",
+    "pattern": "说白了",
+    "pinyin": "shuō bái le",
+    "category": "opinion_framing",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "casual",
+    "meaning_en": "To put it bluntly / Basically / In plain terms.",
+    "usage_notes": "Strips away jargon or politeness to state the real point. Very common in spoken male-neutral speech and on podcasts and business chat. Pairs with 就是. Not in the HSK syllabus (colloquial chunk); level is an estimate. Use carefully with elders: it can sound blunt.",
+    "examples": [
+      {
+        "zh": "说白了，他们就是想压价。",
+        "pinyin": "Shuō bái le, tāmen jiù shì xiǎng yājià.",
+        "en": "Basically, they just want to push the price down."
+      },
+      {
+        "zh": "说白了，钱不是问题，时间才是问题。",
+        "pinyin": "Shuō bái le, qián bú shì wèntí, shíjiān cái shì wèntí.",
+        "en": "To put it plainly, money isn't the problem; time is."
+      },
+      {
+        "zh": "什么战略调整，说白了就是裁员。",
+        "pinyin": "Shénme zhànlüè tiáozhěng, shuō bái le jiù shì cáiyuán.",
+        "en": "'Strategic adjustment', my foot. In plain terms it means layoffs."
+      }
+    ],
+    "commonErrors": [
+      "Using it in a toast or formal speech.",
+      "Pronouncing 白 as bǎi; it is bái."
+    ],
+    "drillTemplate": "说白了，{subject}就是{real_point}。",
+    "sources": [
+      "Not listed separately in the HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) syllabus; level estimated from related items",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jiangzhen",
+    "pattern": "讲真",
+    "pinyin": "jiǎng zhēn",
+    "category": "opinion_framing",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "slang",
+    "meaning_en": "Honestly / For real / No joke — internet-era spoken intensifier for a sincere statement.",
+    "usage_notes": "Started as southern and online usage (Cantonese 講真) and is now common among people under 40 across the mainland, in speech and comments. 讲真的 is a little softer. Neutral alternatives: 说真的, 说实话, 老实说 — safer with elders. Not in the HSK syllabus; level is an estimate.",
+    "examples": [
+      {
+        "zh": "讲真，这是我吃过最好吃的火锅。",
+        "pinyin": "Jiǎng zhēn, zhè shì wǒ chī guo zuì hǎochī de huǒguō.",
+        "en": "Honestly, this is the best hotpot I've ever had."
+      },
+      {
+        "zh": "讲真，你这个想法挺靠谱的。",
+        "pinyin": "Jiǎng zhēn, nǐ zhège xiǎngfǎ tǐng kàopǔ de.",
+        "en": "For real, that idea of yours is pretty solid."
+      },
+      {
+        "zh": "讲真的，我有点担心她爸不喜欢我。",
+        "pinyin": "Jiǎng zhēn de, wǒ yǒudiǎn dānxīn tā bà bù xǐhuan wǒ.",
+        "en": "Honestly, I'm a bit worried her dad won't like me."
+      }
+    ],
+    "commonErrors": [
+      "Using it with older relatives or in business meetings (use 说实话).",
+      "Overusing it so it loses its force."
+    ],
+    "drillTemplate": "讲真，{sincere_statement}。",
+    "sources": [
+      "Not listed separately in the HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) syllabus; level estimated from related items",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "huashuohuilai",
+    "pattern": "话说回来",
+    "pinyin": "huà shuō huílai",
+    "category": "opinion_framing",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "casual",
+    "meaning_en": "That said / Having said that / Anyway, back to… — turns to the other side of an argument, or back to the main topic.",
+    "usage_notes": "Two uses: (1) concede and then give the counterpoint (…，不过话说回来，…); (2) steer the conversation back (话说回来，你们那个项目怎么样了？). Signals a balanced, mature speaker. Not in the HSK syllabus; level is an estimate.",
+    "examples": [
+      {
+        "zh": "这车是贵，不过话说回来，安全最重要。",
+        "pinyin": "Zhè chē shì guì, búguò huà shuō huílai, ānquán zuì zhòngyào.",
+        "en": "Sure, the car's expensive. Then again, safety comes first."
+      },
+      {
+        "zh": "他脾气是急了点，话说回来，人还是不错的。",
+        "pinyin": "Tā píqi shì jí le diǎn, huà shuō huílai, rén háishi búcuò de.",
+        "en": "He's a bit short-tempered, but having said that, he's a good guy."
+      },
+      {
+        "zh": "话说回来，你们那个项目后来怎么样了？",
+        "pinyin": "Huà shuō huílai, nǐmen nàge xiàngmù hòulái zěnmeyàng le?",
+        "en": "Anyway, getting back to it, how did that project of yours turn out?"
+      }
+    ],
+    "commonErrors": [
+      "Using it without a preceding point to turn from.",
+      "Pronouncing 回来 with two full tones; 来 is light."
+    ],
+    "drillTemplate": "{concession}，不过话说回来，{counterpoint}。",
+    "sources": [
+      "Not listed separately in the HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) syllabus; level estimated from related items",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "haibieshuo",
+    "pattern": "还别说",
+    "pinyin": "hái bié shuō",
+    "category": "opinion_framing",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "casual",
+    "meaning_en": "You know what… / Actually, I have to admit… — concedes something better than expected.",
+    "usage_notes": "Often 你还别说. Used when you realise something you doubted is actually true or good. Colloquial and friendly; great in banter. Usually at the start of the sentence, followed by 真/还挺….",
+    "examples": [
+      {
+        "zh": "你还别说，这个办法真管用。",
+        "pinyin": "Nǐ hái bié shuō, zhège bànfǎ zhēn guǎnyòng.",
+        "en": "You know what, that trick actually works."
+      },
+      {
+        "zh": "还别说，穿上西装你还挺精神的。",
+        "pinyin": "Hái bié shuō, chuān shang xīzhuāng nǐ hái tǐng jīngshen de.",
+        "en": "Gotta say, you look pretty sharp in a suit."
+      },
+      {
+        "zh": "一开始我不想来，还别说，这儿的风景真不错。",
+        "pinyin": "Yì kāishǐ wǒ bù xiǎng lái, hái bié shuō, zhèr de fēngjǐng zhēn búcuò.",
+        "en": "At first I didn't want to come, but I have to admit the scenery here is great."
+      }
+    ],
+    "commonErrors": [
+      "Taking it literally as 'don't say it'.",
+      "Using it for things you expected to be good (no sense of surprise)."
+    ],
+    "drillTemplate": "你还别说，{pleasant_surprise}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "budebu",
+    "pattern": "不得不",
+    "pinyin": "bùdébù",
+    "category": "feeling_compulsion",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Have no choice but to / Can't help but (be forced to).",
+    "usage_notes": "Before the verb. Stresses outside pressure: circumstances force the action. Stronger and more resigned than 得 (děi) or 只好. Useful for explaining business decisions and declining politely (我不得不先走了).",
+    "examples": [
+      {
+        "zh": "航班取消了，我们不得不在西宁多住一晚。",
+        "pinyin": "Hángbān qǔxiāo le, wǒmen bùdébù zài Xīníng duō zhù yì wǎn.",
+        "en": "The flight got cancelled, so we had to stay an extra night in Xining."
+      },
+      {
+        "zh": "成本涨了，我们不得不提高价格。",
+        "pinyin": "Chéngběn zhǎng le, wǒmen bùdébù tígāo jiàgé.",
+        "en": "Costs have gone up, so we have no choice but to raise prices."
+      },
+      {
+        "zh": "她爸一直劝酒，我不得不又喝了一杯。",
+        "pinyin": "Tā bà yìzhí quàn jiǔ, wǒ bùdébù yòu hē le yì bēi.",
+        "en": "Her dad kept topping me up, so I had to have another glass."
+      }
+    ],
+    "commonErrors": [
+      "Reading 得 as de or děi: in 不得不 it is dé.",
+      "Using it for things you want to do (use 要/想)."
+    ],
+    "drillTemplate": "{circumstance}，{subject}不得不{forced_action}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 4 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "renbuzhu",
+    "pattern": "忍不住",
+    "pinyin": "rěn bu zhù",
+    "category": "feeling_compulsion",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Can't help (doing) / Can't resist.",
+    "usage_notes": "Potential complement of 忍 (to endure): before a verb (忍不住笑了) or alone (实在忍不住了). Describes an involuntary reaction. Not separately listed in the HSK 3.0 syllabus; level is an estimate based on 忍 and the potential complement.",
+    "examples": [
+      {
+        "zh": "听到这儿，大家都忍不住笑了。",
+        "pinyin": "Tīng dào zhèr, dàjiā dōu rěn bu zhù xiào le.",
+        "en": "When we heard that, everyone burst out laughing."
+      },
+      {
+        "zh": "一闻到烤串的味道，我就忍不住想吃。",
+        "pinyin": "Yì wén dào kǎochuàn de wèidao, wǒ jiù rěn bu zhù xiǎng chī.",
+        "en": "As soon as I smell barbecue skewers I can't resist."
+      },
+      {
+        "zh": "我忍不住问了一句：这真是你自己做的？",
+        "pinyin": "Wǒ rěn bu zhù wèn le yí jù: zhè zhēn shì nǐ zìjǐ zuò de?",
+        "en": "I couldn't help asking: did you really make this yourself?"
+      }
+    ],
+    "commonErrors": [
+      "*我不能忍笑 → 我忍不住笑了。",
+      "Using 受不了 (can't stand) when you mean 忍不住 (can't help doing)."
+    ],
+    "drillTemplate": "{trigger}，{subject}忍不住{reaction}。",
+    "sources": [
+      "Not listed separately in the HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) syllabus; level estimated from related items",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "henbude",
+    "pattern": "恨不得",
+    "pinyin": "hènbude",
+    "category": "feeling_compulsion",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Itching to / Wish one could (usually something impossible or exaggerated).",
+    "usage_notes": "Before a verb phrase, often with exaggeration (恨不得马上…, 恨不得找个地缝钻进去). Has nothing to do with hate. Shows strong desire or embarrassment vividly.",
+    "examples": [
+      {
+        "zh": "我恨不得明天就飞过去见她。",
+        "pinyin": "Wǒ hènbude míngtiān jiù fēi guoqu jiàn tā.",
+        "en": "I wish I could fly over to see her tomorrow."
+      },
+      {
+        "zh": "堵了两个小时，我恨不得下车走过去。",
+        "pinyin": "Dǔ le liǎng ge xiǎoshí, wǒ hènbude xià chē zǒu guoqu.",
+        "en": "Two hours in traffic; I was ready to get out and walk."
+      },
+      {
+        "zh": "他尴尬得恨不得找个地缝钻进去。",
+        "pinyin": "Tā gāngà de hènbude zhǎo ge dìfèng zuān jinqu.",
+        "en": "He was so embarrassed he wanted the ground to swallow him up."
+      }
+    ],
+    "commonErrors": [
+      "Thinking it expresses hatred.",
+      "Using it for mild wishes (use 想/希望)."
+    ],
+    "drillTemplate": "{subject}恨不得{impossible_wish}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, band 7-9 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "guaibude",
+    "pattern": "怪不得",
+    "pinyin": "guàibude",
+    "category": "feeling_compulsion",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "casual",
+    "meaning_en": "No wonder… — colloquial synonym of 难怪.",
+    "usage_notes": "Same structure as 难怪: often paired with 原来 for the explanation. Slightly more colloquial. Also means 'can't blame (someone)': 这事怪不得他.",
+    "examples": [
+      {
+        "zh": "怪不得你中文这么好，原来女朋友是中国人。",
+        "pinyin": "Guàibude nǐ Zhōngwén zhème hǎo, yuánlái nǚpéngyou shì Zhōngguó rén.",
+        "en": "No wonder your Chinese is so good. Your girlfriend's Chinese!"
+      },
+      {
+        "zh": "今天降温了，怪不得这么冷。",
+        "pinyin": "Jīntiān jiàngwēn le, guàibude zhème lěng.",
+        "en": "The temperature dropped today. No wonder it's so cold."
+      },
+      {
+        "zh": "原来他是老板的亲戚，怪不得说话这么硬气。",
+        "pinyin": "Yuánlái tā shì lǎobǎn de qīnqi, guàibude shuō huà zhème yìngqi.",
+        "en": "Turns out he's the boss's relative. No wonder he talks so big."
+      }
+    ],
+    "commonErrors": [
+      "Putting the explanation after 怪不得 instead of the result.",
+      "Full-toning 得: it is light (guàibude)."
+    ],
+    "drillTemplate": "原来{explanation}，怪不得{observed_result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "bagei",
+    "pattern": "把…给…",
+    "pinyin": "bǎ… gěi…",
+    "category": "ba_passive",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "casual",
+    "meaning_en": "把 sentence with an extra 给 before the verb — colloquial emphasis on what happened to the object, often something unwanted or final.",
+    "usage_notes": "Subject + 把 + object + 给 + verb + result/了. The 给 adds no meaning by itself; it makes the sentence sound spoken and stresses the impact. Common in northern speech for mishaps (给忘了, 给弄丢了, 给搞砸了). Same 给 appears in passives: 被/让/叫…给… (HSK 3.0 level 5).",
+    "examples": [
+      {
+        "zh": "我把钥匙给忘在车上了。",
+        "pinyin": "Wǒ bǎ yàoshi gěi wàng zài chē shang le.",
+        "en": "I went and left the keys in the car."
+      },
+      {
+        "zh": "你可别把这事给搞砸了。",
+        "pinyin": "Nǐ kě bié bǎ zhè shì gěi gǎozá le.",
+        "en": "Don't you go messing this up."
+      },
+      {
+        "zh": "我不小心把她爸送的茶给喝完了。",
+        "pinyin": "Wǒ bù xiǎoxīn bǎ tā bà sòng de chá gěi hē wán le.",
+        "en": "I accidentally finished the tea her dad gave me."
+      }
+    ],
+    "commonErrors": [
+      "Bare verb after 给: *我把钥匙给忘 → 我把钥匙给忘了。",
+      "Using 给 + recipient here: in this pattern 给 has no object."
+    ],
+    "drillTemplate": "{subject}把{object}给{verb_result}了。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "beirangjiao",
+    "pattern": "被/让/叫 passive",
+    "pinyin": "bèi / ràng / jiào",
+    "category": "ba_passive",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Passive voice, usually for something unpleasant: 被 (neutral/written), 让 and 叫 (spoken).",
+    "usage_notes": "Object-of-action + 被/让/叫 + agent + verb + result/了. 被 can drop the agent (我被骗了); 让 and 叫 must name an agent (use 人 if unknown: 让人偷了). Add 给 before the verb for colloquial emphasis. Chinese uses passives much less than English, mostly for adverse events.",
+    "examples": [
+      {
+        "zh": "我的手机让人给偷了。",
+        "pinyin": "Wǒ de shǒujī ràng rén gěi tōu le.",
+        "en": "Someone nicked my phone."
+      },
+      {
+        "zh": "我的伞叫谁拿走了？",
+        "pinyin": "Wǒ de sǎn jiào shéi ná zǒu le?",
+        "en": "Who's gone off with my umbrella?"
+      },
+      {
+        "zh": "我昨天被老板说了一顿。",
+        "pinyin": "Wǒ zuótiān bèi lǎobǎn shuō le yí dùn.",
+        "en": "I got told off by my boss yesterday."
+      }
+    ],
+    "commonErrors": [
+      "Dropping the agent after 让/叫: *手机让偷了 → 手机让人偷了。",
+      "Overusing the passive for neutral events: *这本书被我读了 → 这本书我读完了。",
+      "Bare verb: *我被骗 → 我被骗了。"
+    ],
+    "drillTemplate": "{object}让{agent}给{verb_result}了。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yi_wei",
+    "pattern": "以…为…",
+    "pinyin": "yǐ… wéi…",
+    "category": "other",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "formal",
+    "meaning_en": "Take A as B / Regard A as B — 以…为主 (mainly), 以…为例 (take as an example), 以…为荣 (be proud of).",
+    "usage_notes": "A compact formal frame for business, news and presentations. 为 is wéi (2nd tone) here, not wèi. The most useful chunks: 以…为主 (consist mainly of), 以…为例, 以…为准 (take as the standard), 以…为中心.",
+    "examples": [
+      {
+        "zh": "我们公司以出口为主。",
+        "pinyin": "Wǒmen gōngsī yǐ chūkǒu wéi zhǔ.",
+        "en": "Our company focuses mainly on exports."
+      },
+      {
+        "zh": "这边的菜以清淡为主，不太辣。",
+        "pinyin": "Zhèbiān de cài yǐ qīngdàn wéi zhǔ, bú tài là.",
+        "en": "Food around here is mostly mild, not very spicy."
+      },
+      {
+        "zh": "具体时间以合同为准。",
+        "pinyin": "Jùtǐ shíjiān yǐ hétong wéi zhǔn.",
+        "en": "The exact dates are as stated in the contract."
+      }
+    ],
+    "commonErrors": [
+      "Pronouncing 为 as wèi.",
+      "Using it in casual chat where 主要是 sounds more natural."
+    ],
+    "drillTemplate": "{subject}以{main_thing}为主。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list: 以 at level 5; the 以…为… frame is not listed separately, level estimated",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yilaierlai",
+    "pattern": "一来…二来…",
+    "pinyin": "yì lái… èr lái…",
+    "category": "logic_contrast",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "For one thing…, for another… — lists reasons.",
+    "usage_notes": "Gives two (or three, with 三来) reasons, usually after stating a decision. Sounds organised but still conversational. 一来 is pronounced yì lái (4th-tone 一 before 2nd tone).",
+    "examples": [
+      {
+        "zh": "我想坐火车去，一来便宜，二来可以看风景。",
+        "pinyin": "Wǒ xiǎng zuò huǒchē qù, yì lái piányi, èr lái kěyǐ kàn fēngjǐng.",
+        "en": "I'd rather take the train: it's cheaper, and I get to see the scenery."
+      },
+      {
+        "zh": "这次去安徽，一来见见她家人，二来也想放松一下。",
+        "pinyin": "Zhè cì qù Ānhuī, yì lái jiànjian tā jiārén, èr lái yě xiǎng fàngsōng yíxià.",
+        "en": "This Anhui trip is partly to meet her family and partly to relax."
+      },
+      {
+        "zh": "我没答应他，一来时间不够，二来价格也不合适。",
+        "pinyin": "Wǒ méi dāying tā, yì lái shíjiān bú gòu, èr lái jiàgé yě bù héshì.",
+        "en": "I didn't agree: for one, there isn't enough time; for another, the price isn't right."
+      }
+    ],
+    "commonErrors": [
+      "*第一来/第二来 → 一来/二来。",
+      "Using it for time sequence (first… then…): that's 先…再…."
+    ],
+    "drillTemplate": "{decision}，一来{reason1}，二来{reason2}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "bingbu",
+    "pattern": "并不/并没(有)",
+    "pinyin": "bìng bù / bìng méi(yǒu)",
+    "category": "emphasis_focus",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Actually not / Not at all (contrary to what you think).",
+    "usage_notes": "并 before 不 or 没 strengthens a negation that corrects an assumption: 并不是这样 (it's actually not like that). Very common in measured arguments, news and polite corrections. Often paired with 其实.",
+    "examples": [
+      {
+        "zh": "这事并没有你想的那么复杂。",
+        "pinyin": "Zhè shì bìng méiyǒu nǐ xiǎng de nàme fùzá.",
+        "en": "This actually isn't as complicated as you think."
+      },
+      {
+        "zh": "我并不是反对，只是觉得时间太紧。",
+        "pinyin": "Wǒ bìng bú shì fǎnduì, zhǐshì juéde shíjiān tài jǐn.",
+        "en": "It's not that I'm against it; I just think the timing is too tight."
+      },
+      {
+        "zh": "很多人以为西藏一年四季都很冷，其实并不是这样。",
+        "pinyin": "Hěn duō rén yǐwéi Xīzàng yì nián sì jì dōu hěn lěng, qíshí bìng bú shì zhèyàng.",
+        "en": "Lots of people think Tibet is cold all year round, but that's not actually the case."
+      }
+    ],
+    "commonErrors": [
+      "Using 并 with affirmative sentences: *他并来了 (并 only intensifies negatives here).",
+      "Using it when there is no assumption to correct, which sounds argumentative."
+    ],
+    "drillTemplate": "{topic}并不是{assumption}，其实{reality}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "dongbudongjiu",
+    "pattern": "动不动就…",
+    "pinyin": "dòngbudòng jiù…",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "casual",
+    "meaning_en": "At the drop of a hat / Always (doing something annoying) at the slightest thing.",
+    "usage_notes": "Before the verb phrase, almost always critical. Good for complaining and banter. 动不动 is said quickly, with a light middle 不.",
+    "examples": [
+      {
+        "zh": "他动不动就发脾气，谁受得了？",
+        "pinyin": "Tā dòngbudòng jiù fā píqi, shéi shòu de liǎo?",
+        "en": "He loses his temper at the slightest thing. Who can put up with that?"
+      },
+      {
+        "zh": "现在的年轻人动不动就说躺平。",
+        "pinyin": "Xiànzài de niánqīngrén dòngbudòng jiù shuō tǎngpíng.",
+        "en": "Young people these days are always going on about 'lying flat'."
+      },
+      {
+        "zh": "别动不动就点外卖，自己做饭多健康。",
+        "pinyin": "Bié dòngbudòng jiù diǎn wàimài, zìjǐ zuò fàn duō jiànkāng.",
+        "en": "Don't order takeaway every five minutes; cooking for yourself is much healthier."
+      }
+    ],
+    "commonErrors": [
+      "Dropping 就.",
+      "Using it for positive habits, which sounds sarcastic."
+    ],
+    "drillTemplate": "{subject}动不动就{annoying_habit}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zaishuo",
+    "pattern": "再说",
+    "pinyin": "zàishuō",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "casual",
+    "meaning_en": "(1) Besides / What's more — adds a reason; (2) …and deal with it later (以后再说).",
+    "usage_notes": "(1) At the start of a clause to add a further reason, often clinching the argument. (2) At the end: 等…再说 / 以后再说 = put it off until later; also a soft way to avoid committing. Both very common in relaxed speech.",
+    "examples": [
+      {
+        "zh": "今天太晚了，再说外面还下着雨，明天再去吧。",
+        "pinyin": "Jīntiān tài wǎn le, zàishuō wàimian hái xiàzhe yǔ, míngtiān zài qù ba.",
+        "en": "It's too late today, and besides it's still raining. Let's go tomorrow."
+      },
+      {
+        "zh": "这事先放一放，过完年再说。",
+        "pinyin": "Zhè shì xiān fàng yi fàng, guò wán nián zài shuō.",
+        "en": "Let's put this aside and deal with it after New Year."
+      },
+      {
+        "zh": "别买那么贵的，再说她爸也不缺这个。",
+        "pinyin": "Bié mǎi nàme guì de, zàishuō tā bà yě bù quē zhège.",
+        "en": "Don't buy such an expensive one. Besides, her dad's not short of those."
+      }
+    ],
+    "commonErrors": [
+      "Reading 以后再说 as a promise; it is often a polite brush-off.",
+      "Confusing 再说 (besides) with 再说一遍 (say it again)."
+    ],
+    "drillTemplate": "{reason1}，再说{reason2}，{conclusion}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 4 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "hebi",
+    "pattern": "何必",
+    "pinyin": "hébì",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Why bother… / There's no need to… (rhetorical).",
+    "usage_notes": "A rhetorical question meaning 'there's no need': 何必 + verb phrase (+ 呢). Softer and warmer than 不用 when talking someone out of something; perfect for the hospitality back-and-forth. Synonym: 何苦 (why put yourself through it).",
+    "examples": [
+      {
+        "zh": "都是一家人，何必这么客气？",
+        "pinyin": "Dōu shì yì jiā rén, hébì zhème kèqi?",
+        "en": "We're all family here. No need to be so formal."
+      },
+      {
+        "zh": "打个车十分钟就到，何必等公交？",
+        "pinyin": "Dǎ ge chē shí fēnzhōng jiù dào, hébì děng gōngjiāo?",
+        "en": "A cab gets us there in ten minutes. Why bother waiting for the bus?"
+      },
+      {
+        "zh": "何必为这点小事生气呢？",
+        "pinyin": "Hébì wèi zhè diǎn xiǎo shì shēngqì ne?",
+        "en": "Why get worked up over something so small?"
+      }
+    ],
+    "commonErrors": [
+      "Answering it like a real question.",
+      "*何必不… — 何必 already contains the negative sense."
+    ],
+    "drillTemplate": "{reason}，何必{unnecessary_action}呢？",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "nandaoma",
+    "pattern": "难道…吗",
+    "pinyin": "nándào… ma",
+    "category": "emphasis_focus",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Are you telling me… ? / Surely not… ? — rhetorical question expressing disbelief.",
+    "usage_notes": "难道 goes before or after the subject; 吗 at the end is optional but common. The implied answer is the opposite of the question. Strong; use with care with elders.",
+    "examples": [
+      {
+        "zh": "难道你不知道今天是她生日吗？",
+        "pinyin": "Nándào nǐ bù zhīdào jīntiān shì tā shēngrì ma?",
+        "en": "Don't tell me you didn't know it's her birthday today?"
+      },
+      {
+        "zh": "这么明显的事，难道还要我说出来吗？",
+        "pinyin": "Zhème míngxiǎn de shì, nándào hái yào wǒ shuō chulai ma?",
+        "en": "It's so obvious. Do I really have to spell it out?"
+      },
+      {
+        "zh": "难道我们就这么认输了？",
+        "pinyin": "Nándào wǒmen jiù zhème rènshū le?",
+        "en": "Are we really just going to give up like this?"
+      }
+    ],
+    "commonErrors": [
+      "Using it for genuine information questions.",
+      "Confusing 难道 with 难怪 (no wonder)."
+    ],
+    "drillTemplate": "难道{subject}{doubtful_claim}吗？",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "zongeryanzhi",
+    "pattern": "总而言之",
+    "pinyin": "zǒng'éryánzhī",
+    "category": "opinion_framing",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "formal",
+    "meaning_en": "In short / All in all / To sum up.",
+    "usage_notes": "Wraps up a list of points with a conclusion. Formal-ish four-character idiom; 总之 (HSK 5) is the everyday version. Good for ending a business pitch or a structured opinion.",
+    "examples": [
+      {
+        "zh": "总而言之，这个项目值得做。",
+        "pinyin": "Zǒng'éryánzhī, zhège xiàngmù zhíde zuò.",
+        "en": "All in all, this project is worth doing."
+      },
+      {
+        "zh": "车票、酒店、门票都订好了，总之你什么都不用管。",
+        "pinyin": "Chēpiào, jiǔdiàn, ménpiào dōu dìng hǎo le, zǒngzhī nǐ shénme dōu bú yòng guǎn.",
+        "en": "Train tickets, hotel, entry tickets are all booked. In short, you don't need to worry about anything."
+      },
+      {
+        "zh": "他说了一大堆，总而言之就是不想去。",
+        "pinyin": "Tā shuō le yí dà duī, zǒng'éryánzhī jiù shì bù xiǎng qù.",
+        "en": "He went on and on, but basically he just doesn't want to go."
+      }
+    ],
+    "commonErrors": [
+      "Using it without having listed anything first.",
+      "Overusing the four-character form in casual chat; 总之 or 反正 fits better."
+    ],
+    "drillTemplate": "{points}，总而言之，{conclusion}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "haozai",
+    "pattern": "好在",
+    "pinyin": "hǎozài",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "Fortunately / The good thing is… — a favourable condition that softens a problem.",
+    "usage_notes": "Usually follows a complaint: problem，好在 + mitigating fact. Unlike 幸亏 it doesn't require an 'otherwise' clause; it points to an existing advantage. Balanced, upbeat and natural.",
+    "examples": [
+      {
+        "zh": "路是远了点，好在风景不错。",
+        "pinyin": "Lù shì yuǎn le diǎn, hǎozài fēngjǐng búcuò.",
+        "en": "It's a bit of a trek, but luckily the scenery's great."
+      },
+      {
+        "zh": "我中文不算太好，好在她家人都很有耐心。",
+        "pinyin": "Wǒ Zhōngwén bú suàn tài hǎo, hǎozài tā jiārén dōu hěn yǒu nàixīn.",
+        "en": "My Chinese isn't amazing, but luckily her family are really patient."
+      },
+      {
+        "zh": "航班延误了三个小时，好在没耽误开会。",
+        "pinyin": "Hángbān yánwù le sān ge xiǎoshí, hǎozài méi dānwu kāihuì.",
+        "en": "The flight was three hours late; fortunately it didn't make me miss the meeting."
+      }
+    ],
+    "commonErrors": [
+      "Starting a sentence with 好在 with no problem mentioned before it.",
+      "Reading it as 'good at' (that's 擅长 / 很会)."
+    ],
+    "drillTemplate": "{problem}，好在{mitigating_fact}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jinguanhaishi",
+    "pattern": "尽管…还是/但是…",
+    "pinyin": "jǐnguǎn… háishi/dànshì…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Although / Even though… (a fact), still…",
+    "usage_notes": "Concedes a real fact, then gives the contrasting result with 还是, 但是, 可是 or 却. Stronger and more written than 虽然. 尽管 is jǐnguǎn (3rd tone 尽). For hypotheticals use 即使/就算.",
+    "examples": [
+      {
+        "zh": "尽管很累，我还是把这本书看完了。",
+        "pinyin": "Jǐnguǎn hěn lèi, wǒ háishi bǎ zhè běn shū kàn wán le.",
+        "en": "Even though I was exhausted, I still finished the book."
+      },
+      {
+        "zh": "尽管价格高了点，但他们的服务确实好。",
+        "pinyin": "Jǐnguǎn jiàgé gāo le diǎn, dàn tāmen de fúwù quèshí hǎo.",
+        "en": "Although they're a bit pricey, their service really is good."
+      },
+      {
+        "zh": "尽管我听得懂，可是一着急就说不出来。",
+        "pinyin": "Jǐnguǎn wǒ tīng de dǒng, kěshì yì zháojí jiù shuō bu chulai.",
+        "en": "Even though I understand, the moment I get flustered I can't get the words out."
+      }
+    ],
+    "commonErrors": [
+      "Using it for hypotheticals: *尽管明天下雨 → 即使明天下雨。",
+      "Pronouncing 尽 as jìn (that's 尽力, do one's best)."
+    ],
+    "drillTemplate": "尽管{fact}，{subject}还是{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "fouze",
+    "pattern": "…，否则…",
+    "pinyin": "…, fǒuzé…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "…, otherwise… / …, or else…",
+    "usage_notes": "First clause gives what must be done, 否则 gives the consequence if not. Neutral-to-formal; in speech 不然 / 要不然 are more common. Good for setting conditions in business and giving advice.",
+    "examples": [
+      {
+        "zh": "我们得早点出发，否则会赶上晚高峰。",
+        "pinyin": "Wǒmen děi zǎo diǎn chūfā, fǒuzé huì gǎnshang wǎn gāofēng.",
+        "en": "We need to leave early, or we'll hit the evening rush."
+      },
+      {
+        "zh": "合同必须今天签，否则价格就要变了。",
+        "pinyin": "Hétong bìxū jīntiān qiān, fǒuzé jiàgé jiù yào biàn le.",
+        "en": "The contract has to be signed today, otherwise the price will change."
+      },
+      {
+        "zh": "上山前多穿点，否则会冻感冒的。",
+        "pinyin": "Shàng shān qián duō chuān diǎn, fǒuzé huì dòng gǎnmào de.",
+        "en": "Wrap up before you go up the mountain, or you'll catch a cold."
+      }
+    ],
+    "commonErrors": [
+      "Putting 否则 first: it always starts the second clause.",
+      "Overusing it in chat where 不然 sounds more natural."
+    ],
+    "drillTemplate": "{necessary_action}，否则{consequence}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yimian",
+    "pattern": "…，以免…",
+    "pinyin": "…, yǐmiǎn…",
+    "category": "logic_contrast",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "formal",
+    "meaning_en": "…, so as to avoid… / …, lest…",
+    "usage_notes": "Starts the second clause, which states the undesired outcome to avoid. Usually no subject after 以免. Formal: notices, emails, instructions. Spoken equivalent: 免得 or 省得.",
+    "examples": [
+      {
+        "zh": "请提前确认时间，以免耽误大家的行程。",
+        "pinyin": "Qǐng tíqián quèrèn shíjiān, yǐmiǎn dānwu dàjiā de xíngchéng.",
+        "en": "Please confirm the time in advance so as not to hold up everyone's schedule."
+      },
+      {
+        "zh": "合同里把细节写清楚，以免以后有纠纷。",
+        "pinyin": "Hétong li bǎ xìjié xiě qīngchu, yǐmiǎn yǐhòu yǒu jiūfēn.",
+        "en": "Spell out the details in the contract to avoid disputes later."
+      },
+      {
+        "zh": "刚到高原别跑别跳，以免出现高原反应。",
+        "pinyin": "Gāng dào gāoyuán bié pǎo bié tiào, yǐmiǎn chūxiàn gāoyuán fǎnyìng.",
+        "en": "When you first arrive at altitude, don't run around, to avoid altitude sickness."
+      }
+    ],
+    "commonErrors": [
+      "Putting a negative inside: *以免不迟到 → 以免迟到 (以免 already means 'avoid').",
+      "Using it as a sentence opener."
+    ],
+    "drillTemplate": "{precaution}，以免{bad_outcome}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 6 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "miande",
+    "pattern": "…，免得…",
+    "pinyin": "…, miǎnde…",
+    "category": "logic_contrast",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "casual",
+    "meaning_en": "…, so that… won't… / …, to save (someone) from…",
+    "usage_notes": "Spoken counterpart of 以免; often with a subject after it (免得我担心). Caring and practical, ideal for small talk with family and partner. 省得 is a near-synonym.",
+    "examples": [
+      {
+        "zh": "你到了给我发个消息，免得我担心。",
+        "pinyin": "Nǐ dào le gěi wǒ fā ge xiāoxi, miǎnde wǒ dānxīn.",
+        "en": "Message me when you get there so I don't worry."
+      },
+      {
+        "zh": "多带件外套，免得晚上冷。",
+        "pinyin": "Duō dài jiàn wàitào, miǎnde wǎnshang lěng.",
+        "en": "Bring an extra jacket so you're not cold tonight."
+      },
+      {
+        "zh": "先跟她爸妈说一声，免得他们白等。",
+        "pinyin": "Xiān gēn tā bàmā shuō yì shēng, miǎnde tāmen bái děng.",
+        "en": "Let her parents know first so they don't wait for nothing."
+      }
+    ],
+    "commonErrors": [
+      "*免得不担心 → 免得担心 (no extra negative).",
+      "Full-toning 得: it is miǎnde."
+    ],
+    "drillTemplate": "{precaution}，免得{subject}{bad_outcome}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, band 7-9 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "chen",
+    "pattern": "趁…",
+    "pinyin": "chèn…",
+    "category": "time_sequence",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "While (the chance lasts) / Take advantage of… to…",
+    "usage_notes": "趁 + time/condition + verb: 趁热吃 (eat it while it's hot), 趁年轻, 趁还有时间, 趁机, 趁早. A classic line at family meals: 趁热吃！",
+    "examples": [
+      {
+        "zh": "快趁热吃，凉了就不好吃了。",
+        "pinyin": "Kuài chèn rè chī, liáng le jiù bù hǎochī le.",
+        "en": "Eat it while it's hot; it's no good cold."
+      },
+      {
+        "zh": "趁年轻，多出去走走。",
+        "pinyin": "Chèn niánqīng, duō chūqu zǒuzou.",
+        "en": "Travel while you're young."
+      },
+      {
+        "zh": "趁她爸今天心情好，咱们赶紧说正事。",
+        "pinyin": "Chèn tā bà jīntiān xīnqíng hǎo, zánmen gǎnjǐn shuō zhèngshì.",
+        "en": "Her dad's in a good mood today, so let's bring up the serious stuff now."
+      }
+    ],
+    "commonErrors": [
+      "Mis-toning as chēn or chén; it is chèn.",
+      "Using 趁 for neutral simultaneous actions (use 的时候)."
+    ],
+    "drillTemplate": "趁{opportunity}，{subject}{action}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list, level 6 (not a separate grammar item)",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "ping",
+    "pattern": "凭…",
+    "pinyin": "píng…",
+    "category": "other",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "On the basis of / Relying on…; 凭什么 = on what grounds? (challenging).",
+    "usage_notes": "凭 + basis: 凭票入场 (entry by ticket), 凭经验, 凭感觉. 凭什么…？ is a strong challenge (who says you can…?), confrontational; use carefully.",
+    "examples": [
+      {
+        "zh": "凭你的经验，找个好工作不难。",
+        "pinyin": "Píng nǐ de jīngyàn, zhǎo ge hǎo gōngzuò bù nán.",
+        "en": "With your experience, finding a good job won't be hard."
+      },
+      {
+        "zh": "凭票入场，没票不能进。",
+        "pinyin": "Píng piào rùchǎng, méi piào bù néng jìn.",
+        "en": "Entry by ticket only; no ticket, no entry."
+      },
+      {
+        "zh": "他们凭什么让我们先付全款？",
+        "pinyin": "Tāmen píng shénme ràng wǒmen xiān fù quánkuǎn?",
+        "en": "What gives them the right to make us pay in full upfront?"
+      }
+    ],
+    "commonErrors": [
+      "Using 凭什么 as a neutral 'why' — it sounds like a challenge.",
+      "Confusing 凭 with 平 (flat) in reading."
+    ],
+    "drillTemplate": "凭{basis}，{subject}{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yidanjiu",
+    "pattern": "一旦…就…",
+    "pinyin": "yídàn… jiù…",
+    "category": "time_sequence",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "Once… (happens), then… — usually a serious or irreversible consequence.",
+    "usage_notes": "一旦 introduces a possible, often critical event; 就 introduces what follows. Common in warnings, contracts and news. 一旦 is yídàn (2nd-tone 一 before 4th tone).",
+    "examples": [
+      {
+        "zh": "一旦签了合同，就不能随便改了。",
+        "pinyin": "Yídàn qiān le hétong, jiù bù néng suíbiàn gǎi le.",
+        "en": "Once the contract is signed, you can't just change it."
+      },
+      {
+        "zh": "在高原上一旦感冒，就很容易出问题。",
+        "pinyin": "Zài gāoyuán shang yídàn gǎnmào, jiù hěn róngyì chū wèntí.",
+        "en": "Once you catch a cold at altitude, things can go wrong fast."
+      },
+      {
+        "zh": "他一旦决定了，谁劝都没用。",
+        "pinyin": "Tā yídàn juédìng le, shéi quàn dōu méi yòng.",
+        "en": "Once he's made up his mind, there's no talking him out of it."
+      }
+    ],
+    "commonErrors": [
+      "Using it for routine, trivial sequences (use 一…就…).",
+      "Forgetting 就."
+    ],
+    "drillTemplate": "一旦{critical_event}，就{consequence}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jiyou",
+    "pattern": "既…又…",
+    "pinyin": "jì… yòu…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Both… and… — two qualities or roles at once.",
+    "usage_notes": "Same subject, two adjectives or verb phrases of similar length: 既便宜又好吃. Also 既…也…. Good for compact descriptions of people, places and products.",
+    "examples": [
+      {
+        "zh": "这家店既便宜又好吃。",
+        "pinyin": "Zhè jiā diàn jì piányi yòu hǎochī.",
+        "en": "This place is both cheap and tasty."
+      },
+      {
+        "zh": "他既是我的同事，又是我最好的哥们儿。",
+        "pinyin": "Tā jì shì wǒ de tóngshì, yòu shì wǒ zuì hǎo de gēmenr.",
+        "en": "He's my colleague and my best mate."
+      },
+      {
+        "zh": "第一次见她爸妈，我既兴奋又紧张。",
+        "pinyin": "Dì yī cì jiàn tā bàmā, wǒ jì xīngfèn yòu jǐnzhāng.",
+        "en": "Meeting her parents for the first time, I'm excited and nervous at the same time."
+      }
+    ],
+    "commonErrors": [
+      "Different subjects: *他既高，她又漂亮 → use 一个…一个… or separate sentences.",
+      "Adding 很: *既很便宜又很好吃 → 既便宜又好吃。"
+    ],
+    "drillTemplate": "{subject}既{quality1}又{quality2}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "bujinerqie",
+    "pattern": "不仅…而且/还…",
+    "pinyin": "bùjǐn… érqiě/hái…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Not only…, but also…",
+    "usage_notes": "Same subject: 不仅 after the subject. Different subjects: 不仅 before the first subject. 不光 is more colloquial; 不但 (HSK 3) is the basic form. 而且 is a bit formal; 还 / 也 are lighter in speech.",
+    "examples": [
+      {
+        "zh": "这次合作不仅能降低成本，而且能打开新市场。",
+        "pinyin": "Zhè cì hézuò bùjǐn néng jiàngdī chéngběn, érqiě néng dǎkāi xīn shìchǎng.",
+        "en": "This partnership will not only cut costs but also open up new markets."
+      },
+      {
+        "zh": "她外婆不仅会做菜，还特别会讲故事。",
+        "pinyin": "Tā wàipó bùjǐn huì zuò cài, hái tèbié huì jiǎng gùshi.",
+        "en": "Her grandma isn't just a great cook; she's a brilliant storyteller too."
+      },
+      {
+        "zh": "不仅我喜欢这个地方，我爸妈也喜欢。",
+        "pinyin": "Bùjǐn wǒ xǐhuan zhège dìfang, wǒ bàmā yě xǐhuan.",
+        "en": "It's not just me who loves this place; my parents do too."
+      }
+    ],
+    "commonErrors": [
+      "Wrong position with two subjects: *我不仅喜欢，我爸妈也喜欢 → 不仅我喜欢，我爸妈也喜欢。",
+      "*不仅…但是… → 不仅…而且/还…"
+    ],
+    "drillTemplate": "{subject}不仅{point1}，而且{point2}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yuqishuoburushuo",
+    "pattern": "与其说…不如说…",
+    "pinyin": "yǔqí shuō… bùrú shuō…",
+    "category": "opinion_framing",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "neutral",
+    "meaning_en": "It's not so much A as B — reframes something more accurately.",
+    "usage_notes": "Corrects or sharpens a description: the less accurate label after 与其说, the better one after 不如说. Sounds thoughtful; great for deep conversations and commentary on news. Not separately listed in the HSK 3.0 grammar list (与其 is level 6); placed in band 7-9 here.",
+    "examples": [
+      {
+        "zh": "与其说他是我老板，不如说他是我的老师。",
+        "pinyin": "Yǔqí shuō tā shì wǒ lǎobǎn, bùrú shuō tā shì wǒ de lǎoshī.",
+        "en": "He's less my boss than my mentor."
+      },
+      {
+        "zh": "与其说我怕喝酒，不如说我怕喝多了说错话。",
+        "pinyin": "Yǔqí shuō wǒ pà hē jiǔ, bùrú shuō wǒ pà hē duō le shuō cuò huà.",
+        "en": "It's not so much drinking I'm scared of as saying the wrong thing after a few."
+      },
+      {
+        "zh": "这次失败，与其说是运气不好，不如说是准备不够。",
+        "pinyin": "Zhè cì shībài, yǔqí shuō shì yùnqi bù hǎo, bùrú shuō shì zhǔnbèi bú gòu.",
+        "en": "This failure wasn't so much bad luck as poor preparation."
+      }
+    ],
+    "commonErrors": [
+      "Confusing it with 与其…不如… (choosing between actions).",
+      "Dropping the second 说."
+    ],
+    "drillTemplate": "与其说{label_a}，不如说{label_b}。",
+    "sources": [
+      "Not listed separately in the HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) syllabus; level estimated from related items",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "wanyi",
+    "pattern": "万一",
+    "pinyin": "wànyī",
+    "category": "logic_contrast",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "neutral",
+    "meaning_en": "In case / What if… (something unlikely and unwelcome happens).",
+    "usage_notes": "For unlikely bad outcomes: 万一…怎么办？ (what if…?), or as a reason for a precaution (…，万一…呢？). Different from 如果 (neutral 'if'). Useful for travel planning.",
+    "examples": [
+      {
+        "zh": "多带点现金吧，万一村里不能扫码呢？",
+        "pinyin": "Duō dài diǎn xiànjīn ba, wànyī cūn li bù néng sǎo mǎ ne?",
+        "en": "Take some extra cash. What if the village doesn't take QR payments?"
+      },
+      {
+        "zh": "万一她爸妈不喜欢我怎么办？",
+        "pinyin": "Wànyī tā bàmā bù xǐhuan wǒ zěnme bàn?",
+        "en": "What if her parents don't like me?"
+      },
+      {
+        "zh": "万一航班取消，我们就改坐高铁。",
+        "pinyin": "Wànyī hángbān qǔxiāo, wǒmen jiù gǎi zuò gāotiě.",
+        "en": "If the flight gets cancelled, we'll switch to the high-speed train."
+      }
+    ],
+    "commonErrors": [
+      "Using 万一 for likely or positive events (use 如果/要是).",
+      "Mis-toning 一: in 万一 it keeps its first tone (yī) at the end of the word."
+    ],
+    "drillTemplate": "万一{unlikely_problem}，{subject}就{backup_plan}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "weibi",
+    "pattern": "未必",
+    "pinyin": "wèibì",
+    "category": "attitude_adverb",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "neutral",
+    "meaning_en": "Not necessarily / May not.",
+    "usage_notes": "A soft, slightly formal way to disagree or hedge: 未必 + predicate. Less blunt than 不一定 sounds in writing; both are fine in speech. Good for diplomatic pushback in business.",
+    "examples": [
+      {
+        "zh": "贵的未必就好。",
+        "pinyin": "Guì de wèibì jiù hǎo.",
+        "en": "Expensive doesn't necessarily mean good."
+      },
+      {
+        "zh": "他说的未必是真的，你再问问别人。",
+        "pinyin": "Tā shuō de wèibì shì zhēn de, nǐ zài wènwen biérén.",
+        "en": "What he said might not be true. Ask someone else too."
+      },
+      {
+        "zh": "大城市机会多，但未必适合每个人。",
+        "pinyin": "Dà chéngshì jīhuì duō, dàn wèibì shìhé měi ge rén.",
+        "en": "Big cities have more opportunities, but they don't suit everyone."
+      }
+    ],
+    "commonErrors": [
+      "Using 未必 as 'never' — it only means 'not necessarily'.",
+      "*未必不 confusion: 未必不好 = not necessarily bad (i.e. could be good)."
+    ],
+    "drillTemplate": "{claim_subject}未必{predicate}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 6",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "bujiande",
+    "pattern": "不见得",
+    "pinyin": "bújiànde",
+    "category": "attitude_adverb",
+    "hsk": 7,
+    "cefr": "C1",
+    "register": "casual",
+    "meaning_en": "Not necessarily / I doubt it.",
+    "usage_notes": "Colloquial cousin of 未必. Before a predicate (不见得好吃) or as a reply on its own: 那可不见得 (I wouldn't be so sure). A relaxed, confident way to disagree among friends.",
+    "examples": [
+      {
+        "zh": "网上评分高的店不见得好吃。",
+        "pinyin": "Wǎng shang píngfēn gāo de diàn bújiànde hǎochī.",
+        "en": "Places with high ratings online aren't necessarily any good."
+      },
+      {
+        "zh": "他嘴上说同意，心里不见得这么想。",
+        "pinyin": "Tā zuǐ shang shuō tóngyì, xīn li bújiànde zhème xiǎng.",
+        "en": "He says he agrees, but that's not necessarily what he really thinks."
+      },
+      {
+        "zh": "明天肯定下雨。那可不见得。",
+        "pinyin": "Míngtiān kěndìng xià yǔ. Nà kě bújiànde.",
+        "en": "'It's definitely going to rain tomorrow.' 'I wouldn't be so sure.'"
+      }
+    ],
+    "commonErrors": [
+      "Reading it literally as 'can't see'.",
+      "Full-toning 得: it is light (bújiànde)."
+    ],
+    "drillTemplate": "{subject}不见得{predicate}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, band 7-9",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "bushierershi",
+    "pattern": "不是…而是…",
+    "pinyin": "bú shì… ér shì…",
+    "category": "logic_contrast",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "It's not A, but (rather) B — corrects a misunderstanding.",
+    "usage_notes": "Rejects one explanation and gives the real one. Key for nuanced, polite corrections (我不是不想去，而是…). In casual speech, 是 alone or 只是 can replace 而是.",
+    "examples": [
+      {
+        "zh": "我不是不想去，而是真的走不开。",
+        "pinyin": "Wǒ bú shì bù xiǎng qù, ér shì zhēn de zǒu bu kāi.",
+        "en": "It's not that I don't want to go; I really can't get away."
+      },
+      {
+        "zh": "问题不是价格，而是交货时间。",
+        "pinyin": "Wèntí bú shì jiàgé, ér shì jiāohuò shíjiān.",
+        "en": "The issue isn't the price, it's the delivery time."
+      },
+      {
+        "zh": "我来中国不是为了旅游，而是来见她家人的。",
+        "pinyin": "Wǒ lái Zhōngguó bú shì wèile lǚyóu, ér shì lái jiàn tā jiārén de.",
+        "en": "I didn't come to China as a tourist; I came to meet her family."
+      }
+    ],
+    "commonErrors": [
+      "*不是…但是… → 不是…而是…",
+      "Confusing it with 不是…就是… (either… or…)."
+    ],
+    "drillTemplate": "{subject}不是{wrong_reason}，而是{real_reason}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 4",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "jiusuanye",
+    "pattern": "就算…也…",
+    "pinyin": "jiùsuàn… yě…",
+    "category": "logic_contrast",
+    "hsk": 6,
+    "cefr": "B2+",
+    "register": "casual",
+    "meaning_en": "Even if…, still… — colloquial hypothetical concession.",
+    "usage_notes": "The everyday spoken version of 即使…也…. Very frequent in male banter and firm promises. 也 after the subject of the second clause.",
+    "examples": [
+      {
+        "zh": "就算再贵，这顿饭也得我请。",
+        "pinyin": "Jiùsuàn zài guì, zhè dùn fàn yě děi wǒ qǐng.",
+        "en": "However expensive it is, this meal's on me."
+      },
+      {
+        "zh": "就算他们一开始不同意，我也会尊重他们。",
+        "pinyin": "Jiùsuàn tāmen yì kāishǐ bù tóngyì, wǒ yě huì zūnzhòng tāmen.",
+        "en": "Even if they don't approve at first, I'll still respect them."
+      },
+      {
+        "zh": "就算听不懂方言，跟着笑就对了。",
+        "pinyin": "Jiùsuàn tīng bu dǒng fāngyán, gēnzhe xiào jiù duì le.",
+        "en": "Even if you can't understand the dialect, just laugh along and you'll be fine."
+      }
+    ],
+    "commonErrors": [
+      "Using it for facts (use 虽然).",
+      "Dropping 也 in the result clause."
+    ],
+    "drillTemplate": "就算{hypothesis}，{subject}也{result}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 6",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "yaoburan",
+    "pattern": "要不然/不然",
+    "pinyin": "yàobùrán / bùrán",
+    "category": "logic_contrast",
+    "hsk": 5,
+    "cefr": "B2",
+    "register": "casual",
+    "meaning_en": "Otherwise / Or else; 要不 = how about…? (suggestion).",
+    "usage_notes": "Spoken equivalent of 否则, starting the second clause. 要不 at the start of a sentence makes a casual suggestion (要不咱们…?). Very high frequency in daily conversation.",
+    "examples": [
+      {
+        "zh": "快点走吧，要不然赶不上车了。",
+        "pinyin": "Kuài diǎn zǒu ba, yàobùrán gǎn bu shàng chē le.",
+        "en": "Let's get going, or we'll miss the bus."
+      },
+      {
+        "zh": "你提前跟她爸妈打个招呼，不然他们会觉得突然。",
+        "pinyin": "Nǐ tíqián gēn tā bàmā dǎ ge zhāohu, bùrán tāmen huì juéde tūrán.",
+        "en": "Give her parents a heads-up beforehand, or it'll catch them off guard."
+      },
+      {
+        "zh": "要不咱们今天别出去了，在家吃火锅？",
+        "pinyin": "Yàobù zánmen jīntiān bié chūqu le, zài jiā chī huǒguō?",
+        "en": "How about we stay in today and do hotpot at home?"
+      }
+    ],
+    "commonErrors": [
+      "Putting 不然 before the first clause.",
+      "Confusing 要不 (how about) with 要不是 (if it weren't for)."
+    ],
+    "drillTemplate": "{necessary_action}，要不然{consequence}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) grammar syllabus, level 5",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  },
+  {
+    "id": "baifenzhi",
+    "pattern": "占…的百分之… / 比…增长了百分之…",
+    "pinyin": "zhàn… de bǎi fēn zhī… / bǐ… zēngzhǎng le bǎi fēn zhī…",
+    "category": "other",
+    "hsk": 4,
+    "cefr": "B1+",
+    "register": "neutral",
+    "meaning_en": "Talking about shares and changes in figures: X makes up N% of Y (占…的百分之…); X rose or fell by N% compared with Y (比…增长/下降了百分之…).",
+    "usage_notes": "Percentages put the whole first and the part last: 百分之三十 = 30%, 百分之八点五 = 8.5%. For a share: 占 + whole + 的 + 百分之N (银行客户占收入的百分之六十). For a change: 比 + baseline + 增长/提高/下降/减少 + 了 + 百分之N; 同比 (year on year) is the business shorthand. 增长了 gives the size of the change, 增长到 gives the new level. In speech 百分之十五 is often just 十五个点. Large sums use 万 and 亿: 两亿八千万 = 280 million. 百分之 and 增长 are HSK 4 words; 占 is higher, so the full frame's level is an estimate.",
+    "examples": [
+      {
+        "zh": "银行客户占我们收入的百分之六十。",
+        "pinyin": "Yínháng kèhù zhàn wǒmen shōurù de bǎi fēn zhī liùshí.",
+        "en": "Bank clients make up 60% of our revenue."
+      },
+      {
+        "zh": "去年营收两亿八千万，比前年增长了百分之十八。",
+        "pinyin": "Qùnián yíngshōu liǎng yì bāqiān wàn, bǐ qiánnián zēngzhǎng le bǎi fēn zhī shíbā.",
+        "en": "Revenue last year was 280 million, up 18% on the year before."
+      },
+      {
+        "zh": "调整以后，收入下降了百分之十五，不过利润还是挺好的。",
+        "pinyin": "Tiáozhěng yǐhòu, shōurù xiàjiàng le bǎi fēn zhī shíwǔ, búguò lìrùn háishi tǐng hǎo de.",
+        "en": "After the adjustment revenue is down 15%, but profit is still pretty good."
+      }
+    ],
+    "commonErrors": [
+      "English word order: *三十百分之 → 百分之三十.",
+      "Mixing up 增长了 (rose by) and 增长到 (rose to): 增长了百分之二十 is not the same as 增长到百分之二十.",
+      "Putting 百分之N before 占: *百分之六十占收入 → 银行客户占收入的百分之六十 (the thing first, then 占 + whole + 的 + share).",
+      "Reading 亿 as a thousand million: 一亿 = 100 million, 十亿 = 1 billion."
+    ],
+    "drillTemplate": "{item}占{whole}的百分之{share}，比{baseline}{change}了百分之{amount}。",
+    "sources": [
+      "HSK 3.0 standard (GF0025-2021, 国际中文教育中文水平等级标准) vocabulary list: 百分之 and 增长 at level 4, 占 at a higher level; frame level estimated",
+      "Chinese Grammar Wiki (AllSet Learning), https://resources.allsetlearning.com/chinese/grammar/"
+    ]
+  }
+]

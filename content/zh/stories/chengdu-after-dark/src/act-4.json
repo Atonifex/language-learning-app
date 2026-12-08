@@ -1,0 +1,633 @@
+{
+  "number": 4,
+  "name": "falling_action",
+  "title": "锦江月 · Jinjiang Moon",
+  "chapters": [
+    {
+      "id": "ch13",
+      "number": 13,
+      "title": {
+        "zh": "完璧归赵",
+        "en": "Returned Whole"
+      },
+      "summary": "张老板 walks out free and into 胖哥火锅, where the 鸳鸯锅 is banned for the night. Ivan, the hero of the hour, must give the toast. 张老板 tells 完璧归赵 and admits the jade didn't come back quite whole. Then 陈阿婆, invited by 胖哥, puts down her chopsticks: she was in the studio in 1986, she made 何秋云's dress, and she remembers the lost verse. She sings it. Ivan asks to finish the song, and decides who will sing it.",
+      "hook": "张老板 limps into 胖哥火锅 a free man, slaps the table and orders: 'Extra hot. Everything.'",
+      "cliffhanger": "张老板 hands over the studio keys and the 1986 microphone he never dared use. 林夏: 'Tomorrow night. The studio. Just the two of us.' A pause. 'To record. What are you thinking?'",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": [
+          "napaye",
+          "haoburongyi",
+          "jingran"
+        ],
+        "vocab": [
+          "敬酒",
+          "干杯",
+          "我先干为敬",
+          "功臣",
+          "歌词",
+          "记得",
+          "唱一遍",
+          "伴奏",
+          "话筒",
+          "钥匙"
+        ],
+        "canDo": [
+          "Give a short toast at a celebration",
+          "Ask an elder for a favour respectfully"
+        ],
+        "culture": [
+          "敬酒: stand, hold your glass lower than the elder's, 我先干为敬",
+          "完璧归赵 and 物归原主"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "两天以后，张老板出来了。那盘母带，也从派出所回到了他手里。",
+              "en": "Two days later, 张老板 is released. The master tape comes back from the police station into his hands."
+            },
+            {
+              "zh": "胖哥火锅门口贴了一张纸：“今晚包场。本店今天不卖鸳鸯锅。”",
+              "en": "A sign on the door of 胖哥火锅: 'Private party tonight. No half-and-half pots today.'"
+            },
+            {
+              "zh": "屋里坐满了人：林夏、胖哥、胖嫂、十几个外卖小哥，还有陈阿婆，坐在最里面的位子，面前一碗茶。",
+              "en": "The place is packed: 林夏, 胖哥, his wife, a dozen delivery riders, and 陈阿婆 in the seat of honour at the back with a bowl of tea."
+            }
+          ],
+          "illustrationPrompt": "Packed little hotpot restaurant at night, red pot bubbling, delivery riders in uniforms, an old woman at the head of the table, a stocky older man raising a beer glass, everyone laughing."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "zhang_laoban", "zh": "胖子，特辣！全部！", "en": "Fatty! Extra hot! Everything!", "emotion": "loud, grinning" },
+            { "speaker": "zhang_laoban", "zh": "伊万。我在里面待了好几天，好不容易出来，第一个想见的就是你。谢谢你，兄弟。", "en": "Ivan. I spent days in there, and now I'm finally out, the first person I wanted to see was you. Thank you, brother.", "keyLine": true }
+          ]
+        },
+        {
+          "id": "b2r",
+          "type": "challenge",
+          "game": "retell",
+          "framing": { "zh": "张老板放下杯子：“我在里面关着，什么都不知道。从火锅店那天晚上开始，一五一十讲给我听！”", "en": "张老板 puts down his glass: 'I was locked up and knew nothing. Start from that night at the hotpot shop, and tell me everything!'" },
+          "config": { "prompt": "从火锅店开始，按顺序讲一讲：带子是怎么丢的，你们怎么找到小吴，最后怎么揭穿老K。用上“先……然后……最后……”、“居然”、“幸亏”。", "seconds": 60 },
+          "targets": ["居然", "幸亏", "差点儿"]
+        },
+        {
+          "id": "b2m",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "mild" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你点微辣，还辣得满头大汗。今天呢？", "en": "Bro, the first night you ordered mild and still sweated buckets. And today?" }
+          ]
+        },
+        {
+          "id": "b2n",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "medium" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你说你“能吃辣”，点了中辣，后来喝了三碗冰粉。今天呢？", "en": "Bro, the first night you said you 'can handle spice', ordered medium, then drank three bowls of ice jelly. And today?" }
+          ]
+        },
+        {
+          "id": "b2o",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "hot" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你就敢点特辣，我就晓得你是条汉子。", "en": "Bro, the first night you dared order extra hot. I knew right then you were the real deal." }
+          ]
+        },
+        {
+          "id": "b2p",
+          "type": "dialogue",
+          "requires": { "flags": { "spice": "yuanyang" } },
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你点鸳鸯锅！今天我把清汤那半边扔了，哈哈哈！", "en": "Bro, the first night you ordered half-and-half! Today I threw the clear-broth half away, hahaha!" }
+          ]
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "pang_ge", "zh": "兄弟，第一天你点的那个锅，我还记得哦。今天，特辣，敢不敢？", "en": "Bro, I still remember the pot you ordered that first night. Today: extra hot. You in?" },
+            { "speaker": "you", "zh": "来都来了。", "en": "I'm here now, aren't I." },
+            { "speaker": "pang_ge", "zh": "哈哈哈！听到没？他会说“来都来了”了！这个老外，成都人了！", "en": "Hahaha! Hear that? He says 'laidoulaile' now! This foreigner's a Chengdu guy!" }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "challenge",
+          "game": "toast_master",
+          "framing": {
+            "zh": "胖哥把啤酒塞到你手里：“今天你是功臣，你敬老张一杯。规矩：站起来，杯子比他的低一点，说完先干。”",
+            "en": "胖哥 pushes a beer into your hand: 'You're the hero tonight. Toast Old Zhang. Rules: stand up, keep your glass a bit lower than his, finish yours first.'"
+          },
+          "config": {
+            "occasion": "庆祝张老板回家，《锦江月》的母带物归原主",
+            "mustInclude": [
+              "物归原主",
+              "我先干为敬"
+            ],
+            "audience": "张老板 (55, the honoured elder), 胖哥, 林夏, 陈阿婆 and a dozen delivery riders",
+            "tips": [
+              "Address him first: 张老板 / 张哥",
+              "One sentence of thanks or a callback to the hotpot on night one",
+              "End with 我先干为敬 and drink"
+            ]
+          },
+          "targets": [
+            "物归原主",
+            "我先干为敬",
+            "干杯"
+          ],
+          "onSuccess": {
+            "meters": {
+              "zhang_laoban": 10,
+              "pang_ge": 5
+            }
+          }
+        },
+        {
+          "id": "b4",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "zhang_laoban",
+              "zh": "说得好！干！……那我也说两句。你们晓得“完璧归赵”吗？我给你们讲讲。",
+              "en": "Well said! Cheers! ...Then let me say something too. You know 完璧归赵? Let me tell you."
+            }
+          ]
+        },
+        {
+          "id": "b5",
+          "type": "primer_tale",
+          "taleId": "wan_bi_gui_zhao"
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "lines": [
+            {
+              "speaker": "lin_xia",
+              "zh": "最后一段，三十多秒，全没了。只有何秋云自己知道怎么唱。可是她……二十年前就走了。",
+              "en": "The last verse, over thirty seconds, completely gone. Only 何秋云 knew how it went. And she... passed away twenty years ago."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "桌上安静了。连胖哥都不说话了。",
+              "en": "The table goes quiet. Even 胖哥 stops talking."
+            },
+            {
+              "speaker": "chen_apo",
+              "zh": "最后一段？我会唱。",
+              "en": "The last verse? I can sing it.",
+              "emotion": "calm, putting down her chopsticks"
+            },
+            {
+              "speaker": "chen_apo",
+              "zh": "1986年，录这首歌那天，我就在棚里。她身上那件衣服，是我一针一针缝的。她唱的时候，我就站在门口哭。",
+              "en": "In 1986, the day they recorded it, I was in the studio. The dress she wore, I sewed stitch by stitch. While she sang I stood in the doorway crying."
+            },
+            {
+              "speaker": "zhang_laoban",
+              "zh": "陈……陈阿姨？您是当年那个做衣服的陈阿姨？",
+              "en": "Ch... Auntie Chen? You're the Auntie Chen who made the costumes back then?"
+            },
+            {
+              "speaker": "narrator",
+              "zh": "陈阿婆闭上眼睛，声音不大，有点抖，可是每个字都很清楚：",
+              "en": "陈阿婆 closes her eyes. Her voice is soft and a little shaky, but every word is clear:"
+            },
+            {
+              "speaker": "chen_apo",
+              "zh": "锦江水，慢慢流，月亮照我上高楼。哪怕你走到天边去，也莫忘成都的老街头。",
+              "en": "Jinjiang waters, flowing slow; the moon lights my way up the tower. Even if you walk to the ends of the earth, don't forget Chengdu's old streets.",
+              "keyLine": true,
+              "emotion": "singing"
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "speak",
+          "prompt": {
+            "zh": "你知道，这就是那段丢了的歌词。很有礼貌地请陈阿婆再唱一遍，让林夏录下来，并告诉大家你想把这首歌录完。",
+            "en": "You know this is the lost verse. Very politely ask 陈阿婆 to sing it once more so 林夏 can record it, and tell everyone you want to finish the song."
+          },
+          "modelAnswers": [
+            "阿婆，您能不能再唱一遍？让林夏录下来。我们想把这首歌录完。",
+            "阿婆，麻烦您再唱一次。哪怕只有这一段，我们也要把它录完整。",
+            "张老板，阿婆竟然记得最后一段！我们把这首歌录完吧。"
+          ],
+          "character": "chen_apo"
+        },
+        {
+          "id": "b8",
+          "type": "choice",
+          "prompt": {
+            "zh": "林夏已经按下了录音笔。张老板问：“好，那谁来唱？”",
+            "en": "林夏 has already hit record. 张老板 asks: 'Right. So who sings it?'"
+          },
+          "options": [
+            {
+              "id": "linxia_sings",
+              "zh": "林夏，你来唱。我给你弹吉他。",
+              "en": "林夏, you sing. I'll play guitar for you.",
+              "effects": {
+                "meters": {
+                  "lin_xia": 8
+                },
+                "flags": {
+                  "singer": "lin_xia"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "lin_xia",
+                  "zh": "我？我是做工程师的，不是唱歌的。……除非你跟我一起。",
+                  "en": "Me? I'm an engineer, not a singer. ...Unless you sing with me."
+                }
+              ]
+            },
+            {
+              "id": "together",
+              "zh": "我们两个一起唱吧。",
+              "en": "Let's sing it together, the two of us.",
+              "effects": {
+                "meters": {
+                  "lin_xia": 10
+                },
+                "flags": {
+                  "singer": "duet"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "pang_ge",
+                  "zh": "哟哟哟！一起唱！要得要得！",
+                  "en": "Ooh ooh ooh! Together! Yaode, yaode!"
+                },
+                {
+                  "speaker": "lin_xia",
+                  "zh": "胖哥你闭嘴。……行吧。",
+                  "en": "胖哥, shut up. ...Fine."
+                }
+              ]
+            },
+            {
+              "id": "apo_sings",
+              "zh": "阿婆，您来唱，我们给您伴奏。",
+              "en": "Granny, you sing it. We'll accompany you.",
+              "effects": {
+                "meters": {
+                  "chen_apo": 15,
+                  "lin_xia": 5
+                },
+                "flags": {
+                  "singer": "chen_apo"
+                }
+              },
+              "response": [
+                {
+                  "speaker": "chen_apo",
+                  "zh": "傻娃儿，我七十五了，嗓子早就不行了。你有这个心，阿婆晓得了。",
+                  "en": "Silly boy, I'm seventy-five; my voice gave out long ago. But you thought of me, and I know it.",
+                  "emotion": "touched"
+                },
+                {
+                  "speaker": "chen_apo",
+                  "zh": "你们两个年轻人唱。我在旁边听，就够了。",
+                  "en": "You two young ones sing it. I'll listen. That's enough for me."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "散场的时候，张老板把一串钥匙放在你手里：“棚明天解封。1986年那支老话筒，我一直舍不得用。明天，给你们用。”",
+              "en": "As the party breaks up, 张老板 presses a set of keys into your hand. 'The studio's unsealed tomorrow. The old 1986 microphone, I never had the heart to use it. Tomorrow, it's yours.'"
+            },
+            {
+              "zh": "你和林夏走在玉林的小路上。很晚了，路灯一盏一盏。",
+              "en": "You and 林夏 walk through 玉林's little streets. It's late; streetlight after streetlight."
+            },
+            {
+              "zh": "“明天晚上，”她说，“棚里，就我们两个。”",
+              "en": "'Tomorrow night,' she says, 'the studio. Just the two of us.'"
+            },
+            {
+              "zh": "她停了一下，看着你，嘴角一挑：“……录歌。你想啥子呢？”",
+              "en": "She pauses, looks at you, and a corner of her mouth lifts. '...To record. What are you thinking?' (啥子 = 什么)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch14",
+      "number": 14,
+      "title": {
+        "zh": "锦江月",
+        "en": "Jinjiang Moon"
+      },
+      "summary": "2 a.m. in the room where the song was born. The old microphone, the master tape, 陈阿婆's phone recording as a guide. 林夏 runs the session; Ivan shadows the lost line until his tones are right, then directs the take like a musician. The take is perfect. Silence after the last note. Branch point: confess now, or wait. Either way, 林夏 bounces the final mix and asks if he wants to see the best sunrise in Chengdu.",
+      "hook": "The red recording light comes on in the room where 何秋云 sang in 1986, and 林夏 says: 'Don't think. Just sing.'",
+      "cliffhanger": "5 a.m. 林夏 unplugs her headphones: 'The sky's getting light. Want to see the best sunrise in Chengdu? I know a roof.'",
+      "estMinutes": 8,
+      "targets": {
+        "patterns": [
+          "pianpian",
+          "juran",
+          "napaye",
+          "renbuzhu"
+        ],
+        "vocab": [
+          "话筒",
+          "和声",
+          "进",
+          "小节",
+          "副歌",
+          "再来一条",
+          "混音",
+          "导出",
+          "喜欢",
+          "心动"
+        ],
+        "canDo": [
+          "Direct a recording take in Chinese",
+          "Say how you feel, simply and directly"
+        ],
+        "culture": [
+          "Studio Mandarin: 进 (come in), 再来一条 (another take), 小节 (bar)"
+        ]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "凌晨两点，老张录音棚。封条刚撕掉，墙上的海报还是发黄的。",
+              "en": "2 a.m., 老张's studio. The police seal has just come off; the posters on the wall are still yellow."
+            },
+            {
+              "zh": "那支1986年的老话筒立在房间中间，像一个老人在等人说话。",
+              "en": "The 1986 microphone stands in the middle of the room like an old man waiting for someone to speak."
+            },
+            {
+              "zh": "林夏把何秋云的母带、陈阿婆的录音、你的吉他，一轨一轨地排好。",
+              "en": "林夏 lines them up track by track: 何秋云's master, 陈阿婆's phone recording, your guitar."
+            }
+          ],
+          "illustrationPrompt": "Old 1980s recording studio at 2 a.m., a vintage microphone in the centre of the room under one warm lamp, a man with a guitar, a woman behind the glass at a mixing desk with headphones on, a red recording light."
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "前面三段用原版。最后一段，第四十九小节，你进。第二句我进来唱和声。", "en": "First three verses from the original. Last verse, bar forty-nine, you come in. On the second line I come in with harmony." },
+            { "speaker": "lin_xia", "zh": "你的吉他……这次居然没跑调。难得。", "en": "Your guitar... is actually in tune this time. A miracle." }
+          ]
+        },
+        {
+          "id": "b2s",
+          "type": "speak",
+          "prompt": { "zh": "她说你的吉他这次没跑调，“难得”。回她一句，顺便夸夸她。", "en": "She says your guitar is in tune for once, 'a rarity'. Answer back, and give her the credit." },
+          "modelAnswers": ["那是因为调音师好。", "不是难得。是因为第一天就有人说我的第三根弦不准。", "有你在，我哪敢跑调？"],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b2b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "少拍马屁。不许想，唱就行。", "en": "Stop sucking up. Don't think. Just sing." }
+          ]
+        },
+        {
+          "id": "b2l",
+          "type": "dialogue",
+          "requires": { "flags": { "singer": "lin_xia" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "说好了，我唱，你弹。……第二句你要是不跟着唱，我就停。", "en": "Deal's a deal: I sing, you play. …If you don't join in on the second line, I stop." }
+          ]
+        },
+        {
+          "id": "b2d",
+          "type": "dialogue",
+          "requires": { "flags": { "singer": "duet" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "说好了，一起唱。谁跑调，谁请冰粉。", "en": "Deal's a deal: we sing it together. Whoever goes off-key buys the ice jelly." }
+          ]
+        },
+        {
+          "id": "b2c",
+          "type": "dialogue",
+          "requires": { "flags": { "singer": "chen_apo" } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "阿婆的录音放在最前面。她说：“你们唱，我听着。”那我们就唱给她听。", "en": "Granny's recording goes first. She said: 'You sing, I'll listen.' So we sing it for her." }
+          ]
+        },
+        {
+          "id": "b3",
+          "type": "challenge",
+          "game": "shadow_chase",
+          "framing": {
+            "zh": "林夏：“先跟着阿婆的录音念一遍。说话的声调不对，唱出来就不对。”",
+            "en": "林夏: 'Say it along with Granny's recording first. If the spoken tones are off, the sung line will be too.'"
+          },
+          "config": {
+            "line": "哪怕你走到天边去，也莫忘成都的老街头。",
+            "en": "Even if you walk to the ends of the earth, don't forget Chengdu's old streets.",
+            "focus": [
+              "哪怕 nǎpà: half third tone into a falling tone",
+              "老街头 lǎo jiētóu: half third tone, then level",
+              "莫忘 mò wàng: two falling tones, don't rush"
+            ]
+          },
+          "targets": [
+            "哪怕",
+            "天边",
+            "老街头"
+          ],
+          "onSuccess": {
+            "meters": {
+              "lin_xia": 3
+            }
+          }
+        },
+        {
+          "id": "b4",
+          "type": "speak",
+          "prompt": {
+            "zh": "第一条录完了。还行，但是太赶了。你是音乐人，你来说：再来一条，怎么改？",
+            "en": "First take done. Fine, but rushed. You're the musician: call another take and say what to change."
+          },
+          "modelAnswers": [
+            "再来一条吧。这次慢一点，副歌的时候你进来，我们一起唱。",
+            "刚才有点赶。再来一条，最后一句我想留个空，让阿婆的声音先出来。",
+            "我跟你说，第二句的和声可以再低一点。再来一条？"
+          ],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": [
+            {
+              "zh": "第二条。何秋云的声音唱到三分十二秒，停了。你的吉他接了进去，像接住一个快要掉下来的东西。",
+              "en": "Take two. 何秋云's voice sings to 3:12 and stops. Your guitar slides in underneath, like catching something about to fall."
+            },
+            {
+              "zh": "你唱：“锦江水，慢慢流……”第二句，林夏的声音进来了，比你高三度，很轻，很稳。",
+              "en": "You sing: 'Jinjiang waters, flowing slow...' On the second line her voice joins you, a third above, light and steady."
+            },
+            {
+              "zh": "最后一个音结束了。棚里一点声音都没有。录音灯还亮着。林夏没有按停。",
+              "en": "The last note ends. The room is completely silent. The record light is still on. 林夏 doesn't press stop."
+            }
+          ]
+        },
+        {
+          "id": "b6",
+          "type": "choice",
+          "branchId": "bp_confess",
+          "prompt": {
+            "zh": "她摘下耳机，隔着玻璃看着你，什么都没说。你忍不住……",
+            "en": "She takes off her headphones and looks at you through the glass without a word. You can't help it..."
+          },
+          "options": [
+            {
+              "id": "confess",
+              "zh": "林夏，我跟你说……我喜欢你。从你说我吉他跑调那天就开始了。",
+              "en": "林夏, listen... I like you. Since the day you told me my guitar was out of tune.",
+              "effects": {
+                "meters": {
+                  "lin_xia": 15
+                },
+                "flags": {
+                  "confessed": true
+                }
+              },
+              "response": [
+                {
+                  "speaker": "lin_xia",
+                  "zh": "……你居然先说了。我还以为，我得等到你回美国。",
+                  "en": "...You actually said it first. I thought I'd have to wait until you went back to America.",
+                  "emotion": "soft, stunned"
+                }
+              ]
+            },
+            {
+              "id": "wait",
+              "zh": "（什么都没说，只是笑了笑）……再来一条？",
+              "en": "(say nothing, just smile) ...One more take?",
+              "effects": {
+                "meters": {
+                  "lin_xia": 3
+                },
+                "flags": {
+                  "confessed": false
+                }
+              },
+              "response": [
+                {
+                  "speaker": "lin_xia",
+                  "zh": "你这个人，偏偏这种时候不说话。",
+                  "en": "You. Of all the moments to go quiet, you pick this one.",
+                  "keyLine": true,
+                  "emotion": "half laughing, half disappointed"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "confessed": true
+            }
+          },
+          "lines": [
+            {
+              "speaker": "lin_xia",
+              "zh": "那你听好了，我只说一遍。",
+              "en": "Then listen carefully. I'm only saying this once."
+            },
+            {
+              "speaker": "lin_xia",
+              "zh": "第一天试音的录音，我没删。别人的我都删了，你的我留着。",
+              "en": "The recording from that first soundcheck, I never deleted it. I delete everyone's. I kept yours."
+            },
+            {
+              "speaker": "you",
+              "zh": "为什么？",
+              "en": "Why?"
+            },
+            {
+              "speaker": "lin_xia",
+              "zh": "因为……你唱得还行。笨蛋。",
+              "en": "Because... you sing OK. Idiot.",
+              "emotion": "red to the ears"
+            }
+          ]
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "requires": {
+            "flags": {
+              "confessed": false
+            }
+          },
+          "lines": [
+            {
+              "speaker": "lin_xia",
+              "zh": "算了。不录了，这条就是最好的。",
+              "en": "Forget it. No more takes. That one's the best."
+            },
+            {
+              "speaker": "narrator",
+              "zh": "她转过身去导出混音，可是你看见了，她在笑。",
+              "en": "She turns to bounce the mix, but you can see it: she's smiling."
+            }
+          ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "混音快导出了。林夏问：“文件名叫什么？”给这首歌起个名字，说说为什么。", "en": "The mix is nearly bounced. 林夏 asks: 'What do I call the file?' Name the track and say why." },
+          "modelAnswers": ["就叫《锦江月》完整版吧。等了四十年，终于完整了。", "叫《锦江月·回家》。因为这首歌终于回家了。"],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            {
+              "zh": "凌晨五点，混音导出完了。林夏拔掉耳机，伸了个懒腰。",
+              "en": "5 a.m. The mix has finished bouncing. 林夏 unplugs her headphones and stretches."
+            },
+            {
+              "zh": "窗外的天，从黑色变成了深蓝色。",
+              "en": "Outside, the sky has turned from black to deep blue."
+            },
+            {
+              "zh": "“天快亮了。”她说，“想不想看成都最好看的日出？我晓得一个屋顶。”",
+              "en": "'It's almost light,' she says. 'Want to see the best sunrise in Chengdu? I know a roof.'"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

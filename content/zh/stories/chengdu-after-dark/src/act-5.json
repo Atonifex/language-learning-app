@@ -1,0 +1,202 @@
+{
+  "number": 5,
+  "name": "resolution",
+  "title": "天亮以后 · After Dawn",
+  "chapters": [
+    {
+      "id": "ch15",
+      "number": 15,
+      "title": { "zh": "屋顶上的天亮", "en": "Daybreak on the Roof" },
+      "summary": "Dawn on the 玉林 rooftop where 胖哥 once interrupted them. 林夏 plays the finished song from her phone; Chengdu, famous for never seeing the sun, gets a sunrise. If Ivan confessed, she asks whether it still counts; if he waited, she calls him out and he has to say it now. He says it with 哪怕……也……. The kiss; fade to black. Later that morning she invites him on tour as her guitarist, first stop Chongqing, last stop Lhasa. The group chat explodes. Then 张老板 sends a photo of the old tape box: '1/2'. There is a second reel, and it's in Lhasa.",
+      "hook": "On the rooftop, 林夏 plays the finished 《锦江月》 through her phone speaker, and for the first time in forty years the last verse is heard again.",
+      "cliffhanger": "张老板's photo: the label says '1/2'. There's a second 何秋云 tape, and the last person known to have it lives in Lhasa, the tour's final stop.",
+      "estMinutes": 7,
+      "targets": {
+        "patterns": ["napaye", "pianpian", "zaiye", "shuobuding"],
+        "vocab": ["日出", "雾", "屋顶", "算数", "巡演", "吉他手", "答应", "第二盘", "拉萨"],
+        "canDo": ["Say how you feel with a complex structure", "Accept or tease back an invitation"],
+        "culture": ["蜀犬吠日: Sichuan is so cloudy dogs bark at the sun", "Accepting an invitation with Sichuanese 要得"]
+      },
+      "beats": [
+        {
+          "id": "b1",
+          "type": "narration",
+          "text": [
+            { "zh": "还是那个屋顶。天边从深蓝变成灰，从灰变成一点点粉红。", "en": "The same rooftop. The horizon turns from deep blue to grey, from grey to a faint pink." },
+            { "zh": "林夏把手机放在你们中间，按下播放。何秋云的声音，你的吉他，然后是你们两个人的声音：“哪怕你走到天边去……”", "en": "林夏 sets her phone between you and presses play. 何秋云's voice, your guitar, then the two of you: 'Even if you walk to the ends of the earth...'" },
+            { "zh": "一只狗在楼下叫了起来。太阳出来了。", "en": "Down below, a dog starts barking. The sun comes up." }
+          ],
+          "illustrationPrompt": "Chengdu rooftops at dawn in soft mist, a thin line of sunlight breaking through, a man and a woman sitting close, a phone playing music between them, her headphones around her neck."
+        },
+        {
+          "id": "b1s",
+          "type": "speak",
+          "prompt": { "zh": "最后一段唱完了。用一句话说出你现在的感受。", "en": "The last verse finishes. Say how you feel, in one line." },
+          "modelAnswers": ["四十年了，这首歌终于唱完了。", "真好听。陈阿婆要是听到了，一定会哭。", "哪怕只有我们两个人听，也值了。"],
+          "character": "lin_xia"
+        },
+        {
+          "id": "b2",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "听见那只狗了吗？“蜀犬吠日”。成都太阳太少了，狗看见太阳都要叫。", "en": "Hear that dog? 蜀犬吠日: 'Sichuan dogs bark at the sun.' Chengdu gets so little sun the dogs bark when it shows up." },
+            { "speaker": "lin_xia", "zh": "你运气好。来了一个礼拜，偷了一盘带子，抓了一个坏人，还看见了太阳。", "en": "You're lucky. One week here, a tape stolen, a bad guy caught, and you even got to see the sun." },
+            { "speaker": "you", "zh": "带子不是我偷的。", "en": "I didn't steal the tape." },
+            { "speaker": "lin_xia", "zh": "我知道。你偷的是别的东西。", "en": "I know. You stole something else.", "emotion": "not looking at you" }
+          ]
+        },
+        {
+          "id": "b3a",
+          "type": "dialogue",
+          "requires": { "flags": { "confessed": true } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "昨天晚上你说的那句话，还算数不？", "en": "What you said last night. Does it still count?" },
+            { "speaker": "you", "zh": "算。今天再说一遍，也算。", "en": "It counts. And if I say it again today, that counts too." }
+          ]
+        },
+        {
+          "id": "b3b",
+          "type": "dialogue",
+          "requires": { "flags": { "confessed": false } },
+          "lines": [
+            { "speaker": "lin_xia", "zh": "昨天晚上，你偏偏一句话都不说。今天呢？太阳都出来了，你还要等？", "en": "Last night you just had to stay silent. And today? The sun's up. You're still going to wait?" },
+            { "speaker": "you", "zh": "不等了。", "en": "No more waiting." }
+          ]
+        },
+        {
+          "id": "b4",
+          "type": "speak",
+          "prompt": { "zh": "她终于转过头看着你。说出你心里的话。用“哪怕……也……”。", "en": "She finally turns to look at you. Say what's in your heart. Use 哪怕……也……." },
+          "modelAnswers": [
+            "林夏，哪怕我回了美国，我也会一直想着这个屋顶，想着你。",
+            "哪怕成都一年只出一次太阳，我也想跟你一起看。",
+            "我喜欢你。哪怕你明天还要损我，我也喜欢。"
+          ],
+          "targetPattern": "napaye",
+          "character": "lin_xia"
+        },
+        {
+          "id": "b5",
+          "type": "narration",
+          "text": [
+            { "zh": "林夏看了你很久。然后她笑了，不是那种逗你的笑。", "en": "林夏 looks at you for a long time. Then she smiles, and it isn't her teasing smile." },
+            { "zh": "“再说一遍，”她小声说，“我要录下来。”", "en": "'Say it again,' she whispers. 'I want to record it.'" },
+            { "zh": "可是你没有再说。你低下头，吻了她。她的手，慢慢地放在你的脖子后面。", "en": "But you don't say it again. You lean down and kiss her. Her hand slowly settles on the back of your neck." },
+            { "zh": "太阳越升越高。楼下的狗不叫了。后来的事，只有成都的早晨知道。", "en": "The sun climbs higher. The dog below stops barking. What happened next, only the Chengdu morning knows." }
+          ],
+          "illustrationPrompt": "Silhouette of a couple kissing on a Chengdu rooftop at sunrise, misty city behind them, warm gold light, tasteful and romantic, fade to white."
+        },
+        {
+          "id": "b6",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "中午。你在林夏的小厨房里煮面，她坐在桌子上，晃着腿。", "en": "Noon. You're cooking noodles in 林夏's tiny kitchen; she sits on the table, swinging her legs." }
+          ]
+        },
+        {
+          "id": "b6c",
+          "type": "choice",
+          "prompt": { "zh": "林夏看着你往锅里放辣椒：“你放这么多？”", "en": "林夏 watches you tip chilli into the pot: 'That much?'" },
+          "options": [
+            {
+              "id": "half_local",
+              "zh": "在成都待了一个星期，我已经是半个成都人了。",
+              "en": "A week in Chengdu. I'm half a local now.",
+              "effects": { "meters": { "lin_xia": 2 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "半个？那一半还在喝冰粉吧。", "en": "Half? The other half's still drinking ice jelly." }
+              ]
+            },
+            {
+              "id": "for_her",
+              "zh": "这碗是你的。我那碗……微辣。",
+              "en": "This bowl's yours. Mine is… mild.",
+              "effects": { "meters": { "lin_xia": 3 } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "哈！诚实。我喜欢诚实的人。", "en": "Ha! Honest. I like honest men." }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b6b",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "lin_xia", "zh": "跟你说个事。下个月我跟一个乐队去巡演：重庆、昆明、大理，最后一站拉萨。", "en": "Something to tell you. Next month I'm touring with a band: Chongqing, Kunming, Dali, last stop Lhasa." },
+            { "speaker": "lin_xia", "zh": "他们缺一个吉他手。……还缺一个会说“来都来了”的外国人。", "en": "They need a guitarist. ...And a foreigner who says 'laidoulaile'." },
+            { "speaker": "lin_xia", "zh": "说不定你会被辣死在重庆。你敢不敢？", "en": "You might die of spice in Chongqing. Do you dare?" }
+          ]
+        },
+        {
+          "id": "b7",
+          "type": "choice",
+          "prompt": { "zh": "她装作不在乎，可是一直在看你。你怎么回答？", "en": "She's pretending not to care, but she can't stop watching you. How do you answer?" },
+          "options": [
+            {
+              "id": "yaode",
+              "zh": "要得！",
+              "en": "Yaode! (Sichuanese: 'You bet!')",
+              "effects": { "meters": { "lin_xia": 5, "pang_ge": 5 }, "flags": { "tour": "yaode" } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "哈！胖哥要是听见，会哭的。", "en": "Ha! If 胖哥 heard that, he'd cry." }
+              ]
+            },
+            {
+              "id": "tease",
+              "zh": "你这是在约我吗？",
+              "en": "Are you asking me out?",
+              "effects": { "meters": { "lin_xia": 5 }, "flags": { "tour": "tease" } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "我是在招吉他手。你想多了。……好吧，是。", "en": "I'm hiring a guitarist. You're overthinking it. ...OK. Yes." }
+              ]
+            },
+            {
+              "id": "careful",
+              "zh": "我得想想……好，想好了。去。",
+              "en": "Let me think... OK, done thinking. I'm in.",
+              "effects": { "meters": { "lin_xia": 4 }, "flags": { "tour": "careful" } },
+              "response": [
+                { "speaker": "lin_xia", "zh": "想了三秒。你这个人，再慢也慢不过我们成都的太阳。", "en": "Three seconds of thinking. However slow you are, you'll never be as slow as a Chengdu sunrise.", "keyLine": true }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b7g",
+          "type": "challenge",
+          "game": "slang_decode",
+          "framing": { "zh": "“成都夜话”群里的语音一条接一条，全是四川话。先听懂，再回。", "en": "Voice messages pour into the 'Chengdu After Dark' group, all in Sichuanese. Understand them before you reply." },
+          "config": {
+            "terms": ["巴适", "安逸", "莫得", "要得", "雄起"]
+          }
+        },
+        {
+          "id": "b8",
+          "type": "dialogue",
+          "lines": [
+            { "speaker": "narrator", "zh": "你的手机响个不停。群名叫“成都夜话”。", "en": "Your phone won't stop buzzing. The group chat is called 'Chengdu After Dark'." },
+            { "speaker": "pang_ge", "zh": "（语音）兄弟！我听说了！巴适！今晚火锅我请，特辣，你们两个必须来！", "en": "(voice message) Bro! I heard! Bashi! Hotpot's on me tonight, extra hot, you two have to come!" },
+            { "speaker": "chen_apo", "zh": "（语音）小伙子，莫忘了成都的老街头哦。也莫忘了来看阿婆。", "en": "(voice message) Young man, don't forget Chengdu's old streets. And don't forget to come and see Granny." },
+            { "speaker": "zhang_laoban", "zh": "（文字）《锦江月》放你专辑最后一首。何秋云、陈阿姨、林夏、伊万，四个名字，一个都不能少。", "en": "(text) 'Jinjiang Moon' goes last on your album. 何秋云, Auntie Chen, 林夏, Ivan. Four names, not one left off." }
+          ]
+        },
+        {
+          "id": "b8s",
+          "type": "speak",
+          "prompt": { "zh": "在“成都夜话”群里回一条语音。", "en": "Send one voice reply to the 'Chengdu After Dark' group chat." },
+          "modelAnswers": ["今晚见！不过这次我请客，特辣！", "胖哥，今晚我请！阿婆，明天我去公园看您。", "收到！张老板，谢谢您。四个名字，一个都不能少。"]
+        },
+        {
+          "id": "b9",
+          "type": "cliffhanger",
+          "text": [
+            { "zh": "张老板又发来一张照片。是那个旧铁盒的标签，放大了：“何秋云《锦江月》1986.10 母带 1/2”。", "en": "张老板 sends one more photo: the old tin's label, zoomed in. '何秋云, Jinjiang Moon, Oct 1986, master, 1/2'." },
+            { "zh": "“1/2。我一直以为是写错了。”他写，“昨天陈阿姨告诉我，还有第二盘。1987年，何秋云把它送给了一个朋友。那个朋友，后来去了拉萨。”", "en": "'1/2. I always thought it was a mistake,' he writes. 'Yesterday Auntie Chen told me there's a second reel. In 1987 何秋云 gave it to a friend. That friend later moved to Lhasa.'" },
+            { "zh": "林夏从你身后看着屏幕，慢慢地说：“巡演的最后一站……”", "en": "Reading over your shoulder, 林夏 says slowly: 'The tour's last stop...'" },
+            { "zh": "你们看着对方。“拉萨。”", "en": "You look at each other. 'Lhasa.'" }
+          ]
+        }
+      ]
+    }
+  ]
+}

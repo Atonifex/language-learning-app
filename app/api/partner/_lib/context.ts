@@ -40,14 +40,20 @@ export async function requireLearner() {
 
 /**
  * Is `path` an object inside `owner`'s folder (and, if given, one of its sections)?
- * Security audit H3: the service-role key can sign ANY path, and rows that hold paths
- * are written by users, so every path is checked against the data owner before signing.
+ * Security audit H3/N1: the service-role key can sign ANY path, and rows that hold
+ * paths are written by users. A split-and-compare check was bypassable with "%2e%2e"
+ * or backslashes, which the storage client normalises AFTER our check. So the path
+ * must match a strict shape: plain [A-Za-z0-9_-] segments and an audio file name.
+ * No dots except the extension, no "%", no "\\", nothing to normalise.
  */
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+const SAFE_REST = /^(?:[A-Za-z0-9_-]{1,64}\/){1,3}[A-Za-z0-9_-]{1,64}\.(?:wav|webm|mp3|ogg|m4a)$/;
+
 export function audioPathAllowed(path: string, owner: string, sections?: string[]): boolean {
-  const parts = path.split("/");
-  if (parts.length < 2 || parts.some((p) => p === "" || p === "." || p === "..")) return false;
-  if (parts[0] !== owner) return false;
-  return !sections || sections.includes(parts[1]!);
+  if (!UUID.test(owner) || !path.startsWith(`${owner}/`)) return false;
+  const rest = path.slice(owner.length + 1);
+  if (!SAFE_REST.test(rest)) return false;
+  return !sections || sections.includes(rest.split("/")[0]!);
 }
 
 /** Short-lived (1 h) signed URL for a private audio object in `owner`'s folder, or null. */

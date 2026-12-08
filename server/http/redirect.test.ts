@@ -8,6 +8,6 @@ describe("safeNext", () => {
     expect(safeNext(null)).toBe("/");
   });
   it("rejects other hosts in every disguise", () => {
-    for (const bad of ["//evil.example", "/\\evil.example", "/\\/evil.example", "https://evil.example", "/\t/evil.example"]) expect(safeNext(bad)).toBe("/");
+    for (const bad of ["//evil.example", "/\\evil.example", "/\\/evil.example", "https://evil.example", "/\t/evil.example", "/x/..//evil.example", "/%2e//evil.example"]) expect(safeNext(bad)).toBe("/");
   });
 });

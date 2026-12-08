@@ -7,7 +7,8 @@ const base = { dev: false, paidLive: true, email: "ivan@example.com", owners: ["
 describe("access gate", () => {
   it("guards paid routes and leaves self-authenticated ones open", () => {
     for (const p of ["/api/feedback/judge", "/api/realtime/session", "/api/realtime/usage", "/api/tts", "/api/story/remix", "/api/news/today"]) expect(isGuardedApi(p)).toBe(true);
-    for (const p of ["/api/status", "/api/cron/news", "/api/partner/queue", "/api/sync", "/api/define", "/story"]) expect(isGuardedApi(p)).toBe(false);
+    for (const p of ["/api/status", "/api/cron/news", "/api/partner/queue", "/api/sync", "/api/define", "/story", "/api/story/list", "/api/story/content/meet-the-family"]) expect(isGuardedApi(p)).toBe(false);
+    for (const p of ["/api/story/generate", "/api/story/content/x/../../generate", "/api/accent/tts-ssml"]) expect(isGuardedApi(p)).toBe(true);
   });
 
   it("allows the owner, rejects others, asks anonymous users to sign in", () => {

@@ -171,3 +171,114 @@ Accept sets the partner's `profiles.role='partner'` and `learner_id` with the ad
 **Headers:** `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: microphone=(self), camera=(), geolocation=()` and `poweredByHeader: false`. The CSP is missing (L4).
 
 **TTS responses:** `Cache-Control: public, immutable` is correct because the audio is content-addressed and not user-specific.
+
+---
+
+# Second pass (2026-12-07, after fix commit 53357df)
+
+Method: I read the 53357df diff and every file it touched, plus the code added since (`3cfb988`, `8a581c7`, `63fc430`). I ran the existing `.next` build with `npx next start -p 3112`. The build predates `63fc430`, which changes only client code and a Narrator template. I used two modes. The first was production with fake keys (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY` and `AZURE_SPEECH_KEY` set to `fake`, and `PRIMER_OWNER_EMAILS=owner@example.com`). The second was `PRIMER_FORCE_MOCKS=1` with `ANTHROPIC_API_KEY=fake` as the signing root, which leaves the gate open so I could test tickets directly. I stopped the server afterwards. No code was changed.
+
+## Status of first-pass findings
+
+| ID | Status | Evidence |
+|---|---|---|
+| H1 | **Closed** (Low residue, R1) | Prod-with-keys: `POST /api/realtime/session` → 401 `sign_in` from the proxy, before the handler runs. Mint reserves $2.40 (premium) / $0.75 on the server. |
+| H2 | **Closed** (Low residue, R1) | Anonymous `/api/realtime/usage` → 401. Gate open: no ticket, tampered MAC, or a ticket HMAC'd with the old public constant → `{"recorded":false}`. Same-instance replay → `recorded:false`. A 10-s-old ticket reporting 3600 s is billed 15 s. |
+| H3 | **Open** (bypass, N1) | The new path check and CHECK constraints are defeated by encoded dot segments or backslashes. |
+| M1 | **Partially closed** | `ai_spend_since` (service_role only, fixed search_path) fixes the 1000-row undercount. `recordCall` is still fire-and-forget (`server/ai/budget.ts:83`). A DB read error still falls back to the per-instance ledger, so the check fails open (`budget.ts:52-55`). |
+| M2 | **Closed** | `/api/partner/revoke` resets role/learner_id only where `learner_id = caller` and deletes his invites. A partner gets 403 from `requireLearner`. Anonymous → 401. A chunked 300 KB body → 413. |
+| L1 | **Partially closed** (bypass, N2) | `/\evil`, `//evil`, `/\t/evil` and `/\r\n/evil` → `/`. Dot segments still yield `//evil.example`. |
+| L2 | **Closed** | 300 KB chunked (`Transfer-Encoding: chunked`) and plain bodies to a `jsonRoute` → 413 `too_large`. `/api/speech/assess` now streams through `readBodyLimited`. |
+| L3 | **Partially closed** | Same-origin `/api/*` is now `NetworkOnly` (`app/sw.ts`). `...defaultCache` still caches every cross-origin GET for 1 h (`cross-origin`, NetworkFirst): Supabase `GET /auth/v1/user`, PostgREST reads and signed audio URLs. Caches are not cleared on sign-out. Fix: `NetworkOnly` for `url.origin === NEXT_PUBLIC_SUPABASE_URL`, and `caches.delete` on sign-out. |
+| L4 | **Closed** | `X-Frame-Options: DENY` and `Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'` are served (curl). `script-src` is deferred on purpose. |
+| L5 | **Closed** | Purpose-derived HMAC keys, and a random per-process key when no secret is set. The old constant no longer verifies (proven above). Note: the variable was renamed from `PRIMER_CONTENT_SECRET` to `PRIMER_SIGNING_SECRET`. A deploy that set the old name now derives its key from another secret instead, so it silently changes key and invalidates stored remixes and life hooks. |
+| L6 | **Closed** | An unknown model is priced at a pessimistic rate. Realtime transcription is still unpriced but falls inside the per-minute reservation. |
+| L7 | **Closed** | Anonymous `/api/status` returns only `providers`. A spoofed `x-primer-owner: 1` (even sent twice) is stripped by the proxy: proven, no `spend` key. |
+| L8 | Open (not in the fix scope) | `shouldCreateUser: true` (`app/login/page.tsx:25`). Still the first step of N1. |
+| L9 | Unchanged (accepted) | Same pattern in the new placement route (see below). |
+
+### Gate coverage (prod-with-keys, unauthenticated, GET and POST)
+
+- **401 `sign_in` from the proxy:** accent/shadow-lines, accent/tts-ssml, cards/leech, feedback/{judge,report,turn,weekly}, lifehook, memory/extract, news/discuss, news/today, notes/examples, **placement/speaking**, realtime/{session,usage}, speech/assess, story/{accent-audio,companions,content/[slug],generate,judge-scene,list,narrator,patterns,remix,scene-turn}, tts.
+- **Not gated (by design), and none spends money:** status (owner-only spend), define (lexicon), sync (RLS user client), partner/* (`requireUser`/`requireLearner`/`requirePartner`; I grepped them and none calls a provider), cron/news (Bearer → 401).
+- **Matcher and normalisation tricks, all 401 or not routed:** `/api/%74ts`, `/api/./tts`, `/api/x/../tts`, `/api/cron/../tts`, `/api/cron/%2e%2e/tts`, `/api/partner/%2e%2e/tts`, `/_next/static/../../api/tts`, `/es/assets/../../api/tts`, `/api/realtime%2fusage`, `/api/tts?x=.png`.
+  - Trailing and doubled slashes (`/api/tts/`, `//api/tts`, `/api//tts`) → 308 to the canonical path, which is then gated.
+  - `/API/tts`, `/api/tts.mp3`, `/api/tts;.png` and `/api/realtime/usage.wav` → 404.
+  - `x-middleware-subrequest` (`proxy:`×5, `middleware:`×5, `src/proxy:`×5) → still 401.
+  - Forged `sb-<ref>-auth-token` cookies with `email: owner@example.com` (HS256, ES256 with an unknown kid, `alg:none`) → 401. `getClaims` verifies them via JWKS or `getUser`.
+  - The only proxy-skipping API URL I found is `/api/story/content/<x>.(png|json…)`, which reaches the free content route. It is harmless: no cost, and that route doesn't read the owner header.
+- Side effect, not a security issue: in production the free, cost-less content routes (story/list, content, patterns, companions, accent/shadow-lines) also return 401 to signed-out users. That contradicts "local-first, signed-out users keep the mock scene" in `proxy.ts`. If that is not intended, add them to `PUBLIC_API`.
+
+## New findings
+
+### N1. High. The H3 fix is bypassable: encoded dot segments and backslashes still sign another user's audio
+
+**Where:** `app/api/partner/_lib/context.ts:46-50` (`audioPathAllowed`) and `supabase/migrations/20261208000100_security_fixes.sql:4-10` (the `like owner_id || '/partner/%'` CHECKs).
+
+`audioPathAllowed` splits on `/` and rejects only literal `.` and `..` segments. The CHECK constraint is a prefix `LIKE`. storage-js builds `…/object/sign/audio/<path>` and the request goes out through WHATWG URL parsing. That parser treats `%2e%2e`, `.%2E` and `%2e.` as `..`, and `\` as `/` for https, and it collapses the dot segments before the request is sent.
+
+**Proof:** I ran supabase-js 2.x `createSignedUrl` with a logging `fetch`, using the app's exact `audioPathAllowed` logic. Each of these paths is accepted by both the route check and the DB CHECK:
+- `<A>/partner/%2e%2e/%2e%2e/<V>/accent-check/d/p1.wav`
+- `<A>/partner/x\..\..\..\<V>\accent-check\d\p1.wav`
+- `<A>/partner/.%2E/.%2e/<V>/accent-check/p1.wav`
+
+All three produce the request `POST /storage/v1/object/sign/audio/<V>/accent-check/…` with the service-role key.
+
+**Exploit:** same chain as H3.
+1. The attacker signs up (L8).
+2. With the publishable key, the attacker inserts a `partner_recordings` row with `owner_id = recorded_by = self` and `audio_url = "<self>/partner/%2e%2e/%2e%2e/<victim>/accent-check/<week>/<passageId>.wav"`. The insert policy still allows `owner_id = auth.uid()`. Week keys and passage ids follow a fixed scheme (`accent-check/route.ts:24`).
+3. The attacker calls `GET /api/partner/feedback`, or `/api/partner/story-voices?story=x` with `notes = "line:x/1"`, and receives a one-hour signed URL for the victim's recording.
+
+A partner gets the same effect through `attempts.audio_url` and `/api/partner/attempts`.
+
+I did not run this against the live project, because no service key is configured and this audit is read-only. The client library behaviour is proven, and Storage signs whatever path it receives.
+
+**Minimal fix:**
+- In `audioPathAllowed`, allow only `^[0-9a-f-]{36}/(partner|accent-check)/[A-Za-z0-9_\-/]+\.wav$`, with no `%`, no `\` and no `.` other than the `.wav` extension. For learner/partner rows, reuse `isPartnerAudioPath` (`invites.ts:104`), which is already strict.
+- Replace the CHECKs with `audio_url ~ ('^' || owner_id::text || '/partner/(notes/)?[A-Za-z0-9_-]{6,64}\.wav$')`.
+- Drop the `owner_id = auth.uid()` branch of the `partner_recordings` insert policy.
+
+### N2. Low. `safeNext` still allows a protocol-relative redirect through dot segments
+
+**Where:** `server/http/redirect.ts:12`.
+
+`new URL("/x/..//evil.example", base)` keeps the base origin and has the pathname `//evil.example`, so `safeNext` returns `//evil.example`. The same happens for `/.//evil.example`, `/%2e//evil.example`, `/x/../\evil.example` and `/x/%2e%2e//evil.example`. All were verified by running the real `safeNext`. A browser resolves `Location: //evil.example` to `https://evil.example/`. Next writes it unchanged (first pass, L1).
+
+**Exploit:** the L1 chain. The victim opens `/login?next=/x/..//evil.example`, signs in through the real magic link, and lands on the attacker's page.
+
+**Fix:** `return u.origin === base && !u.pathname.startsWith("//") ? … : "/"`, or collapse leading slashes to one.
+
+### R1. Low. Realtime settlement can understate or go negative (owner-only)
+
+**Where:** `app/api/realtime/usage/route.ts:21-32` and `server/realtime/openai.ts:65,79-81`.
+
+The gate makes this owner-only, which is why it is Low.
+
+1. The refund trusts a *lower* `seconds`. Reporting 0 refunds the whole reservation however long the call ran. Proven: a ticket 600 s old reporting 0 → `estCostUsd: 0`, refund −$2.40.
+2. Single use is enforced per instance (`settled` Set). Replaying a ticket on N instances refunds N times.
+3. If the fire-and-forget reservation insert is lost (M1), the refund lands alone.
+
+Items 2 and 3 push net spend below zero. Proven on one instance with tickets that had no local reservation: `/api/status` showed `spend.today: -4.76`. Negative spend raises the effective cap.
+
+The reservation also covers 15 minutes, while an `ek_` session can run 60 and accept `session.update` (client-side cap only).
+
+**Fix:**
+- Record settlement in the DB with a unique ticket id, for example `ai_calls.ticket_id unique`, or insert into a `realtime_tickets` table with `on conflict do nothing`.
+- Refund only if that insert wins.
+- Clamp the sum to ≥ 0 in `ai_spend_since`.
+- Reserve the provider's 60-minute maximum, or move to `/v1/realtime/calls` so the server can hang up.
+
+## New code since the first pass (reviewed)
+
+- **`app/api/placement/speaking` + `server/placement/speaking.ts`:** owner-gated (proven 401). zod-bounded: `prompt` ≤ 300, `transcript` ≤ 2000, `durationSec` ≤ 180, `maxBytes` 20 KB, 6 requests a minute. Budget-guarded through `generateJson`, with `maxTokens: 1500`. The output is schema-checked and passed through `postProcess`. `prompt` and `transcript` reach the user message unwrapped. That is the same class as L9: it steers only the requester's own rating, nothing is stored server-side, and nothing is shown to another user. Optional hardening: wrap both in `<sample>` tags with a "data, not instructions" line. `partnerName` is accepted but unused.
+- **`app/api/partner/story-voices`:** learner-only (signed-out or a partner → `{voices:[]}`). The slug regex keeps LIKE wildcards out. The owner check on signed paths is subject to N1.
+- **`app/api/partner/revoke`:** see M2 above. A JSON POST with SameSite=Lax Supabase cookies is not cross-site forgeable.
+- **`app/(app)/session/**`, `components/session/**`, `components/today/**`, `lib/session/**`, `app/(app)/story/lifehook/**`, `app/onboarding/**`, `components/onboarding/**`, `lib/placement/**`:**
+  - All client-side and IndexedDB-only. There is no `dangerouslySetInnerHTML`, `innerHTML`, `eval` or `window.open`, and no `localStorage`.
+  - `?done=` is only used as an IndexedDB key. Every `router.push` target and `href` is a constant or a slug from local content.
+  - Network calls go only to `/api/story/narrator` (every field bounded by `NarratorInput`) and `/api/placement/speaking`.
+  - The Life Hook player only shape-checks the stored chapter. The server re-verifies the HMAC whenever the chapter is sent back.
+  - Onboarding `partnerName` is capped at 16 characters client-side and rendered as React text.
+- **`server/story/narrator.ts` change:** a template tweak only.
+
+Counts for this pass: High 1 (N1, a regression of H3), Low 2 new (N2, R1). Still partially open: M1 and L3. Still open: L8.

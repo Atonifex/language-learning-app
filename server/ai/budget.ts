@@ -34,6 +34,8 @@ export type AiCallRecord = {
   ok: boolean;
   createdAt: string;
   userId?: string;
+  /** Idempotency key (e.g. a realtime ticket id): a second record with the same ref is rejected. */
+  ref?: string;
 };
 
 const ledger: AiCallRecord[] = [];
@@ -55,7 +57,8 @@ async function spendSince(since: Date): Promise<number> {
 }
 
 export async function getSpend() {
-  const [today, month] = await Promise.all([spendSince(startOfDay()), spendSince(startOfMonth())]);
+  // Clamped at 0: refunds (realtime settlements) must never create negative "credit".
+  const [today, month] = (await Promise.all([spendSince(startOfDay()), spendSince(startOfMonth())])).map((v) => Math.max(0, v)) as [number, number];
   return { today, month, dailyCap: env.dailyBudgetUsd, monthlyCap: env.monthlyBudgetUsd };
 }
 
@@ -68,24 +71,36 @@ export async function assertBudget(): Promise<void> {
 
 export type RecordInput = Omit<AiCallRecord, "createdAt" | "estCostUsd"> & { estCostUsd?: number; units?: Units };
 
-export async function recordCall(r: RecordInput): Promise<AiCallRecord> {
+/**
+ * Log one provider call. The DB insert is awaited (security audit M1: fire-and-forget
+ * writes could be lost, so other instances never saw the spend); a provider call takes
+ * seconds, the insert milliseconds. A logging failure still never breaks the request.
+ * With `ref`, a duplicate (unique index on ai_calls.ref) returns `duplicate: true` and
+ * is not counted, which is how realtime tickets settle exactly once across instances.
+ */
+export async function recordCall(r: RecordInput): Promise<AiCallRecord & { duplicate?: boolean }> {
   const { units, ...rest } = r;
   const rec: AiCallRecord = {
     ...rest,
     estCostUsd: r.estCostUsd ?? (units ? estimateCost(r.model, units) : 0),
     createdAt: new Date().toISOString(),
   };
-  ledger.push(rec);
-  if (ledger.length > 5000) ledger.splice(0, ledger.length - 5000);
+  if (rec.ref && ledger.some((x) => x.ref === rec.ref)) return { ...rec, duplicate: true };
   const admin = getAdminClient();
   if (admin && rec.provider !== "mock") {
-    // Fire-and-forget: logging must never slow down or break the learner's request.
-    void admin.from("ai_calls").insert({
-      route: rec.route, provider: rec.provider, model: rec.model,
-      input_units: rec.inputUnits, output_units: rec.outputUnits,
-      est_cost_usd: rec.estCostUsd, latency_ms: rec.latencyMs, ok: rec.ok, user_id: rec.userId ?? null,
-    }).then(() => undefined, () => undefined);
+    try {
+      const { error } = await admin.from("ai_calls").insert({
+        route: rec.route, provider: rec.provider, model: rec.model,
+        input_units: rec.inputUnits, output_units: rec.outputUnits,
+        est_cost_usd: rec.estCostUsd, latency_ms: rec.latencyMs, ok: rec.ok, user_id: rec.userId ?? null, ref: rec.ref ?? null,
+      });
+      if (error?.code === "23505") return { ...rec, duplicate: true };
+    } catch {
+      /* logging must never break the learner's request; the local ledger still counts it */
+    }
   }
+  ledger.push(rec);
+  if (ledger.length > 5000) ledger.splice(0, ledger.length - 5000);
   return rec;
 }
 

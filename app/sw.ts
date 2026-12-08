@@ -45,6 +45,12 @@ const serwist = new Serwist({
       matcher: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith("/api/"),
       handler: new NetworkOnly(),
     },
+    {
+      // Cross-origin requests are Supabase (auth, rows, signed audio URLs) and OpenAI:
+      // all per-user or live. The default rules would cache them for an hour.
+      matcher: ({ sameOrigin }) => !sameOrigin,
+      handler: new NetworkOnly(),
+    },
     ...defaultCache,
   ],
   fallbacks: {

@@ -35,5 +35,11 @@ describe("audioPathAllowed", () => {
     expect(audioPathAllowed(`${me}/private/a.wav`, me, ["partner"])).toBe(false);
     expect(audioPathAllowed(`${me}/partner/../../x.wav`, me)).toBe(false);
     expect(audioPathAllowed(`/${me}/partner/a.wav`, me)).toBe(false);
+    // Bypasses found in the second pass: encoded dots and backslashes get normalised
+    // by the storage client after the check, so they must never pass.
+    expect(audioPathAllowed(`${me}/partner/%2e%2e/%2e%2e/22222222-2222-2222-2222-222222222222/accent-check/a.wav`, me)).toBe(false);
+    expect(audioPathAllowed(`${me}/partner\\..\\..\\x/a.wav`, me)).toBe(false);
+    expect(audioPathAllowed(`${me}/partner/./a.wav`, me)).toBe(false);
+    expect(audioPathAllowed(`${me}/accent-check/2026-W49/p1.wav`, me, ["accent-check"])).toBe(true);
   });
 });

@@ -10,12 +10,17 @@
  *  - `next dev` (local development on Ivan's laptop);
  *  - keyless/mock mode (nothing costs money);
  *  - routes with their own auth or no cost: status, cron (Bearer secret), partner
- *    (partner/learner checks), sync (signed-in user's own rows), define (dictionary).
+ *    (partner/learner checks), sync (signed-in user's own rows), define (dictionary),
+ *    and the read-only story/accent content routes (files on disk, no AI).
  *
  * Pure and dependency-free so proxy.ts can import it and tests can cover every branch.
  */
 
-const PUBLIC_API = [/^\/api\/status$/, /^\/api\/cron\//, /^\/api\/partner\//, /^\/api\/sync$/, /^\/api\/define$/];
+const PUBLIC_API = [
+  /^\/api\/status$/, /^\/api\/cron\//, /^\/api\/partner\//, /^\/api\/sync$/, /^\/api\/define$/,
+  // Free, read-only story content from disk (no AI): signed-out play must still work.
+  /^\/api\/story\/(list|patterns|companions)$/, /^\/api\/story\/content\/[a-z0-9-]+$/, /^\/api\/accent\/shadow-lines$/,
+];
 
 export function isGuardedApi(pathname: string): boolean {
   return pathname.startsWith("/api/") && !PUBLIC_API.some((r) => r.test(pathname));

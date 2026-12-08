@@ -9,7 +9,10 @@ export function safeNext(raw: string | null): string {
   try {
     const base = "https://primer.invalid";
     const u = new URL(raw, base);
-    return u.origin === base ? u.pathname + u.search + u.hash : "/";
+    // A resolved path starting with "//" ("/x/..//evil.example") is protocol-relative
+    // once sent to the browser, so it is rejected too (security audit N2).
+    if (u.origin !== base || u.pathname.startsWith("//")) return "/";
+    return u.pathname + u.search + u.hash;
   } catch {
     return "/";
   }

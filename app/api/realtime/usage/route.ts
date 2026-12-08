@@ -16,8 +16,7 @@ import { billableSeconds, type UsageTicket } from "@/server/realtime/openai";
 
 const Body = z.object({ ticket: z.string().max(2000).optional(), seconds: z.number().min(0).max(3600), mode: z.enum(["live", "mock"]).default("live") });
 
-// Single use per server instance. A replay on another instance could at most refund
-// the same unused reservation twice; tickets are only minted for the owner anyway.
+// Fast path for replays on this instance; the DB unique index covers the others.
 const settled = new Set<string>();
 const TICKET_TTL_MS = 2 * 60 * 60 * 1000;
 
@@ -30,6 +29,8 @@ export const POST = jsonRoute({ name: "realtime.usage", schema: Body, perMinute:
   const seconds = billableSeconds(t, b.seconds);
   const actual = estimateCost(t.model, { minutes: seconds / 60 });
   const refund = Math.min(0, actual - t.reservedUsd); // never positive: the reservation was the max
-  await recordCall({ route: "realtime.settle", provider: "openai", model: t.model, inputUnits: 0, outputUnits: 0, estCostUsd: refund, latencyMs: 0, ok: true });
+  // `ref` makes the settlement single-use across ALL instances (unique index in ai_calls).
+  const rec = await recordCall({ route: "realtime.settle", provider: "openai", model: t.model, inputUnits: 0, outputUnits: 0, estCostUsd: refund, latencyMs: 0, ok: true, ref: `ticket:${t.id}` });
+  if (rec.duplicate) return { recorded: false };
   return { recorded: true, estCostUsd: actual };
 });

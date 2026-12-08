@@ -63,3 +63,16 @@ describe("segmentWithPinyin", () => {
     expect(segs.filter((x) => x.isWord).map((x) => x.pinyin).join(" ")).toBe("hǎo le");
   });
 });
+
+describe("readings (learner fixes)", () => {
+  it("reads 得 by context", () => {
+    expect(toPinyin("他跑得很快。")).toBe("tā pǎo de hěn kuài。");
+    expect(toPinyin("我得走了。")).toBe("wǒ děi zǒu le。");
+    expect(toPinyin("这个得到了")).toContain("dé dào");
+  });
+  it("makes word-final 子 neutral except in real 子 words", () => {
+    expect(toPinyin("饺子")).toBe("jiǎo zi");
+    expect(syllables("孩子").map((x) => x.tone)).toEqual([2, 0]);
+    expect(toPinyin("孔子")).toBe("kǒng zǐ");
+  });
+});

@@ -2,7 +2,7 @@
 
 ## Architecture in one picture
 ```
-Phone (PWA, Chrome on Galaxy S26)
+Phone (PWA, Chrome on Galaxy S26)          proxy.ts: owner gate on paid /api routes
   IndexedDB (Dexie): profile, lexicon, notes, cards, reviews, attempts, feedback,
                      error log, sessions, story runs, character memory, audio cache
   Service worker (Serwist): app shell precache, TTS audio cache-first, offline page
@@ -14,7 +14,7 @@ Next.js 16 route handlers (Vercel)
   server/realtime        OpenAI Realtime client secrets        ─┘
   server/feedback        Feedback Engine (5 layers)
   server/story           Story Engine v2 (bibles + runtime generation + validator)
-  server/planner         Daily 15 planner
+  lib/session            Daily 15 planner (runs on the phone, pure)
   server/news            News Desk ingestion + grading (Vercel Cron)
 ```
 
@@ -37,7 +37,7 @@ lib/local/            Dexie DB, profile, sync
 lib/srs/              FSRS wrapper, card factory, rating suggestion, rewards
 lib/zh/               segmentation, pinyin, tones, known-word ratio
 lib/audio/            speak, recorder, wav, pitch
-server/               ai, speech, realtime, db, feedback, story, planner, news
+server/               ai, speech, realtime, db, feedback, story, news, http (owner gate), security (signing)
 content/zh/           curriculum + stories (bibles), content/es/ Spanish stories
 supabase/migrations/  SQL with RLS
 evals/                feedback + story evals (live keys)
@@ -53,6 +53,6 @@ tests/                unit setup, e2e (Playwright)
 | M3 | Story Engine v2: narrator, player, challenges, live scenes, memory | done (WebRTC untested without key) |
 | M4 | Content: curriculum + 3 full + 4 skeleton stories, audited | done |
 | M5 | Accent Lab: tuner, drills, shadowing, fast speech, family accent | done |
-| M6 | Daily 15 + Today screen, onboarding (Narrator + placement) | in progress |
+| M6 | Daily 15 + Today screen, onboarding (Narrator + placement) | done |
 | M7 | News Desk, Partner Mode, Progress, Life Hooks, Settings | done |
-| M8 | Hardening: tests, e2e, audits, docs, PR | |
+| M8 | Hardening: tests, e2e, audits, docs, PR | done (live-key tests pending, see LIVE_TEST_PLAN) |

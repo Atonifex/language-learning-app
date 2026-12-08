@@ -38,3 +38,16 @@ Running log of what broke, what was decided and why. Newest at the bottom.
 - **Container quirk:** `NODE_ENV=production` also makes React load its production build in Vitest. `vitest.config.mts` now sets `env.NODE_ENV = "test"`.
 - **`next dev` rewrites `tsconfig.json` and creates `AGENTS.md`.** Revert both before committing.
 - **GitHub push** works since the Claude GitHub App was installed on the repo (2026-12-07).
+
+## 2026-12-08: M6, onboarding, audits and hardening
+- **The owner gate replaces "auth is optional" once deployed.** The first security audit proved that one anonymous POST to `/api/realtime/usage` could lock AI out for the day, and that `/api/realtime/session` was an open, unbounded proxy.
+  - Now `proxy.ts` + `server/http/access.ts` reserve every paid route for `PRIMER_OWNER_EMAILS`. They stay open in `next dev` and in mock mode, and read-only content routes stay public.
+  - Realtime: the server reserves the cost of a full 15-minute session when it mints the token. A signed, single-use ticket (unique `ai_calls.ref`) refunds the unused part, capped by the time since the mint.
+  - Known residue: OpenAI sessions can run up to 60 min, while we enforce 15 min only in the browser. That's acceptable because only the owner can mint.
+- **Path checks must not split and compare.** The first H3 fix compared path segments, but the storage client normalises `%2e%2e` and backslashes after our check. Both the code and the Postgres CHECK now require a strict shape (`<uuid>/partner/(notes/)?<id>.wav`). Lesson: validate the exact string that gets signed, not a parsed view of it.
+- **Audit loop:** builders → independent security, UX and product audits → fix round → second security pass. Each audit found real problems the builders' own tests missed: a frozen Progress radar, fixed mistakes never moving to "fixed", a dark theme with 116 contrast failures, and the path-normalisation bypass. Every builder passed its own checks; only the outside reviews caught these.
+- **Story eval at 90% (mock).** It first scored 80%: the mock writer always used `examples[0]`, which can be hard (稻城亚丁), and the matcher read `占…的百分之… / 比…增长了百分之…` as needing both frames. Now 100% first try, with an average known-word share of 92%. The validator thresholds are unchanged. The live run needs `ANTHROPIC_API_KEY`.
+- **Feedback eval (mock):** precision 100%, recall 88.7%. Treat it as optimistic, because the same agent wrote the detectors and the fixtures.
+- **Contextual pinyin.** Converting each segmented word to pinyin on its own turned a standalone 了 into "liǎo". ZhText now converts the whole sentence once and splits it per word.
+- **The dark theme is hidden** until it has a real palette: it only recoloured the body, which left 116 AA failures.
+- **Not done:** Partner Mode has no mock path or e2e test (it needs Supabase sign-in); the onboarding Narrator line on the very first day; a live run of any provider.

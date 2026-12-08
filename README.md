@@ -35,6 +35,8 @@ With no keys, every provider runs on a built-in mock (top bar shows **MOCK**), s
 | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Neural male voices, pronunciation scores |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | Sign-in, cloud sync, Partner Mode |
 | `CRON_SECRET` | Daily News Desk job |
+| `PRIMER_OWNER_EMAILS` | Who may use the paid AI routes once deployed (your sign-in email) |
+| `PRIMER_SIGNING_SECRET` | Signs Story Remix / Life Hook chapters and voice-session tickets |
 
 Cost guards: `DAILY_AI_BUDGET_USD` (default 3) and `MONTHLY_AI_BUDGET_USD` (default 60). Past the cap, AI routes return 402 and the app says so.
 
@@ -54,13 +56,21 @@ Cost guards: `DAILY_AI_BUDGET_USD` (default 3) and `MONTHLY_AI_BUDGET_USD` (defa
 
 ## How it's built
 
-- **Local-first.** IndexedDB (Dexie) is the source of truth on the phone; a sync queue pushes to Supabase Postgres (RLS on every table) when signed in. Sign-in is optional.
+- **Local-first.** IndexedDB (Dexie) is the source of truth on the phone; a sync queue pushes to Supabase Postgres (RLS on every table) when signed in. Locally (`npm run dev`) and in mock mode no sign-in is needed. Deployed with real keys, the AI features are owner-only: sign in with an email listed in `PRIMER_OWNER_EMAILS` (cards, stories already loaded and offline review still work signed out).
 - **Mocks behind every provider**, so every feature is testable without keys.
 - **Claude** via structured outputs (`output_config.format` + zod, one retry). Fast tier `claude-haiku-5-5`, strong tier `claude-sonnet-5-5`.
 - **Only short-lived voice tokens reach the phone.** Realtime sessions take a story position, never a prompt; the server builds the instructions.
 - **Content is JSON** under `content/<lang>/`, validated by zod and audited for language, culture and engagement (see `docs/audit-*.md`).
 
 Docs: [PLAN](docs/PLAN.md) (architecture, milestones) · [LEARNINGS](docs/LEARNINGS.md) (decisions) · [API_NOTES](docs/API_NOTES.md) (verified API shapes) · [LIVE_TEST_PLAN](docs/LIVE_TEST_PLAN.md) · [BUILD_SPEC](docs/BUILD_SPEC.md) · [IDEAS](docs/IDEAS.md)
+
+## Add a story
+
+1. Copy a skeleton (e.g. `content/zh/stories/road-to-lhasa/src/`) to `content/zh/stories/<slug>/src/`: `meta.json` (title, premise, cast with voices and speech styles, target patterns) plus `act-1.json` … `act-5.json` (12–18 chapters in total).
+2. Follow `docs/briefs/story-writing-guide.md`: B1–B1+ Chinese, male register for "you" lines, a speak or live scene plus a challenge or choice in every chapter, a cliffhanger at the end, no more than ~90 s without Ivan acting.
+3. `npx tsx scripts/build-bible.ts <slug>` assembles `bible.json`; `npm run content:validate` must end with "content OK".
+4. Have it reviewed by someone who didn't write it (the language/culture and engagement rubrics are in `docs/BUILD_SPEC.md`, results in `docs/audit-*.md`).
+5. `npm run content:sync` pushes it to Supabase (optional; the app reads content from disk).
 
 ## Data and licences
 
